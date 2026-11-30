@@ -1582,8 +1582,8 @@ An agent iterates on the fact-checker - thresholds, the verifier's
 prompts, what is searched, the verifier model - for accuracy and for the
 20-second claim (docs/decisions/performance.md), one try at a time, each
 decided by a rule written before the first try. Built, tested on fixture
-runs (`backend/tests/evaluation/test_iterate.py`), not yet run on a real
-campaign.
+runs (`backend/tests/evaluation/test_iterate.py`); its one real campaign
+was closed without a try (below).
 
 - **`cli iterate`** (`src/evaluation/iterate.py`): `init` starts a campaign
   over one searched train run's evidence and writes its `rule.md`;
@@ -1625,6 +1625,16 @@ preferred; the hosted side has usage limits and sees the claims.
 
 Nothing a campaign keeps becomes a default: the best kept try goes to the
 test half once, run by the author, under the `fact-check-change` skill.
+
+**The one campaign, `20261104-speed` (4-26 Nov), closed without a try.**
+Its goal was 20 s a claim without losing accuracy (median <= 20 s, p90
+<= 30 s), on the custom set's train half (69 claims), replaying
+`cc053417c0cb`'s evidence with `llama3.2:3b-bench`. Only try 0 ran, the
+baseline replay of the defaults (69 claims, never scored); no try was
+proposed. AVeriTeC replaced the custom set as the benchmark the next day,
+so the author closed it on 26 Nov as superseded, and nothing went to the
+test half. The record: `backend/data/evaluation/experiments/iterate/20261104-speed/`
+(`summary.md`, `ledger.jsonl`, `rule.md`).
 
 ## AVeriTeC: the benchmark since 2026-11-05
 

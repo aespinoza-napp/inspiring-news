@@ -1,6 +1,6 @@
 {
   "name": "20261104-speed",
-  "status": "active",
+  "status": "closed",
   "createdAt": "2026-11-04T09:03:29+01:00",
   "goal": "20 s a claim without losing accuracy",
   "ruleVersion": 1,
@@ -79,5 +79,7 @@
   },
   "screen": 20,
   "baseline": null,
-  "searchedBaselines": []
+  "searchedBaselines": [],
+  "closedAt": "2026-11-26T15:14:28+01:00",
+  "closedBecause": "Superseded before any try: AVeriTeC replaced the custom set as the benchmark on 5 Nov, the day after this campaign opened on the custom set's train half (frozen since 17 Nov). Only the baseline replay ran (69 claims, never scored) and no try was proposed, so nothing goes to the test half."
 }
