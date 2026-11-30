@@ -3,7 +3,8 @@
 # Every verifier on AVeriTeC's balanced dev sample, on fixed evidence
 # (docs/decisions/evaluation.md, "One benchmark for every approach").
 #
-#   ./scripts/bench_averitec_verifiers.sh N [GROQ_MODEL]
+#   ./scripts/bench_averitec_verifiers.sh N [GROQ_MODEL...]
+#   GROQ_ONLY=1 ./scripts/bench_averitec_verifiers.sh N GROQ_MODEL...
 #
 # The first N claims of averitec_dev_balanced.jsonl (labels interleaved, so
 # any N is balanced). The 3B's knowledge-store run makes the evidence;
@@ -17,7 +18,14 @@
 # Restatement off for all four (backend/.env turns it on for the app): the
 # protocol judges the claim's text alone. One claim and one call at a time.
 # GROQ_MODEL defaults to openai/gpt-oss-120b, chosen by the 23 Nov screen
-# (experiments/models/results.md); Groq runs on the free plan only.
+# (experiments/models/results.md); several are run one after the other.
+# Groq runs on the free plan only.
+#
+# GROQ_ONLY=1 (26 Nov: more Groq models against the same baselines) skips
+# the three local runs and replays EVIDENCE_RUN (the 3B's store run,
+# 1ee9810b5fa1, by default) for each Groq model named: the baselines are
+# already there, and the store run is what every contender reads. Needs
+# only inference/ (the replay ranks again) and the key.
 #
 # Needs inference/ on the host (cd inference && uv run uvicorn src.main:app
 # --port 8001; it serves MiniCheck's /grounding), Ollama with the -bench
@@ -26,8 +34,11 @@
 
 set -uo pipefail
 
-N="${1:?usage: bench_averitec_verifiers.sh N [GROQ_MODEL]}"
-GROQ_MODEL="${2:-openai/gpt-oss-120b}"
+N="${1:?usage: bench_averitec_verifiers.sh N [GROQ_MODEL...]}"
+shift
+GROQ_MODELS=("$@")
+[ ${#GROQ_MODELS[@]} -gt 0 ] || GROQ_MODELS=(openai/gpt-oss-120b)
+GROQ_ONLY="${GROQ_ONLY:-}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT/backend"
 
@@ -47,6 +58,14 @@ curl -s -m 5 -o /dev/null "$INFERENCE_URL/" || {
   exit 1
 }
 echo "start $(date -Is): load $(cut -d' ' -f1-3 /proc/loadavg)"
+
+if [[ -n "$GROQ_ONLY" ]]; then
+  BASE="${EVIDENCE_RUN:-data/evaluation/runs/averitec_dev_balanced/llama3.2-3b-bench/1ee9810b5fa1}"
+  [[ -f "$BASE/evidence.jsonl" ]] || { echo "no evidence in $BASE" >&2; exit 1; }
+  have="$(wc -l < "$BASE/evidence.jsonl")"
+  (( have >= N )) || { echo "$BASE holds evidence for $have claims, fewer than $N: run without GROQ_ONLY first" >&2; exit 1; }
+  echo "evidence: $BASE (Groq only)"
+else
 
 step_log="$(mktemp)"
 "${local_llm[@]}" "${cli[@]}" run --dataset "$DATA" --knowledge-store "$STORE" \
@@ -68,15 +87,31 @@ echo "evidence: $BASE"
   --thresholds "$TH/averitec_store.json" --model qwen3.5:9b-bench --label replay-store --limit "$N" \
   2>&1 | tee -a "$LOGS/9b.log"
 
+fi
+
 # Groq: the settings scripts/bench_groq.sh uses (gpt-oss reasons at "low",
-# with room above every answer cap; rate limits are waited out).
+# with room above every answer cap; rate limits are waited out). A run's
+# key holds its own model's setting only (runner.run_key), so a model added
+# here leaves every other model's run as it was.
+#
+# - gpt-oss-safeguard-20b: 768 tokens of room, not 2,048. Its free plan
+#   takes 2,000 tokens a minute, and Groq refuses outright a request whose
+#   prompt plus cap is over that: a long source's prompt (~900) + the answer
+#   cap (160) + 2,048 would never be sent.
+# - qwen3.8-27b: thinking off ("none"), as the 9B runs: thinking, a hybrid
+#   model spends the per-source answer cap on it (23 Nov, the 9B's void run).
+# - allam-2-7b: no reasoning; a 4,096-token context, which a per-source call
+#   (~450 tokens of prompt on average here) fits.
 key="$(grep '^GROQ_API_KEY=' "$ROOT/.env_global" | cut -d= -f2- | tr -d '"')"
 [[ -n "$key" ]] || { echo "no GROQ_API_KEY in .env_global" >&2; exit 1; }
-env LLM_BASE_URL=https://api.groq.com/openai/v1 LLM_API_KEY="$key" LLM_TIMEOUT=180 LLM_MAX_CONCURRENCY=1 \
-  LLM_REASONING_EFFORT='{"openai/gpt-oss-120b":"low","openai/gpt-oss-20b":"low"}' \
-  LLM_REASONING_TOKENS='{"openai/gpt-oss-120b":2048,"openai/gpt-oss-20b":2048}' \
-  "${cli[@]}" run --dataset "$DATA" --replay "$BASE" \
-  --thresholds "$TH/averitec_store.json" --model "$GROQ_MODEL" --label replay-store --limit "$N" \
-  2>&1 | tee -a "$LOGS/groq-${GROQ_MODEL//\//-}.log"
+for GROQ_MODEL in "${GROQ_MODELS[@]}"; do
+  echo "groq: $GROQ_MODEL, claims 1-$N ($(date -Is))"
+  env LLM_BASE_URL=https://api.groq.com/openai/v1 LLM_API_KEY="$key" LLM_TIMEOUT=180 LLM_MAX_CONCURRENCY=1 \
+    LLM_REASONING_EFFORT='{"openai/gpt-oss-120b":"low","openai/gpt-oss-20b":"low","openai/gpt-oss-safeguard-20b":"low","qwen/qwen3.8-27b":"none"}' \
+    LLM_REASONING_TOKENS='{"openai/gpt-oss-120b":2048,"openai/gpt-oss-20b":2048,"openai/gpt-oss-safeguard-20b":768}' \
+    "${cli[@]}" run --dataset "$DATA" --replay "$BASE" \
+    --thresholds "$TH/averitec_store.json" --model "$GROQ_MODEL" --label replay-store --limit "$N" \
+    2>&1 | tee -a "$LOGS/groq-${GROQ_MODEL//\//-}.log"
+done
 
 echo "end $(date -Is): load $(cut -d' ' -f1-3 /proc/loadavg)"

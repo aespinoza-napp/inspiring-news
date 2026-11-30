@@ -1,0 +1,1277 @@
+{
+  "run": {
+    "key": "70430778ec56",
+    "model": "openai/gpt-oss-safeguard-20b",
+    "provider": "api.groq.com",
+    "dataset": {
+      "path": "data/evaluation/averitec/averitec_dev_balanced.jsonl",
+      "stem": "averitec_dev_balanced",
+      "sha256": "68a894e2c4148a456437141c4d329bb8340d26ef3d15ae6eb2c93f0456f2260e",
+      "rows": 140,
+      "kinds": [
+        "averitec"
+      ]
+    },
+    "harnessVersion": 1,
+    "thresholdsHash": "d0deef88b2e7",
+    "thresholdsOverridden": {
+      "evidence_undated": "keep"
+    },
+    "corpus": {
+      "mode": "none",
+      "points": 0
+    },
+    "mode": "replay",
+    "label": "replay-store",
+    "gitCommits": [
+      "d741a704617441e3ee09c4cfac7e68fec84a1336-dirty"
+    ],
+    "records": 40,
+    "notRun": 100
+  },
+  "bootstrap": {
+    "seed": 2026,
+    "resamples": 10000,
+    "level": 0.95
+  },
+  "outcomes": {
+    "error": {
+      "count": 0,
+      "ids": []
+    },
+    "searchUnavailable": {
+      "count": 0,
+      "ids": []
+    },
+    "llmUnreachable": {
+      "count": 0,
+      "ids": []
+    },
+    "scored": {
+      "count": 40,
+      "ids": null
+    }
+  },
+  "flags": {
+    "temporalLeak": {
+      "flagged": [],
+      "clear": 14,
+      "undetermined": 26
+    },
+    "verdictLeak": {
+      "flagged": [
+        "averitec-dev-0324",
+        "averitec-dev-0481"
+      ],
+      "clear": 38,
+      "notApplicable": 0
+    },
+    "newerUncitedSources": {
+      "sources": 0,
+      "claims": 0
+    },
+    "invalidOutput": []
+  },
+  "metrics": {
+    "scored": {
+      "accuracy": 0.425,
+      "macroF1": 0.3626613038377744,
+      "coverage": 0.575,
+      "selectiveAccuracy": 0.43478260869565216,
+      "kappa": 0.2333333333333333,
+      "n": 40,
+      "goldClasses": [
+        "TRUE",
+        "MISLEADING",
+        "FALSE",
+        "UNVERIFIED"
+      ],
+      "perClass": {
+        "TRUE": {
+          "precision": 0.5714285714285714,
+          "recall": 0.4,
+          "f1": 0.47058823529411764,
+          "support": 10,
+          "predicted": 7
+        },
+        "PARTIALLY_TRUE": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "MISLEADING": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10,
+          "predicted": 0
+        },
+        "FALSE": {
+          "precision": 0.375,
+          "recall": 0.6,
+          "f1": 0.4615384615384615,
+          "support": 10,
+          "predicted": 16
+        },
+        "UNVERIFIED": {
+          "precision": 0.4117647058823529,
+          "recall": 0.7,
+          "f1": 0.5185185185185185,
+          "support": 10,
+          "predicted": 17
+        }
+      },
+      "confusion": {
+        "TRUE": {
+          "TRUE": 4,
+          "PARTIALLY_TRUE": 0,
+          "MISLEADING": 0,
+          "FALSE": 3,
+          "UNVERIFIED": 3
+        },
+        "PARTIALLY_TRUE": {
+          "TRUE": 0,
+          "PARTIALLY_TRUE": 0,
+          "MISLEADING": 0,
+          "FALSE": 0,
+          "UNVERIFIED": 0
+        },
+        "MISLEADING": {
+          "TRUE": 1,
+          "PARTIALLY_TRUE": 0,
+          "MISLEADING": 0,
+          "FALSE": 5,
+          "UNVERIFIED": 4
+        },
+        "FALSE": {
+          "TRUE": 1,
+          "PARTIALLY_TRUE": 0,
+          "MISLEADING": 0,
+          "FALSE": 6,
+          "UNVERIFIED": 3
+        },
+        "UNVERIFIED": {
+          "TRUE": 1,
+          "PARTIALLY_TRUE": 0,
+          "MISLEADING": 0,
+          "FALSE": 2,
+          "UNVERIFIED": 7
+        }
+      },
+      "ci": {
+        "accuracy": {
+          "low": 0.275,
+          "high": 0.575,
+          "undefinedResamples": 0
+        },
+        "macroF1": {
+          "low": 0.2273695054945056,
+          "high": 0.47846849353776594,
+          "undefinedResamples": 0
+        },
+        "coverage": {
+          "low": 0.425,
+          "high": 0.725,
+          "undefinedResamples": 0
+        },
+        "selectiveAccuracy": {
+          "low": 0.23076923076923078,
+          "high": 0.64,
+          "undefinedResamples": 0
+        },
+        "kappa": {
+          "low": 0.05198306900467984,
+          "high": 0.4173093401885175,
+          "undefinedResamples": 0
+        }
+      }
+    },
+    "scoredUnflagged": {
+      "accuracy": 0.42105263157894735,
+      "macroF1": 0.3587962962962963,
+      "coverage": 0.5526315789473685,
+      "selectiveAccuracy": 0.42857142857142855,
+      "kappa": 0.22520852641334568,
+      "n": 38,
+      "goldClasses": [
+        "TRUE",
+        "MISLEADING",
+        "FALSE",
+        "UNVERIFIED"
+      ],
+      "perClass": {
+        "TRUE": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "f1": 0.5,
+          "support": 10,
+          "predicted": 6
+        },
+        "PARTIALLY_TRUE": {
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "support": 0,
+          "predicted": 0
+        },
+        "MISLEADING": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 9,
+          "predicted": 0
+        },
+        "FALSE": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5555555555555556,
+          "f1": 0.4166666666666667,
+          "support": 9,
+          "predicted": 15
+        },
+        "UNVERIFIED": {
+          "precision": 0.4117647058823529,
+          "recall": 0.7,
+          "f1": 0.5185185185185185,
+          "support": 10,
+          "predicted": 17
+        }
+      },
+      "confusion": {
+        "TRUE": {
+          "TRUE": 4,
+          "PARTIALLY_TRUE": 0,
+          "MISLEADING": 0,
+          "FALSE": 3,
+          "UNVERIFIED": 3
+        },
+        "PARTIALLY_TRUE": {
+          "TRUE": 0,
+          "PARTIALLY_TRUE": 0,
+          "MISLEADING": 0,
+          "FALSE": 0,
+          "UNVERIFIED": 0
+        },
+        "MISLEADING": {
+          "TRUE": 0,
+          "PARTIALLY_TRUE": 0,
+          "MISLEADING": 0,
+          "FALSE": 5,
+          "UNVERIFIED": 4
+        },
+        "FALSE": {
+          "TRUE": 1,
+          "PARTIALLY_TRUE": 0,
+          "MISLEADING": 0,
+          "FALSE": 5,
+          "UNVERIFIED": 3
+        },
+        "UNVERIFIED": {
+          "TRUE": 1,
+          "PARTIALLY_TRUE": 0,
+          "MISLEADING": 0,
+          "FALSE": 2,
+          "UNVERIFIED": 7
+        }
+      },
+      "ci": {
+        "accuracy": {
+          "low": 0.2631578947368421,
+          "high": 0.5789473684210527,
+          "undefinedResamples": 0
+        },
+        "macroF1": {
+          "low": 0.2222222222222222,
+          "high": 0.47916666666666663,
+          "undefinedResamples": 0
+        },
+        "coverage": {
+          "low": 0.39473684210526316,
+          "high": 0.7105263157894737,
+          "undefinedResamples": 0
+        },
+        "selectiveAccuracy": {
+          "low": 0.2222222222222222,
+          "high": 0.65,
+          "undefinedResamples": 0
+        },
+        "kappa": {
+          "low": 0.04056828179340565,
+          "high": 0.41591402584453335,
+          "undefinedResamples": 0
+        }
+      }
+    }
+  },
+  "breakdowns": {
+    "language": {
+      "en": {
+        "n": 40,
+        "accuracy": 0.425,
+        "macroF1": 0.3626613038377744,
+        "coverage": 0.575,
+        "selectiveAccuracy": 0.43478260869565216,
+        "kappa": 0.2333333333333333,
+        "goldClasses": [
+          "TRUE",
+          "MISLEADING",
+          "FALSE",
+          "UNVERIFIED"
+        ],
+        "ci": {
+          "accuracy": {
+            "low": 0.275,
+            "high": 0.575,
+            "undefinedResamples": 0
+          },
+          "macroF1": {
+            "low": 0.2273695054945056,
+            "high": 0.47846849353776594,
+            "undefinedResamples": 0
+          },
+          "coverage": {
+            "low": 0.425,
+            "high": 0.725,
+            "undefinedResamples": 0
+          },
+          "selectiveAccuracy": {
+            "low": 0.23076923076923078,
+            "high": 0.64,
+            "undefinedResamples": 0
+          },
+          "kappa": {
+            "low": 0.05198306900467984,
+            "high": 0.4173093401885175,
+            "undefinedResamples": 0
+          }
+        }
+      }
+    }
+  },
+  "retrieval": {
+    "claims": {
+      "total": 40,
+      "searched": 40,
+      "withReferences": 39,
+      "searchUnavailable": 0,
+      "errors": 0,
+      "selfLinksRemoved": 0,
+      "referencesUnavailable": 1
+    },
+    "gold": {
+      "linkRecall@candidates": {
+        "n": 39,
+        "value": 0.1026,
+        "low": 0.0256,
+        "high": 0.2051
+      },
+      "linkRecall@ranked": {
+        "n": 39,
+        "value": 0.0513,
+        "low": 0.0,
+        "high": 0.1282
+      },
+      "linkRecall@cited": {
+        "n": 39,
+        "value": 0.0513,
+        "low": 0.0,
+        "high": 0.1282
+      },
+      "domainRecall@candidates": {
+        "n": 39,
+        "value": 0.2821,
+        "low": 0.1538,
+        "high": 0.4359
+      },
+      "domainRecall@ranked": {
+        "n": 39,
+        "value": 0.1026,
+        "low": 0.0256,
+        "high": 0.2051
+      },
+      "domainRecall@cited": {
+        "n": 39,
+        "value": 0.0769,
+        "low": 0.0,
+        "high": 0.1795
+      },
+      "linkMRR": {
+        "n": 39,
+        "value": 0.0256,
+        "low": 0.0,
+        "high": 0.0641
+      },
+      "domainMRR": {
+        "n": 39,
+        "value": 0.0769,
+        "low": 0.0128,
+        "high": 0.1667
+      }
+    },
+    "goldFree": {
+      "hasEvidence": {
+        "n": 40,
+        "value": 1.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "candidates": {
+        "n": 40,
+        "value": 20.5,
+        "low": 19.575,
+        "high": 21.375
+      },
+      "ranked": {
+        "n": 40,
+        "value": 4.825,
+        "low": 4.675,
+        "high": 4.95
+      },
+      "gateCut": {
+        "n": 40,
+        "value": 0.025,
+        "low": 0.005,
+        "high": 0.055
+      },
+      "uniqueDomains": {
+        "n": 40,
+        "value": 4.825,
+        "low": 4.675,
+        "high": 4.95
+      },
+      "ratedShare": {
+        "n": 40,
+        "value": 0.05,
+        "low": 0.015,
+        "high": 0.09
+      },
+      "corpusShare": {
+        "n": 40,
+        "value": 0.0,
+        "low": 0.0,
+        "high": 0.0
+      },
+      "verdictLeak": {
+        "n": 0,
+        "value": null,
+        "low": null,
+        "high": null
+      },
+      "retrievalSeconds": {
+        "n": 40,
+        "value": 0.0004,
+        "low": 0.0003,
+        "high": 0.0005
+      },
+      "rankingSeconds": {
+        "n": 40,
+        "value": 8.7734,
+        "low": 7.0592,
+        "high": 10.8078
+      }
+    },
+    "medians": {
+      "candidates": 22.0,
+      "ranked": 5.0,
+      "retrievalSeconds": 0.0,
+      "rankingSeconds": 6.177
+    },
+    "queriesPerClaim": 2.98,
+    "foundBy": {
+      "proposition": 127,
+      "anchor": 76,
+      "refutation": 30
+    },
+    "referencesCut": {
+      "evidence_retrieval: a fact-check with no date to show it predates the claim (temporal cutoff)": 1,
+      "evidence_retrieval: published on or after the claim's date (temporal cutoff)": 1
+    },
+    "groups": {
+      "dataset": {
+        "averitec": {
+          "claims": 40,
+          "withReferences": 39,
+          "linkRecall@ranked": 0.0513,
+          "domainRecall@ranked": 0.1026,
+          "hasEvidence": 1.0
+        }
+      },
+      "language": {
+        "en": {
+          "claims": 40,
+          "withReferences": 39,
+          "linkRecall@ranked": 0.0513,
+          "domainRecall@ranked": 0.1026,
+          "hasEvidence": 1.0
+        }
+      }
+    },
+    "bootstrap": {
+      "seed": 2026,
+      "resamples": 10000
+    }
+  },
+  "attribution": {
+    "wrong": 23,
+    "oracle": false,
+    "trace": {
+      "judged": 23,
+      "stages": {
+        "retrieval": {
+          "count": 0,
+          "share": 0.0,
+          "ids": []
+        },
+        "ranking": {
+          "count": 0,
+          "share": 0.0,
+          "ids": []
+        },
+        "reasoning": {
+          "count": 23,
+          "share": 1.0,
+          "ids": [
+            "averitec-dev-0026",
+            "averitec-dev-0047",
+            "averitec-dev-0060",
+            "averitec-dev-0096",
+            "averitec-dev-0115",
+            "averitec-dev-0148",
+            "averitec-dev-0156",
+            "averitec-dev-0164",
+            "averitec-dev-0175",
+            "averitec-dev-0235",
+            "averitec-dev-0259",
+            "averitec-dev-0280",
+            "averitec-dev-0281",
+            "averitec-dev-0283",
+            "averitec-dev-0288",
+            "averitec-dev-0306",
+            "averitec-dev-0324",
+            "averitec-dev-0366",
+            "averitec-dev-0394",
+            "averitec-dev-0404",
+            "averitec-dev-0406",
+            "averitec-dev-0463",
+            "averitec-dev-0498"
+          ]
+        },
+        "aggregation": {
+          "count": 0,
+          "share": 0.0,
+          "ids": []
+        }
+      },
+      "rankingCuts": {}
+    },
+    "reference": {
+      "judged": 22,
+      "stages": {
+        "retrieval": {
+          "count": 15,
+          "share": 0.6818181818181818,
+          "ids": [
+            "averitec-dev-0026",
+            "averitec-dev-0047",
+            "averitec-dev-0115",
+            "averitec-dev-0156",
+            "averitec-dev-0175",
+            "averitec-dev-0235",
+            "averitec-dev-0280",
+            "averitec-dev-0283",
+            "averitec-dev-0288",
+            "averitec-dev-0306",
+            "averitec-dev-0366",
+            "averitec-dev-0394",
+            "averitec-dev-0404",
+            "averitec-dev-0463",
+            "averitec-dev-0498"
+          ]
+        },
+        "ranking": {
+          "count": 4,
+          "share": 0.18181818181818182,
+          "ids": [
+            "averitec-dev-0164",
+            "averitec-dev-0259",
+            "averitec-dev-0281",
+            "averitec-dev-0406"
+          ]
+        },
+        "reasoning": {
+          "count": 3,
+          "share": 0.13636363636363635,
+          "ids": [
+            "averitec-dev-0060",
+            "averitec-dev-0148",
+            "averitec-dev-0324"
+          ]
+        },
+        "aggregation": {
+          "count": 0,
+          "share": 0.0,
+          "ids": []
+        }
+      },
+      "rankingCuts": {
+        "evidence_retrieval: a fact-check with no date to show it predates the claim (temporal cutoff)": 2,
+        "evidence_retrieval: published on or after the claim's date (temporal cutoff)": 1,
+        "evidence_retrieval: cut by pre-rank funnel (rank 9 of 11, top 5 kept)": 1
+      }
+    },
+    "noReference": [
+      "averitec-dev-0096"
+    ],
+    "bothJudged": 22,
+    "disagreements": [
+      {
+        "id": "averitec-dev-0026",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0047",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0115",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0156",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0164",
+        "trace": "reasoning",
+        "reference": "ranking"
+      },
+      {
+        "id": "averitec-dev-0175",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0235",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0259",
+        "trace": "reasoning",
+        "reference": "ranking"
+      },
+      {
+        "id": "averitec-dev-0280",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0281",
+        "trace": "reasoning",
+        "reference": "ranking"
+      },
+      {
+        "id": "averitec-dev-0283",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0288",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0306",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0366",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0394",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0404",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0406",
+        "trace": "reasoning",
+        "reference": "ranking"
+      },
+      {
+        "id": "averitec-dev-0463",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0498",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      }
+    ],
+    "byLanguage": {
+      "en": {
+        "reasoning": 23
+      }
+    }
+  },
+  "effort": {
+    "scored": 40,
+    "usable": {
+      "count": 9,
+      "share": 0.225,
+      "low": 0.1,
+      "high": 0.35,
+      "ids": [
+        "averitec-dev-0012",
+        "averitec-dev-0025",
+        "averitec-dev-0072",
+        "averitec-dev-0155",
+        "averitec-dev-0166",
+        "averitec-dev-0243",
+        "averitec-dev-0255",
+        "averitec-dev-0290",
+        "averitec-dev-0368"
+      ]
+    },
+    "confidentlyWrong": {
+      "count": 13,
+      "share": 0.325,
+      "low": 0.175,
+      "high": 0.475,
+      "ids": [
+        "averitec-dev-0026",
+        "averitec-dev-0047",
+        "averitec-dev-0060",
+        "averitec-dev-0175",
+        "averitec-dev-0235",
+        "averitec-dev-0280",
+        "averitec-dev-0306",
+        "averitec-dev-0324",
+        "averitec-dev-0366",
+        "averitec-dev-0394",
+        "averitec-dev-0404",
+        "averitec-dev-0463",
+        "averitec-dev-0498"
+      ]
+    },
+    "rightButUnsupported": 0,
+    "minutesPerFact": null,
+    "estimate": null
+  },
+  "averitec": {
+    "rows": 140,
+    "records": 40,
+    "complete": false,
+    "all": {
+      "n": 40,
+      "accuracy": 0.425,
+      "accuracyCi": {
+        "low": 0.275,
+        "high": 0.575
+      },
+      "macroF1": 0.3626613038377744,
+      "macroF1Ci": {
+        "low": 0.2274,
+        "high": 0.4786
+      },
+      "f1": {
+        "Supported": 0.47058823529411764,
+        "Refuted": 0.46153846153846156,
+        "Not Enough Evidence": 0.5185185185185185,
+        "Conflicting Evidence/Cherrypicking": 0.0
+      }
+    },
+    "scored": {
+      "n": 40,
+      "accuracy": 0.425,
+      "accuracyCi": {
+        "low": 0.275,
+        "high": 0.575
+      },
+      "macroF1": 0.3626613038377744,
+      "macroF1Ci": {
+        "low": 0.2274,
+        "high": 0.4786
+      },
+      "f1": {
+        "Supported": 0.47058823529411764,
+        "Refuted": 0.46153846153846156,
+        "Not Enough Evidence": 0.5185185185185185,
+        "Conflicting Evidence/Cherrypicking": 0.0
+      }
+    },
+    "alwaysRefuted": {
+      "accuracy": 0.25,
+      "macroF1": 0.1
+    },
+    "predicted": {
+      "Supported": 7,
+      "Refuted": 16,
+      "Not Enough Evidence": 17,
+      "Conflicting Evidence/Cherrypicking": 0,
+      "None": 0
+    },
+    "confusion": {
+      "Supported": {
+        "Supported": 4,
+        "Refuted": 3,
+        "Not Enough Evidence": 3,
+        "Conflicting Evidence/Cherrypicking": 0,
+        "None": 0
+      },
+      "Refuted": {
+        "Supported": 1,
+        "Refuted": 6,
+        "Not Enough Evidence": 3,
+        "Conflicting Evidence/Cherrypicking": 0,
+        "None": 0
+      },
+      "Not Enough Evidence": {
+        "Supported": 1,
+        "Refuted": 2,
+        "Not Enough Evidence": 7,
+        "Conflicting Evidence/Cherrypicking": 0,
+        "None": 0
+      },
+      "Conflicting Evidence/Cherrypicking": {
+        "Supported": 1,
+        "Refuted": 5,
+        "Not Enough Evidence": 4,
+        "Conflicting Evidence/Cherrypicking": 0,
+        "None": 0
+      }
+    },
+    "temporal": {
+      "claims": 40,
+      "sources": 193,
+      "datedBeforeTheClaim": 70,
+      "undated": 123,
+      "undatedAnywhere": 71,
+      "late": [],
+      "lateInText": [],
+      "factCheckInEvidence": [],
+      "livingInEvidence": [],
+      "claimsWithoutEvidence": 0,
+      "refusedAsLate": 22,
+      "refusedAsUndated": 0,
+      "refusedAsLiving": 22,
+      "refusedAsFactCheck": 77,
+      "refusedForTheirText": 81,
+      "held": true
+    },
+    "published": [
+      {
+        "system": "ClaimCheck (Qwen3-4B)",
+        "accuracy": 0.764,
+        "n": 500,
+        "evidence": "web, before the claim"
+      },
+      {
+        "system": "PASS-FC (GPT-4o)",
+        "accuracy": 0.72,
+        "n": 500,
+        "evidence": "web"
+      },
+      {
+        "system": "DEFAME (GPT-4o)",
+        "accuracy": 0.705,
+        "n": 500,
+        "evidence": "web"
+      },
+      {
+        "system": "GPT-4o + web search",
+        "accuracy": 0.746,
+        "n": 500,
+        "evidence": "web, leaks"
+      },
+      {
+        "system": "GPT-4o mini + web search",
+        "accuracy": 0.704,
+        "n": 500,
+        "evidence": "web, leaks"
+      },
+      {
+        "system": "Papelo (GPT-4o mini)",
+        "accuracy": 0.415,
+        "n": 500,
+        "evidence": "web"
+      },
+      {
+        "system": "HerO (Llama 3.1 70B)",
+        "accuracy": 0.752,
+        "n": 500,
+        "evidence": "knowledge store"
+      },
+      {
+        "system": "InFact (GPT-4o)",
+        "accuracy": 0.724,
+        "n": 500,
+        "evidence": "knowledge store"
+      },
+      {
+        "system": "GPT-4o",
+        "accuracy": 0.532,
+        "n": 500,
+        "evidence": "none"
+      },
+      {
+        "system": "Qwen3-4B",
+        "accuracy": 0.52,
+        "n": 500,
+        "evidence": "none"
+      },
+      {
+        "system": "GPT-4o mini",
+        "accuracy": 0.468,
+        "n": 500,
+        "evidence": "none"
+      }
+    ]
+  },
+  "responseTime": {
+    "claims": 40,
+    "stages": {
+      "entities": {
+        "claims": 40,
+        "median": 0.089,
+        "p90": 0.6095,
+        "max": 1.1503,
+        "share": 0.002
+      },
+      "retrieval": {
+        "claims": 40,
+        "median": 0.0004,
+        "p90": 0.0005,
+        "max": 0.0013,
+        "share": 0.0
+      },
+      "search": {
+        "claims": 40,
+        "median": 1.2425,
+        "p90": 2.0881,
+        "max": 3.389,
+        "share": 0.0136
+      },
+      "pages": {
+        "claims": 40,
+        "median": 0.0,
+        "p90": 0.0,
+        "max": 0.0,
+        "share": 0.0
+      },
+      "ranking": {
+        "claims": 40,
+        "median": 6.177,
+        "p90": 16.1226,
+        "max": 29.4712,
+        "share": 0.0836
+      },
+      "llm": {
+        "claims": 40,
+        "median": 102.6948,
+        "p90": 103.8037,
+        "max": 105.603,
+        "share": 0.9144
+      },
+      "llmWait": {
+        "claims": 40,
+        "median": 100.0,
+        "p90": 100.0,
+        "max": 100.0,
+        "share": 0.886
+      },
+      "llmCall": {
+        "claims": 40,
+        "median": 2.804,
+        "p90": 3.7906,
+        "max": 5.592,
+        "share": 0.0281
+      },
+      "secondLook": {
+        "claims": 0,
+        "median": null,
+        "p90": null,
+        "max": null,
+        "share": 0.0
+      },
+      "total": {
+        "claims": 40,
+        "median": 108.8533,
+        "p90": 111.6301,
+        "max": 119.1751,
+        "share": null
+      }
+    }
+  },
+  "usage": {
+    "units": 40,
+    "llmCalls": 379,
+    "failedCalls": 186,
+    "unitsWithoutCalls": 0,
+    "promptTokens": 98345,
+    "completionTokens": 26348,
+    "usageMissing": 0,
+    "promptTokensPerUnit": 2458.6,
+    "completionTokensPerUnit": 658.7,
+    "llmSeconds": 117.87,
+    "callLatency": {
+      "median": 0.444,
+      "p90": 0.72,
+      "max": 2.745
+    },
+    "unitLatency": {
+      "median": 108.853,
+      "p90": 111.63,
+      "total": 4198.46
+    },
+    "completionTokensPerSecond": 259.6,
+    "cost": null
+  },
+  "comparison": {
+    "baseline": {
+      "key": "1ee9810b5fa1",
+      "model": "llama3.2:3b-bench",
+      "provider": "localhost:11434",
+      "directory": "data/evaluation/runs/averitec_dev_balanced/llama3.2-3b-bench/1ee9810b5fa1"
+    },
+    "candidate": {
+      "key": "70430778ec56",
+      "model": "openai/gpt-oss-safeguard-20b",
+      "provider": "api.groq.com"
+    },
+    "sameDataset": true,
+    "claims": {
+      "paired": 40,
+      "onlyInBaseline": 0,
+      "onlyInCandidate": 0,
+      "setApartOnEitherSide": 0,
+      "goldDiffers": []
+    },
+    "discordant": {
+      "onlyA": 2,
+      "onlyB": 9
+    },
+    "difference": {
+      "accuracy": {
+        "a": 0.25,
+        "b": 0.425,
+        "difference": 0.175,
+        "low": 0.024999999999999967,
+        "high": 0.325,
+        "undefinedResamples": 0
+      },
+      "macroF1": {
+        "a": 0.22776610644257703,
+        "b": 0.3626613038377744,
+        "difference": 0.13489519739519737,
+        "low": -0.011118178300432775,
+        "high": 0.2691358988793464,
+        "undefinedResamples": 0
+      },
+      "coverage": {
+        "a": 0.825,
+        "b": 0.575,
+        "difference": -0.25,
+        "low": -0.42500000000000004,
+        "high": -0.07499999999999996,
+        "undefinedResamples": 0
+      },
+      "selectiveAccuracy": {
+        "a": 0.18181818181818182,
+        "b": 0.43478260869565216,
+        "difference": 0.25296442687747034,
+        "low": 0.039267673494080065,
+        "high": 0.46905075187969925,
+        "undefinedResamples": 0
+      },
+      "kappa": {
+        "a": 0.0,
+        "b": 0.2333333333333333,
+        "difference": 0.2333333333333333,
+        "low": 0.021565488920316324,
+        "high": 0.44742759181525377,
+        "undefinedResamples": 0
+      }
+    },
+    "retrieval": {
+      "pairedClaims": 40,
+      "onlyInBaseline": 0,
+      "onlyInCandidate": 0,
+      "differences": {
+        "linkRecall@candidates": {
+          "pairs": 39,
+          "baseline": 0.1026,
+          "candidate": 0.1026,
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "onlyBaseline": 0,
+          "onlyCandidate": 0
+        },
+        "linkRecall@ranked": {
+          "pairs": 39,
+          "baseline": 0.0513,
+          "candidate": 0.0513,
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "onlyBaseline": 0,
+          "onlyCandidate": 0
+        },
+        "linkRecall@cited": {
+          "pairs": 39,
+          "baseline": 0.0513,
+          "candidate": 0.0513,
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "onlyBaseline": 0,
+          "onlyCandidate": 0
+        },
+        "domainRecall@candidates": {
+          "pairs": 39,
+          "baseline": 0.2821,
+          "candidate": 0.2821,
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "onlyBaseline": 0,
+          "onlyCandidate": 0
+        },
+        "domainRecall@ranked": {
+          "pairs": 39,
+          "baseline": 0.1026,
+          "candidate": 0.1026,
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "onlyBaseline": 0,
+          "onlyCandidate": 0
+        },
+        "domainRecall@cited": {
+          "pairs": 39,
+          "baseline": 0.0769,
+          "candidate": 0.0769,
+          "difference": 0.0,
+          "low": -0.0769,
+          "high": 0.0769,
+          "onlyBaseline": 1,
+          "onlyCandidate": 1
+        },
+        "linkMRR": {
+          "pairs": 39,
+          "baseline": 0.0256,
+          "candidate": 0.0256,
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "onlyBaseline": 0,
+          "onlyCandidate": 0
+        },
+        "domainMRR": {
+          "pairs": 39,
+          "baseline": 0.0769,
+          "candidate": 0.0769,
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0,
+          "onlyBaseline": 0,
+          "onlyCandidate": 0
+        },
+        "hasEvidence": {
+          "pairs": 40,
+          "baseline": 1.0,
+          "candidate": 1.0,
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "candidates": {
+          "pairs": 40,
+          "baseline": 20.5,
+          "candidate": 20.5,
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "ranked": {
+          "pairs": 40,
+          "baseline": 4.825,
+          "candidate": 4.825,
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "gateCut": {
+          "pairs": 40,
+          "baseline": 0.025,
+          "candidate": 0.025,
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "uniqueDomains": {
+          "pairs": 40,
+          "baseline": 4.825,
+          "candidate": 4.825,
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "ratedShare": {
+          "pairs": 40,
+          "baseline": 0.05,
+          "candidate": 0.05,
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "corpusShare": {
+          "pairs": 40,
+          "baseline": 0.0,
+          "candidate": 0.0,
+          "difference": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "verdictLeak": {
+          "pairs": 0,
+          "baseline": null,
+          "candidate": null,
+          "difference": null,
+          "low": null,
+          "high": null
+        },
+        "retrievalSeconds": {
+          "pairs": 40,
+          "baseline": 11.1583,
+          "candidate": 0.0004,
+          "difference": -11.1579,
+          "low": -12.5258,
+          "high": -9.8893
+        },
+        "rankingSeconds": {
+          "pairs": 40,
+          "baseline": 8.5109,
+          "candidate": 8.7734,
+          "difference": 0.2625,
+          "low": -1.5404,
+          "high": 2.2778
+        }
+      }
+    }
+  }
+}

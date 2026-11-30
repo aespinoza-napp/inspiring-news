@@ -41,5 +41,19 @@
     "currency": "USD",
     "source": "Groq's model table (Developer plan) as pasted by the author from the provider's pricing on the day of the run.",
     "asOf": "2026-10-29"
+  },
+  "api.groq.com/allam-2-7b": {
+    "inputPerMTok": null,
+    "outputPerMTok": null,
+    "currency": "USD",
+    "source": "Fill in from https://groq.com/pricing on the day of the run. Run on the free plan (26 Nov 2026), so nothing was paid.",
+    "asOf": null
+  },
+  "api.groq.com/openai/gpt-oss-safeguard-20b": {
+    "inputPerMTok": null,
+    "outputPerMTok": null,
+    "currency": "USD",
+    "source": "Fill in from https://groq.com/pricing on the day of the run. Run on the free plan (26 Nov 2026), so nothing was paid.",
+    "asOf": null
   }
 }

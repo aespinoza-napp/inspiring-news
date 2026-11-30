@@ -170,6 +170,95 @@ session's `check.sh` (see claims 1-10).
 Reports: `cli report --compare` against the 3B, rewritten over the 40 in
 `reports/averitec_dev_balanced/`.
 
+## Four more Groq models on the same 40 claims (26 Nov)
+
+Asked for by the author: the other models Groq's free plan offers, against
+the baselines above. `GROQ_ONLY=1 scripts/bench_averitec_verifiers.sh N
+MODEL...` (new that day): each model replays the same store run
+`1ee9810b5fa1`, so all eight verifiers read the same 193 sources, and every
+temporal audit says **Held**. Ten claims at a time - 10, then 20, 30, 40 -
+40 of 40 answered by each, none invalid.
+
+Of the 11 models the plan lists, four can be a verifier. The other seven
+cannot: `llama-prompt-guard-2-22m` and `-86m` are classifiers of prompt
+injection with a 512-token window, `whisper-large-v3` and `-turbo` turn
+speech into text, and the two `orpheus` voices turn text into speech.
+
+Settings, each probed with the verifier's own request (JSON mode,
+temperature 0, the answer cap) before the first claim:
+
+- `openai/gpt-oss-20b`: reasoning "low", 2,048 tokens of room, as the 120b.
+- `openai/gpt-oss-safeguard-20b`: "low", 768 tokens of room - its plan takes
+  2,000 tokens a minute, and Groq refuses a request whose prompt and cap pass
+  that. It is a safety-policy model, used here off-label.
+- `qwen/qwen3.8-27b`: thinking off ("none"), as the 9B.
+- `allam-2-7b`: no reasoning; a 4,096-token context, which a per-source call fits.
+
+| Verifier | Run | Right of 40 (by ten) | Accuracy [95% CI] | Macro-F1 | Kappa vs gold [95% CI] | Wrong and definite | UNVERIFIED | vs the 3B [95% CI] | Only it / only the 3B right | Model s a claim (median) | Tokens a claim (in / out) | Per 100 claims, if paid |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `llama3.2:3b` | `1ee9810b5fa1` | 10 (3, 1, 3, 3) | 25.0% [12.5, 40.0] | 0.228 | +0.000 [-0.176, +0.176] | 27 | 7 | | | 25.8 | 2,096 / 165 | 0 (local) |
+| MiniCheck-FT5 | `b9cc0341030d` | 11 (2, 3, 3, 3) | 27.5% [15.0, 42.5] | 0.182 | +0.033 [-0.107, +0.174] | 9 | 27 | +2.5 pts [-12.5, +17.5] | 6 / 5 | 4.7 | - | 0 (local) |
+| `qwen3.5:9b` | `556aa1250597` | 13 (3, 2, 4, 4) | 32.5% [17.5, 47.5] | 0.275 | +0.100 [-0.072, +0.275] | 20 | 10 | +7.5 pts [-7.5, +22.5] | 6 / 3 | 109.2 | 2,123 / 154 | 0 (local) |
+| `openai/gpt-oss-120b` | `f2980fd00e70` | **18 (4, 5, 5, 4)** | **45.0% [30.0, 60.0]** | **0.392** | **+0.267 [+0.079, +0.452]** | 13 | 15 | **+20.0 pts [+5.0, +35.0]** | 10 / 2 | 3.2 | 2,459 / 492 | $0.066 |
+| `openai/gpt-oss-20b` | `2826d6311258` | **18 (5, 6, 5, 2)** | **45.0% [30.0, 60.0]** | 0.387 | **+0.267 [+0.085, +0.451]** | 15 | 13 | **+20.0 pts [+2.5, +37.5]** | 11 / 3 | **2.1** | 2,459 / 449 | **$0.032** |
+| `openai/gpt-oss-safeguard-20b` | `70430778ec56` | 17 (4, 4, 5, 4) | 42.5% [27.5, 57.5] | 0.363 | +0.233 [+0.052, +0.417] | 13 | 17 | +17.5 pts [+2.5, +32.5] | 9 / 2 | 2.8 | 2,459 / 659 | n/a |
+| `qwen/qwen3.8-27b` | `196609c6dba7` | 16 (5, 5, 3, 3) | 40.0% [25.0, 55.0] | 0.367 | +0.200 [+0.018, +0.377] | 21 | 8 | +15.0 pts [+0.0, +32.5] | 9 / 3 | 1.9 | 2,112 / 164 | $0.235 |
+| `allam-2-7b` | `8b05b93e7971` | 12 (2, 3, 4, 3) | 30.0% [17.5, 45.0] | 0.231 | +0.067 [-0.074, +0.220] | 23 | 7 | +5.0 pts [-12.5, +22.5] | 7 / 5 | 1.4 | 2,273 / 193 | n/a |
+
+The first four rows are the section above, rebuilt from the same reports.
+Per-class F1, Supported / Refuted / Not Enough Evidence / Conflicting:
+gpt-oss-20b 0.526 / 0.500 / 0.522 / 0; safeguard 0.471 / 0.462 / 0.519 / 0;
+qwen3.8-27b 0.533 / 0.378 / 0.556 / 0; allam-2-7b 0.421 / 0.267 / 0.235 / 0.
+"n/a": Groq's prices for those two were not read that day
+(`prices.json`); all four ran on the free plan.
+
+**Against gpt-oss-120b**, the best so far, paired over the same 40 claims
+(10,000 bootstrap resamples, seed 1234, computed from the runs' records
+outside `cli report`, whose comparison is against the 3B):
+
+| | vs gpt-oss-120b [95% CI] | Only it / only the 120b right |
+|---|---|---|
+| `openai/gpt-oss-20b` | +0.0 pts [-12.5, +12.5] | 3 / 3 |
+| `openai/gpt-oss-safeguard-20b` | -2.5 pts [-12.5, +5.0] | 1 / 2 |
+| `qwen/qwen3.8-27b` | -5.0 pts [-17.5, +7.5] | 2 / 4 |
+| `allam-2-7b` | -15.0 pts [-32.5, +2.5] | 4 / 10 |
+
+**What it says.**
+
+- **gpt-oss-20b reads these sources as well as the 120b**: 18 of 40 each,
+  right and wrong on 3 different claims either way, kappa the same. It is
+  wrong and definite twice more (15 against 13), the fastest model call of
+  the hosted ones but allam (2.1 s), and half the price if paid ($0.032 per
+  100 claims). Three of the four hosted contenders now beat the 3B by an
+  interval that leaves out 0.
+- **gpt-oss-safeguard-20b, a safety model used off-label, is within 2.5
+  points of the 120b**, and the most cautious of the gpt-oss family
+  (UNVERIFIED 17). Its free plan is what rules it out: 3 requests and 2,000
+  tokens a minute, so 186 of its 379 calls were refused and waited out.
+- **qwen3.8-27b is right less often and wrong more boldly**: 16 of 40, wrong
+  and definite 21, the most of any hosted model, at the highest price
+  ($0.235). Its interval over the 3B touches 0.
+- **allam-2-7b is the 3B's level**: 12 of 40, +5 points [-12.5, +22.5] over
+  it, 15 below the 120b, wrong and definite 23.
+- **Still one sample of 40, read once**, with every interval 25-30 points
+  wide, and no verifier able to answer Conflicting (ceiling 75%).
+
+**Time, and why the whole-claim seconds are left out of the table.** The
+four ran in parallel, one process each (each model has its own quota on
+Groq), from 14:35 to 15:57, while another session's `/enrich` job held the
+Docker stack's `inference/` at ~1,100% CPU. Their whole-claim medians
+(21-24 s; safeguard 109 s, its refusals waited out) include re-ranking on a
+loaded machine against the 120b's 12.8 s on a quiet one, so they compare
+with nothing above. The model seconds are Groq's. One claim
+(`averitec-dev-0186`, allam) failed once: two processes asked the host's
+`inference/` for embeddings at the same moment and its tokenizer raised
+`RuntimeError: Already borrowed` (`/embeddings`, `/entities` and
+`/sentiment` take no lock, unlike `/grounding`); the next batch's resume
+answered it.
+
+Reports: `cli report --compare` against the 3B, in
+`reports/averitec_dev_balanced/`.
+
 ## Left
 
 The whole pipeline in AVeriTeC's web condition on the same 40 claims:
