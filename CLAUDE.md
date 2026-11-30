@@ -277,7 +277,10 @@ write them down than to have each be rediscovered.
   counted pages repeating the claim's sentence as outlets confirming it.
   Compare across it by replay only. Its gain on altered claims overstates the
   real world: they were made by changing a detail of a real sentence.
-- **Every custom-set figure predates the benchmark** (2026-11-05). Evaluation is on
+- **Every custom-set figure predates the benchmark** (2026-11-05), except the train
+  half's of 30 Nov, the only full search since the 3 Nov fix and the 23 Nov engines:
+  no model beat always answering TRUE (`experiments/custom-searched/results.md`).
+  Evaluation is on
   AVeriTeC's dev split now, with no evidence from the claim's day on, and neither its
   figures nor the custom set's compare with the other's. The custom set could read
   pages written after its claims, and still can; the app too, having no cutoff to

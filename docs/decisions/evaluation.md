@@ -7,6 +7,8 @@
 **Status, 2026-11-05: AVeriTeC is the benchmark** (§AVeriTeC): its dev split,
 accuracy beside always answering Refuted, and nothing from the claim's day on as
 evidence. Every custom-set figure below stands as what it was, and is not comparable.
+The only ones from after the 3 Nov search fix and the 23 Nov engines are the train
+half's of 30 Nov (§The train half, searched again).
 
 **Status, 2026-10-19: the custom set is split** into a tuning and a
 test half, 50/50, frozen (§The split); **the second look** - a second,
@@ -1105,6 +1107,36 @@ most of them TRUE or synthetic FALSE labels the model contradicts on the
 annotator's own pages, say the 3B verifier's reasoning, not the labels,
 is the larger error. A stronger verifier (P1, the model benchmark), not
 a wider search, is where the next points are.
+
+### The train half, searched again (2026-11-30)
+
+The first full search of the train half since the 3 Nov search fix and the 23 Nov
+engines. The switches are the code's defaults, chosen by the author and written out in
+`data/evaluation/thresholds/code_defaults_2026-11-30.json`, because `backend/.env` turns
+restatement on and a run would not list that among its overrides. `llama3.2:3b-bench`
+searched, and three Groq models replayed its evidence: the same 307 sources in the same
+order. The test half was not read.
+
+| | Right of 69 | Kappa [95% CI] | Confidently wrong | Natural (of 54) / altered (of 15) | Accuracy vs the 3B, paired |
+|---|---|---|---|---|---|
+| Always TRUE | 45 (65.2%) | 0 | 24 | 45 / 0 | |
+| `llama3.2:3b-bench` | 37 (53.6%) | 0.071 [-0.090, 0.239] | 22 | 33 / 4 | |
+| `openai/gpt-oss-120b` | 33 (47.8%) | 0.219 [0.070, 0.363] | 11 | 23 / 10 | -5.8 pts [-20.3, +8.7] |
+| `openai/gpt-oss-20b` | 32 (46.4%) | 0.170 [0.027, 0.314] | 16 | 23 / 9 | -7.2 pts [-21.7, +7.2] |
+| `qwen/qwen3.8-27b` | 35 (50.7%) | 0.291 [0.165, 0.427] | 21 | 23 / 12 | -2.9 pts [-18.8, +13.0] |
+
+- **No model beats always answering TRUE, and no Groq model's accuracy can be told
+  apart from the 3B's.** The 3B answers TRUE for 48 claims; qwen calls 16 of the 45
+  TRUE claims FALSE.
+- **The search:** no claim's search failed, but 9 of the 207 queries did, all of them
+  refutation queries whose answer was about something else. Almost every source came
+  from Yahoo or Yandex.
+- **It does not show that the search fix raised accuracy**: the 29 Oct search (47.8%)
+  differs in its engines, its switches and the web. Nothing is adopted, no date cutoff
+  applies, no label has been reviewed, and every FALSE claim is an altered one.
+
+The rules, written before the run, and everything measured:
+`backend/data/evaluation/experiments/custom-searched/` (`protocol.md`, `results.md`).
 
 ## Consistency
 
