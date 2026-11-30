@@ -36,11 +36,19 @@ concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: true
 
+# ubuntu-24.04 by name, not ubuntu-latest (2026-11-30, the author's choice):
+# a long-term support release that stays until this file says otherwise.
+# ubuntu-latest moves on its own: GitHub scheduled its move to 26.04 (also
+# LTS) for 19 Oct to 19 Nov 2026. On 30 Nov e2e failed on two pushes in a
+# row that changed no frontend, script or workflow file; whether that move
+# was the cause was not known when this was written. The name fixes the
+# Ubuntu release only: GitHub still updates what its image holds, Chrome
+# included.
 jobs:
 
   backend:
     name: backend (./scripts/check.sh backend)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       # backend/.env is not in git, and Settings refuses to start without
@@ -69,7 +77,7 @@ jobs:
 
   frontend:
     name: frontend (./scripts/check.sh frontend)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -92,7 +100,7 @@ jobs:
   # runners carry Chrome, and it needs nothing from the backend.
   e2e:
     name: e2e (./scripts/check.sh e2e)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
