@@ -18,6 +18,9 @@ const GROUPS = [
       { href: "/live", label: "Live" },
       { href: "/reader", label: "Reader" },
       { href: "/drafts", label: "Drafts" },
+      // The article's opening photo, painted by AI and judged by a person
+      // (docs/decisions/photos.md). Behind the site password like Drafts.
+      { href: "/photos", label: "Photos" },
     ],
   },
   {

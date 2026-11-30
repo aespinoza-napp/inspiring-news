@@ -713,6 +713,55 @@ def get_package_builder():
     return _package_builder
 
 
+_photo_studio = None
+
+
+def get_photo_studio():
+    """
+    Backs /photos/* (src/api/photo_routes.py): the article's text to a
+    prompt (an LLM under the pre-prompt), the prompt to photos (SD 3.5 or FLUX.1
+    [dev] on Modal), a person's verdict on each (src/services/photos/).
+
+    Its own LLMClient over PHOTO_LLM_MODEL, else LLM_MODEL - Groq first
+    in the API process, so the local one is the fallback - with the
+    writer's timeout, a prompt being a short piece of writing the local
+    model on a CPU may take a minute over. A singleton for its store's
+    lock, like the draft store. Tests replace it (tests/api/test_photo_routes.py).
+    """
+
+    global _photo_studio
+
+    if _photo_studio is None:
+        with _lock:
+            if _photo_studio is None:
+                from src.services.llms import LLMClient
+                from src.services.photos.painter import ModalPainter
+                from src.services.photos.prompt_writer import PhotoPromptWriter
+                from src.services.photos.store import PhotoStore
+                from src.services.photos.studio import PhotoStudio
+
+                secret = settings.MODAL_TOKEN_SECRET
+
+                _photo_studio = PhotoStudio(
+                    store=PhotoStore(settings.PHOTOS_PATH),
+                    writer=PhotoPromptWriter(
+                        LLMClient(
+                            model=settings.PHOTO_LLM_MODEL or settings.LLM_MODEL,
+                            timeout=settings.WRITER_LLM_TIMEOUT,
+                        )
+                    ),
+                    painter=ModalPainter(
+                        settings.MODAL_TOKEN_ID,
+                        secret.get_secret_value() if secret else None,
+                        timeout=settings.PHOTO_TIMEOUT,
+                    ),
+                    default_gpu=settings.PHOTO_GPU,
+                    default_model=settings.PHOTO_MODEL,
+                )
+
+    return _photo_studio
+
+
 _draft_reviewer = None
 
 

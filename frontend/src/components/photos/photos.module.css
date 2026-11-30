@@ -1,0 +1,279 @@
+/* /photos (docs/decisions/photos.md). The page's own layout; colours,
+   buttons, chips and badges are globals.css's. */
+
+.layout {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem 1rem;
+}
+
+.row button {
+  margin-top: 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.field select,
+.field input {
+  min-width: 6rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.note {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.setup {
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--misleading) 45%, var(--border));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--misleading) 7%, var(--surface));
+  font-size: 0.9rem;
+}
+
+.setup code {
+  font-size: 0.82rem;
+}
+
+.prompt {
+  margin: 0.4rem 0 0;
+  padding: 0.75rem 0.9rem;
+  border-left: 3px solid var(--accent);
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  line-height: 1.55;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35rem 1rem;
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+}
+
+/* Two to a row in the page's column; one on a phone. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.photo {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.frame {
+  position: relative;
+  background: var(--bg);
+}
+
+/* A portrait (4:5, 9:16) photo would otherwise be a screen and a half
+   tall: kept whole, inside a frame no taller than this. */
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 26rem;
+  object-fit: contain;
+}
+
+/* Said on the photo itself: an illustration, never a photograph of what happened. */
+.aiLabel {
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.62);
+  color: #ffffff;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+.photoBody {
+  padding: 0.8rem 0.9rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.verdicts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.verdicts button {
+  margin: 0;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.85rem;
+}
+
+.verdicts button[aria-pressed="true"].use {
+  border-color: var(--true);
+  background: color-mix(in srgb, var(--true) 16%, var(--bg));
+}
+
+.verdicts button[aria-pressed="true"].almost {
+  border-color: var(--misleading);
+  background: color-mix(in srgb, var(--misleading) 16%, var(--bg));
+}
+
+.verdicts button[aria-pressed="true"].reject {
+  border-color: var(--false);
+  background: color-mix(in srgb, var(--false) 16%, var(--bg));
+}
+
+.part {
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.small textarea,
+textarea.small {
+  min-height: 3.5rem;
+  margin: 0;
+}
+
+.secondary {
+  background: var(--bg) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.sessions {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.sessions li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sessions img {
+  width: 4rem;
+  height: 2.5rem;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.sessions a[aria-current="true"] {
+  font-weight: 600;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.table td.num,
+.table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.history {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  font-size: 0.85rem;
+}
+
+.history li {
+  margin-bottom: 0.4rem;
+}
+
+.pre {
+  white-space: pre-wrap;
+  font-size: 0.82rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  max-height: 18rem;
+  overflow: auto;
+}

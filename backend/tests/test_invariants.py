@@ -158,6 +158,13 @@ NON_THRESHOLD_SETTINGS = {
     # sent to as a draft. Infrastructure: where and to whom, not how a run
     # judges anything.
     "PACKAGES_PATH", "PUBLIC_SITE_URL",
+    # AI photos (src/services/photos/): where they are kept, the Modal
+    # account's token, the GPU and model the page starts on, how long to
+    # wait, the prompt's model - where and to whom, like the WordPress keys
+    # below. What a photo is painted with (GPU, model, size, steps, seed)
+    # is per request.
+    "PHOTOS_PATH", "MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET", "PHOTO_GPU", "PHOTO_MODEL",
+    "PHOTO_TIMEOUT", "PHOTO_LLM_MODEL",
     "WORDPRESS_URL", "WORDPRESS_USER", "WORDPRESS_APP_PASSWORD", "WORDPRESS_TIMEOUT",
     "EMBEDDING_MODEL", "EMBEDDING_DIMENSION", "SENTIMENT_MODEL",
     "LLM_MODEL", "LLM_BASE_URL", "LLM_API_KEY", "LLM_TIMEOUT",

@@ -63,6 +63,34 @@ class Settings(BaseSettings):
     # with its manifest. Created on the first build.
     PACKAGES_PATH: Path = STORAGE_PATH / "packages"
 
+    # AI photos for an article (/photos, src/services/photos/,
+    # docs/decisions/photos.md): the sessions, their images and the
+    # pre-prompt's versions. Beside the drafts, not in the lake. Created on
+    # the first save.
+    PHOTOS_PATH: Path = STORAGE_PATH / "photos"
+    # The Modal account the photos are painted in (imagegen/photo_app.py,
+    # deployed once by ./scripts/photos.sh deploy): its API token, under
+    # the names Modal's own client reads. Set in .env_global, copied here
+    # by scripts/init_env.sh, like the GPU and model below. The backend looks the app up by
+    # name with it; no URL, no other token. Unset: prompts are written,
+    # nothing is painted. (HF_TOKEN, beside them in .env, is read by the
+    # deploy script only - this process never needs it.)
+    MODAL_TOKEN_ID: str | None = None
+    MODAL_TOKEN_SECRET: SecretStr | None = None
+    # The GPU and the model /photos starts on; the page can choose others
+    # per photo (src/services/photos/painter.py, GPUS and MODELS:
+    # sd35-large, sd35-large-turbo, sd35-medium, flux-dev, flux-schnell).
+    PHOTO_GPU: str = "A10"
+    PHOTO_MODEL: str = "sd35-large"
+    # Seconds to wait for one photo before the call is cancelled. A warm
+    # A10 paints one in about a minute; a cold start adds the container's
+    # start and the weights' load (minutes the first time per model and
+    # GPU, when they are quantised).
+    PHOTO_TIMEOUT: float = 900.0
+    # The model that writes the prompt; None means LLM_MODEL. In the API
+    # process Groq is asked first (GROQ_MODEL), so this is the fallback.
+    PHOTO_LLM_MODEL: str | None = None
+
     # The address the public site is served at, e.g. https://example.org
     # (no trailing slash). The backend cannot know it (publishing/web.py,
     # public_path); a package's link - the caption's, the story's link

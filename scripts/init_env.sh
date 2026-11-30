@@ -81,8 +81,10 @@ new_secret() {
 # 1-2. The global file and its secrets
 # ----------------------------------------------------------------------
 
+created_global=0
 if [ ! -f "$GLOBAL" ]; then
   cp "$ROOT/.env_global.example" "$GLOBAL" || die "could not create .env_global"
+  created_global=1
   ok "created .env_global from .env_global.example"
 fi
 
@@ -99,6 +101,22 @@ for key in NEO4J_PASSWORD SEARXNG_SECRET; do
   fi
 done
 
+# Groq's key and models were set by hand in backend/.env before they had a
+# place here (2026-11-25 to 27). A .env_global that does not mention one yet,
+# or was created just now, takes backend/.env's value - rather than the
+# empty one commenting it out there below. From then on .env_global
+# decides, and an empty value turns it off.
+for key in GROQ_API_KEY GROQ_MODEL GROQ_MODELS; do
+  if [ "$created_global" = 0 ] && grep -qE "^[[:space:]]*#?[[:space:]]*$key=" "$GLOBAL"; then
+    continue
+  fi
+  existing="$(get_key "$BACKEND_ENV" "$key")"
+  if [ -z "$(get_key "$GLOBAL" "$key")" ] && [ -n "$existing" ]; then
+    set_key "$GLOBAL" "$key" "$existing"
+    ok "kept $key from backend/.env (saved in .env_global)"
+  fi
+done
+
 NEO4J_PASSWORD="$(get_key "$GLOBAL" NEO4J_PASSWORD)"
 SEARXNG_SECRET="$(get_key "$GLOBAL" SEARXNG_SECRET)"
 STORAGE_API_KEY="$(get_key "$GLOBAL" STORAGE_API_KEY)"
@@ -108,6 +126,16 @@ LLM_API_KEY="$(get_key "$GLOBAL" LLM_API_KEY)"
 LLM_MODEL="$(get_key "$GLOBAL" LLM_MODEL)"
 WRITER_LLM_MODEL="$(get_key "$GLOBAL" WRITER_LLM_MODEL)"
 CORRECTOR_LLM_MODEL="$(get_key "$GLOBAL" CORRECTOR_LLM_MODEL)"
+GROQ_API_KEY="$(get_key "$GLOBAL" GROQ_API_KEY)"
+GROQ_MODEL="$(get_key "$GLOBAL" GROQ_MODEL)"
+GROQ_MODELS="$(get_key "$GLOBAL" GROQ_MODELS)"
+# The photos' Modal account and what /photos starts on (docs/decisions/
+# photos.md). HF_TOKEN stays in .env_global: only scripts/photos.sh reads
+# it, to deploy; the backend never needs it.
+MODAL_TOKEN_ID="$(get_key "$GLOBAL" MODAL_TOKEN_ID)"
+MODAL_TOKEN_SECRET="$(get_key "$GLOBAL" MODAL_TOKEN_SECRET)"
+PHOTO_GPU="$(get_key "$GLOBAL" PHOTO_GPU)"
+PHOTO_MODEL="$(get_key "$GLOBAL" PHOTO_MODEL)"
 
 # ----------------------------------------------------------------------
 # 3. The component files
@@ -134,6 +162,13 @@ set_or_unset "$BACKEND_ENV" STORAGE_API_KEY "$STORAGE_API_KEY"
 [ -n "$LLM_MODEL" ]    && set_key "$BACKEND_ENV" LLM_MODEL    "$LLM_MODEL"
 set_or_unset "$BACKEND_ENV" WRITER_LLM_MODEL    "$WRITER_LLM_MODEL"
 set_or_unset "$BACKEND_ENV" CORRECTOR_LLM_MODEL "$CORRECTOR_LLM_MODEL"
+set_or_unset "$BACKEND_ENV" GROQ_API_KEY        "$GROQ_API_KEY"
+set_or_unset "$BACKEND_ENV" GROQ_MODEL          "$GROQ_MODEL"
+set_or_unset "$BACKEND_ENV" GROQ_MODELS         "$GROQ_MODELS"
+set_or_unset "$BACKEND_ENV" MODAL_TOKEN_ID     "$MODAL_TOKEN_ID"
+set_or_unset "$BACKEND_ENV" MODAL_TOKEN_SECRET  "$MODAL_TOKEN_SECRET"
+set_or_unset "$BACKEND_ENV" PHOTO_GPU           "$PHOTO_GPU"
+set_or_unset "$BACKEND_ENV" PHOTO_MODEL         "$PHOTO_MODEL"
 ok "backend/.env is up to date"
 
 if [ ! -f "$FRONTEND_ENV" ]; then

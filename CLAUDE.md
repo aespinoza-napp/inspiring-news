@@ -70,6 +70,14 @@ src.main:app --port 8001`.
   who asks and who answers, whether it was answered, whether it is true, a
   report. Its own venv; reaches the fact-checker over `POST /verify-claim`.
   See `livecheck/README.md`.
+- `imagegen/` — Stable Diffusion 3.5 (Large by default, Large Turbo, Medium)
+  and FLUX.1 ([dev], [schnell]) on Modal, quantised (NF4) to fit 24 GB, scaled
+  to zero: the opening photo of an article for `/photos`. Set up from
+  `.env_global` (Modal token, Hugging Face token - every model is gated there -
+  GPU, model) and deployed by `./scripts/photos.sh deploy`; the backend calls
+  the class by name with the `modal` client, the GPU and model chosen per
+  photo. **Never deployed from here**: checked by importing it with `modal`
+  1.6.4, the backend against fakes. See `imagegen/README.md`.
 - `docs/decisions/` — why things are the way they are.
 
 ## Navigation
@@ -114,6 +122,7 @@ src.main:app --port 8001`.
 | An agent iterating on fact-checking (thresholds, prompts, search, model) by a fixed rule, train half only | `/iterate-fact-check`, `cli iterate`, `backend/src/evaluation/iterate.py`, `docs/decisions/evaluation.md` ("The iteration loop") |
 | Writing an article from an analysed one: drafts, review, rewriting, publishing; the readers (15-30) and the five parts, and the two writing skills, one per edition (`/write-constructive-article`, `/write-devastating-article`) | `docs/decisions/writing.md` ("Readers and parts"), `.claude/skills/write-*-article/`, `scripts/check_article.py` |
 | Ready-to-post packages: WordPress post files (sent as a draft only with the site's keys), Instagram carousel, stories, TikTok photos; posted by hand | `docs/decisions/writing.md` ("Packages"), `backend/src/services/packages/` |
+| An article's opening photo by AI: an LLM writes the FLUX prompt under an editable pre-prompt, SD 3.5 or FLUX.1 paints it on the Modal GPU chosen per photo, a person judges each photo (use / almost / reject, reasons naming the prompt or the image); verdicts per pre-prompt version, cost per photo and GPU | `docs/decisions/photos.md`, `imagegen/`, `scripts/photos.sh`, `.env_global.example`, `backend/src/services/photos/`, `frontend/src/app/photos/` |
 | Trending: the signals (Google Trends, r/UpliftingNews...), the lens on /discover, the checked positive angle, the TikTok embed; why TikTok is never scraped | `docs/decisions/trends.md` |
 | Where the time goes; what made it faster; the model's hardware, threads and the dev laptop's integrated GPU | `docs/decisions/performance.md`, `scripts/bench_ollama.py`, `scripts/ollama_igpu.sh` |
 | Laya: typed decisions in `inference/` (`/decisions`), what was fine-tuned, what was adopted (nothing yet) | `docs/decisions/laya.md`, `backend/data/evaluation/experiments/laya/` |

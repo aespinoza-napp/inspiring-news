@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from src.api import account_routes, draft_routes, map_routes, package_routes, publish_routes, review_routes, rewrite_routes
+from src.api import account_routes, draft_routes, map_routes, package_routes, photo_routes, publish_routes, review_routes, rewrite_routes
 from src.api.routes import router
 from src.config.settings import settings
 from src.container import job_store
@@ -87,6 +87,10 @@ app.include_router(review_routes.router)
 app.include_router(rewrite_routes.router)
 app.include_router(publish_routes.router)
 app.include_router(package_routes.router)
+
+# AI photos for an article, and a person's verdict on each
+# (docs/decisions/photos.md). Behind the key: a photo is GPU money.
+app.include_router(photo_routes.router)
 
 # The readers' news map (docs/goals.md, "News map"): open, like /reader.
 app.include_router(map_routes.router)

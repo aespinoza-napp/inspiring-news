@@ -143,7 +143,7 @@ Evaluation has been on a published benchmark, AVeriTeC, since 5 November
 | [`frontend/`](frontend/) | The newsroom (Discover, Analyze, Live, Write, Reader), the readers' map, Today, For you and Account pages, and the lab tools per stage |
 | [`universe/`](universe/) | **Inspiring News Universe**, the readers' 3D news universe (Astro + three.js); how to run it is in [`universe/README.md`](universe/README.md) |
 | [`docker/`](docker/), [`deploy/gcp/`](deploy/gcp/) | Compose stacks and the Google Cloud Terraform |
-| [`scripts/`](scripts/) | `check.sh` (the definition of done), `dev.sh` (start everything), `init_env.sh` (settings from `.env_global`), `stack.sh` (what to run per activity), model trials |
+| [`scripts/`](scripts/) | `check.sh` (the definition of done), `dev.sh` (start everything), `init_env.sh` (settings from `.env_global`), `photos.sh` (the photos' Modal app), `stack.sh` (what to run per activity), model trials |
 | [`docs/decisions/`](docs/decisions/) | Why each part is the way it is |
 | [`docs/roadmap.md`](docs/roadmap.md) | The plan and its verified status, task by task |
 | [`docs/final_document/`](docs/final_document/) | The thesis (LaTeX and PDF) |
