@@ -1,0 +1,71 @@
+# mobile
+
+The readers' mobile app. **Only a prototype so far** (`prototype/`, 30 Nov
+2026): a page to try the design on, with 183 real stories of inspiringnews.ai
+and nothing behind it. No backend, no accounts, no live news. The app itself
+is not started.
+
+## Trying it
+
+```bash
+python3 mobile/prototype/build_stories.py              # the photos, see below
+python3 -m http.server 8090 --directory mobile/prototype   # http://localhost:8090
+python3 mobile/prototype/check.py                      # its checks, in Chrome
+```
+
+On a wide screen it shows three phones that work, the first two signed in to
+the same example profile. On a phone it fills the screen.
+
+**The photos are not in git.** This repository is public, and no import's
+photos are kept in it. `build_stories.py` copies them into `prototype/img/`
+(ignored) from the 17 Nov import's photos (`scripts/wordpress_images.py`), and
+writes `stories.json` again. Without them the prototype still works, with
+colours where the photos would be.
+
+## What it shows
+
+| Screen | What |
+|---|---|
+| Novedades | Photo cards, newest first, filtered by category. A story has its link to the site, what can be followed from it and **Sigue leyendo**, each with its reason. No map there: the map is only in Mapa |
+| Para ti | What fits what the reader follows and saved, each with why, and **No me interesa** |
+| Mapa, Conexiones | One story in the middle and five around it. The cards and the circles choose the same story, by swipe or by tap. **Explorar desde aquí** puts it in the middle |
+| Mapa, Categorías | A circle per category, larger with more stories |
+| Perfil | Saved, followed and hidden stories. Signed out, kept on that phone. Signed in, in the account, after asking whether to bring over that phone's |
+
+- **The categories are the website's**, not the pipeline's five groups:
+  Tecnología is one of its own, and so is the weekly Buenas de la semana. Each
+  has a colour and an icon, so colour is never the only sign.
+
+  | Sociedad | Cultura | Medio ambiente | Ciencia | Salud | Tecnología | Buenas de la semana |
+  |---|---|---|---|---|---|---|
+  | `#cf3f25` | `#b72e7e` | `#237d3a` | `#1d6bc0` | `#0b7a70` | `#6546d6` | `#ffd21f` |
+
+  Cultura is golden yellow in `universe/`, too near the app's yellow to be
+  told apart. The yellow and black are still to be confirmed as the brand's.
+- **Five connections at a time, not the whole network**: more made the circles
+  too small to tap. Their size comes from the space there is, so they never
+  touch, on a short screen either.
+
+**Signing in is a demonstration.** Both buttons open an example profile. It
+does not connect to Google and has no field to type in.
+
+## What the app still needs
+
+- **How it is built**, proposed and not decided: an installable web app
+  (React, TypeScript, Vite) over the backend's `/map` and `/account` routes.
+  It could be packaged for the app stores later, where signing in, which rests
+  on a browser cookie, would have to change.
+- **Google sign-in**: not built. It needs an HTTPS address, an OAuth client
+  ID, the token checked by the backend and linked to one account, and a
+  privacy policy. Deleting an account asks for its password, which an account
+  that only uses Google would not have.
+- **Bringing a phone's data into an account**: the site does it for follows
+  only, not for saved or hidden stories.
+- **Following a website category**: For you knows groups, topics and names.
+  Other outlets' stories have no website category.
+- **Better reasons**: some topics are wrong. "Siesta nórdica" is joined to
+  other stories by Nutrición.
+- **The whole article**: the map's routes send no article text, so a story
+  opens on the site.
+
+It has been tried in Chrome, not on a real phone.

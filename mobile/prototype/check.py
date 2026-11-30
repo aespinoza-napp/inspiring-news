@@ -1,0 +1,217 @@
+"""
+The mobile prototype in a real Chrome, in real time: the layout at four phone
+sizes and on a desktop, the map's taps and swipes, and the profile.
+
+    python3 mobile/prototype/check.py [folder for screenshots]
+
+Needs Chrome and a POSIX system, like scripts/e2e.py, whose Browser it uses.
+Not part of scripts/check.sh. Exits 1 when a check fails.
+"""
+import base64
+import functools
+import http.server
+import json
+import shutil
+import sys
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(HERE.parents[1] / "scripts"))
+from e2e import Browser, find_chrome  # noqa: E402
+
+if not find_chrome():
+    sys.exit("Chrome is not installed")
+
+shots = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(HERE)))
+threading.Thread(target=server.serve_forever, daemon=True).start()
+url = f"http://127.0.0.1:{server.server_port}/index.html"
+
+failed = 0
+
+
+def check(name, ok, seen=""):
+    global failed
+    failed += not ok
+    print(("  ok    " if ok else "  FAIL  ") + name + (f"  [{seen}]" if seen != "" else ""))
+
+
+class Page:
+    def __init__(self, width, height, mobile):
+        self.profile = tempfile.mkdtemp()
+        self.b = Browser(find_chrome(), self.profile)
+        self.mobile = mobile
+        self.b.send("Page.enable", {}, self.b.session)
+        self.b.send("Page.addScriptToEvaluateOnNewDocument", {"source": "window.__e=[];addEventListener('error',e=>__e.push(e.message));addEventListener('unhandledrejection',e=>__e.push(String(e.reason)))"}, self.b.session)
+        self.b.send("Emulation.setDeviceMetricsOverride", {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": mobile}, self.b.session)
+        if mobile:
+            self.b.send("Emulation.setTouchEmulationEnabled", {"enabled": True}, self.b.session)
+        self.load()
+
+    def load(self):
+        self.b.send("Page.navigate", {"url": url}, self.b.session)
+        assert self.b.until("document.querySelectorAll('.phone .tabs button').length >= 4", 15), "the app never drew"
+        time.sleep(.5)
+
+    def js(self, body, n=0):
+        return self.b.evaluate(f"(()=>{{const p=document.querySelectorAll('.phone')[{n}],v=p.querySelector('.view');{body}}})()")
+
+    def tap(self, *keys, n=0, wait=.5):
+        for key in keys:
+            hit = self.js(f"const e=p.querySelector('[data-k={json.dumps(key)}]');if(!e)return false;e.dispatchEvent(new MouseEvent('click',{{bubbles:true}}));return true", n)
+            check(f"control {key} is there", False) if not hit else None
+            time.sleep(wait)
+
+    def touch(self, key, n=0):
+        """A real tap (or click) at the control's place on the screen."""
+        x, y = self.js(f"const r=p.querySelector('[data-k={json.dumps(key)}] .ring').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]", n)
+        for kind in ("mousePressed", "mouseReleased"):
+            self.b.send("Input.dispatchMouseEvent", {"type": kind, "x": x, "y": y, "button": "left", "clickCount": 1}, self.b.session)
+
+    def swipe(self, n=0):
+        """A finger dragged to the left across the cards (synthesizeScrollGesture scrolls nothing here)."""
+        x, y = self.js("const r=v.querySelector('.deck').getBoundingClientRect();return [r.x+r.width/2,r.y+60]", n)
+        self.b.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x + 120, "y": y}]}, self.b.session)
+        for i in range(1, 16):
+            self.b.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x + 120 - 17 * i, "y": y}]}, self.b.session)
+            time.sleep(.016)
+        self.b.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}, self.b.session)
+
+    def picked(self, n=0):
+        return self.js("return [...v.querySelectorAll('g[aria-pressed=true]')].map(g=>g.dataset.k).join()", n)
+
+    def card(self, n=0):
+        return self.js("const d=v.querySelector('.deck'),s=d.children[1].offsetLeft-d.children[0].offsetLeft;return Math.round(d.scrollLeft/s)", n)
+
+    def nums(self, n=0):
+        return self.js("return [...v.querySelectorAll('.nums b')].map(b=>+b.textContent)", n)
+
+    def shot(self, name):
+        if shots is None:
+            return
+        data = self.b.send("Page.captureScreenshot", {"format": "png"}, self.b.session)["data"]
+        (shots / name).write_bytes(base64.b64decode(data))
+
+    def close(self):
+        self.b.close()
+        shutil.rmtree(self.profile, ignore_errors=True)
+
+
+GEOMETRY = """
+const svg=v.querySelector('svg[data-draw]'),box=svg.getBoundingClientRect();
+const c=[...svg.querySelectorAll('circle.ring')].map(e=>({x:+e.getAttribute('cx'),y:+e.getAttribute('cy'),r:+e.getAttribute('r')+(+e.getAttribute('stroke-width')||0)/2}));
+let gap=1e9;for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++)gap=Math.min(gap,Math.hypot(c[i].x-c[j].x,c[i].y-c[j].y)-c[i].r-c[j].r);
+const out=[...svg.querySelectorAll('text')].filter(t=>{const r=t.getBoundingClientRect();return r.left<box.left-1||r.right>box.right+1||r.top<box.top-3||r.bottom>box.bottom+3}).map(t=>t.textContent);
+const t=[...svg.querySelectorAll('text:not(.in)')].map(e=>e.getBoundingClientRect());
+let hit=0;for(const r of t)for(const k of c){const x=Math.max(r.left-box.left+2,Math.min(k.x,r.right-box.left-2)),y=Math.max(r.top-box.top+5,Math.min(k.y,r.bottom-box.top-5));if(Math.hypot(x-k.x,y-k.y)<k.r-2)hit++}
+return {gap:Math.round(gap),radius:Math.round(Math.min(...c.map(k=>k.r))),out,hit,size:Math.round(box.width)+'x'+Math.round(box.height),wide:document.documentElement.scrollWidth>innerWidth||v.scrollWidth>v.clientWidth,below:v.scrollHeight-v.clientHeight}
+"""
+
+for width, height in ((360, 640), (375, 667), (390, 844), (430, 932)):
+    print(f"\n{width}x{height}")
+    page = Page(width, height, True)
+    page.tap("tab-mapa")
+    worst = []
+    for turn in range(8):
+        g = page.js(GEOMETRY)
+        worst.append(g)
+        if turn == 0:
+            page.shot(f"map-{width}.png")
+        page.tap("shuffle", wait=.6)
+    check("the circles never touch, on 8 stories", min(g["gap"] for g in worst) >= 2, f"closest {min(g['gap'] for g in worst)} px, smallest radius {min(g['radius'] for g in worst)} px, map {worst[0]['size']}")
+    check("no label is cut off or on a circle", not any(g["out"] or g["hit"] for g in worst), [x for g in worst for x in g["out"]][:3] or "")
+    check("nothing scrolls sideways", not any(g["wide"] for g in worst))
+    check("the whole map fits the screen", worst[0]["below"] <= 1, f"{worst[0]['below']} px below")
+    page.tap("mode-t")
+    g = page.js(GEOMETRY)
+    check("the category circles do not overlap", g["gap"] >= -3 and not g["out"], f"closest {g['gap']} px, smallest radius {g['radius']} px")
+    check("the categories fit the screen", g["below"] <= 1, f"{g['below']} px below")
+    page.tap("mode-c", "tab-novedades", "tab-mapa")
+    page.touch("pick-3")
+    time.sleep(1.6)
+    check("a tap on a circle brings its card", page.picked() == "pick-3" and page.card() == 3, f"{page.picked()}, card {page.card()}")
+    page.touch("pick-0")
+    time.sleep(1.6)
+    check("a tap back to the first stays there", page.picked() == "pick-0" and page.card() == 0, f"{page.picked()}, card {page.card()}")
+    page.swipe()
+    time.sleep(1.3)
+    check("a swipe on the cards moves the circle", page.card() >= 1 and page.picked() == f"pick-{page.card()}", f"{page.picked()}, card {page.card()}")
+    kept = page.picked()
+    page.tap(f"deck-open-{page.card()}", wait=.7)
+    check("a story opens with no map in it", page.js("return !!v.querySelector('.hero')&&!v.querySelector('svg[data-draw]')"))
+    page.tap("back", wait=.7)
+    check("going back keeps the choice", page.picked() == kept and f"pick-{page.card()}" == kept, f"{kept} then {page.picked()}")
+    before = page.js("return v.querySelector('.here .title').textContent")
+    goal = page.js(f"return v.querySelectorAll('.deck .title')[{page.card()}].textContent")
+    page.tap(f"deck-go-{page.card()}", wait=.8)
+    check("exploring puts the chosen story in the middle", page.js("return v.querySelector('.here .title').textContent") == goal)
+    page.tap("uncentre", wait=.8)
+    check("and back returns to the one before", page.js("return v.querySelector('.here .title').textContent") == before)
+    check("no script errors", page.js("return __e.length") == 0, page.js("return __e.join()") or "")
+    page.close()
+
+print("\nprofile, on one phone (390x844)")
+page = Page(390, 844, True)
+page.tap("tab-perfil")
+check("starts signed out, with this phone's own data", page.nums() == [1, 1, 0] and page.js("return !!v.querySelector('[data-k=enter-google]')"), page.nums())
+check("asks for nothing: no fields, says it is a demo", page.js("return !v.querySelector('input')&&v.textContent.includes('no se conecta con Google')"))
+page.tap("enter-google")
+check("signing in shows the account's data", page.nums() == [1, 2, 0], page.nums())
+check("and asks before moving this phone's", page.js("return !!v.querySelector('[data-k=merge]')"))
+page.shot("profile-merge.png")
+page.load()
+page.tap("tab-perfil")
+check("a reload keeps the session and the question", page.nums() == [1, 2, 0] and page.js("return !!v.querySelector('[data-k=merge]')"), page.nums())
+page.tap("merge")
+check("moving them joins the two", page.nums() == [2, 3, 0] and not page.js("return !!v.querySelector('[data-k=merge]')"), page.nums())
+page.tap("tab-parati")
+hide = page.js("return v.querySelector('[data-a=hide]').dataset.k")
+page.tap(hide, "tab-perfil", "list-hidden")
+check("a story not of interest is listed, and can come back", page.nums()[2] == 1 and page.js("return !!v.querySelector('[data-a=unhide]')"), page.nums())
+page.tap(page.js("return v.querySelector('[data-a=unhide]').dataset.k"))
+check("shown again", page.nums()[2] == 0, page.nums())
+page.tap("leave")
+check("signed out, nothing of the account stays on the phone", page.nums() == [0, 0, 0], page.nums())
+page.tap("enter-user")
+check("and it is all there on signing in again", page.nums() == [2, 3, 0], page.nums())
+page.tap("sure", "keep-all")
+check("cancelling deletes nothing", page.nums() == [2, 3, 0], page.nums())
+page.tap("sure", "wipe")
+check("deleting, once confirmed, empties it", page.nums() == [0, 0, 0], page.nums())
+check("no script errors", page.js("return __e.length") == 0, page.js("return __e.join()") or "")
+page.close()
+
+print("\nthree phones (1440x900)")
+page = Page(1440, 900, False)
+g = page.js(GEOMETRY, 1)
+check("the circles do not touch", g["gap"] >= 2, f"closest {g['gap']} px, smallest radius {g['radius']} px, map {g['size']}")
+check("no label is cut off or on a circle", not g["out"] and not g["hit"], g["out"] or "")
+page.shot("desk3.png")
+page.tap("save-0", n=0)
+check("a save on phone 1 does not reach phone 3, signed out", page.nums(2) == [1, 1, 0], page.nums(2))
+page.tap("enter-google", n=2)
+check("signing in on phone 3 brings it", page.nums(2) == [2, 2, 0], page.nums(2))
+page.tap("drop", n=2)
+check("choosing not to move this phone's data leaves the account as it was", page.nums(2) == [2, 2, 0], page.nums(2))
+page.tap("save-1", n=0)
+check("a new save on phone 1 appears on phone 3", page.nums(2)[0] == 3, page.nums(2))
+page.touch("pick-2", n=1)
+time.sleep(1.6)
+check("a click on a circle brings its card", page.picked(1) == "pick-2" and page.card(1) == 2, f"{page.picked(1)}, card {page.card(1)}")
+check("no script errors", page.js("return __e.length") == 0, page.js("return __e.join()") or "")
+page.close()
+
+server.shutdown()
+print(f"\n{failed} failed" if failed else "\nall passed")
+sys.exit(1 if failed else 0)

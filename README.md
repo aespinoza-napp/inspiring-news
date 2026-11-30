@@ -142,6 +142,7 @@ Evaluation has been on a published benchmark, AVeriTeC, since 5 November
 | [`inference/`](inference/) | The model server: entities, sentiment, embeddings |
 | [`frontend/`](frontend/) | The newsroom (Discover, Analyze, Live, Write, Reader), the readers' map, Today, For you and Account pages, and the lab tools per stage |
 | [`universe/`](universe/) | **Inspiring News Universe**, the readers' 3D news universe (Astro + three.js); how to run it is in [`universe/README.md`](universe/README.md) |
+| [`mobile/`](mobile/) | A clickable prototype of the readers' mobile app; what it shows and what the app still needs is in [`mobile/README.md`](mobile/README.md) |
 | [`docker/`](docker/), [`deploy/gcp/`](deploy/gcp/) | Compose stacks and the Google Cloud Terraform |
 | [`scripts/`](scripts/) | `check.sh` (the definition of done), `dev.sh` (start everything), `init_env.sh` (settings from `.env_global`), `photos.sh` (the photos' Modal app), `stack.sh` (what to run per activity), model trials |
 | [`docs/decisions/`](docs/decisions/) | Why each part is the way it is |

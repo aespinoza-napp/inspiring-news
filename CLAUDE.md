@@ -52,6 +52,11 @@ src.main:app --port 8001`.
   with the verdict the graph recorded ("Reading from the graph", "The whole
   graph"); `MAP_SOURCE=lake` is the published articles' map. `MAP_IMAGES_DIR`
   serves the import's downloaded photos ("Photos, and names without the sources").
+- `mobile/` — the readers' mobile app: **only a clickable prototype** (30 Nov 2026,
+  `mobile/prototype/`), static, with real stories and a demonstration sign-in; no
+  backend behind it. Its photos are not in git (public repository):
+  `build_stories.py` copies them. `check.py` tests it in Chrome and is not in
+  `check.sh`. See `mobile/README.md`.
 - `docker/` — compose (Neo4j, SearXNG, inference, backend) and the three
   Dockerfiles; `docker-compose.prod.yml` (+ Ollama, + the frontend) and
   `docker-compose.gcp.yml` (+ Caddy: `/healthz`, and the site over HTTPS
