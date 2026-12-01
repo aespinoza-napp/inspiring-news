@@ -1,8 +1,8 @@
 % ============================================================
 % Abstract
 % Included from main.tex
-% Draft of 16 October 2026, written from the results measured so far;
-% to be rewritten last, once the custom-set results exist.
+% Draft of 1 December 2026, from the results measured so far; its
+% figures are those of Chapter 7, and the author rewrites it last.
 % ============================================================
 
 \chapter*{Abstract}
@@ -15,7 +15,7 @@ A publication of constructive news has to find, among many sources,
 the few stories worth offering on the topics it covers, and check their
 claims before it publishes them. This thesis builds and evaluates a
 low-cost, end-to-end system that does both, in English and Spanish,
-with open-weight models running locally and no paid service. It reads
+with open-weight models, run locally or on a free hosted plan, and no paid service. It reads
 the 33 enabled sources of a 37-source catalogue for up to three topic
 groups, screens out
 what the publication never covers, ranks the candidates and lets an
@@ -35,10 +35,26 @@ model comes to a person, and how much of a journalist's work the joined
 system takes on --- and measures each stage against a person wherever a
 person takes the same decision. It uses an evaluation harness that
 reports every metric with a bootstrap interval and its provenance;
-X-Fact as an external, open-retrieval benchmark; and a custom
-validation set of 139 claims from constructive news (109 natural, 30
-synthetic refuted claims built by substitution), the first of its
-kind to the author's knowledge.
+AVeriTeC as the main benchmark, with labels written by people and a
+gate against evidence dated from the claim's day on; X-Fact as an
+earlier one; and a custom set of 139 claims from constructive news (109
+natural, 30 synthetic refuted claims built by substitution), the first
+of its kind to the author's knowledge. 108 of its labels were written by
+a model and never reviewed, so it serves as a development set.
+
+On the first 100 claims of AVeriTeC's development split, the local
+3-billion-parameter verifier was right on 54.0\% [44.0, 64.0]: its
+accuracy could not be told apart from always answering \emph{Refuted}
+(58.0\%), although its agreement with the labels was above chance
+($\kappa$ 0.224 [0.081, 0.369]). On 40 claims balanced over the four
+labels it tied with that answer, at 10. On the same pages three hosted
+models with open weights did better, the best of them by 20.0 points
+[5.0, 35.0] and at the price of sending every claim and source off the
+machine. No self-hosted alternative could be told apart from it. Of the
+four ways of searching the live web, the best gained 10.0 points [0.0,
+22.5], not enough to adopt. The clearest limit in these measurements is
+the model that reads the evidence. They are in English, on small
+samples, and say nothing about constructive news or Spanish.
 
 On a 64-claim X-Fact pilot the zero-shot 3-billion-parameter verifier
 reached 29.7\% accuracy [18.8, 40.6] with a Cohen's $\kappa$ against
@@ -52,10 +68,10 @@ retrieved for over a third of the English ones. Before the verdict, the
 ranked rounds separated stories worth offering from the rest with an
 AUC of 0.78 [0.67, 0.87], and the claim selector's proposals were
 checkable in 64\% of cases.
-\pending{the custom-set results for RQ2--RQ4 with their intervals, the
-agreement between the AI labelling pass and the annotator, and the
-limitations that remain; then rewrite this abstract to one or two
-pages.}
+The agreement between the model's labels and a person's, and the time
+a journalist would save, were not measured.
+\pending{the blind selection rounds (RQ3), once they are run; then the
+author's own rewrite of this abstract.}
 
 \textbf{Keywords:} automated fact-checking, open-domain retrieval,
 large language models, constructive journalism, multilingual NLP,

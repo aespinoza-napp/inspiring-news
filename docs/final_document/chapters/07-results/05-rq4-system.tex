@@ -26,9 +26,8 @@ English (98 of 141, 0.70) than in Spanish (38 of 73, 0.52). The
 rejection reasons were opinion or interpretation (22), a fragment of a
 sentence (21), a trivial statement (15), a prediction (8), a duplicate
 (6) and others (6). Two cautions apply. The batches from early October
-onwards were worked by the AI labelling pass, so the figure mixes the
-annotator's decisions with the AI's and will be recomputed on the
-reviewed batches; and the claim splitter was changed on 9~October,
+onwards were worked by the AI labelling pass, so the figure mixes the annotator's decisions with the AI's, and the
+review that would have told them apart was cut; and the claim splitter was changed on 9~October,
 after fragments cut at abbreviations were found, so the later batches
 measure a slightly different selector. About two in three proposed
 claims are worth checking; the system takes on the choice of claims,
@@ -38,10 +37,12 @@ but a person still discards about one in three.
 definitive verdict for 95.3\% of claims (its coverage) and was right on
 31.1\% of those (its selective accuracy): it almost never abstains, and
 when it answers it is mostly wrong. On that evidence the 3B verifier
-cannot take over verification on political claims; whether it can on
-constructive news, and what share of its verdicts would be usable
-without re-checking, is the custom-set measurement of RQ2. On the test
-half the answer depends on how the verifier is asked
+cannot take over verification on political claims, and on AVeriTeC,
+whose labels were written by people, its accuracy cannot be told apart
+from a constant answer's (Section~\ref{sec:results-averitec}). For
+constructive news there is only an indication, from the custom set's
+test half, whose labels were mostly written by a model. There the answer
+depends on how the verifier is asked
 (Table~\ref{tab:per-source}). Shown every source at once, it commits to
 98.6\% of the claims and is right on 52.2\% of those; 30.0\% [20.0,
 41.4] of its verdicts would be usable without re-checking --- right,
@@ -52,8 +53,9 @@ and is right on 66.1\%: 44.3\% [32.9, 55.7] usable, 28.6\% [18.6, 38.6]
 confidently wrong. Even the better form leaves more than one verdict in
 four confidently wrong: the system can propose a verdict and the source
 to read, not replace the reading.
-\pending{the same four figures on the reviewed labels: 35 of the 55
-natural test claims carry the AI pass's label.}
+Of that half's 55 natural claims, 35 carry the AI pass's unreviewed
+label, so these figures describe a development set and are not the
+system's accuracy.
 
 \paragraph{Time.} A claim took 36.5~s at the median on the development
 laptop in the pilot (90th percentile 59.9~s), of which 14.8~s
@@ -64,21 +66,20 @@ those seconds. On the desktop processor the work moved to on
 and 44~s one source at a time; two faster profiles took 14--18~s a
 claim, at some 17 points less accuracy on the tuning half
 (Section~\ref{sec:results-pre-verdict}). A round of discovery takes about a minute; the AI
-selection about 70~s for 117 candidates with the 3B model. Against
-these, the time a person spends is not yet measured: the labelling
-tool does not record time per fact.
-\pending{time per fact from the labelling tool (median and
-interquartile range), against the system's time per claim; the effort
-estimate of Subsection~\ref{subsec:harness-effort}.}
+selection about 70~s for 117 candidates with the 3B model. Against these, \textbf{the time a person spends was not measured}:
+no time was recorded for any of the 139 facts, and the labelling tool
+has been removed. RQ4 is therefore answered by extent: which steps run
+unattended, at what quality, and where a person is still needed. How
+much of a journalist's time the system saves is not claimed.
 
 \paragraph{The profile so far.} Finding: the system reads a tenth to
 two fifths of the links and orders them so that the first twenty
 places hold few stories not worth offering, on AI labels
 (Section~\ref{sec:results-rq1}). Choosing claims: about two in three of
 its proposals are checkable. Verifying: not yet at a quality a
-journalist could rely on with the 3B model --- at best 44\% of its
-verdicts on the custom test half usable without re-checking, on labels
-not yet reviewed.
+journalist could rely on with the 3B model --- at best 44\% of its verdicts on the custom test half usable
+without re-checking, on labels mostly unreviewed, and no better than a
+constant answer by accuracy on AVeriTeC.
 At every step a person is still needed for the judgement the system is
 weakest at --- hard news against constructive news on the same topic,
 opinion against fact in Spanish, and whether a verdict can be trusted.

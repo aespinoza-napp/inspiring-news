@@ -1,0 +1,177 @@
+% ============================================================
+% Chapter 7: Results
+%   Section: AVeriTeC, the Benchmark
+% Included from chapters/07-results/results.tex
+% Sources (every figure is copied from them):
+%   reports/averitec_dev/llama3.2-3b-bench/{3c3ac2909153,49e4c76106c6}/
+%   reports/averitec_dev_balanced/*/*/ (metrics.json, report.md)
+%   experiments/verifier/averitec-balanced.md
+%   experiments/averitec/{protocol,web-balanced}.md
+% all under backend/data/evaluation/.
+% ============================================================
+
+\section{AVeriTeC, the Benchmark}
+\label{sec:results-averitec}
+
+This section holds the thesis's main verification results, on the
+benchmark of Subsection~\ref{subsec:averitec-design}: claims labelled by
+people, with no evidence dated from the claim's day on. Every run's
+temporal audit held, and no claim was left without an answer by a failed
+search or an unreachable model. The later sections report the earlier
+measurements, on X-Fact and on the custom set, which are not comparable
+with these.
+
+\paragraph{The local verifier, on 100 claims.}
+Table~\ref{tab:averitec-100} gives the pipeline's verifier,
+\texttt{llama3.2:3b}, on the first 100 development claims. With the
+knowledge store's evidence it is right on 54.0\% [44.0, 64.0], and
+\emph{its accuracy cannot be told apart from always answering
+Refuted}, 58.0\%. Accuracy alone hides what the evidence changes, because most
+claims are refuted. With no evidence the model answered \emph{Refuted}
+to 87 of the 100, and its $\kappa$ against the labels includes zero.
+With evidence it answered so to 55, its macro-$F_1$ was 0.339 [0.260,
+0.417] against 0.184 for the constant answer, and its $\kappa$ was 0.224
+[0.081, 0.369]. Its verdicts carry information about the claims, but not
+enough to be right more often than a constant answer.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+First 100 development claims & Accuracy [95\% CI] & Macro-$F_1$ & $\kappa$ [95\% CI] \\
+\midrule
+Always \emph{Refuted} & 58.0\% & 0.184 & 0 \\
+\texttt{llama3.2:3b}, no evidence & 58.0\% [48.0, 68.0] & 0.256 & 0.093 [$-0.036$, 0.235] \\
+\texttt{llama3.2:3b}, knowledge store & 54.0\% [44.0, 64.0] & 0.339 & 0.224 [0.081, 0.369] \\
+\bottomrule
+\end{tabular}
+\caption[AVeriTeC, the first 100 claims]{The pipeline's verifier on the
+first 100 claims of AVeriTeC's development split. Percentile bootstrap
+intervals over claims.}
+\label{tab:averitec-100}
+\end{table}
+
+\paragraph{Eight verifiers on the same evidence.} On the balanced 40
+claims every verifier read the same 193 sources, so they differ by their
+reading alone (Table~\ref{tab:averitec-verifiers}). None of them can
+answer \emph{Conflicting}: asked about one source at a time, the
+pipeline concludes \texttt{TRUE}, \texttt{FALSE} or \texttt{UNVERIFIED}.
+A quarter of the claims are therefore out of reach, and the ceiling is
+75\%; MiniCheck cannot answer \emph{Refuted} either, and its ceiling is
+50\%.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lcccccrc@{}}
+\toprule
+Balanced 40 claims & Right & Accuracy [95\% CI] & Macro-$F_1$ & Paired with the 3B [95\% CI] & Wrong, definite & Model s & Local \\
+\midrule
+Always \emph{Refuted} & 10 & 25.0\% & 0.100 & --- & 30 & --- & --- \\
+\texttt{llama3.2:3b} & 10 & 25.0\% [12.5, 40.0] & 0.228 & --- & 27 & 25.8 & yes \\
+MiniCheck-FT5 & 11 & 27.5\% [15.0, 42.5] & 0.182 & $+2.5$ [$-12.5$, $+17.5$] & 9 & 4.7 & yes \\
+\texttt{qwen3.5:9b} & 13 & 32.5\% [17.5, 47.5] & 0.275 & $+7.5$ [$-7.5$, $+22.5$] & 20 & 109.2 & yes \\
+\midrule
+\texttt{gpt-oss-120b} & 18 & 45.0\% [30.0, 60.0] & 0.392 & $+20.0$ [$+5.0$, $+35.0$] & 13 & 3.2 & no \\
+\texttt{gpt-oss-20b} & 18 & 45.0\% [30.0, 60.0] & 0.387 & $+20.0$ [$+2.5$, $+37.5$] & 15 & 2.1 & no \\
+\texttt{gpt-oss-safeguard-20b} & 17 & 42.5\% [27.5, 57.5] & 0.363 & $+17.5$ [$+2.5$, $+32.5$] & 13 & 2.8 & no \\
+\texttt{qwen3.8-27b} & 16 & 40.0\% [25.0, 55.0] & 0.367 & $+15.0$ [$0.0$, $+32.5$] & 21 & 1.9 & no \\
+\texttt{allam-2-7b} & 12 & 30.0\% [17.5, 45.0] & 0.231 & $+5.0$ [$-12.5$, $+22.5$] & 23 & 1.4 & no \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption[Eight verifiers on the same evidence]{Eight verifiers on the
+same 40 balanced claims and 193 sources (24 and 26~November). ``Paired''
+is the difference in accuracy points, with a 95\% bootstrap interval
+over claims. ``Wrong, definite'' counts wrong answers of \texttt{TRUE}
+or \texttt{FALSE}. ``Model s'' is the median model time a claim;
+``Local'' says whether it ran on the project's own machine. The hosted
+models ran on Groq's free plan.}
+\label{tab:averitec-verifiers}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{The local 3B model is level with a constant answer},
+    10 claims of 40 each, with $\kappa = 0.000$ [$-0.176$, $+0.176$] on
+    this sample.
+    \item \textbf{The three gpt-oss models read the same pages better},
+    each by a paired interval that leaves out zero.
+    \texttt{gpt-oss-120b} was right on 10 claims the 3B got wrong and
+    wrong on 2 it got right. Their accuracy intervals are also the only
+    ones wholly above always-Refuted, which is the protocol's test.
+    \texttt{qwen3.8-27b}'s intervals only touch zero and always-Refuted,
+    so it does not pass.
+    \item \textbf{The smaller gpt-oss is as good here}: 18 of 40 each,
+    $+0.0$ [$-12.5$, $+12.5$] against the larger one, at about half its
+    price if paid.
+    \item \textbf{No self-hosted alternative can be told apart from the
+    3B.} \texttt{qwen3.5:9b} takes four times its model time. MiniCheck
+    is the fastest of the local ones and the most cautious of all: it
+    left 27 of the 40
+    \texttt{UNVERIFIED}, and only 9 of its answers were wrong and
+    definite.
+\end{itemize}
+
+The gpt-oss models have open weights, but here they ran on someone
+else's servers, to which every claim and its sources were sent. The gain
+was bought with that, not with a better search.
+
+\paragraph{Four ways of searching the web.} On the same 40 claims the
+whole pipeline, with the 3B verifier, searched the live web behind the
+temporal gate under four search plans (Table~\ref{tab:averitec-web}).
+The plans shared one search cache, so a query two of them asked got the
+same answer.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lcccccr@{}}
+\toprule
+Balanced 40 claims, live web & Right & Accuracy [95\% CI] & Macro-$F_1$ & Paired with plain [95\% CI] & Wrong, definite & Claim s \\
+\midrule
+Always \emph{Refuted} & 10 & 25.0\% & 0.100 & --- & 30 & --- \\
+Plain & 11 & 27.5\% [15.0, 42.5] & 0.228 & --- & 24 & 68.9 \\
+Checkable point & 15 & 37.5\% [22.5, 52.5] & 0.315 & $+10.0$ [$0.0$, $+22.5$] & 19 & 79.1 \\
+Questions first & 12 & 30.0\% [17.5, 45.0] & 0.240 & $+2.5$ [$-10.0$, $+15.0$] & 21 & 93.9 \\
+Restatement (never applied) & 10 & 25.0\% [12.5, 40.0] & 0.207 & $-2.5$ [$-7.5$, $0.0$] & 24 & 77.8 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption[Four search plans on the live web]{Four search plans on the
+live web, the same 40 balanced claims and the 3B verifier
+(24~November). ``Claim s'' is the median time of a whole claim.}
+\label{tab:averitec-web}
+\end{table}
+
+Searching for a claim's checkable point is the only plan that moved
+anything: it was right on 5 claims the plain plan missed and wrong on 1
+that plan got right. Its interval starts at zero, so a chance difference
+is not ruled out. Since the development split is never tuned on, the
+plan is a candidate for the training split and not a new default. The
+restatement was \emph{not} measured: it reads a claim in its article,
+and AVeriTeC's claims come without one, so every claim was checked as
+written. No plan's interval lies wholly above always-Refuted.
+
+\paragraph{Where the limit is.} On the live web the plain plan scored as
+on the knowledge store (11 and 10 of 40; $+2.5$ points [$-12.5$,
+$+17.5$]), while a stronger reader on the store's fixed pages gained 20
+points. The verifier is the first limit shown here. The search is a
+second one that this comparison cannot rule out: the page the annotators
+used was among a claim's search results for 5--8\% of the claims, and
+never among the sources the model was given.
+
+\paragraph{What these results do not say.} Forty claims are one sample,
+read once, and most accuracy intervals are about 30 points wide. They
+show that some models read these sources better than the 3B, not by how
+much over the whole split. A hosted model may also have seen these
+public fact-checks in training, and no temporal gate reaches what a
+model remembers: in an earlier ten-claim comparison a hosted model
+scored higher with no evidence than with it
+(Subsection~\ref{subsec:results-frameworks}). No closed-book run of the
+gpt-oss models was made, so how much of their gain is reading and how
+much is memory is not known. Published systems report accuracy over all
+500 claims, so neither sample is compared with them. Nothing here was
+measured in Spanish or on constructive news.

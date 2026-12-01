@@ -40,9 +40,24 @@ minimum 0.35, impact minimum 0.3, against a declared default of 0.1 for
 the latter); at a topic minimum of 0.40, 61\% at an impact minimum of
 0.1 and 49\% at 0.3. Four articles (10\%) have no topic at the
 classifier's floor and are rejected whatever the minimum.
-\pending{the admission experiment over at least 100 round candidates
-the editor chose for or against: admission rate, precision and recall
-over the grid, and the AUC of the positive-impact score.}
+
+
+The thresholds were then replayed against the editor's own choices
+(26~November). Twelve rounds of the constructive edition sent to
+analysis gave 190 enriched candidates, 24 of them picks; every candidate
+shown and passed over counts as a no, though it may only not have been
+needed that day. That day's values (0.35, 0.3) would turn away 3 of the
+24 picks and admit 67\% of the rest. A rule written before the first of
+these runs takes, of the settings that keep 95\% of the picks, the one
+admitting the fewest of the others. It gives a topic minimum of 0.30 and
+an impact minimum of 0.25, which lose 1 pick and admit 78\% of the rest.
+That is where tuning would start; no default changed. Both scores follow
+the editor only a little: the AUC of the positive-impact score is 0.661
+[0.551, 0.769] and that of the best topic's confidence 0.671 [0.541,
+0.792]. The picks rated least positive were mostly light culture
+stories, and the unchosen candidates rated most positive were earnest
+constructive reports: the score measures a hopeful register and not the
+editor's choice. With 24 picks, one pick moves recall by four points.
 
 \paragraph{The topic classifier.} On the same 41 articles, the
 classifier's top topic was the gold one 54\% of the time [37, 68], the
@@ -60,8 +75,56 @@ its top group right 83\% [72, 91], and 2\% [0, 5] of articles had no
 topic at the floor --- so the 0.35 floor stays. Society is still the weak
 group: five of its nine articles right, the other four spread over the
 other groups; three of seven culture articles went to environment.
-\pending{the classifier on the reviewed labels: the topics are the AI
-pass's for most of these articles.}
+The topics of most of these articles are the AI pass's and were
+never reviewed, so these figures measure agreement with a model's labels
+and not accuracy.
+
+\paragraph{A topic classifier trained on published labels.} On
+17~November a classifier was trained on MN-DS, 10{,}917 news articles
+labelled by hand with the 17 first-level IPTC
+topics~\cite{petukhova2023mnds}, and on their machine translation into
+Spanish. It is a logistic regression over the embeddings the pipeline
+already uses, and a table fixed beforehand maps its topics to the five
+groups. On held-out MN-DS articles it named the right group 82.5\% of
+the time in English and 81.0\% in Spanish. On the application's 56
+labelled articles it was right on 30, and the embedding classifier on
+46 (the 95\% interval of the difference in accuracy is $-0.45$ to
+$-0.13$). It failed both
+conditions of the rule written before the run and \textbf{was not
+adopted}. The cause is the taxonomy more than the language: research
+goes to \emph{science} whatever it is about, and constructive stories
+fall into hard-news topics that belong to no group.
+
+\paragraph{Typed decisions instead of a language model.} Laya, a small
+open model that answers typed questions in one pass, was fine-tuned on
+23~October for three of the pipeline's decisions and compared with what
+makes them today (Table~\ref{tab:laya}). By the rule, written before the
+runs, a decision was adopted only if the interval of its primary
+measure lay above zero. \textbf{None did}. Its one clear gain, on whether
+a story is worth offering at all ($+0.140$ [0.028, 0.249]), was not the
+primary measure. All its labels are the AI pass's, so the model learns
+that pass's judgement and is scored against it. The decision that
+matters most for time, what a source says about a claim, was not
+trained.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Decision (primary measure) & Today & Laya & Difference [95\% CI] \\
+\midrule
+Clearly positive (AUC) & 0.782 & 0.805 & $+0.023$ [$-0.138$, $+0.176$] \\
+Topic group (accuracy) & 0.824 & 0.824 & $0$ [$-0.137$, $+0.137$] \\
+Checkable claim (AUC) & 0.490 & 0.584 & $+0.094$ [$-0.102$, $+0.274$] \\
+\bottomrule
+\end{tabular}
+\caption[Typed decisions with a fine-tuned small model]{Laya, fine-tuned,
+against what makes each decision today: the 3B model's selection, the
+embedding classifier and the claim selector's score. Labels by the AI
+pass.}
+\label{tab:laya}
+\end{table}
 
 \paragraph{The sources, week by week.} A weekly check runs the source
 probe and joins it with the time to reception. Its first week,
@@ -73,8 +136,26 @@ not get past it either; National Geographic and SINC have no working
 feed and are found through their section pages. Both meta-search checks
 answered (86 and 90 results), with Google and Brave suspended by their
 own rate limits.
-\pending{weeks two to four, and the time to reception per source once
-rounds are analysed again.}
+The second check was made on 1~December, six weeks later and not
+one, and on a longer list. Of 57 sources, 51 were up, 5 degraded and 1
+down: Positive News, which refused discovery's requests that morning
+with HTTP 403. 272 of 280 sample articles were extracted (97.1\%). This
+time the later steps of the cascade mattered: the headless browser
+extracted 12 articles, among them every sample from two outlets.
+\pending{two more checks a week apart, and the time to reception per
+source: on 1~December it rested on one or two articles a source.}
+
+\paragraph{The search engines, one at a time.} On 23~November 32 web
+engines were each asked, on their own, the 26 queries the pipeline had
+sent for training claims (18 from AVeriTeC in English, 8 from the custom
+set in Spanish). Until then the list rested on DuckDuckGo and Yahoo, and
+71\% of Yahoo's first ten results were also in DuckDuckGo's. Google, Yep
+and Brave refused the machine, and Startpage and Mojeek did not load:
+they now answer with a challenge, and the meta-search engine had
+switched them off. All five were removed. Yandex (25 of 26 queries
+answered; 2--7\% of its pages shared with any other engine) and
+PrivacyWall (26 of 26) were added. What the change does to verdicts was
+not measured, so searched runs before and after it are not compared.
 
 \paragraph{Time per stage.} The X-Fact pilot gives the claim-level
 split on the development laptop (Section~\ref{sec:results-rq4}); the

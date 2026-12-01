@@ -5,7 +5,8 @@
 % Included from chapters/07-results/06-model-comparison/model-comparison.tex
 % Source: docs/decisions/evaluation.md, "Choosing the models" (2026-10-19)
 % and "The verifier's FALSE" (V3, V5; 2026-10-22);
-% reports/manual-train/{llama3.2-3b,qwen3.5-4b,qwen3.5-9b}/.
+% reports/manual-train/{llama3.2-3b,qwen3.5-4b,qwen3.5-9b}/;
+% experiments/models/results.md (29 October, and Groq on 23 November).
 % ============================================================
 
 \subsection{Verification Models}
@@ -83,7 +84,53 @@ Its run on the test half was stopped at 8 of 70 claims. On this
 processor the 9B model is not the default; it is the case for a
 graphics card or a hosted endpoint, where its call would take seconds.
 
-\paragraph{What retrieval costs.} The same comparison measures RQ2's
+\paragraph{More candidates, on fixed evidence.} On 29~October and
+23~November more models read the sources that one searched run had found
+for the first 20 tuning claims, one source at a time
+(Table~\ref{tab:verifier-screen}). Candidates and rules were agreed
+before any of the 29~October results was read. The defaults had changed
+by 23~November, so the 3B was replayed that day as a control under
+October's settings. It gave 19 of its 20 October verdicts again, so the
+rows of the two days can be read together to within one claim. Accuracy
+cannot separate models on 20 claims, where one claim is five points: the
+larger gpt-oss is $+0$ points [$-30$, $+30$] against the control. What
+separates them is how they are wrong. Both gpt-oss models hold back
+where the 3B guesses, with 3 confidently wrong verdicts each against its
+7, and their $\kappa$ exceeds the control's by an interval above zero:
+$+0.41$ [$+0.09$, $+0.71$] for the larger and $+0.37$ [$+0.08$,
+$+0.62$] for the smaller. This screen on unreviewed labels chose
+\texttt{gpt-oss-120b} for the comparison on AVeriTeC
+(Section~\ref{sec:results-averitec}) and adopted nothing.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+First 20 tuning claims & Where & Right & Confidently wrong & $\kappa$ & Model s a claim \\
+\midrule
+\texttt{granite3.3:8b} & local & 12 & 8 & 0.26 & 204.0 \\
+\texttt{llama3.2:3b}, 29 October & local & 11 & 6 & $-0.01$ & 62.5 \\
+\texttt{llama3.2:3b}, control & local & 10 & 7 & $-0.21$ & 32.9 \\
+\texttt{gpt-oss-120b} & hosted & 10 & 3 & 0.20 & 3.9 \\
+\texttt{gpt-oss-20b} & hosted & 9 & 3 & 0.16 & 2.7 \\
+\texttt{gemma4:e4b} & local & 9 & 5 & 0.18 & 177.5 \\
+\texttt{qwen3.5:9b} & local & 7 & 7 & $-0.00$ & 224.8 \\
+\texttt{qwen3.8-27b} & hosted & 5 & 6 & 0.06 & 2.9 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption[The verifier screen on fixed evidence]{Verifiers on the same
+evidence for 20 tuning claims, ordered by claims right (29~October, and
+23~November for the hosted models and the control). ``Model s a claim''
+is the median. Local times are from this laptop on different days and
+loads, and hosted ones are network round trips.}
+\label{tab:verifier-screen}
+\end{table}
+
+\paragraph{What retrieval costs.} The October comparison of
+Table~\ref{tab:verifier-models} measures RQ2's
 second gap on the train half: the baseline on the annotator's pages
 against its own search, $+10.1$ points ($[-2.9, +24.6]$), macro-$F_1$
 $+0.142$ ($[+0.002, +0.257]$). Even on those pages it answers

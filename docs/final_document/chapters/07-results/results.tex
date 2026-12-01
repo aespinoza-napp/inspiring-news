@@ -9,13 +9,19 @@
 \chapter{Results}
 \label{ch:results}
 
-This chapter reports what has been measured as of 16~October~2026,
-question by question, and says plainly where a measurement has not been
-made yet. Two kinds of result are distinguished throughout: those
-measured against a person's judgement, and those measured against
-labels assigned by the AI labelling pass and not yet reviewed by the
-annotator, which are indications until that review is done
-(Section~\ref{subsec:custom-procedure}).
+This chapter reports what has been measured as of 1~December~2026 and
+says plainly where a measurement has not been made. It opens with the
+main verification results, on AVeriTeC, whose labels were written by
+people, and then goes question by question. Two kinds of result are
+distinguished throughout: those measured against a person's judgement,
+and those measured against labels assigned by the AI labelling pass.
+That pass labelled 108 of the custom set's 139 claims, and the review
+planned for them (Section~\ref{subsec:custom-procedure}) was cut on
+17~November, when the set was frozen. Those labels will therefore stay
+unreviewed. The custom set is read as a development set, for what it
+shows about the pipeline's parts, and not as its accuracy.
+
+\input{chapters/07-results/00-averitec}
 
 \input{chapters/07-results/01-xfact-pilot/xfact-pilot}
 

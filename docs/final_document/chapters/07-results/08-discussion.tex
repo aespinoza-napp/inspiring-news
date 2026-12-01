@@ -23,9 +23,12 @@ X-Fact the 3B model is barely above chance and leans to \texttt{FALSE}
 whatever the evidence. Part of that is the benchmark: claims years old,
 searched on today's web, with the verdict sometimes on the page; part
 is the label mapping and the stratified sample; and part is the model.
-The pilot cannot separate those parts, and a stronger model on the same
-claims, and the same model on constructive news, are the two
-measurements that would. The design choices of the verifier --- a
+The pilot cannot separate those parts. AVeriTeC removes most of them:
+its labels are people's and evidence from the claim's day on is refused
+wherever a date shows it. On it the 3B model's accuracy still cannot be
+told apart from a constant answer's, while stronger models reading the
+same pages gain up to 20 points
+(Section~\ref{sec:results-averitec}). The design choices of the verifier --- a
 closed label set, forced citation, verbatim quotes, and a confidence
 recomputed from the evidence --- make its failures visible and its
 right answers checkable, but they do not make a weak model strong.
@@ -51,10 +54,11 @@ year of the search, the most frequent year of all.
 
 \paragraph{What the evaluation itself contributes.} The harness, the
 custom set and the experiments are designed so that every number comes
-with its interval, its provenance and the claims set apart. That is
-what allowed the pilot to show that one result was a measurement of
-time and not of verification, and what will make the custom-set
-results interpretable when they come.
+with its interval, its provenance and the claims set apart. That is what allowed the pilot to show that one result was a
+measurement of time and not of verification, what declared AVeriTeC's
+first store run void when late evidence was found behind a passing
+audit, and what kept the development set's figures from being read as
+the system's accuracy.
 
 \paragraph{On constructive news the limit is the reader.} The custom
 set's three evidence conditions answer what the X-Fact pilot could not
@@ -76,5 +80,12 @@ made these comparisons possible: two searched runs of the same pipeline
 differ by six to nine points with the same recall, more than most of
 the differences measured, and only fixed evidence attributes a
 difference to the verifier.
-\pending{the discussion of RQ1, RQ3 and RQ4 on the custom set, once the
-author's labels and the annotator's review are in.}
+
+
+\paragraph{What was not measured against a person.} The review of the
+custom set's AI labels was cut, so the custom set supports no claim of
+agreement with a person, and no time per fact was recorded. For RQ1 the
+ranking's figures rest on AI labels, and discovery and the trending lens
+still need their remaining days. For RQ3 only the selection can still be
+compared with a person, in blind rounds. RQ4 is answered by extent and
+not by time saved.

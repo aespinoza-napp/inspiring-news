@@ -11,23 +11,22 @@
 RQ3 compares a person and a language model taking the same decision on
 the same input, in three places (Section~\ref{sec:rq-metrics}): which
 candidates to publish, which label a claim deserves, and the verdict;
-the annotator's agreement with their own blind re-label is the ceiling.
-None of the three has yet been measured against a person, and this
-section says what exists and what is missing.
+the annotator's agreement with their own blind re-label was to be the
+ceiling. None of the three has been measured against a person. The
+selection still can be. The other two cannot any more: the set was frozen
+and the labelling tool removed on 17~November, before the review and the
+re-label they needed. This section says what exists, and what will not.
 
 \paragraph{Labelling: the AI pass against the annotator.} 108 of the
 139 facts in the custom set --- 78 natural claims and the 30 synthetic
 ones --- carry a label proposed by the AI labelling pass, each marked as
-such in its note. The annotator's review, keeping or changing each, is
-P0 work. Its outcome is the first RQ3 number: the agreement, as
-Cohen's $\kappa$ with its confusion matrix, between a strong language
-model applying the annotation guide and the person who wrote it. From
-the review onward the annotator labels each batch before the AI does,
-so that every new fact adds to that comparison without anchoring.
-\pending{$\kappa$ and observed agreement between the AI pass and the
-annotator's review, on the 108 facts, with the confusion matrix and the
-rules behind the disagreements; and the annotator's blind re-label of
-the hash-chosen 20\%, as the ceiling.}
+such in its note. The annotator's review, keeping or changing each,
+would have given the agreement between a language model applying the
+annotation guide and the person who wrote it. It was cut on
+17~November, so \textbf{that agreement was not measured}. The
+annotator's own 31 labels cannot stand in for it, because no claim keeps
+both labels. Nothing in this thesis calls the 108 labels a person's
+judgement.
 
 \paragraph{Selection: the AI against the editor.} The only comparison
 so far is indirect: on the 6~October candidates, the AI selection's
@@ -58,8 +57,9 @@ changed on the same evidence. Over a short interval, then, the system's
 inconsistency comes from the web it searches rather than from the model,
 and it is small next to its disagreement with the labels. With 14
 claims the interval is wide, and two hours is not the week the
-annotator's re-label waits. The annotator's half --- the blind second
-label of the same 14 --- is still to be done.
+annotator's re-label was to wait. The annotator's half, a blind second
+label of the same 14, was not done before the labelling tool was
+removed, so no person's consistency stands beside the system's.
 
 \begin{table}[ht]
 \centering
@@ -77,14 +77,15 @@ First pass, before any second look & 14 & 92.9\% [78.6, 100] & 0.811 [0.000, 1.0
 (\texttt{reports/manual-test-recheck/consistency/}).}
 \label{tab:consistency}
 \end{table}
-\pending{The annotator's blind re-label of the same 14 claims: observed
-agreement and $\kappa$, beside the system's.}
 
-\paragraph{Verdicts: the pipeline against the annotator.} The
-verifier's agreement with the annotator is the $\kappa$ of the RQ2 runs
-on the reviewed custom set (Section~\ref{sec:results-rq2}), read against
-the annotator's self-agreement. Before the review, on the test half it
-agrees with the 20 labels the annotator set on 6 and with the 35 the AI
-pass set on 19.
-\pending{$\kappa$ of the pipeline against the reviewed labels, beside
-the self-agreement ceiling and the AI pass's agreement.}
+
+\paragraph{Verdicts: the pipeline against the annotator.} The custom set cannot give this comparison. On the natural claims of
+its test half the first run's verifier agreed with the 20 labels the
+annotator set on 6, and with the 35 the AI pass set on 19. Twenty claims
+are too few for a $\kappa$ worth reading, and the larger group measures
+one model against another. How far the verdicts agree with labels
+written by people is measured on AVeriTeC
+(Section~\ref{sec:results-averitec}): $\kappa$ was 0.224 [0.081, 0.369]
+on the first 100 claims and 0.000 [$-0.176$, $+0.176$] on the balanced
+40. Those people are the benchmark's annotators and not this project's
+editor, and their claims are not constructive news.

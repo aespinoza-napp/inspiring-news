@@ -9,8 +9,9 @@
 \section{Answers to the Research Questions}
 \label{sec:answers}
 
-The answers below are provisional: they state what the measurements
-made so far support, and each ends with the measurement still needed.
+The answers below state what the measurements support. Where one is
+still needed, it is named; where one can no longer be made, the answer
+says so.
 
 \paragraph{RQ1 --- Finding.} \emph{Yes, on the evidence so far.} A round
 scoped to one topic group read 0.41 times the sources and 0.10 times the
@@ -23,15 +24,29 @@ labelling pass and on one or two days of feeds.
 \pending{settle with the author's own labels on at least two rounds and
 discovery on five days.}
 
-\paragraph{RQ2 --- Verifying.} \emph{Not yet with the 3B model.} On X-Fact the pipeline reached 29.7\% accuracy
+\paragraph{RQ2 --- Verifying.} \emph{Not with the local 3B model; the
+limit shown most clearly is the reader.} On AVeriTeC, against people's
+labels and with evidence dated from the claim's day on refused, the 3B
+model's accuracy cannot be told apart from always answering
+\emph{Refuted}: 54.0\% [44.0, 64.0] against 58.0\% on the first 100
+claims, and 10 of 40 each on a balanced sample. On the 100 its verdicts
+do carry information ($\kappa = 0.224$ [0.081, 0.369]); on the 40 they
+show none ($\kappa = 0.000$ [$-0.176$, $+0.176$]). On the same 40 claims and the same
+pages \texttt{gpt-oss-120b} was right on 18, $+20.0$ points [$+5.0$,
+$+35.0$]. It is one of three hosted models to beat the 3B by an interval
+above zero, and every claim and source it read left the machine. No
+self-hosted model tried could be told apart from the 3B. Searching the
+live web for a claim's checkable point gave $+10.0$ points [$0.0$,
+$+22.5$] over the plain plan, which is not enough to adopt. The earlier
+measurements say where the errors come from. On X-Fact the pipeline
+reached 29.7\% accuracy
 [18.8, 40.6] on the stratified pilot and 19.4\% [13.3, 25.5] on the
 Spanish test split, with a $\kappa$ against gold indistinguishable from
 zero; retrieved evidence added 10.9 points [3.1, 20.3] over the model
 alone on the pilot and nothing measurable on the Spanish test split.
 How it can be quantified is the other half of the question, and that
 half is answered: by the harness's metrics with intervals, the evidence
-conditions, retrieval recall and the stage attribution. On the custom
-set's test half, with the default pipeline, it reached 52.9\% [41.4,
+conditions, retrieval recall and the stage attribution. On the custom set's test half, on labels mostly written by a model, the default pipeline reached 52.9\% [41.4,
 64.3]: it caught 12 of 15 synthetic refuted claims, but on the natural
 claims agreed with the labels no better than chance ($\kappa = -0.01$),
 calling 18 of 46 supported claims false. A second, wider search for
@@ -50,18 +65,20 @@ selective accuracy from 52.2\% to 66.1\% (+13.9 [0.3, 27.3]), but it
 caught 2 of 15 altered claims instead of 9. A 9B model catches them and
 rarely calls a true claim false, at two to three times the time on a
 processor.
-\pending{settle on the annotator's reviewed labels: 35 of the 55 natural
-test claims carry the AI pass's label.}
+The custom set's figures describe a development set: 35 of the 55
+natural test claims carry a label no person reviewed. What RQ2 cannot
+answer is how accurate the system is on constructive news or in Spanish.
+No set with people's labels covers either.
 
-\paragraph{RQ3 --- Person and model.} \emph{Not yet measured.} The
-comparisons are designed and their data are being produced: 108 labels
-proposed by the AI pass await the annotator's review, and the blind
-selection rounds have not been run. The system's own consistency is
-measured: 13 of 14 verdicts the same on a second run ($\kappa = 0.84$
+\paragraph{RQ3 --- Person and model.} \emph{Not measured against a
+person.} Two of the three comparisons can no longer be made. The review
+of the AI pass's 108 labels was cut and the labelling tool removed before
+the annotator's blind re-label, so there is no agreement between the AI
+pass and the annotator and no self-agreement as a ceiling. The third,
+the AI's selection against the editor's, can still be made in blind
+rounds. The system's own consistency is measured: 13 of 14 verdicts the same on a second run ($\kappa = 0.84$
 [0.44, 1.00]), the one change coming from different evidence.
-\pending{$\kappa$ between the AI pass and the annotator; between the AI
-selection and the editor on blind rounds; between the pipeline and the
-annotator; and the annotator's self-agreement as the ceiling.}
+\pending{the AI selection against the editor, on ten blind and ten assisted rounds.}
 
 \paragraph{RQ4 --- The system.} \emph{Partly, and the person is still
 needed at every step.} The system takes on the reading of the sources
@@ -74,5 +91,6 @@ it commits to 84.3\% of the claims and is right on 66.1\% of those:
 and 28.6\% [18.6, 38.6] are confidently wrong. A claim takes about 45
 to 60~s on a desktop processor, or 14--18~s at some 17 points less
 accuracy.
-\pending{the same on the reviewed labels, and time per fact from the
-labelling tool against time per claim.}
+These four figures are on labels mostly unreviewed, and describe a
+development set. No time per fact was recorded, so the share of a
+journalist's time the system saves was not measured and is not claimed.

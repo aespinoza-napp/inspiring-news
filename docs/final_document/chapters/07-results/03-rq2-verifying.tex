@@ -21,10 +21,16 @@ $\kappa$ against the gold labels, natural and synthetic claims apart,
 under three evidence conditions (none, retrieved, the annotator's),
 with retrieval recall and the stage each error comes from.
 
-\paragraph{What the X-Fact pilot already shows.} The only verification
-runs so far are on X-Fact (Section~\ref{sec:results-pilot}), and they
-answer RQ2 for political fact-checks rather than for the system's own
-domain. Four findings carry over.
+\paragraph{Where the answer is.} The main answer to RQ2 is on
+AVeriTeC (Section~\ref{sec:results-averitec}), against people's labels.
+This section adds what the earlier measurements show about the
+pipeline's parts. Its custom-set figures rest mostly on labels that no
+person reviewed, and describe a development set.
+
+\paragraph{What the X-Fact pilot shows.} The first verification runs
+were on X-Fact (Section~\ref{sec:results-pilot}), on political
+fact-checks rather than the system's own domain. Four findings carry
+over.
 
 \begin{itemize}
     \item \textbf{The zero-shot 3B verifier is weak.} On the 64-claim
@@ -96,9 +102,9 @@ matters}: on the 20 natural claims the annotator labelled the pipeline
 agrees with gold on 6 (30\%), on the 35 the AI pass labelled on 19
 (54\%). The samples are small and the intervals overlap, but the
 direction is the one a gold set labelled by a language model invites
---- a second model agreeing with the first --- and is why the
-annotator's review of those labels (Section~\ref{sec:results-rq3})
-comes before any of these numbers is final.
+--- a second model agreeing with the first --- and is why none of these numbers is read as the system's accuracy: the
+annotator's review of those labels was cut
+(Section~\ref{sec:results-rq3}).
 
 \textbf{Retrieval} found evidence for every claim (4.9 ranked sources
 from 21 candidates), but rarely the annotator's: the annotator's link
@@ -253,7 +259,46 @@ test half, the claims the application actually checks, it is right
 78.7\% of the times it commits. It has been the default since
 22~October; every other result in this section is the list verifier's,
 which remains a setting.
-\pending{The pooled precision, recall and reciprocal rank of the three
-retrieval variants once the 603 pages are judged; the closed-book run
-made again beside a full run, for a paired difference; all after the
-annotator's review of the AI-proposed labels.}
+
+
+\paragraph{The tuning half, searched again.} On 30~November the tuning
+half was searched again, the first full search of it since the search was
+repaired on 3~November and the engines changed on 23~November, and three
+hosted models read the same 307 sources as the 3B
+(Table~\ref{tab:custom-30nov}). 45 of the 69 claims are labelled
+\texttt{TRUE}, and \textbf{no model beats always answering
+\texttt{TRUE}} (65.2\%). No hosted model's accuracy can be told apart
+from the 3B's, but the models err differently: the 3B gets more of the natural
+claims right, and the hosted models catch more of the altered ones. No
+claim's search failed, though 9 of the 207 queries did, all of them
+refutation queries. This does not show that repairing the search raised
+accuracy, because the engines, the settings and the web all changed too.
+No date cutoff applies, and nothing was adopted.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Tuning half, 69 claims & Right & $\kappa$ [95\% CI] & Confidently wrong & Natural (54) / altered (15) & Paired with the 3B [95\% CI] \\
+\midrule
+Always \texttt{TRUE} & 45 & 0 & 24 & 45 / 0 & --- \\
+\texttt{llama3.2:3b} & 37 & 0.071 [$-0.090$, 0.239] & 22 & 33 / 4 & --- \\
+\texttt{gpt-oss-120b} & 33 & 0.219 [0.070, 0.363] & 11 & 23 / 10 & $-5.8$ [$-20.3$, $+8.7$] \\
+\texttt{gpt-oss-20b} & 32 & 0.170 [0.027, 0.314] & 16 & 23 / 9 & $-7.2$ [$-21.7$, $+7.2$] \\
+\texttt{qwen3.8-27b} & 35 & 0.291 [0.165, 0.427] & 21 & 23 / 12 & $-2.9$ [$-18.8$, $+13.0$] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption[The tuning half, searched again]{The custom set's tuning half,
+searched on 30~November, and the same evidence read by four models.
+Labels mostly by the AI pass; every \texttt{FALSE} claim is an altered
+one.}
+\label{tab:custom-30nov}
+\end{table}
+
+\pending{the pooled precision, recall and reciprocal rank of the three
+retrieval variants, once a person has judged the 603 pages; and the
+closed-book run made again beside a full run on the test half, for a
+paired difference.}

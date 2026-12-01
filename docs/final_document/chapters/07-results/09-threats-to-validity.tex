@@ -9,11 +9,16 @@
 
 \paragraph{Internal validity.}
 \begin{itemize}
-    \item \textbf{Labels by a model.} Most labels of the custom set and
-    all the candidate labels of the selection experiments were assigned
-    by an AI labelling pass. Until the annotator reviews them, a
-    result measured against them compares the system with another
-    model. Every such result is marked as such.
+    \item \textbf{Labels by a model.} 108 of the custom set's 139 labels
+    and most candidate labels of the selection experiments were
+    assigned by an AI labelling pass; the admission replay uses the
+    editor's own choices instead. The review planned for the custom
+    set's labels was cut on 17~November, when the set was frozen and the
+    labelling tool removed, so they will stay unreviewed. A result
+    measured against them compares the system with another model. The
+    set is therefore read as a development set, and the main
+    verification results are on AVeriTeC, whose labels were written by
+    people.
     \item \textbf{One annotator.} Self-agreement measures whether the
     guide is applied consistently, not whether it is right; a
     systematic misreading applied twice agrees with itself.
@@ -32,8 +37,10 @@
     the custom set is built by substitution. It tests whether the system
     notices a claim contradicting evidence it can find, not how often or
     how real constructive news is wrong; it is reported apart.
-    \item \textbf{Today's web against the claim's date.} The system
-    searches without a date limit; the annotator may use only evidence
+    \item \textbf{Today's web against the claim's date.} On AVeriTeC a
+    gate refuses evidence dated from the claim's day on, but it cannot
+    see a page that carries no date, or what a model remembers. On
+    X-Fact and the custom set the system searches without a date limit; the annotator may use only evidence
     available at publication. Newer evidence is flagged, not removed,
     and on X-Fact it dominated (Section~\ref{subsec:pilot-time}).
     \item \textbf{Label mapping.} X-Fact's seven labels are mapped onto
@@ -42,11 +49,15 @@
 
 \paragraph{External validity.}
 \begin{itemize}
-    \item \textbf{Size.} With about 100 test claims, a 95\% interval on
-    accuracy is roughly $\pm10$ points: only large differences between
-    models or conditions will show.
-    \item \textbf{Two languages, 37 sources, one period.} The results
-    hold for these sources in October 2026, in English and Spanish; the
+    \item \textbf{Size.} On AVeriTeC's balanced 40 claims a 95\% interval
+    on accuracy is about $\pm15$ points, and on 70 to 100 claims $\pm10$ to $\pm12$: only large differences between models or conditions show.
+    \item \textbf{The benchmark's domain.} AVeriTeC is in English, mostly
+    on politics and health. Its results are not evidence about Spanish
+    or about constructive news.
+    \item \textbf{Hosted models.} The best verifiers ran on a
+    provider's servers. A model can be changed under the same name, and
+    it may have seen public fact-checks in training.
+    \item \textbf{Two languages, 37 sources, one period.} Outside AVeriTeC and X-Fact, the results hold for these sources in October and November 2026, in English and Spanish; the
     selection experiments come from one or two days of feeds.
     \item \textbf{Search availability.} Results depend on which engines
     answered SearXNG on the day; on 13~October Google and Brave refused

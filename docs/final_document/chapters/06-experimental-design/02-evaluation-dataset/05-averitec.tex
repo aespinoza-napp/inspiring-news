@@ -1,0 +1,63 @@
+% ============================================================
+% Chapter 6: Experimental Design
+%   Section: Selection and Justification of the Evaluation Dataset
+%     Subsection: AVeriTeC, the Benchmark since November
+% Included from chapters/06-experimental-design/02-evaluation-dataset/evaluation-dataset.tex
+% Sources: docs/decisions/evaluation.md, "AVeriTeC";
+% backend/data/evaluation/experiments/averitec/protocol.md.
+% ============================================================
+
+\subsection{AVeriTeC, the Benchmark since November}
+\label{subsec:averitec-design}
+
+The X-Fact pilot showed how much of a score on an old open-retrieval
+benchmark can be evidence that did not exist when the claim was made
+(Subsection~\ref{subsec:pilot-time}), and most labels of the custom set
+were never reviewed by a person (Section~\ref{sec:threats}). Since
+5~November 2026 fact-checking is therefore evaluated on
+AVeriTeC~\cite{schlichtkrull2023averitec}: real claims labelled by
+people, on a public development split that other systems report.
+
+\paragraph{Claims and labels.} The development split has 500 claims.
+They are taken in a fixed pseudo-random order, so a sample of any size
+is extended by a larger one. Its four labels map onto the system's:
+\emph{Supported} to \texttt{TRUE}, \emph{Refuted} to \texttt{FALSE},
+\emph{Not Enough Evidence} to \texttt{UNVERIFIED}, and \emph{Conflicting
+Evidence/Cherrypicking} to \texttt{MISLEADING}. Two samples are used:
+the first 100 claims (58 refuted, 28 supported, 8 without enough
+evidence, 6 conflicting), and a
+\emph{balanced} sample whose labels are interleaved, of which the first
+40 claims, ten of each label, were run. The development split is read
+and never tuned on.
+
+\paragraph{Nothing from the claim's day on.} No evidence dated on or
+after the day of the claim may reach the verifier. A gate refuses a page
+with any such date, in its metadata, its address or its own text; a
+reference work as it is served today; and an undated fact-check. The
+first run over the store was declared void, and run again, after 33 of
+its 480 sources were found to state a later date in their text, under an
+audit that had passed. The corrected audit reads the records
+rather than trusting the gate, and a single late source makes a run
+invalid. It cannot see a page that carries no date anywhere, or what a
+model remembers from its training.
+
+\paragraph{Three conditions.} \emph{Closed book} gives the model no
+evidence. \emph{Knowledge store} searches the benchmark's own pages with
+BM25: it is offline and repeatable, so every verifier can read the same
+sources and differ by its reading alone. \emph{Web} is the pipeline's
+own live search behind the gate, where undated pages are refused too.
+
+\paragraph{How a result is read.} Accuracy counts a claim with no
+verdict as wrong and is reported with its bootstrap interval and
+macro-$F_1$, always beside \textbf{always answering \emph{Refuted}} on
+the same claims. That answer scores 58.0\% on the first 100 claims and
+25.0\% on the balanced 40. By the protocol, written before the first
+verdict, an accuracy beats it only if its whole interval lies above.
+Verifiers on the same evidence are compared claim by claim, each also
+against what it needs to run and whether it can be self-hosted. The
+official AVeriTeC score is not reported: it rates question--answer
+pairs, which the pipeline does not produce.
+
+\paragraph{What it does not cover.} Its claims are in English, mostly on
+politics and health from 2019--2020. It says nothing about Spanish or
+about constructive news, which is what the custom set is kept for.

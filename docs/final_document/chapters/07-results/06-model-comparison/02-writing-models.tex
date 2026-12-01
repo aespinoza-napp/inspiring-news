@@ -57,9 +57,9 @@ good when it answered, but one of its reviews was two answers that were
 not JSON at all. The 9B model still invents a little (twice, that the
 Catalan subtitle states the false claim), and its English corrections
 were refused for adding a figure --- the check cannot tell a figure put
-right from a new one, and keeps to the safe side. It is the recommended
-reviewer: a different model from the writer, as the setting is meant,
-at about three and a half minutes a review on a processor.
+right from a new one, and keeps to the safe side. It was the recommended reviewer until the benchmark of 29~October
+below: a different model from the writer, as the setting is meant, at
+about three and a half minutes a review on a processor.
 
 \begin{table}[ht]
 \centering
@@ -90,9 +90,62 @@ text usably (100\%) and detected the planted defect in 80\% of pairs
 93\% ($[82, 100]$) of the pairs it scored: seven of its eight failures
 were answers that nested each metric inside the one before, valid JSON
 with every score in it, which the corrector read at the top level only.
-The reader was corrected, and the 4B model's re-run and the 9B
-model's run were started; both were stopped unfinished on 19~October
-and resume where they stopped.
-\pending{the 4B model's re-run under the corrected reader and the 9B
-model's run (on 28~October still at 1 and 15 of 36 texts): format
-compliance and detection, paired against the 3B.}
+The reader was corrected, and the runs of the 4B and 9B models were
+started again but stopped unfinished that day.
+
+\paragraph{The benchmark of 29~October.} Five local models, the 9B
+among them, then judged all 36 texts under the corrected reader, and the
+4B did on 1~December with the same settings
+(Table~\ref{tab:reviewer-benchmark}). By the rule agreed before the runs
+a reviewer must first be readable at least 95\% of the time. The 9B was
+not, at 94\% (34 of 36 texts), though it found every defect of the
+seeded draft. \texttt{gemma4:e4b} passed with the same detection and
+replaced it as the reviewer. Its weakness is a changed figure, the
+defect a reviewer is needed for most: it found 3 of the seeded draft's 5
+defects, and missed that one and a spelling error.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+36 texts & Format & Detection [95\% CI] & Paired with the 3B [95\% CI] & Defect named & Seeded defects (of 5) & Median s \\
+\midrule
+\texttt{llama3.2:3b} & 100\% & 80\% [72, 88] & --- & 67\% & 2 & 27.5 \\
+\texttt{phi4-mini} & 100\% & 77\% [68, 85] & $-3$ [$-12$, $+5$] & 63\% & 2 & 19.9 \\
+\texttt{granite3.3:8b} & 100\% & 83\% [75, 92] & $+3$ [$-7$, $+12$] & 57\% & 2 & 64.7 \\
+\texttt{gemma4:e4b} (adopted) & 100\% & 95\% [90, 100] & $+15$ [$+7$, $+23$] & 80\% & 3 & 79.2 \\
+\texttt{qwen3.5:9b} & 94\% & 95\% [90, 100] & $+15$ [$+7$, $+23$] & 87\% & 5 & 97.2 \\
+\texttt{qwen3.5:4b} (1~December) & 97\%$^{*}$ & 93\% [84, 100] & $+14$ [$+5$, $+22$] & 86\% & --- & 46.8 \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption[The reviewer benchmark]{Six local models as editors on the
+36 planted-defect texts (30 pairs; 29 for the 4B), and the defects each
+found in one seeded draft, which the 4B was not given in this
+benchmark. $^{*}$Of the 35 texts it judged; 94\% of all 36. Median seconds a text, on the laptop's
+processor.}
+\label{tab:reviewer-benchmark}
+\end{table}
+
+The writer was tried again the same day with one draft each in English,
+Spanish and Catalan. \texttt{qwen3.5:4b} stayed. Its three drafts and their metadata were
+complete, with at most three uncited sentences in any, in half to 70\% of
+the 9B's time. The 9B's were complete too, with at most two, but its
+English draft copied four passages word for word. \texttt{gemma4:e4b}
+gave no Spanish draft, and \texttt{qwen3:8b} left 5 to 11 sentences a
+draft uncited. One of the 4B's figures was in no source: it had added up
+two that were. One article
+is a trial and not a benchmark, and no person has judged these drafts.
+
+
+\paragraph{The 4B as an editor.} Under the corrected reader the 4B
+detected 93\% [84, 100] of the 29 defects it could be scored on, $+14$
+points [$+5$, $+22$] over the 3B on the same pairs, in 46.8~s a text
+against \texttt{gemma4:e4b}'s 79.2. The gate is written over the texts a
+model judged, and by that it passes (34 of 35, 97\%). One text got no
+answer after two attempts that took almost 23~minutes. Counted against
+the model, that is 34 of 36, 94\%, below the gate. So its pass rests on
+how the gate counts a missing answer. \texttt{gemma4:e4b} answered every
+text and remains the reviewer.

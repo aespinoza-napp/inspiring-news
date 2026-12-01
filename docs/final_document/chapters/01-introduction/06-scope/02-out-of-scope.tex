@@ -25,12 +25,17 @@
     measurement --- the share of supported claims and the precision of
     its citations --- is future work (Section~\ref{sec:future-work}),
     as are the media a social network would need.
-    \item \textbf{Training or fine-tuning any model.} Every model is
-    used as published; nothing is trained on the evaluation data.
+    \item \textbf{A trained or fine-tuned model in the system.} Every
+    model it uses by default is used as published. Two trained
+    alternatives were measured and not adopted: a topic classifier
+    trained on published news, and a small model fine-tuned on the
+    project's own labels (Section~\ref{sec:results-pre-verdict}).
     \item \textbf{Languages other than English and Spanish.} A source
     in a third language is refused by the test suite rather than scored
     with the English word lists.
-    \item \textbf{Paid search or model APIs}, and a real cloud
-    deployment: the infrastructure is written and checked against an
+    \item \textbf{Paid search or model APIs.} Hosted models were
+    compared under a provider's free plan and, in one comparison, a
+    consumer subscription, and never through a paid interface.
+    \item \textbf{A real cloud deployment}: the infrastructure is written and checked against an
     emulator, but has never been applied to a billed project.
 \end{itemize}

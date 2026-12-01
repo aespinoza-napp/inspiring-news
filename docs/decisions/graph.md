@@ -132,6 +132,22 @@ Every query is capped at 10 s and 500 rows, and the endpoints sit behind
 For anything the console does not do (writes, `EXPLAIN`, saved queries),
 use Neo4j Browser at http://localhost:7474.
 
+## Known limit: noise among the names
+
+Written down on 2026-12-01; not fixed. Measured on the WordPress import
+alone (`research/wordpress-import/wordpress_import.ipynb`), not on the
+whole graph. Names come from GLiNER as they are:
+
+- **318 of its 2,383 distinct names are common nouns** by the notebook's
+  test, a name with no capital letter (*investigadores*, *gobierno*).
+- **Aliases are separate nodes**: *OMS* and *Organización Mundial de la
+  Salud* are two.
+
+So "both name X" between two stories, in related articles and in the
+universe, can rest on a common noun, and can miss a real link. Merging or
+dropping nodes changes stored data and what readers see, so it needs a
+rule and a check of its own.
+
 ## Testing
 
 - `tests/services/graph/` - the writer's statements, the reader, sync and
