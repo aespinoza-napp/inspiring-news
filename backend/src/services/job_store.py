@@ -2,6 +2,7 @@ import threading
 from datetime import datetime
 from uuid import uuid4
 
+from src.config.editions import DEFAULT_EDITION
 from src.models.core.job import Job, JobStatus, PhaseEvent
 from src.services.job_journal import JobJournal
 from src.services.scraper.article_stats import comparable_url
@@ -24,14 +25,14 @@ class JobStore:
     def __init__(self, journal: JobJournal | None = None, keep_finished: int | None = None):
         self._jobs: dict[str, Job] = {}
         self._lock = threading.Lock()
-        # url -> job_id, for as long as that job is queued/running. Lets
-        # get_or_create() dedupe two near-simultaneous requests for the
-        # same URL onto one job instead of both running the full
-        # pipeline (duplicate scraping/enrichment/Qdrant writes) - the
+        # (url, edition) -> job_id, for as long as that job is
+        # queued/running. Lets get_or_create() dedupe two
+        # near-simultaneous requests for the same URL in the same edition
+        # onto one job instead of both running the full pipeline (duplicate scraping/enrichment/Qdrant writes) - the
         # same shape of race container.py's singleton-construction lock
         # fixed, but for the analysis run itself rather than service
         # construction.
-        self._in_flight: dict[str, str] = {}
+        self._in_flight: dict[tuple[str, str], str] = {}
         self._journal = journal
         # How many finished jobs stay in memory once a journal holds them
         # all; None keeps every one (Sep 21 audit: the store never evicted).
@@ -58,18 +59,22 @@ class JobStore:
 
         return job
 
-    def get_or_create(self, url: str) -> tuple[Job, bool]:
+    def get_or_create(self, url: str, edition: str = DEFAULT_EDITION) -> tuple[Job, bool]:
         """
-        Returns (job, reused). If a job for this exact URL is already
-        queued/running, returns it instead of starting a duplicate;
-        otherwise creates and registers a new one. Both branches happen
-        under one lock acquisition so two callers racing on the same URL
-        cannot both observe "nothing in flight" and both create one.
+        Returns (job, reused). If a job for this article in this edition
+        is already queued/running, returns it instead of starting a
+        duplicate; otherwise creates and registers a new one. Both
+        branches happen under one lock acquisition so two callers racing
+        on the same URL cannot both observe "nothing in flight" and both
+        create one.
         """
 
         # Host and path: the same article with a tracking parameter or a
-        # trailing slash is the same job (Sep 21 audit).
-        key = comparable_url(url)
+        # trailing slash is the same job (Sep 21 audit). And the edition:
+        # each has its own topics, tone gate and graph, and only one is
+        # fact-checked, so until 2026-12-01 the same article asked for in
+        # both at once came back twice as whichever was asked for first.
+        key = (comparable_url(url), edition)
 
         with self._lock:
 
@@ -245,9 +250,12 @@ class JobStore:
                 excess -= 1
 
     def _clear_in_flight(self, job: Job) -> None:
-        """Caller must hold self._lock."""
+        """
+        Caller must hold self._lock. Found by its id, not by its URL: the
+        same article may be in flight in the other edition, and that job's
+        place is not this one's to free.
+        """
 
-        key = comparable_url(job.url)
-
-        if self._in_flight.get(key) == job.job_id:
-            del self._in_flight[key]
+        for key, job_id in list(self._in_flight.items()):
+            if job_id == job.job_id:
+                del self._in_flight[key]

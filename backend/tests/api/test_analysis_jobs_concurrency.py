@@ -150,6 +150,40 @@ def test_concurrent_requests_for_the_same_url_are_deduped_onto_one_job(monkeypat
     _reset_job_queue()
 
 
+def test_the_same_url_in_two_editions_at_once_is_analysed_in_both(monkeypatch):
+    """
+    The route passes the run's edition on: the in-flight check went by URL
+    alone until 2026-12-01, so the second edition was given the first
+    one's job and its result.
+    """
+
+    monkeypatch.setattr(settings, "ANALYSIS_MAX_CONCURRENCY", 4)
+    _reset_job_queue()
+
+    call_log: list[str] = []
+    # Long enough for all three requests to find the first one running: at
+    # 0.1 s a slow moment let it finish before the third, and this failed.
+    service, _ = _make_tracking_service(call_log, hold_seconds=1.0)
+    monkeypatch.setattr(routes, "get_analysis_service", lambda: service)
+
+    url = "https://example.com/both-editions"
+
+    job_ids = [
+        client.post("/analyze/jobs", json={"url": url, "thresholds": {"edition": edition}}).json()["jobId"]
+        for edition in ("positive", "devastating", "positive")
+    ]
+
+    assert job_ids[0] != job_ids[1]
+    assert job_ids[2] == job_ids[0]
+
+    for job_id in set(job_ids):
+        assert _poll_until_finished(job_id)["status"] == "done"
+
+    assert call_log == [url, url]
+
+    _reset_job_queue()
+
+
 def test_batch_endpoint_dedupes_a_repeated_url_within_the_same_request(monkeypatch):
 
     monkeypatch.setattr(settings, "ANALYSIS_MAX_CONCURRENCY", 4)

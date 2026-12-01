@@ -70,6 +70,37 @@ def test_two_requests_for_one_article_share_one_job():
     assert not reused and third.job_id != first.job_id
 
 
+def test_one_article_in_two_editions_at_once_is_two_jobs():
+    """
+    Each edition has its own topics, its own tone gate, and only one of
+    them is fact-checked: until 2026-12-01 the second request got the
+    first one's job, and so the other edition's result.
+    """
+
+    store = JobStore()
+
+    positive, _ = store.get_or_create(PLAIN, edition="positive")
+    devastating, reused = store.get_or_create(TRACKED, edition="devastating")
+
+    assert not reused and devastating.job_id != positive.job_id
+
+    # Within an edition it is still one job, however the URL is spelled.
+    assert store.get_or_create(TRACKED, edition="positive")[0].job_id == positive.job_id
+    assert store.get_or_create(PLAIN, edition="devastating")[0].job_id == devastating.job_id
+
+    # And one edition finishing, or failing, frees only its own place.
+    store.complete(positive.job_id, {})
+
+    assert store.get_or_create(PLAIN, edition="devastating") == (devastating, True)
+    again, reused = store.get_or_create(PLAIN, edition="positive")
+    assert not reused and again.job_id != positive.job_id
+
+    store.fail(devastating.job_id, "boom")
+
+    assert store.get_or_create(PLAIN, edition="positive") == (again, True)
+    assert not store.get_or_create(PLAIN, edition="devastating")[1]
+
+
 def test_the_cache_serves_one_article_under_any_spelling(tmp_path):
 
     cache = AnalysisCache(directory=tmp_path)

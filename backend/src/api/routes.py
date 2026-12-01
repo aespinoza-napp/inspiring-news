@@ -421,12 +421,12 @@ def _start_job(
 ) -> tuple[str, bool]:
     """
     Shared by the single and batch job routes: dedupes onto any job
-    already in flight for this exact URL, otherwise creates one and
-    submits it to the bounded job queue (see src/services/job_queue.py).
+    already in flight for this URL in this edition, otherwise creates
+    one and submits it to the bounded job queue (see src/services/job_queue.py).
     Returns (jobId, reused).
     """
 
-    job, reused = job_store.get_or_create(url)
+    job, reused = job_store.get_or_create(url, edition=thresholds.edition)
 
     if not reused:
         get_job_queue().submit(

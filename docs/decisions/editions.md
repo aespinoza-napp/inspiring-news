@@ -190,9 +190,10 @@ editions' articles, and "related articles" would cross between them.
 - **Nothing in this edition is measured.** The gate's weights and minimum,
   the screen's descriptions and margins, the AI's question: all reasoned.
   Label a few rounds before trusting its order.
-- **A URL analysed in both editions at the same moment shares one job**:
-  `JobStore` dedupes in-flight jobs by URL alone. One after the other is
-  fine (the cache keys on the edition).
+- **Fixed 2026-12-01: a URL analysed in both editions at the same moment
+  shared one job.** `JobStore` found a job in flight by URL alone, so the
+  second edition was given the first one's job and result. It now goes by
+  the article and the edition (the cache already keyed on it).
 - **`POST /ingest`** (no UI since `/discover`) and the labelling batch stay
   positive.
 - **The public reader** filters by edition, but both editions' articles
