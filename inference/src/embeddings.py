@@ -10,6 +10,7 @@ the Phase C refactor).
 
 from __future__ import annotations
 
+import threading
 from typing import Iterable
 
 from sentence_transformers import SentenceTransformer
@@ -22,6 +23,8 @@ class EmbeddingModel:
 
     def __init__(self):
         self._model: SentenceTransformer | None = None
+        # One call at a time (loading.py): the tokenizer is shared.
+        self._lock = threading.Lock()
 
     def load(self) -> None:
 
@@ -35,11 +38,12 @@ class EmbeddingModel:
 
     def encode(self, text: str) -> list[float]:
 
-        return self._model.encode(
-            text,
-            normalize_embeddings=True,
-            convert_to_numpy=True,
-        ).tolist()
+        with self._lock:
+            return self._model.encode(
+                text,
+                normalize_embeddings=True,
+                convert_to_numpy=True,
+            ).tolist()
 
     def encode_many(self, texts: Iterable[str]) -> list[list[float]]:
         """
@@ -52,13 +56,20 @@ class EmbeddingModel:
         texts = list(texts)
         vectors: list[list[float] | None] = [None] * len(texts)
 
-        for batch in self._batches(texts):
-            encoded = self._model.encode(
-                [texts[index] for index in batch],
-                batch_size=len(batch),
-                normalize_embeddings=True,
-                convert_to_numpy=True,
-            ).tolist()
+        # Counting the tokens uses the tokenizer as much as encoding does.
+        with self._lock:
+            batches = self._batches(texts)
+
+        # Taken batch by batch, so a long list does not keep a single
+        # short text waiting until its end.
+        for batch in batches:
+            with self._lock:
+                encoded = self._model.encode(
+                    [texts[index] for index in batch],
+                    batch_size=len(batch),
+                    normalize_embeddings=True,
+                    convert_to_numpy=True,
+                ).tolist()
             for index, vector in zip(batch, encoded):
                 vectors[index] = vector
 

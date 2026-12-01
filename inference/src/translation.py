@@ -63,12 +63,15 @@ class Translator:
             for start in range(0, len(groups), settings.TRANSLATION_BATCH_SIZE):
 
                 batch = groups[start:start + settings.TRANSLATION_BATCH_SIZE]
-                encoded = tokenizer(batch, return_tensors="pt", padding=True, truncation=True, max_length=512)
+                # One batch at a time (loading.py): the tokenizer is shared.
+                with self._lock:
 
-                with torch.inference_mode():
-                    generated = model.generate(**encoded, max_new_tokens=512, num_beams=1)
+                    encoded = tokenizer(batch, return_tensors="pt", padding=True, truncation=True, max_length=512)
 
-                translated.extend(tokenizer.batch_decode(generated, skip_special_tokens=True))
+                    with torch.inference_mode():
+                        generated = model.generate(**encoded, max_new_tokens=512, num_beams=1)
+
+                    translated.extend(tokenizer.batch_decode(generated, skip_special_tokens=True))
 
             out.append(" ".join(piece.strip() for piece in translated if piece.strip()))
 

@@ -65,6 +65,9 @@ class GroundingScore:
 class GroundingModel:
 
     def __init__(self):
+        # Loading, and then one batch at a time (loading.py): the
+        # tokenizer is shared. Batch by batch, so a long request does not
+        # keep a short one waiting until its end.
         self._lock = threading.Lock()
         self._model = None
         self._tokenizer = None
@@ -201,7 +204,8 @@ class GroundingModel:
         def size(sentence: str) -> int:
             if self._seq2seq:
                 return len(sentence.split())
-            return len(self._tokenizer(sentence, add_special_tokens=False)["input_ids"])
+            with self._lock:
+                return len(self._tokenizer(sentence, add_special_tokens=False)["input_ids"])
 
         chunks: list[list[str]] = [[]]
         used = 0
@@ -234,27 +238,29 @@ class GroundingModel:
             if self._seq2seq:
                 batch = [f"predict: {text}" for text in batch]
 
-            encoded = self._tokenizer(
-                batch,
-                max_length=self._max_tokens,
-                truncation=True,
-                padding=True,
-                return_tensors="pt",
-            )
+            with self._lock:
 
-            # Per call, not once at load: grad mode is thread-local, and
-            # FastAPI answers each request from a pool thread.
-            with torch.inference_mode():
+                encoded = self._tokenizer(
+                    batch,
+                    max_length=self._max_tokens,
+                    truncation=True,
+                    padding=True,
+                    return_tensors="pt",
+                )
 
-                if self._seq2seq:
-                    start_ids = torch.zeros((encoded["input_ids"].size(0), 1), dtype=torch.long)
-                    logits = self._model(
-                        input_ids=encoded["input_ids"],
-                        attention_mask=encoded["attention_mask"],
-                        decoder_input_ids=start_ids,
-                    ).logits.squeeze(1)[:, [_T5_NO_SUPPORT, _T5_SUPPORT]]
-                else:
-                    logits = self._model(**encoded).logits
+                # Per call, not once at load: grad mode is thread-local, and
+                # FastAPI answers each request from a pool thread.
+                with torch.inference_mode():
+
+                    if self._seq2seq:
+                        start_ids = torch.zeros((encoded["input_ids"].size(0), 1), dtype=torch.long)
+                        logits = self._model(
+                            input_ids=encoded["input_ids"],
+                            attention_mask=encoded["attention_mask"],
+                            decoder_input_ids=start_ids,
+                        ).logits.squeeze(1)[:, [_T5_NO_SUPPORT, _T5_SUPPORT]]
+                    else:
+                        logits = self._model(**encoded).logits
 
             out.extend(torch.softmax(logits, dim=-1)[:, 1].tolist())
 

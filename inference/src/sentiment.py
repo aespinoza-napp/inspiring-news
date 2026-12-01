@@ -7,6 +7,7 @@ over HTTP instead of a direct Python call.
 
 from __future__ import annotations
 
+import threading
 from dataclasses import dataclass
 
 import torch
@@ -36,6 +37,8 @@ class SentimentModel:
     def __init__(self):
         self._model = None
         self._tokenizer = None
+        # One call at a time (loading.py): the tokenizer is shared.
+        self._lock = threading.Lock()
 
     def load(self) -> None:
 
@@ -56,15 +59,17 @@ class SentimentModel:
 
         text = self._normalize(text)
 
-        encoded = self._tokenizer(
-            text,
-            return_tensors="pt",
-            truncation=True,
-            max_length=512,
-        )
+        with self._lock:
 
-        with torch.no_grad():
-            output = self._model(**encoded)
+            encoded = self._tokenizer(
+                text,
+                return_tensors="pt",
+                truncation=True,
+                max_length=512,
+            )
+
+            with torch.no_grad():
+                output = self._model(**encoded)
 
         scores = softmax(output.logits[0].numpy())
 

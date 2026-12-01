@@ -11,6 +11,7 @@ process boundary).
 from __future__ import annotations
 
 import re
+import threading
 from collections import defaultdict
 
 from gliner import GLiNER
@@ -91,6 +92,8 @@ class EntityModel:
 
     def __init__(self):
         self._model: GLiNER | None = None
+        # One call at a time (loading.py): the tokenizer is shared.
+        self._lock = threading.Lock()
 
     def load(self) -> None:
 
@@ -138,11 +141,12 @@ class EntityModel:
 
         if pieces:
 
-            predictions = self._model.inference(
-                pieces,
-                labels=labels or DEFAULT_LABELS,
-                threshold=threshold if threshold is not None else DEFAULT_THRESHOLD,
-            )
+            with self._lock:
+                predictions = self._model.inference(
+                    pieces,
+                    labels=labels or DEFAULT_LABELS,
+                    threshold=threshold if threshold is not None else DEFAULT_THRESHOLD,
+                )
 
             for owner, piece_predictions in zip(owners, predictions):
                 for prediction in piece_predictions:
