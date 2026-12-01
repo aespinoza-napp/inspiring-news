@@ -5,7 +5,7 @@ import pytest
 
 from src.config import for_you as config
 from src.config.topics import TOPICS
-from src.services.news_map.for_you import ReaderProfile, lowered, rank, reader_weights
+from src.services.news_map.for_you import PARTS, ReaderProfile, lowered, rank, reader_weights, scored
 from src.services.news_map.index import Entity, MapArticle, MapIndex
 from src.services.news_map.layout import anchors
 
@@ -142,3 +142,119 @@ def test_with_nothing_followed_it_is_the_newest_stories_and_says_so(tmp_path):
 
     assert result["coldStart"] is True
     assert [item["day"] for item in result["items"]] == sorted((a.day for a in articles), reverse=True)
+
+
+# --- Since 2026-12-01 three parts walk the news (walk.py) -------------------
+
+ADA = Entity(key="person:ada lovelace", name="Ada Lovelace", type="person")
+BOB = Entity(key="person:bob", name="Bob", type="person")
+
+
+def test_a_saved_story_counts_without_embeddings_as_on_the_graphs_map(tmp_path):
+
+    # The app's map reads the graph, which holds no embeddings: until
+    # 2026-12-01 saving a story there changed nothing.
+    articles = [
+        story(1, "space", day="2026-09-01", entities=[ADA]), story(2, "heritage", day="2026-09-01", entities=[ADA]),
+        story(3, "literature", day="2026-09-01"),
+    ]
+    context = context_of(articles, tmp_path)
+    assert context.matrix is None
+
+    items = {item["id"]: item for item in rank(context, ReaderProfile.of([], saved=[articles[0].id]), today=TODAY)["items"]}
+
+    assert items[articles[1].id]["parts"]["nearness"] == pytest.approx(config.FOR_YOU_WEIGHTS["nearness"])
+    assert items[articles[1].id]["reasons"] == ["names Ada Lovelace, like a story you saved"]
+    assert items[articles[2].id]["parts"]["nearness"] == 0
+
+    before, _ = scored(context, ReaderProfile.of([], saved=[articles[0].id]), TODAY, walked=())
+    assert all(shown["nearness"] == 0 for _, _, shown, _ in before)
+
+
+def test_a_story_a_step_away_is_offered_and_says_through_what(tmp_path):
+
+    articles = [
+        story(1, "space", day="2026-09-01", entities=[ADA]),
+        story(2, "heritage", day="2026-09-01", entities=[ADA, BOB]),
+        story(3, "literature", day="2026-09-01", entities=[BOB]),
+        story(4, "employment", day="2026-09-01"),
+    ]
+    profile = ReaderProfile.of([{"kind": "entity", "key": ADA.key}])
+
+    items = {item["id"]: item for item in rank(context_of(articles, tmp_path), profile, today=TODAY)["items"]}
+    beyond, apart = items[articles[2].id], items[articles[3].id]
+
+    assert beyond["parts"]["entity"] > 0 == apart["parts"]["entity"]
+    assert beyond["reasons"] == ["linked to what you follow through Bob"]
+    assert "you follow Ada Lovelace" in items[articles[0].id]["reasons"]
+
+
+def test_a_hidden_story_starts_no_walk(tmp_path):
+
+    articles = [
+        story(1, "space", entities=[ADA, BOB]), story(2, "heritage", entities=[BOB]), story(3, "literature", entities=[ADA]),
+    ]
+    profile = ReaderProfile.of([{"kind": "entity", "key": ADA.key}], hidden=[articles[0].id])
+
+    from src.services.news_map.for_you import starts_of
+
+    assert starts_of(context_of(articles, tmp_path), profile)["entity"] == {articles[2].id: 0.5}
+
+
+def test_a_hidden_and_saved_story_starts_no_walk_either(tmp_path):
+
+    articles = [story(1, "space", entities=[ADA]), story(2, "heritage", entities=[ADA])]
+    profile = ReaderProfile.of([], saved=[articles[0].id], hidden=[articles[0].id])
+
+    result = rank(context_of(articles, tmp_path), profile, today=TODAY)
+
+    assert [item["parts"]["nearness"] for item in result["items"]] == [0]
+
+
+def test_every_part_stays_between_0_and_its_weight(tmp_path):
+
+    rng = np.random.default_rng(3)
+    topics = list(anchors())
+    articles = [
+        story(i, topics[i % len(topics)], entities=[e for e, has in ((ADA, i % 3 == 0), (BOB, i % 4 == 0)) if has],
+              vector=rng.standard_normal(64))
+        for i in range(40)
+    ]
+    profile = ReaderProfile.of(
+        [{"kind": "topic", "key": topics[0]}, {"kind": "group", "key": articles[1].group}, {"kind": "entity", "key": ADA.key}],
+        saved=[articles[4].id], factors={"topic": 0.5},
+    )
+
+    rows, runs = scored(context_of(articles, tmp_path), profile, TODAY)
+    weights = reader_weights(profile.factors)
+
+    assert all(runs.values())
+    for score, _, shown, _ in rows:
+        assert set(shown) == set(PARTS) and sum(shown.values()) == pytest.approx(score, abs=1e-3)
+        assert all(0 <= shown[part] <= weights[part] + 1e-4 for part in PARTS)
+
+    # Each walk gives its best story the part's whole weight.
+    for part in ("topic", "entity"):
+        assert max(shown[part] for _, _, shown, _ in rows) == pytest.approx(weights[part], abs=1e-4)
+
+
+def test_a_topic_taken_from_the_sites_labels_is_not_why_a_story_is_there(tmp_path):
+
+    labelled = story(1, "climate")
+    labelled = MapArticle(**{**labelled.__dict__, "topics": (("climate", 0.0),), "group": None})
+
+    result = rank(context_of([labelled, story(2, "climate")], tmp_path), ReaderProfile.of([{"kind": "topic", "key": "climate"}]), today=TODAY)
+
+    assert "you follow Climate" not in {i["id"]: i for i in result["items"]}[labelled.id]["reasons"]
+
+
+def test_only_the_walks_the_configuration_names_are_walked(tmp_path, monkeypatch):
+
+    monkeypatch.setattr(config, "WALKED_PARTS", ("nearness",))
+    articles = [story(1, "space", entities=[ADA, BOB]), story(2, "heritage", entities=[BOB])]
+
+    result = rank(context_of(articles, tmp_path), ReaderProfile.of([{"kind": "entity", "key": ADA.key}]), today=TODAY)
+    items = {item["id"]: item for item in result["items"]}
+
+    # A direct match still counts; a story a step away does not.
+    assert items[articles[0].id]["parts"]["entity"] > 0 == items[articles[1].id]["parts"]["entity"]

@@ -231,21 +231,70 @@ const flip = (set, v) => { set.has(v) ? set.delete(v) : set.add(v); };
 const reason = r => r[1] === 'n' ? `Las dos mencionan ${r[2]}` : r[1] === 't' ? `Tema en común: ${r[2]}` : `También de ${r[2]}`;
 const followed = key => { const [kind, ...rest] = key.split(':'); const v = rest.join(':'); return kind === 'cat' ? CATS[v]?.name ?? v : v; };
 
+// Para ti walks the news: a PageRank over the app's own connections that keeps going back to what the
+// reader chose. The backend's POST /map/for-you (news_map/walk.py) with its weights, made small.
+const WEIGHT = {cat: .35, name: .25, saved: .2, fresh: .2};
+const RESTART = .15, STEPS = 100;
+let into = [], perName = {}, anywhere = [];
+
+// What each story is reached from, how often each name appears, and the walk started anywhere.
+function connect() {
+  into = S.map(() => []);
+  perName = {};
+  for (const s of S) {
+    const all = s.r.reduce((t, r) => t + r[3], 0);
+    for (const r of s.r) into[r[0]].push([s.id, r[3] / all, r[2]]);
+    for (const n of s.n) perName[n] = (perName[n] || 0) + 1;
+  }
+  anywhere = walk(S.map(() => 1));
+}
+
+// How often the walk is on each story, starting again at `starts`. Null with nowhere to start.
+function walk(starts) {
+  const all = starts.reduce((t, v) => t + v, 0);
+  if (!all) return null;
+  const from = starts.map(v => v / all);
+  let now = from;
+  for (let k = 0; k < STEPS; k++) {
+    // From a story with no connections, the walk starts again.
+    const lost = S.reduce((t, s) => s.r.length ? t : t + now[s.id], 0);
+    now = S.map((s, i) => RESTART * from[i] + (1 - RESTART) * (lost * from[i] + into[i].reduce((t, [j, share]) => t + now[j] * share, 0)));
+  }
+  return now;
+}
+
 // What a reader follows and saves decides the order; every pick carries its main reason.
 function picks() {
-  const newest = Date.parse(S[0].d), kept = S.filter(s => store.saved.has(s.id));
-  const pool = S.filter(s => !store.saved.has(s.id) && !store.hidden.has(s.id)).map(s => {
-    const parts = [];
-    const name = s.n.find(n => store.follow.has('name:' + n));
-    if (name) parts.push([.45, `Porque sigues ${name}`]);
-    if (store.follow.has('cat:' + s.c)) parts.push([.35, `Porque sigues ${CATS[s.c].name}`]);
-    for (const k of kept) {
-      const r = k.r.find(x => x[0] === s.id);
-      if (r) { parts.push([.3 + Math.min(.12, r[3] * .06), `Conecta con una que guardaste: ${r[2]}`]); break; }
-    }
-    parts.sort((a, b) => b[0] - a[0]);
-    const fresh = .2 * Math.exp((Date.parse(s.d) - newest) / 864e5 / 90);
-    return {s, why: parts[0]?.[1], score: parts.reduce((t, p) => t + p[0], fresh)};
+  const newest = Date.parse(S[0].d), kept = S.filter(s => store.saved.has(s.id) && !store.hidden.has(s.id));
+  const names = [...store.follow].filter(k => k.startsWith('name:')).map(k => k.slice(5));
+  const offered = S.filter(s => !store.saved.has(s.id) && !store.hidden.has(s.id));
+  // A hidden story never starts a walk. A name's stories share its start, so a rare name counts more for each.
+  const starts = {
+    cat: s => store.follow.has('cat:' + s.c) ? 1 : 0,
+    name: s => names.reduce((t, n) => t + (s.n.includes(n) ? 1 / perName[n] : 0), 0),
+    saved: s => store.saved.has(s.id) ? 1 : 0,
+  };
+  const walks = {}, parts = {};
+  for (const kind in starts) {
+    walks[kind] = walk(S.map(s => store.hidden.has(s.id) ? 0 : starts[kind](s)));
+    const value = s => walks[kind] ? walks[kind][s.id] / anywhere[s.id] : 0;
+    const most = Math.max(0, ...offered.map(value));
+    parts[kind] = s => most ? WEIGHT[kind] * value(s) / most : 0;
+  }
+  const direct = {
+    cat: s => store.follow.has('cat:' + s.c) && `Porque sigues ${CATS[s.c].name}`,
+    name: s => { const n = names.find(n => s.n.includes(n)); return n && `Porque sigues ${n}`; },
+    saved: s => { const r = kept.flatMap(k => k.r).find(r => r[0] === s.id); return r && `Conecta con una que guardaste: ${r[2]}`; },
+  };
+  const beyond = (s, kind) => {
+    const best = into[s.id].map(([j, share, label]) => [walks[kind][j] * share, label]).sort((a, b) => b[0] - a[0])[0];
+    return best && best[0] > 0 && `Un paso más allá de ${kind === 'saved' ? 'una que guardaste' : 'lo que sigues'}: ${best[1]}`;
+  };
+  const pool = offered.map(s => {
+    const kinds = Object.keys(starts).filter(kind => parts[kind](s) > 0).sort((a, b) => parts[b](s) - parts[a](s));
+    const why = kinds.map(kind => direct[kind](s)).find(Boolean) || (kinds.length && beyond(s, kinds[0]));
+    const fresh = WEIGHT.fresh * Math.exp((Date.parse(s.d) - newest) / 864e5 / 90);
+    return {s, why, score: kinds.reduce((t, kind) => t + parts[kind](s), fresh)};
   }).filter(x => x.why).sort((a, b) => b.score - a.score);
   const out = [];
   while (pool.length && out.length < 20) {
@@ -529,6 +578,7 @@ async function start(data) {
     return;
   }
   for (const c in CATS) perCat[c] = S.filter(s => s.c === c).length;
+  connect();
   const find = text => S.find(s => s.t.includes(text))?.id ?? 0;
   const only = (v, ok) => Array.isArray(v) ? v.filter(ok) : [];
   const fill = d => shelf(only(d.follow, v => typeof v === 'string' && (v.startsWith('name:') || CATS[v.slice(4)])), only(d.saved, v => S[v]), only(d.hidden, v => S[v]));

@@ -11,16 +11,35 @@ are renormalised so they still sum to 1.
 """
 
 FOR_YOU_WEIGHTS: dict[str, float] = {
-    # A followed topic: the story's confidence in it; a followed group: half.
+    # Three walks over the news (news_map/walk.py), one per kind of thing a
+    # reader chose: the topics and sections they follow, ...
     "topic": 0.35,
-    # A followed name: 2 / (stories naming it), as /graph/related counts a
-    # shared entity, summed and capped at 1.
+    # ... the names they follow, ...
     "entity": 0.25,
-    # Nearness in meaning to the stories the reader saved.
+    # ... and the stories they saved (with their meaning too, when the map
+    # holds embeddings).
     "nearness": 0.20,
     # Halving every FRESHNESS_HALF_LIFE_DAYS.
     "freshness": 0.20,
 }
+
+# Which parts walk; any other is its direct match alone, as all were until
+# 2026-12-01. By a rule written before the run
+# (data/evaluation/experiments/for_you/rule.md): a saved story brings back
+# the posts editors tagged alike better than before (nDCG@10 +0.136
+# [0.019, 0.261]). For a followed topic it came out worse, -0.070
+# [-0.143, 0.000] at precision@10, and the rule keeps direct scores only
+# when the whole interval is below 0: it touches 0. ("nearness",) would
+# keep topics and names direct.
+WALKED_PARTS: tuple[str, ...] = ("topic", "entity", "nearness")
+
+# How often the walk goes back to one of the reader's own stories, and
+# whether a story's value is divided by the same walk started anywhere
+# (which takes away what it owes to being connected to everything). The
+# best of six on the half of the queries kept for choosing; the six were
+# within 0.02 of each other.
+WALK_RESTART = 0.15
+WALK_DIVIDED = True
 
 # A topic confidence this high counts in full; the classifier's run from
 # ~0.35 to ~0.6 on the stories read so far (news-map.md, N1).

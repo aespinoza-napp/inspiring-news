@@ -1,0 +1,1649 @@
+{
+ "stories": 214,
+ "saved": {
+  "tags": 45,
+  "queries": {
+   "even": 42,
+   "odd": 42
+  },
+  "relevantPerQuery": 9.55,
+  "candidatesPerQuery": 83.0,
+  "evenMeans": {
+   "0.15": 0.3143,
+   "0.3": 0.3005,
+   "0.5": 0.3123,
+   "0.15/divided": 0.3199,
+   "0.3/divided": 0.3137,
+   "0.5/divided": 0.313
+  },
+  "chosen": {
+   "restart": 0.15,
+   "divided": true
+  },
+  "odd": {
+   "today": [
+    0.20045755016200953,
+    0.1377892063561363,
+    0.2670122506595691
+   ],
+   "connections": [
+    0.25233400998889743,
+    0.18496011261302425,
+    0.32330411297849126
+   ],
+   "walk": [
+    0.3361664398774451,
+    0.24603847794835132,
+    0.4320808843652454
+   ],
+   "walkMinusToday": [
+    0.1357088897154355,
+    0.01855078698373612,
+    0.2611682177598459
+   ],
+   "walkMinusConnections": [
+    0.08383242988854761,
+    0.0010157612631267912,
+    0.1752575819452795
+   ]
+  }
+ },
+ "followed": {
+  "readers": 23,
+  "posts": 172,
+  "today": [
+   0.5043478260869565,
+   0.4173913043478262,
+   0.591304347826087
+  ],
+  "walk": [
+   0.4347826086956523,
+   0.36956521739130443,
+   0.5
+  ],
+  "walkMinusToday": [
+   -0.06956521739130435,
+   -0.14347826086956525,
+   0.0
+  ]
+ },
+ "decision": {
+  "walked": [
+   "topic",
+   "entity",
+   "nearness"
+  ],
+  "restart": 0.15,
+  "divided": true
+ },
+ "queries": [
+  {
+   "id": "03c6fde16974b6ac",
+   "title": "Nunchi, el arte coreano de leer la habitación que llevas 400 años practicando sin saberlo.",
+   "half": "even",
+   "relevant": 11,
+   "candidates": 83,
+   "today": 0.28762634971412726,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.07336392209936005,
+    "0.3": 0.14465249243306436,
+    "0.5": 0.14465249243306436,
+    "0.15/divided": 0.19518900079066107,
+    "0.3/divided": 0.20483424751859086,
+    "0.5/divided": 0.17993148201117176
+   }
+  },
+  {
+   "id": "04a7f1b4cd2fdb85",
+   "title": "De un fármaco contra la hepatitis B al regreso de las aves marinas: las cinco buenas noticias del 19 al 23 de octubre",
+   "half": "odd",
+   "relevant": 27,
+   "candidates": 83,
+   "today": 0.4230293752959408,
+   "connections": 0.6274092458891772,
+   "walk": {
+    "0.15": 0.7631925784528222,
+    "0.3": 0.6961622681399229,
+    "0.5": 0.6843830725976618,
+    "0.15/divided": 0.48864468918810133,
+    "0.3/divided": 0.5619107241149828,
+    "0.5/divided": 0.5766882048947064
+   }
+  },
+  {
+   "id": "0876514079a26adb",
+   "title": "Chile protege el 54% de su océano con dos nuevos parques marinos",
+   "half": "odd",
+   "relevant": 8,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.4772656487866462,
+   "walk": {
+    "0.15": 0.2354078440015845,
+    "0.3": 0.4125317798925535,
+    "0.5": 0.4125317798925535,
+    "0.15/divided": 0.4125317798925535,
+    "0.3/divided": 0.4125317798925535,
+    "0.5/divided": 0.4125317798925535
+   }
+  },
+  {
+   "id": "10bc2b4aaa2bfce7",
+   "title": "¿Sabías que destruir ropa sin vender era legal en Europa? Desde julio será ilegal.",
+   "half": "odd",
+   "relevant": 2,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "1106af946d70468a",
+   "title": "España trata por primera vez la piel de mariposa",
+   "half": "even",
+   "relevant": 2,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.18457569677956817,
+    "0.15/divided": 0.2640681225725909,
+    "0.3/divided": 0.2640681225725909,
+    "0.5/divided": 0.2640681225725909
+   }
+  },
+  {
+   "id": "12becd9df26f11d3",
+   "title": "Delfines recogen basura del océano en Colombia: la historia de Blue y Martín",
+   "half": "odd",
+   "relevant": 4,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.11751610475642714,
+    "0.3/divided": 0.11751610475642714,
+    "0.5/divided": 0.11751610475642714
+   }
+  },
+  {
+   "id": "196e5a5c0bd9383e",
+   "title": "Cómo las fiestas de pueblo en España están cambiando: menos corridas, más inclusión y tradiciones que evolucionan desde dentro.",
+   "half": "even",
+   "relevant": 2,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.3065735963827292,
+    "0.3/divided": 0.2640681225725909,
+    "0.5/divided": 0.2640681225725909
+   }
+  },
+  {
+   "id": "1d6caf5de47961d1",
+   "title": "España protege 17.000 km² de océano con seis nuevas áreas marinas",
+   "half": "odd",
+   "relevant": 23,
+   "candidates": 83,
+   "today": 0.5446757407423163,
+   "connections": 0.2114502791144043,
+   "walk": {
+    "0.15": 0.7065632165480471,
+    "0.3": 0.6331992944486871,
+    "0.5": 0.5548989126424902,
+    "0.15/divided": 0.5360735436824435,
+    "0.3/divided": 0.5328965452000554,
+    "0.5/divided": 0.47842151728792726
+   }
+  },
+  {
+   "id": "204557fffd90f40c",
+   "title": "Cinco historias que demuestran que sí estamos avanzando: 24-28 de agosto",
+   "half": "even",
+   "relevant": 19,
+   "candidates": 83,
+   "today": 0.5446757407423163,
+   "connections": 0.3589542101716347,
+   "walk": {
+    "0.15": 0.5884674004369673,
+    "0.3": 0.5103515512676446,
+    "0.5": 0.43735247915031,
+    "0.15/divided": 0.3963918729015093,
+    "0.3/divided": 0.3963918729015093,
+    "0.5/divided": 0.43231813227099475
+   }
+  },
+  {
+   "id": "29f9da4a769b0fb6",
+   "title": "5 buenas noticias de la semana: 08-12 de junio",
+   "half": "even",
+   "relevant": 9,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.17198436893338082,
+   "walk": {
+    "0.15": 0.1524971317565697,
+    "0.3": 0.15166831491748423,
+    "0.5": 0.22242407563856487,
+    "0.15/divided": 0.2258169302025588,
+    "0.3/divided": 0.16927654709047396,
+    "0.5/divided": 0.16927654709047396
+   }
+  },
+  {
+   "id": "2a90f763cc2deeca",
+   "title": "Tom Patterson, el cartógrafo jubilado que devolvió a la Tierra su forma real: \"Los mapas siguen vivos\"",
+   "half": "even",
+   "relevant": 10,
+   "candidates": 83,
+   "today": 0.5446757407423163,
+   "connections": 0.39375843764607193,
+   "walk": {
+    "0.15": 0.4721567066247473,
+    "0.3": 0.36211082347570717,
+    "0.5": 0.35970991185182927,
+    "0.15/divided": 0.28371255449703187,
+    "0.3/divided": 0.22009176629808017,
+    "0.5/divided": 0.22009176629808017
+   }
+  },
+  {
+   "id": "2cdda820589ea450",
+   "title": "Lo que antes era basura en el mar, hoy son bañadores: Fitplanet",
+   "half": "even",
+   "relevant": 4,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "2e4ab8403a34d769",
+   "title": "Francisco Vera, el colombiano de 16 años que fundó Guardianes por la Vida y se convirtió en Defensor Juvenil de UNICEF para América Latina.",
+   "half": "odd",
+   "relevant": 13,
+   "candidates": 83,
+   "today": 0.5446757407423163,
+   "connections": 0.42520843362602373,
+   "walk": {
+    "0.15": 0.5473983622993501,
+    "0.3": 0.42838543210841196,
+    "0.5": 0.3589542101716347,
+    "0.15/divided": 0.3589542101716347,
+    "0.3/divided": 0.3589542101716347,
+    "0.5/divided": 0.3589542101716347
+   }
+  },
+  {
+   "id": "309dda4dd661b260",
+   "title": "Hay una razón por la que respondes con memes: la psicología detrás",
+   "half": "even",
+   "relevant": 6,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.4290337866138163,
+    "0.3/divided": 0.3770854057492447,
+    "0.5/divided": 0.22485174766247448
+   }
+  },
+  {
+   "id": "325b73f96090e8cc",
+   "title": "5 usos positivos de la inteligencia artificial que están mejorando el mundo",
+   "half": "even",
+   "relevant": 11,
+   "candidates": 83,
+   "today": 0.5446757407423163,
+   "connections": 0.42914113378860647,
+   "walk": {
+    "0.15": 0.5795003533950692,
+    "0.3": 0.6059848036189865,
+    "0.5": 0.5135285497500329,
+    "0.15/divided": 0.4671034547999446,
+    "0.3/divided": 0.5330752584449809,
+    "0.5/divided": 0.4818998405251556
+   }
+  },
+  {
+   "id": "342d8dcd29f059a7",
+   "title": "Bordalo II lleva 12 años convirtiendo basura en animales gigantes que recorren el mundo. Nunca le faltan materiales.",
+   "half": "odd",
+   "relevant": 13,
+   "candidates": 83,
+   "today": 0.38113435412201996,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.21408371436984164,
+    "0.3": 0.13698471029831175,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "38431aaef29b7d5f",
+   "title": "Internet tenía razón: tocar hierba y mancharse de barro es fundamental para nuestras defensas",
+   "half": "odd",
+   "relevant": 19,
+   "candidates": 83,
+   "today": 0.5330752584449809,
+   "connections": 0.4265076985331692,
+   "walk": {
+    "0.15": 0.650033222048579,
+    "0.3": 0.5617131059245698,
+    "0.5": 0.5430029249822634,
+    "0.15/divided": 0.31516255047698366,
+    "0.3/divided": 0.31833954895937183,
+    "0.5/divided": 0.3222722491219547
+   }
+  },
+  {
+   "id": "3e64f441ef1a3671",
+   "title": "En Finlandia el sistema inmune de los niños mejoró en un mes. Solo con cambiar el suelo del parque.",
+   "half": "odd",
+   "relevant": 5,
+   "candidates": 83,
+   "today": 0.27727342735504823,
+   "connections": 0.16958010263680806,
+   "walk": {
+    "0.15": 0.16958010263680806,
+    "0.3": 0.21398626473452756,
+    "0.5": 0.21398626473452756,
+    "0.15/divided": 0.31608365985743925,
+    "0.3/divided": 0.31608365985743925,
+    "0.5/divided": 0.31608365985743925
+   }
+  },
+  {
+   "id": "3f3e00b6423bc703",
+   "title": "Las buenas noticias de la semana 20-24 de julio: del ensayo contra el ébola al edificio de Rotterdam que quiere cambiar el futuro",
+   "half": "odd",
+   "relevant": 14,
+   "candidates": 83,
+   "today": 0.3714891073940902,
+   "connections": 0.15457433957839825,
+   "walk": {
+    "0.15": 0.37850091886658266,
+    "0.3": 0.21501812929496175,
+    "0.5": 0.13568544539116628,
+    "0.15/divided": 0.06625422345438903,
+    "0.3/divided": 0.06943122193677727,
+    "0.5/divided": 0.06943122193677727
+   }
+  },
+  {
+   "id": "406c747d204a644e",
+   "title": "El primer mapa mundial de la red de hongos subterráneos",
+   "half": "even",
+   "relevant": 1,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "48b28e3188b0cf5d",
+   "title": "Un equipo del CSIC diseñó una partícula con forma de flor que limpia el agua usando el mismo plástico que la contamina",
+   "half": "odd",
+   "relevant": 17,
+   "candidates": 83,
+   "today": 0.5446757407423163,
+   "connections": 0.6086182388744239,
+   "walk": {
+    "0.15": 0.5053603444371989,
+    "0.3": 0.5079937796926363,
+    "0.5": 0.4990267326507382,
+    "0.15/divided": 0.2934163982736371,
+    "0.3/divided": 0.31561692740233804,
+    "0.5/divided": 0.34051969290975714
+   }
+  },
+  {
+   "id": "4ee0fb77f76aa4fc",
+   "title": "Quién es Kalu Putik, el adolescente etíope de 15 años que hace moda con materiales reciclados.",
+   "half": "even",
+   "relevant": 4,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "4f5eaa81858baaaa",
+   "title": "En Hawái puedes llevarte un perro prestado a la playa por 75 dólares (y muchos acaban adoptándolo)",
+   "half": "even",
+   "relevant": 12,
+   "candidates": 83,
+   "today": 0.38113435412201996,
+   "connections": 0.4779671403625728,
+   "walk": {
+    "0.15": 0.2618080742270754,
+    "0.3": 0.18340980524840012,
+    "0.5": 0.1884441521277154,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "535f8a710732d64f",
+   "title": "¿Por qué lloras más con Disney y Pixar siendo adulto? La ciencia detrás",
+   "half": "odd",
+   "relevant": 9,
+   "candidates": 83,
+   "today": 0.06794340091829076,
+   "connections": 0.16917200913059097,
+   "walk": {
+    "0.15": 0.2350455494144854,
+    "0.3": 0.2350455494144854,
+    "0.5": 0.2350455494144854,
+    "0.15/divided": 0.30919416469956,
+    "0.3/divided": 0.3187704634136789,
+    "0.5/divided": 0.3929190786987535
+   }
+  },
+  {
+   "id": "535f9122e0d26043",
+   "title": "Tu ansiedad podría tener más que ver con tu alimentación de lo que crees",
+   "half": "odd",
+   "relevant": 6,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.3257192188287456,
+   "walk": {
+    "0.15": 0.10778915452451095,
+    "0.3": 0.11706259313796355,
+    "0.5": 0.2917883373452058,
+    "0.15/divided": 0.9671081267272548,
+    "0.3/divided": 0.9448192267559941,
+    "0.5/divided": 0.9013071745310982
+   }
+  },
+  {
+   "id": "56f583894f944850",
+   "title": "La humanidad vuelve a la Luna: cuatro astronautas de Artemis II lo han hecho posible",
+   "half": "even",
+   "relevant": 11,
+   "candidates": 83,
+   "today": 0.5446757407423163,
+   "connections": 0.6809047493604335,
+   "walk": {
+    "0.15": 0.6906478832608418,
+    "0.3": 0.7569021067152308,
+    "0.5": 0.7600791051976191,
+    "0.15/divided": 0.6051399156371955,
+    "0.3/divided": 0.5388856921828065,
+    "0.5/divided": 0.6025064803817581
+   }
+  },
+  {
+   "id": "57aa7d8eba48f9f6",
+   "title": "Parc de la Ciutadella: el parque de Barcelona donde cada día ocurre salsa, yoga, capoeira y batucada — gratis y sin que nadie lo organice.",
+   "half": "even",
+   "relevant": 8,
+   "candidates": 83,
+   "today": 0.16410877281833391,
+   "connections": 0.14926017916129347,
+   "walk": {
+    "0.15": 0.2751798419875071,
+    "0.3": 0.2829314279702998,
+    "0.5": 0.35604826641420984,
+    "0.15/divided": 0.5353519334313175,
+    "0.3/divided": 0.5353519334313175,
+    "0.5/divided": 0.5147905723917712
+   }
+  },
+  {
+   "id": "58b1a54f035e9731",
+   "title": "Los Premios Princesa de Girona 2026 reconocen al talento joven más destacado. Estos son los seis ganadores.",
+   "half": "odd",
+   "relevant": 1,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.3010299956639812,
+    "0.3": 0.3010299956639812,
+    "0.5": 0.3010299956639812,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.2890648263178879,
+    "0.5/divided": 0.2890648263178879
+   }
+  },
+  {
+   "id": "5de5828188ce681a",
+   "title": "De la restricción de las redes al fin de la caza de ballenas:  las 5 buenas noticias del 14 al 18 de septiembre",
+   "half": "even",
+   "relevant": 27,
+   "candidates": 83,
+   "today": 0.542042305486879,
+   "connections": 0.6601585067762745,
+   "walk": {
+    "0.15": 0.7849818707050382,
+    "0.3": 0.6300426811446146,
+    "0.5": 0.5541432109622958,
+    "0.15/divided": 0.5483327772244702,
+    "0.3/divided": 0.5771493379489847,
+    "0.5/divided": 0.5771493379489847
+   }
+  },
+  {
+   "id": "64b1890e3eb3a6e5",
+   "title": "Cristina Zenato lleva 30 años sacando anzuelos de la boca de tiburones en Bahamas. A mano. Y los tiburones vuelven a buscarla.",
+   "half": "odd",
+   "relevant": 19,
+   "candidates": 83,
+   "today": 0.5446757407423163,
+   "connections": 0.5388856921828065,
+   "walk": {
+    "0.15": 0.39531446128815884,
+    "0.3": 0.3316936730892071,
+    "0.5": 0.3316936730892071,
+    "0.15/divided": 0.2032389337527008,
+    "0.3/divided": 0.21408371436984164,
+    "0.5/divided": 0.22082856303278728
+   }
+  },
+  {
+   "id": "64f8f9b74c5a1eff",
+   "title": "El King's College Hospital de Londres abre la primera UCI al aire libre del Reino Unido",
+   "half": "odd",
+   "relevant": 5,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.5499483643148054,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.11305340175787204,
+    "0.5": 0.1208113026994942,
+    "0.15/divided": 0.21398626473452756,
+    "0.3/divided": 0.16958010263680806,
+    "0.5/divided": 0.16958010263680806
+   }
+  },
+  {
+   "id": "68c4338baaceffc0",
+   "title": "Colombia protege para siempre el 42% de su territorio: por qué la Amazonía produce la lluvia que riega media América Latina.",
+   "half": "even",
+   "relevant": 17,
+   "candidates": 83,
+   "today": 0.5446757407423163,
+   "connections": 0.7411902110103872,
+   "walk": {
+    "0.15": 0.5919268187287083,
+    "0.3": 0.5739723394665964,
+    "0.5": 0.5231737964779628,
+    "0.15/divided": 0.4885468020156227,
+    "0.3/divided": 0.49118023727106,
+    "0.5/divided": 0.49118023727106
+   }
+  },
+  {
+   "id": "6f55597c61db4eb6",
+   "title": "Charlotte Perriand, la mujer olvidada por el diseño que ya pensaba en pisos diminutos",
+   "half": "even",
+   "relevant": 1,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "6fa5b4cd3e8335d1",
+   "title": "22 pacientes trasplantados posaron con sus cicatrices pintadas en oro para una exposición en España.",
+   "half": "odd",
+   "relevant": 9,
+   "candidates": 83,
+   "today": 0.19215663883127906,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "6fe3b24a146f6f70",
+   "title": "Sonríe y el cerebro te sigue: la ciencia del feedback facial",
+   "half": "even",
+   "relevant": 13,
+   "candidates": 83,
+   "today": 0.17993148201117176,
+   "connections": 0.44988737637276544,
+   "walk": {
+    "0.15": 0.22009176629808017,
+    "0.3": 0.22009176629808017,
+    "0.5": 0.22009176629808017,
+    "0.15/divided": 0.718342412090308,
+    "0.3/divided": 0.6496872770120411,
+    "0.5/divided": 0.5834330535576521
+   }
+  },
+  {
+   "id": "76c556baedd6df46",
+   "title": "100.000 tapas de plástico convertidas en arte: el proyecto de Óscar Olivares",
+   "half": "even",
+   "relevant": 19,
+   "candidates": 83,
+   "today": 0.5103515512676446,
+   "connections": 0.1884441521277154,
+   "walk": {
+    "0.15": 0.5695785062497354,
+    "0.3": 0.4330549290057019,
+    "0.5": 0.4330549290057019,
+    "0.15/divided": 0.3636237070689246,
+    "0.3/divided": 0.36005585688836717,
+    "0.5/divided": 0.36005585688836717
+   }
+  },
+  {
+   "id": "771660e34f94be34",
+   "title": "Cinco buenas noticias que demuestran que la ciencia y la innovación siguen construyendo soluciones: 3-7 de agosto",
+   "half": "even",
+   "relevant": 18,
+   "candidates": 83,
+   "today": 0.5446757407423163,
+   "connections": 0.31598177738436345,
+   "walk": {
+    "0.15": 0.6110191504983018,
+    "0.3": 0.6371523797895855,
+    "0.5": 0.6489315753318465,
+    "0.15/divided": 0.6207622843987102,
+    "0.3/divided": 0.6207622843987102,
+    "0.5/divided": 0.6207622843987102
+   }
+  },
+  {
+   "id": "777e905b6fe21722",
+   "title": "La última vez que fuimos a la Luna, las mujeres no podían tener una cuenta bancaria",
+   "half": "even",
+   "relevant": 1,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 1.0,
+   "walk": {
+    "0.15": 1.0,
+    "0.3": 1.0,
+    "0.5": 1.0,
+    "0.15/divided": 1.0,
+    "0.3/divided": 1.0,
+    "0.5/divided": 1.0
+   }
+  },
+  {
+   "id": "784d5d1c592b043f",
+   "title": "David Attenborough cumple 100 años. El hombre que le enseñó al mundo a amar la naturaleza.",
+   "half": "odd",
+   "relevant": 1,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "793ae3d45886c391",
+   "title": "Lo que muestra Project Hail Mary sobre la ciencia real",
+   "half": "odd",
+   "relevant": 4,
+   "candidates": 83,
+   "today": 0.11284514134893527,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "7f0003307f1e027d",
+   "title": "5 hábitos para dejar de consumir noticias negativas sin perder el hilo del mundo",
+   "half": "odd",
+   "relevant": 6,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.2820132694023928,
+   "walk": {
+    "0.15": 0.09109240322345807,
+    "0.3": 0.11706259313796355,
+    "0.5": 0.15130120674940675,
+    "0.15/divided": 0.4865475766417645,
+    "0.3/divided": 0.32124463208930537,
+    "0.5/divided": 0.32124463208930537
+   }
+  },
+  {
+   "id": "7f8c480b54e4dcb0",
+   "title": "Antes de ver La Odisea, hay 5 cosas que Homero ya sabía sobre la vida hace 3.000 años.",
+   "half": "even",
+   "relevant": 5,
+   "candidates": 83,
+   "today": 0.09803928583135704,
+   "connections": 0.09803928583135704,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.10699313236726378,
+    "0.15/divided": 0.16958010263680806,
+    "0.3/divided": 0.14606834984270645,
+    "0.5/divided": 0.14606834984270645
+   }
+  },
+  {
+   "id": "80e70eaca7b1d962",
+   "title": "OnlyMarms: los científicos que abrieron un OnlyFans de marmotas para salvar 65 años de investigación científica.",
+   "half": "even",
+   "relevant": 15,
+   "candidates": 83,
+   "today": 0.38113435412201996,
+   "connections": 0.6168295842361274,
+   "walk": {
+    "0.15": 0.40853591842579556,
+    "0.3": 0.3187939258847263,
+    "0.5": 0.3882251478215036,
+    "0.15/divided": 0.2489083270225946,
+    "0.3/divided": 0.2489083270225946,
+    "0.5/divided": 0.2489083270225946
+   }
+  },
+  {
+   "id": "814ce8441631f3e0",
+   "title": "Del FOMO al JOMO: por qué cada vez más jóvenes están eligiendo perderse las cosas a propósito.",
+   "half": "even",
+   "relevant": 1,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "841befe55adb1916",
+   "title": "Barcelona más allá del turismo: los espacios que dan visibilidad a artistas locales",
+   "half": "even",
+   "relevant": 16,
+   "candidates": 83,
+   "today": 0.36680070555131283,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.1478294909154526,
+    "0.3": 0.20483424751859086,
+    "0.5": 0.33013764944712026,
+    "0.15/divided": 0.37850091886658266,
+    "0.3/divided": 0.33013764944712026,
+    "0.5/divided": 0.3589542101716347
+   }
+  },
+  {
+   "id": "87521cf6760fad45",
+   "title": "¿Por qué una mañana de noticias negativas puede arruinarte el día entero? Esto es el doomscrolling.",
+   "half": "odd",
+   "relevant": 6,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.2783925802803429,
+   "walk": {
+    "0.15": 0.15130120674940675,
+    "0.3": 0.1909208661789347,
+    "0.5": 0.1909208661789347,
+    "0.15/divided": 0.3900741276002217,
+    "0.3/divided": 0.3900741276002217,
+    "0.5/divided": 0.3900741276002217
+   }
+  },
+  {
+   "id": "89ddca86d35c7c15",
+   "title": "Rob Kenney y 'Dad, How Do I?': el canal de YouTube donde un hombre de 61 años enseña lo que muchos padres nunca enseñaron.",
+   "half": "odd",
+   "relevant": 2,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.21840743681816419,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 1.0,
+    "0.3/divided": 1.0,
+    "0.5/divided": 1.0
+   }
+  },
+  {
+   "id": "8cc4bc51a6c543b2",
+   "title": "Regla 3-30-300: qué es y cómo la naturaleza urbana puede mejorar la salud mental",
+   "half": "even",
+   "relevant": 9,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.2187513829195429,
+   "walk": {
+    "0.15": 0.06794340091829076,
+    "0.3": 0.09092803061897885,
+    "0.5": 0.1175227747072427,
+    "0.15/divided": 0.5430212581443308,
+    "0.3/divided": 0.41042277291186013,
+    "0.5/divided": 0.3525683241217281
+   }
+  },
+  {
+   "id": "8e8a3ea0289ac8bf",
+   "title": "La Feuerle Puig House cumple 10 años: el búnker de Berlín donde el arte no se explica, solo se siente.",
+   "half": "odd",
+   "relevant": 8,
+   "candidates": 83,
+   "today": 0.2574406717600568,
+   "connections": 0.07979453856244818,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.07979453856244818,
+    "0.3/divided": 0.15743107269979564,
+    "0.5/divided": 0.1559378792798317
+   }
+  },
+  {
+   "id": "8fbeaedf5ce4dcf4",
+   "title": "Bombardeo de Poemas en Barcelona: 100.000 poemas cayeron sobre el Barrio Gótico donde la aviación franquista bombardeó la ciudad en la Guerra Civil.",
+   "half": "even",
+   "relevant": 9,
+   "candidates": 83,
+   "today": 0.1524971317565697,
+   "connections": 0.07834851647149513,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.07414861528507456,
+    "0.15/divided": 0.07075576072108063,
+    "0.3/divided": 0.07075576072108063,
+    "0.5/divided": 0.06794340091829076
+   }
+  },
+  {
+   "id": "9181ffe1aa795f5b",
+   "title": "Un museo en Seúl recuperó lo que la historia intentó borrar",
+   "half": "odd",
+   "relevant": 8,
+   "candidates": 83,
+   "today": 0.2574406717600568,
+   "connections": 0.24603788793219938,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "91a5296fe3c3e0b5",
+   "title": "Sheltersuit: el abrigo que se convierte en saco de dormir para personas sin hogar",
+   "half": "odd",
+   "relevant": 3,
+   "candidates": 83,
+   "today": 0.23463936301137822,
+   "connections": 0.15642624200758548,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "98e179237511cbfc",
+   "title": "Voluntarios del Mundial 2026: cómo se postuló un millón de personas y qué legado está dejando en las ciudades sede.",
+   "half": "even",
+   "relevant": 1,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 1.0,
+   "walk": {
+    "0.15": 1.0,
+    "0.3": 1.0,
+    "0.5": 1.0,
+    "0.15/divided": 1.0,
+    "0.3/divided": 1.0,
+    "0.5/divided": 1.0
+   }
+  },
+  {
+   "id": "a2100b46b2992b53",
+   "title": "El Hospital del Mar saca a sus pacientes de la UCI directo a la playa (y les cambia la recuperación)",
+   "half": "odd",
+   "relevant": 10,
+   "candidates": 83,
+   "today": 0.14279514403613733,
+   "connections": 0.21222636597291458,
+   "walk": {
+    "0.15": 0.07336392209936005,
+    "0.3": 0.14465249243306436,
+    "0.5": 0.15457433957839825,
+    "0.15/divided": 0.23680742154717782,
+    "0.3/divided": 0.22784037450527975,
+    "0.5/divided": 0.2726701556894781
+   }
+  },
+  {
+   "id": "a214d819d85152b6",
+   "title": "Medallas de oro para el competidor más longevo en los Juegos de Trasplante",
+   "half": "even",
+   "relevant": 6,
+   "candidates": 83,
+   "today": 0.24738635904833423,
+   "connections": 0.20324958761397832,
+   "walk": {
+    "0.15": 0.3026024134988135,
+    "0.3": 0.3026024134988135,
+    "0.5": 0.3026024134988135,
+    "0.15/divided": 0.3900741276002217,
+    "0.3/divided": 0.3900741276002217,
+    "0.5/divided": 0.3936948167222716
+   }
+  },
+  {
+   "id": "a30aa388aca41a07",
+   "title": "El Maratón de Londres recauda decenas de millones para causas que cambian vidas",
+   "half": "odd",
+   "relevant": 1,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.31546487678572877,
+    "0.3": 0.43067655807339306,
+    "0.5": 0.43067655807339306,
+    "0.15/divided": 1.0,
+    "0.3/divided": 1.0,
+    "0.5/divided": 1.0
+   }
+  },
+  {
+   "id": "a4df0de969cc9dc5",
+   "title": "“Buscamos solucionar el estrés de una vida atareada con aún más tareas”: cómo superar el fin del verano sin morir entre propósitos",
+   "half": "odd",
+   "relevant": 8,
+   "candidates": 83,
+   "today": 0.08431423425588572,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.09785159463516042,
+    "0.3": 0.21078558563971428,
+    "0.5": 0.18216582889104613,
+    "0.15/divided": 0.1990365012701236,
+    "0.3/divided": 0.19325072687364162,
+    "0.5/divided": 0.19325072687364162
+   }
+  },
+  {
+   "id": "a65eaec207ff5a01",
+   "title": "Joan Cedó rescató unos burros que iban al matadero. Sin saberlo, acababa de crear el cuerpo de bomberos más inesperado de España.",
+   "half": "odd",
+   "relevant": 10,
+   "candidates": 83,
+   "today": 0.38113435412201996,
+   "connections": 0.15850703974098102,
+   "walk": {
+    "0.15": 0.17947710508581735,
+    "0.3": 0.13698471029831175,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "aa8d1830239c934c",
+   "title": "\"La gente echa en falta la pausa\": por qué seguimos obsesionados con vivir en tiempos de Jane Austen",
+   "half": "even",
+   "relevant": 8,
+   "candidates": 83,
+   "today": 0.1089364926177559,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.07311683844390995,
+    "0.3": 0.09785159463516042,
+    "0.5": 0.12647135138382856,
+    "0.15/divided": 0.3794140541514857,
+    "0.3/divided": 0.3507942974028176,
+    "0.5/divided": 0.3507942974028176
+   }
+  },
+  {
+   "id": "ad72c157179503ae",
+   "title": "Sant Jordi va más allá de las rosas: las iniciativas solidarias que tienes que conocer",
+   "half": "even",
+   "relevant": 6,
+   "candidates": 83,
+   "today": 0.08747171410140821,
+   "connections": 0.41039156802332444,
+   "walk": {
+    "0.15": 0.4034698846650846,
+    "0.3": 0.3026024134988135,
+    "0.5": 0.3026024134988135,
+    "0.15/divided": 0.3026024134988135,
+    "0.3/divided": 0.3026024134988135,
+    "0.5/divided": 0.3026024134988135
+   }
+  },
+  {
+   "id": "b146adefa985a569",
+   "title": "Proyecto Biochar en Barcelona: el asfalto con huesos de aceituna que reduce un 76% las emisiones de CO₂.",
+   "half": "odd",
+   "relevant": 21,
+   "candidates": 83,
+   "today": 0.6874708847784535,
+   "connections": 0.2489083270225946,
+   "walk": {
+    "0.15": 0.6987957033953601,
+    "0.3": 0.7529694065526481,
+    "0.5": 0.5834330535576521,
+    "0.15/divided": 0.4697557950008693,
+    "0.3/divided": 0.4412851793128928,
+    "0.5/divided": 0.5017289690294563
+   }
+  },
+  {
+   "id": "bdf6a1e5f857bf14",
+   "title": "La producción mundial de cerveza cayó en 2026 y no es casualidad: algo está cambiando en cómo nos relacionamos con el alcohol.",
+   "half": "even",
+   "relevant": 6,
+   "candidates": 83,
+   "today": 0.08747171410140821,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "becaa230779b9dba",
+   "title": "Spogomi: el deporte japonés de recoger basura en equipo que conquistó el mundo en 2025",
+   "half": "even",
+   "relevant": 18,
+   "candidates": 83,
+   "today": 0.5446757407423163,
+   "connections": 0.27108847097297983,
+   "walk": {
+    "0.15": 0.6901935063354874,
+    "0.3": 0.6830838076905165,
+    "0.5": 0.6581810421830974,
+    "0.15/divided": 0.31561692740233804,
+    "0.3/divided": 0.3316936730892071,
+    "0.5/divided": 0.46156868474254786
+   }
+  },
+  {
+   "id": "c486d6f9db184ba1",
+   "title": "La carga cognitiva: cómo empiezas el lunes define cómo te sientes toda la semana",
+   "half": "odd",
+   "relevant": 7,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.2837066858129651,
+   "walk": {
+    "0.15": 0.08274602130532004,
+    "0.3": 0.11838279295536293,
+    "0.5": 0.2601414854823592,
+    "0.15/divided": 0.8395707014025268,
+    "0.3/divided": 0.7410582484679769,
+    "0.5/divided": 0.6645997082078611
+   }
+  },
+  {
+   "id": "c55a43b0c8ac0f87",
+   "title": "Del poder de los jardines a los parques en la guerra: las cinco buenas noticias de esta semana del 7 al 11 de septiembre",
+   "half": "odd",
+   "relevant": 10,
+   "candidates": 83,
+   "today": 0.3714891073940902,
+   "connections": 0.4505655760587972,
+   "walk": {
+    "0.15": 0.5810820381115674,
+    "0.3": 0.5036067026046991,
+    "0.5": 0.4985723557253838,
+    "0.15/divided": 0.30523488393970116,
+    "0.3/divided": 0.30523488393970116,
+    "0.5/divided": 0.30523488393970116
+   }
+  },
+  {
+   "id": "c6355919a1771575",
+   "title": "Por qué la gente es más agresiva en internet: el fenómeno que explica los comentarios negativos",
+   "half": "odd",
+   "relevant": 9,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.40969849403265773,
+   "walk": {
+    "0.15": 0.08372491399919348,
+    "0.3": 0.2350455494144854,
+    "0.5": 0.2350455494144854,
+    "0.15/divided": 0.7370876004476403,
+    "0.3/divided": 0.6796138625365871,
+    "0.5/divided": 0.6000888497238143
+   }
+  },
+  {
+   "id": "c642dbb0c33325e6",
+   "title": "¿Por qué los talleres de cerámica enganchan tanto? La ciencia detrás del boom y lo que le pasa a tu cerebro cuando modelas arcilla.",
+   "half": "even",
+   "relevant": 8,
+   "candidates": 83,
+   "today": 0.2574406717600568,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "c7c891e0f4e779eb",
+   "title": "Francisco Vera, activista climático desde los 9 años: “Empoderar a los niños es una forma de fortalecer la democracia”",
+   "half": "odd",
+   "relevant": 18,
+   "candidates": 83,
+   "today": 0.5446757407423163,
+   "connections": 0.4721567066247473,
+   "walk": {
+    "0.15": 0.601572065456638,
+    "0.3": 0.6505132600483446,
+    "0.5": 0.586892471849393,
+    "0.15/divided": 0.5173633627401372,
+    "0.3/divided": 0.4537425745411855,
+    "0.5/divided": 0.4537425745411855
+   }
+  },
+  {
+   "id": "c865207664a11433",
+   "title": "Por qué la Generación Z está dejando el móvil para socializar en persona",
+   "half": "odd",
+   "relevant": 2,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.17723928678404774,
+    "0.3/divided": 0.17723928678404774,
+    "0.5/divided": 0.17723928678404774
+   }
+  },
+  {
+   "id": "ca75aef98ed8e64e",
+   "title": "Eva Pacheco y Marina Fernández tejen a mano la sombra de sus pueblos para sustituir el plástico",
+   "half": "even",
+   "relevant": 10,
+   "candidates": 83,
+   "today": 0.3714891073940902,
+   "connections": 0.5548989126424902,
+   "walk": {
+    "0.15": 0.5473983622993501,
+    "0.3": 0.4346298575932762,
+    "0.5": 0.4092727151605027,
+    "0.15/divided": 0.23440650992329987,
+    "0.3/divided": 0.30306164500156685,
+    "0.5/divided": 0.30306164500156685
+   }
+  },
+  {
+   "id": "cafa11aa42c437ab",
+   "title": "Mundial 2026: las 5 campañas sociales de la FIFA sobre paz, educación y antirracismo",
+   "half": "odd",
+   "relevant": 2,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.6131471927654584,
+    "0.3": 0.6131471927654584,
+    "0.5": 0.6131471927654584,
+    "0.15/divided": 0.6131471927654584,
+    "0.3/divided": 0.6131471927654584,
+    "0.5/divided": 0.6131471927654584
+   }
+  },
+  {
+   "id": "d0ad13ea59d16b9e",
+   "title": "De un hallazgo científico en un motel a una residencia para estudiantes sin hogar: las 5 buenas noticias del 28 de septiembre al 2 de octubre",
+   "half": "even",
+   "relevant": 33,
+   "candidates": 83,
+   "today": 0.6719377023185354,
+   "connections": 0.7569021067152308,
+   "walk": {
+    "0.15": 0.6867151830982591,
+    "0.3": 0.6691255538181726,
+    "0.5": 0.6627919420317118,
+    "0.15/divided": 0.5103515512676446,
+    "0.3/divided": 0.5103515512676446,
+    "0.5/divided": 0.4440973278132557
+   }
+  },
+  {
+   "id": "d5995eb71a0b8ea4",
+   "title": "Cualquiera puede hacer ciencia real desde su móvil: así es iNaturalist",
+   "half": "even",
+   "relevant": 22,
+   "candidates": 83,
+   "today": 0.5446757407423163,
+   "connections": 0.6090726157997783,
+   "walk": {
+    "0.15": 0.7529694065526481,
+    "0.3": 0.7529694065526481,
+    "0.5": 0.7506372960520509,
+    "0.15/divided": 0.4885468020156227,
+    "0.3/divided": 0.4537425745411855,
+    "0.5/divided": 0.5173633627401372
+   }
+  },
+  {
+   "id": "d67b266a383d2c6c",
+   "title": "De la foto del año a los primeros relojes nucleares: las cinco buenas noticias del 12 al 16 de octubre",
+   "half": "even",
+   "relevant": 27,
+   "candidates": 83,
+   "today": 0.5330752584449809,
+   "connections": 0.5637884576902256,
+   "walk": {
+    "0.15": 0.6835381846158708,
+    "0.3": 0.48471198902551854,
+    "0.5": 0.45449827622138,
+    "0.15/divided": 0.3098064936645125,
+    "0.3/divided": 0.32506401244400185,
+    "0.5/divided": 0.3647442587311445
+   }
+  },
+  {
+   "id": "db989d0e3755a10c",
+   "title": "La IA ya ganó un Nobel, detecta el cáncer antes que los médicos y está acelerando curas para enfermedades sin tratamiento. ¿Por qué solo hablamos de los riesgos?",
+   "half": "even",
+   "relevant": 7,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.3776772633684371,
+   "walk": {
+    "0.15": 0.22018418776246548,
+    "0.3": 0.36650177721905447,
+    "0.5": 0.48488457017441744,
+    "0.15/divided": 0.2558209594125084,
+    "0.3/divided": 0.4099457554142624,
+    "0.5/divided": 0.4693027076732008
+   }
+  },
+  {
+   "id": "dc7adebc82d91b65",
+   "title": "Sagrada Familia terminada en 2026: la historia de 144 años que sobrevivió una guerra, una pandemia y la muerte de Gaudí.",
+   "half": "odd",
+   "relevant": 15,
+   "candidates": 83,
+   "today": 0.36680070555131283,
+   "connections": 0.42914113378860647,
+   "walk": {
+    "0.15": 0.1478294909154526,
+    "0.3": 0.22979561007468535,
+    "0.5": 0.2965933967560253,
+    "0.15/divided": 0.35623158861460086,
+    "0.3/divided": 0.382414714083678,
+    "0.5/divided": 0.3787833386759354
+   }
+  },
+  {
+   "id": "dd6a64d5b34e6fb6",
+   "title": "Uganda vuelve a tener rinocerontes en libertad tras 43 años",
+   "half": "even",
+   "relevant": 14,
+   "candidates": 83,
+   "today": 0.38113435412201996,
+   "connections": 0.4260276605334035,
+   "walk": {
+    "0.15": 0.2735872697693364,
+    "0.3": 0.3372080579682881,
+    "0.5": 0.31280477890197517,
+    "0.15/divided": 0.11004588314904008,
+    "0.3/divided": 0.11004588314904008,
+    "0.5/divided": 0.11004588314904008
+   }
+  },
+  {
+   "id": "dd841788327feed8",
+   "title": "The Shoe That Grows: el zapato que crece inventado por un voluntario en su garaje.",
+   "half": "even",
+   "relevant": 1,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "ddab1ed954f0b255",
+   "title": "De Robert Pattinson a 'La Bola Negra': la larga sombra de Lorca en el arte",
+   "half": "odd",
+   "relevant": 8,
+   "candidates": 83,
+   "today": 0.08431423425588572,
+   "connections": 0.0901000086523677,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.0,
+    "0.3/divided": 0.0,
+    "0.5/divided": 0.0
+   }
+  },
+  {
+   "id": "e458b367a5008d23",
+   "title": "Los Yanomami del Amazonas tienen el microbioma más diverso del mundo: qué nos enseña caminar descalzo sobre la salud intestinal.",
+   "half": "odd",
+   "relevant": 1,
+   "candidates": 83,
+   "today": 0.3562071871080222,
+   "connections": 0.3562071871080222,
+   "walk": {
+    "0.15": 0.43067655807339306,
+    "0.3": 0.5,
+    "0.5": 0.6309297535714575,
+    "0.15/divided": 0.6309297535714575,
+    "0.3/divided": 0.6309297535714575,
+    "0.5/divided": 0.6309297535714575
+   }
+  },
+  {
+   "id": "e4f3913a2c21a7db",
+   "title": "¿Por qué una tradición catalana de la Edad Media acabó inspirando al mundo entero?",
+   "half": "odd",
+   "relevant": 1,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 1.0,
+   "walk": {
+    "0.15": 1.0,
+    "0.3": 1.0,
+    "0.5": 1.0,
+    "0.15/divided": 1.0,
+    "0.3/divided": 1.0,
+    "0.5/divided": 1.0
+   }
+  },
+  {
+   "id": "e9a55f487c0e063b",
+   "title": "El regreso de Hannah Montana no es solo nostalgia: qué dice el especial del 20 aniversario sobre toda una generación",
+   "half": "odd",
+   "relevant": 4,
+   "candidates": 83,
+   "today": 0.11284514134893527,
+   "connections": 0.5413996682199069,
+   "walk": {
+    "0.15": 0.3903800499921017,
+    "0.3": 0.3903800499921017,
+    "0.5": 0.3903800499921017,
+    "0.15/divided": 0.3903800499921017,
+    "0.3/divided": 0.3903800499921017,
+    "0.5/divided": 0.3903800499921017
+   }
+  },
+  {
+   "id": "f2b1627a31884137",
+   "title": "De Sísifo al Quijote: cómo se convirtió el coyote en un ídolo aspiracional",
+   "half": "odd",
+   "relevant": 7,
+   "candidates": 83,
+   "today": 0.0,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.0,
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.15/divided": 0.09162544430476362,
+    "0.3/divided": 0.09162544430476362,
+    "0.5/divided": 0.09162544430476362
+   }
+  },
+  {
+   "id": "facc936fec006d8e",
+   "title": "Love Barrio: la plataforma que está convirtiendo los barrios de Barcelona en espacios donde los vecinos vuelven a encontrarse.",
+   "half": "even",
+   "relevant": 8,
+   "candidates": 83,
+   "today": 0.16410877281833391,
+   "connections": 0.0,
+   "walk": {
+    "0.15": 0.07311683844390995,
+    "0.3": 0.08431423425588572,
+    "0.5": 0.0901000086523677,
+    "0.15/divided": 0.2799049256968263,
+    "0.3/divided": 0.2799049256968263,
+    "0.5/divided": 0.26636756531755157
+   }
+  }
+ ],
+ "readers": [
+  {
+   "topic": "education",
+   "group": "society",
+   "today": 0.1,
+   "walk": 0.2
+  },
+  {
+   "topic": "community",
+   "group": "society",
+   "today": 0.3,
+   "walk": 0.4
+  },
+  {
+   "topic": "employment",
+   "group": "society",
+   "today": 0.4,
+   "walk": 0.6
+  },
+  {
+   "topic": "cities",
+   "group": "society",
+   "today": 0.2,
+   "walk": 0.4
+  },
+  {
+   "topic": "space",
+   "group": "science",
+   "today": 0.9,
+   "walk": 0.8
+  },
+  {
+   "topic": "technology",
+   "group": "science",
+   "today": 0.6,
+   "walk": 0.6
+  },
+  {
+   "topic": "research",
+   "group": "science",
+   "today": 0.8,
+   "walk": 0.5
+  },
+  {
+   "topic": "biology",
+   "group": "science",
+   "today": 0.6,
+   "walk": 0.4
+  },
+  {
+   "topic": "climate",
+   "group": "environment",
+   "today": 0.7,
+   "walk": 0.2
+  },
+  {
+   "topic": "nature",
+   "group": "environment",
+   "today": 0.6,
+   "walk": 0.6
+  },
+  {
+   "topic": "energy",
+   "group": "environment",
+   "today": 0.5,
+   "walk": 0.3
+  },
+  {
+   "topic": "sustainability",
+   "group": "environment",
+   "today": 0.5,
+   "walk": 0.3
+  },
+  {
+   "topic": "food",
+   "group": "environment",
+   "today": 0.9,
+   "walk": 0.5
+  },
+  {
+   "topic": "arts",
+   "group": "culture",
+   "today": 0.5,
+   "walk": 0.6
+  },
+  {
+   "topic": "entertainment",
+   "group": "culture",
+   "today": 0.6,
+   "walk": 0.4
+  },
+  {
+   "topic": "heritage",
+   "group": "culture",
+   "today": 0.2,
+   "walk": 0.2
+  },
+  {
+   "topic": "literature",
+   "group": "culture",
+   "today": 0.6,
+   "walk": 0.4
+  },
+  {
+   "topic": "inspiration",
+   "group": "culture",
+   "today": 0.2,
+   "walk": 0.2
+  },
+  {
+   "topic": "medicine",
+   "group": "health",
+   "today": 0.4,
+   "walk": 0.5
+  },
+  {
+   "topic": "mental_health",
+   "group": "health",
+   "today": 0.5,
+   "walk": 0.5
+  },
+  {
+   "topic": "nutrition",
+   "group": "health",
+   "today": 0.5,
+   "walk": 0.6
+  },
+  {
+   "topic": "fitness",
+   "group": "health",
+   "today": 0.6,
+   "walk": 0.5
+  },
+  {
+   "topic": "public_health",
+   "group": "health",
+   "today": 0.4,
+   "walk": 0.3
+  }
+ ]
+}

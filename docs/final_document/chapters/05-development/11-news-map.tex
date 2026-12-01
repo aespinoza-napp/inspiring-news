@@ -76,11 +76,30 @@ saved stories and the connections they draw between stories are kept
 in their own database, never in the lake or the graph, which a sync
 rebuilds; a reader's connection is drawn on their map alone.
 
-\paragraph{For you, explained.} Each published article is scored in
-four parts --- a followed topic, followed names, nearness in meaning to
-the saved stories, and freshness --- with weights that sum to one, so
-the parts shown beside a story add up to its score. The weights are
-reasoned, not fitted: there is no labelled set of what readers wanted.
+\paragraph{For you, explained.} Each article is scored in four parts
+--- followed topics, followed names, saved stories, and freshness ---
+with weights that sum to one, so the parts shown beside a story add up
+to its score. The weights are reasoned, not fitted: there is no
+labelled set of what readers wanted. Since 1 December the first three
+are each a PageRank that starts again from the reader's own choice, as
+topic-sensitive PageRank does from a topic~\cite{haveliwala2002topic}:
+from a story, a walk picks something it shares with others (a name, a
+topic, a claim or an evidence page) and then one of those stories, and
+15\% of the time it goes back to a story the reader chose. What many
+stories share says little, because it is divided among them. Until then
+only direct matches counted, and on the graph's map, which holds no
+embeddings, saving a story changed nothing.
+
+The change was measured by a rule written before the run, with the tags
+that the site's editors gave its posts, which neither ranking reads.
+With one saved post, the posts tagged alike came back better than
+before (nDCG@10 $+0.136$ [0.019, 0.261] over 42 posts). With one
+followed topic, fewer of the first ten came from its section of the
+site (precision@10 $-0.070$ [$-0.143$, 0.000] over 23 topics). The rule
+kept direct matches only if that whole interval was below zero. Its
+upper end is exactly zero, so all three parts walk, although the test
+leans the other way. No reader was asked.
+
 Within the first ten, at most seven come from a topic the reader
 follows and three from any other, and ``not interested'' lowers, for
 that reader alone, the part that counted most.

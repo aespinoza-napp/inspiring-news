@@ -10,15 +10,18 @@
 \subsection{Out of Scope}
 
 \begin{itemize}
-    \item \textbf{User accounts, profiles, bookmarks and
-    recommendations}, cut on 29~September~2026: none of them answers a
-    research question, and each is a subsystem to build, secure and
-    test. The reader view is what remains of the user-facing
-    application.
-    \item \textbf{The recommendation system and the mobile
-    application} of the wider project (docs/arquitectura-tecnica.md,
-    sections~3 and~4). The graph database this work writes is their
-    foundation, but neither is built.
+    \item \textbf{Evaluating anything built for readers.} Accounts and
+    recommendations were cut on 29~September~2026, because none of them
+    answers a research question. Reader accounts and a ``For you'' page
+    were built later, with the readers' map
+    (Section~\ref{sec:dev-news-map}), and are shown and not evaluated
+    with readers. Only the order of ``For you'' was measured, offline,
+    against the tags of the site's editors.
+    \item \textbf{The recommendation system and the mobile application}
+    of the wider project (docs/arquitectura-tecnica.md, sections~3
+    and~4). ``For you'' is a small ranking from what a reader chose to
+    follow and save, and not that system, and the mobile application is
+    only a clickable prototype.
     \item \textbf{Evaluating the writing flow}, and publishing to
     social networks. The flow is built (Section~\ref{sec:dev-writing}),
     but none of the four research questions asks for it, so its

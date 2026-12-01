@@ -192,6 +192,68 @@ check("deleting, once confirmed, empties it", page.nums() == [0, 0, 0], page.num
 check("no script errors", page.js("return __e.length") == 0, page.js("return __e.join()") or "")
 page.close()
 
+print("\nPara ti (390x844)")
+stories = json.loads((HERE / "stories.json").read_text(encoding="utf-8"))
+
+
+def walked(starts):
+    """The app's walk worked out apart from it, over the same connections."""
+    now = starts = [v / sum(starts) for v in starts]
+    for _ in range(100):
+        after = [.15 * v for v in starts]
+        for s in stories:
+            total = sum(r[3] for r in s["r"])
+            for r in s["r"]:
+                after[r[0]] += .85 * now[s["id"]] * r[3] / total
+            if not s["r"]:
+                after = [a + .85 * now[s["id"]] * v for a, v in zip(after, starts)]
+        now = after
+    return now
+
+
+def keep(page, saved, follow=(), hidden=()):
+    """A signed-out phone that keeps just this."""
+    shelf = {"follow": list(follow), "saved": list(saved), "hidden": list(hidden)}
+    data = {"account": {"follow": [], "saved": [], "hidden": []}, "phones": [{"in": False, "local": shelf}]}
+    page.js(f"localStorage.setItem('inspiring-news-movil-2',{json.dumps(json.dumps(data))})")
+    page.load()
+    page.tap("tab-parati")
+
+
+def offered(page):
+    """Each recommendation and its reason: only those can be marked not of interest."""
+    return page.js("return [...v.querySelectorAll('[data-a=hide]')].map(b=>{const a=v.querySelector(`[data-k=open-${b.dataset.v}]`);return [+b.dataset.v,a.querySelector('.why,.meta').textContent]})")
+
+
+page = Page(390, 844, True)
+saved = next(s["id"] for s in stories if "La humanidad vuelve a la Luna" in s["t"])
+keep(page, [saved])
+seen = offered(page)
+links = {r[0] for r in stories[saved]["r"]}
+here = walked([float(s["id"] == saved) for s in stories])
+anywhere = walked([1.0] * len(stories))
+near = {s["id"]: here[s["id"]] / anywhere[s["id"]] for s in stories if s["id"] != saved}
+newest = time.mktime(time.strptime(stories[0]["d"], "%Y-%m-%d"))
+score = {i: .2 * near[i] / max(near.values()) + .2 * 2.718281828459045 ** ((time.mktime(time.strptime(stories[i]["d"], "%Y-%m-%d")) - newest) / 86400 / 90)
+         for i in near if near[i] > 0}
+first = max(score, key=score.get)
+check("one saved story offers more than its own connections", len({i for i, _ in seen} - links) > 0 and len(seen) == 20, f"{len(seen)} offered, {len(links)} connected to it")
+check("the first is the one worked out apart", seen[0][0] == first, f"{seen[0][0]}, {first}")
+check("each says why: connected to it, or a step further", all(
+    why.startswith("Conecta con una que guardaste: ") if i in links else why.startswith("Un paso más allá de una que guardaste: ") for i, why in seen), [w for _, w in seen][:2])
+check("what was saved is not offered again", saved not in {i for i, _ in seen})
+page.shot("parati-saved.png")
+gone = seen[0][0]
+keep(page, [saved], hidden=[gone])
+check("nor what is of no interest", gone not in {i for i, _ in offered(page)})
+keep(page, [], ["name:NASA"])
+check("a followed name's own stories come with it as the reason", all(
+    why == "Porque sigues NASA" for i, why in offered(page) if "NASA" in stories[i]["n"]) and any("NASA" in stories[i]["n"] for i, _ in offered(page)))
+keep(page, [], hidden=[saved])
+check("nothing chosen recommends nothing, and shows the latest", offered(page) == [] and page.js("return v.textContent.includes('Mientras tanto, lo más reciente')"))
+check("no script errors", page.js("return __e.length") == 0, page.js("return __e.join()") or "")
+page.close()
+
 print("\nthree phones (1440x900)")
 page = Page(1440, 900, False)
 g = page.js(GEOMETRY, 1)

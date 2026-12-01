@@ -23,6 +23,7 @@ outranks a random negative, 0.5 being a coin.
 | `admission` | the stack (`inference/`) | What do the admission thresholds admit, and how well does the positive-impact score agree with the editor? |
 | `topics` | the stack (`inference/`) | How often is the topic classifier right on the labelled facts' articles? |
 | `emphasis` | recorded rounds and their labels (nothing running) | How much does weighing the topic over positive impact change what a round shows first? |
+| `for-you` | Neo4j and the WordPress import | Does a PageRank from a reader's own stories recommend better than direct matches? |
 | `sources` | the running backend (network) | Which sources are up this week, how their articles extract, and how long they take to reach us |
 
 ## discovery
@@ -105,7 +106,6 @@ answering. Time to reception has one article behind it: the backend's
 lake was emptied since the earlier measurements, so that column fills
 only as rounds are analysed again.
 
-## selection and blind-ai
 **Second check, 2026-12-01** (`sources/20261201T091754Z/`), six weeks after the first
 rather than one, so it is not "week 2" of four consecutive weeks: 57
 enabled sources (33 then), 51 up, 5 degraded, **1 down**; 272 of 280
@@ -126,6 +126,7 @@ sample articles extracted (97.1%).
 - **Time to reception** has one or two articles behind each of the few
   sources that have any. It is still not a median to lean on.
 
+## selection and blind-ai
 
 ```bash
 uv run python -m src.evaluation.experiments selection
@@ -187,6 +188,28 @@ part with a share of the lean taken off, and what leaving out over a lean
 would cost. First run 2026-11-24 (`feedback/20261124T121248Z/`); the
 reading is in `docs/decisions/selection.md`, "What you reject teaches the
 ranking".
+
+## for-you: does a walk over the news beat direct matches?
+
+```bash
+uv run python -m src.evaluation.experiments for-you
+```
+
+Needs Neo4j and the WordPress import's `snapshot.jsonl` (this machine only).
+The rule was written before the run: `experiments/for_you/rule.md`. Test A
+saves one post and asks for the posts its editors tagged alike (nDCG@10).
+Half of the queries choose among six settings and the other half report
+the result. Test B follows one topic and counts the first ten in its
+section of the site. `scored(walked=())` is For you as it was, so both
+sides run the app's own code. The topics the map works out from those same
+tags are taken out first.
+
+Run 2026-12-01 (`for_you/20261201T152841Z/`): saved stories +0.136
+[0.019, 0.261] against For you until that day, and +0.084 [0.001, 0.175]
+against one step of direct connections. Followed topics −0.070
+[−0.143, 0.000]. By the rule all three parts walk. The topic result is
+on the line and was reported to the author. The reading is in
+`docs/decisions/news-map.md`, "For you walks the news".
 
 ## admission
 
@@ -277,6 +300,28 @@ already shows:
   is the run the rule decides on; the pages enriched here are not fetched
   again.
 
+**With 24 picks, the rule proposes a starting point, 2026-11-26**
+(`admission/20261126T134657Z/`). 40 rounds read: 11 Devastating and 17 with
+no choice left out, so 12 positive-edition rounds, all labelled by what was
+sent (none recorded on `/discover` yet), and 5 candidates marked not for us.
+190 articles enriched and labelled (8 failed), **24 of them picks**, over
+both of the rule's floors.
+
+- **Today's defaults (0.35, 0.3) lose 3 of the 24 picks** (recall 0.875) and
+  admit 67% of the rest.
+- **The starting point is (0.30, 0.25)**: it loses 1 (recall 0.958) and
+  admits 78% of the rest. Three cells keep 95%, all at a topic minimum of
+  0.30, and this is the one of the three that admits the fewest of the rest.
+  It is where the tuning starts: no default changes.
+- **Both scores follow the editor a little**: the impact score's AUC is
+  0.661 [0.551, 0.769] and the best topic's confidence's 0.671 [0.541,
+  0.792]. Neither interval includes a coin now; the second did on 25 Nov.
+- The picks it rates lowest are still light culture stories, and the not
+  chosen it rates highest still earnest constructive reports.
+- Twenty-four picks from sends of a few each is still little, and one pick
+  moves recall by 4 points. The rerun after step 10's twenty rounds is the
+  one to tune from.
+
 First run, 2026-10-05, the 41 labelled facts' articles: at the defaults
 (0.35, 0.3 from `.env`) 71% would be admitted; at a topic minimum of 0.40,
 61% at impact 0.1 and 49% at 0.3. Four articles (10%) have no topic at the
@@ -300,28 +345,6 @@ classified as environment.
 
 Second run, 2026-10-20, 58 articles (the 139 facts; 27 articles enriched
 anew through the dev stack's `/enrich`, 31 from the cache):
-**With 24 picks, the rule proposes a starting point, 2026-11-26**
-(`admission/20261126T134657Z/`). 40 rounds read: 11 Devastating and 17 with
-no choice left out, so 12 positive-edition rounds, all labelled by what was
-sent (none recorded on `/discover` yet), and 5 candidates marked not for us.
-190 articles enriched and labelled (8 failed), **24 of them picks**, over
-both of the rule's floors.
-
-- **Today's defaults (0.35, 0.3) lose 3 of the 24 picks** (recall 0.875) and
-  admit 67% of the rest.
-- **The starting point is (0.30, 0.25)**: it loses 1 (recall 0.958) and
-  admits 78% of the rest. Three cells keep 95%, all at a topic minimum of
-  0.30, and this is the one of the three that admits the fewest of the rest.
-  It is where the tuning starts: no default changes.
-- **Both scores follow the editor a little**: the impact score's AUC is
-  0.661 [0.551, 0.769] and the best topic's confidence's 0.671 [0.541,
-  0.792]. Neither interval includes a coin now; the second did on 25 Nov.
-- The picks it rates lowest are still light culture stories, and the not
-  chosen it rates highest still earnest constructive reports.
-- Twenty-four picks from sends of a few each is still little, and one pick
-  moves recall by 4 points. The rerun after step 10's twenty rounds is the
-  one to tune from.
-
 top-1 topic 0.67 [0.55, 0.79], gold in top 3 0.88 [0.79, 0.95], group
 0.83 [0.72, 0.91], no topic at the floor 0.02 [0.00, 0.05]
 (`experiments/topics/20261020T093630Z/`). Every figure is up, inside

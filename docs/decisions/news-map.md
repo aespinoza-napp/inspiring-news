@@ -15,7 +15,8 @@ as a cloud of points. The goals are in `docs/goals.md`, "News map"
   meaning (N3), read by day in Madrid's time (N4), and personalised
   through accounts kept in their own database (N5), with what a reader
   follows, saves and connects (N6).
-- For you ranks the stories with parts a reader can see add up (N7).
+- For you ranks the stories with parts a reader can see add up (N7);
+  since 1 Dec three of them are a PageRank from the reader's own stories.
 - Its budget (N8) holds for first paint, size and picking; frames wait
   for a run on an idle machine.
 - Public pages and routes: `/map`, `/today`, `/for-you`, `/account`,
@@ -436,6 +437,12 @@ in `backend/src/config/for_you.py`): the published stories ranked for
 the profile it is sent. **It stores nothing.** A signed-in reader's page
 sends what their account keeps; a signed-out reader's sends what their
 browser keeps. Limited to 60 a minute per visitor.
+
+**Since 2026-12-01 the first three parts are walks over the news**
+("For you walks the news", at the end). The table is what each part
+matches directly, which is all they did until then and is still where
+each walk starts. The weights, freshness, variety and "not interested"
+are as below.
 
 Each story's score is four parts in [0, 1], weighted. The weights sum to
 1 (a test), so the parts shown add up to the score (a test):
@@ -955,3 +962,94 @@ put "the interaction with the web" first.
   pointer sweep over four stories 95 KB, where the 768 px PNGs were about
   850 KB.
 
+## For you walks the news (2026-12-01)
+
+Asked for by the author: For you's recommendations "like a page-rank
+algorithm based on news", in the app, "the real important part".
+
+**What it replaced, and a fault found on the way.** Every part was a direct
+match, so a story one step away counted for nothing. And **saving a story
+changed nothing**: "near what you saved" compares embeddings, the map has
+read the graph since 23 Nov, and the graph holds none
+(`article_from_graph` sets `vector=None`), so that fifth of the score was
+always 0.
+
+**The walk** (`backend/src/services/news_map/walk.py`). A PageRank that
+starts again from the reader's own stories. From a story it picks one of
+its connections, then one of the stories that share it. 15% of the time it
+goes back to one of the reader's own (`WALK_RESTART`). A story's value is
+how often the walk is on it.
+
+- **Connections have the strengths of the map's own links** (a claim 3, an
+  evidence page 1.5, a name 2, a topic 0.3 times its confidence), and each
+  is **divided among the stories that share it**. On 1 Dec, 125 of the 214
+  stories carried Sustainability, so sharing it says little.
+- **One walk per part**: from the stories on a followed topic or section,
+  from those naming a followed name, and from the saved ones. A hidden
+  story starts none. A story's value is divided by the same walk started
+  anywhere (`WALK_DIVIDED`), then by the best among the stories on offer,
+  so a part is still in [0, 1]. Walks add up as their starts do (a test),
+  so the weighted sum is one PageRank, and the parts shown still add up to
+  the score. The part names are unchanged, and so are the accounts'
+  "not interested" factors.
+- **Where the map has embeddings** (`MAP_SOURCE=lake`), "near what you
+  saved" is the average of the walk and the meaning.
+- **Why a story is there.** Direct matches read as before. Then what it
+  shares with a saved story ("names Estación Espacial Internacional, like
+  a story you saved"). A story reached with neither says through what
+  ("linked to stories you saved through Agencia Espacial Europea"). **A tie
+  goes to the name the story mentions most.** The first version took
+  them from a set, whose order changes with every process: after the
+  backend was rebuilt the same story gave another reason. Tests now run
+  it under four hash seeds, and the experiment's result is the same, byte
+  for byte.
+- **A topic with confidence 0 is no longer a reason.** Those come from
+  the site's own labels and only place a story. They gave it "you follow
+  Climate" while adding nothing to its score.
+- **Cost**, on synthetic maps with five topics, seven names and 30 saved
+  stories: 2 ms at 214 stories, 16 ms at 2,000 and 102 ms at 10,000. The
+  first request after the map changes also builds the walk (0.35 s at
+  10,000).
+
+**Measured by a rule written before the run**
+(`experiments/for_you/rule.md`; `experiments for-you`; run
+`20261201T152841Z`, 214 stories):
+
+| Test | For you until 1 Dec | Direct connections, one step | The walk | The walk minus For you until 1 Dec |
+|---|---|---|---|---|
+| A: one saved post, the posts editors tagged alike (nDCG@10, 42 queries) | 0.200 [0.138, 0.267] | 0.252 [0.185, 0.323] | 0.336 [0.246, 0.432] | **+0.136 [0.019, 0.261]** |
+| B: one followed topic, its section of the site (precision@10, 23 readers) | 0.504 [0.417, 0.591] | not run | 0.435 [0.370, 0.500] | **−0.070 [−0.143, 0.000]** |
+
+- **Saved stories: better**, also than one step of direct connections
+  (+0.084 [0.001, 0.175], an interval that barely leaves out 0).
+- **Followed topics: worse, as far as this test can tell.** 11 of the 23
+  readers got fewer stories from their topic's section, 7 got more and 5
+  the same. Climate fell from 7 of 10 to 2. The rule keeps direct scores
+  for topics and names only when the whole interval is below 0. Its upper
+  end is exactly 0 (checked in whole tenths, with no rounding), so **by the
+  rule all three parts walk**, and the rule was not changed after the
+  result. Whether followed topics and names go back to direct matches is
+  the author's decision: `WALKED_PARTS = ("nearness",)` in
+  `src/config/for_you.py`. The topics themselves are the likelier lever.
+  The classifier gives a story up to all 23.
+- The six settings were within 0.02 of each other on the half used to
+  choose, so the choice of restart and division means little.
+- **What it cannot show**: no reader was asked, the tags are one site's, and
+  names were not tested on their own. `rule.md` has the rest.
+
+**Known limits.** The names are the graph's, noise included: a place two
+stories mention in passing ("Valencia") joins them, and so does the site's
+own name ("Inspiring News"). **For you can put a story marked FALSE
+first**: on 1 Dec it was the first for a Climate follower, before the walk
+and after it, and neither the `/for-you` cards nor the universe's list
+shows the verdict. Not changed: what to do with those stories is the
+author's decision.
+
+**In the mobile prototype** (`mobile/prototype/`), Para ti runs the same
+walk over the connections the app draws, with the same weights. `check.py`
+works out its first recommendation separately and compares.
+
+**One list, in the app** (the author, 1 Dec, about roadmap step 29): the
+newsroom's stories and the checked articles belong together in the readers'
+app, not on `/reader`, which keeps its two lists. The prototype's Novedades
+is one list, newest first, but so far holds only the site's own stories.

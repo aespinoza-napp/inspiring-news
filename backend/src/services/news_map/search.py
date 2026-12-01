@@ -40,6 +40,7 @@ import numpy as np
 from src.config.topics import TOPIC_KEYWORDS_ES, TOPICS
 from src.services.inference_client import InferenceUnavailable
 from src.services.news_map.layout import anchors
+from src.services.news_map.walk import StoryWalk
 from src.services.rate_limit import RateLimited, RateLimiter
 
 logger = getLogger(__name__)
@@ -116,6 +117,7 @@ class SearchContext:
     entity_rows: list  # (Entity, article ids)
     matrix: np.ndarray | None  # unit vectors, one row per id in `matrix_ids`
     matrix_ids: list[str]
+    walk: StoryWalk  # For you's (walk.py), over the same articles
 
 
 class MapSearch:

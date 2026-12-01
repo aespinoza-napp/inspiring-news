@@ -14,6 +14,7 @@ measures verdicts; these measure what decides which articles get one.
     uv run python -m src.evaluation.experiments sources [--backend http://127.0.0.1:8000] [--last]
     uv run python -m src.evaluation.experiments topics24
     uv run python -m src.evaluation.experiments feedback   (src/evaluation/feedback_experiment.py)
+    uv run python -m src.evaluation.experiments for-you    (src/evaluation/for_you_experiment.py)
     uv run python -m src.evaluation.experiments trends run|report   (src/evaluation/trend_experiments.py)
 
 Each writes `result.json` and `report.md` to
@@ -1849,6 +1850,8 @@ def parser() -> argparse.ArgumentParser:
 
     commands.add_parser("feedback", help="whether what a person rejects teaches the ranking, on the labelled candidates (needs inference/)")
 
+    commands.add_parser("for-you", help="For you as a walk over the news against direct matches, on the editors' tags (needs Neo4j and the WordPress import)")
+
     trends = commands.add_parser("trends", help="a day's trending and topic rounds to label, or the labelled days' report")
     trends.add_argument("action", choices=("run", "report"))
     trends.add_argument("--force", action="store_true", help="run a day again (the rule allows one a day)")
@@ -1927,6 +1930,12 @@ def main(argv: list[str] | None = None) -> int:
 
         result, report = run_feedback()
         name = "feedback"
+
+    elif args.command == "for-you":
+        from src.evaluation.for_you_experiment import run_for_you
+
+        result, report = run_for_you()
+        name = "for_you"
 
     elif args.command == "topics24":
         from src.evaluation.trend_experiments import run_topics24

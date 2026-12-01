@@ -294,7 +294,7 @@ function Stories({ data, entities, lists, csrf, onEdit }: { data: MapData; entit
         {answer && (
           <p className={styles.muted}>
             Scored as {Object.entries(answer.weights).map(([part, w]) => `${(w * 100).toFixed(0)}% ${PART_LABELS[part]}`).join(", ")}
-            {" "}over {answer.considered} published stories. At most 7 of the first 10 from a topic you follow, 3 from any other, and one story an hour from an outlet.
+            {" "}over {answer.considered} stories. Your topics, names and saved stories also bring the stories linked to them, through what they share. At most 7 of the first 10 from a topic you follow, 3 from any other, and one story an hour from an outlet.
           </p>
         )}
       </div>

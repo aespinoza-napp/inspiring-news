@@ -27,7 +27,7 @@ colours where the photos would be.
 | Screen | What |
 |---|---|
 | Novedades | Photo cards, newest first, filtered by category. A story has its link to the site, what can be followed from it and **Sigue leyendo**, each with its reason. No map there: the map is only in Mapa |
-| Para ti | What fits what the reader follows and saved, each with why, and **No me interesa** |
+| Para ti | A PageRank over the app's own connections that keeps going back to what the reader follows and saved (since 1 Dec, the backend's For you made small), each with why, and **No me interesa** |
 | Mapa, Conexiones | One story in the middle and five around it. The cards and the circles choose the same story, by swipe or by tap. **Explorar desde aquí** puts it in the middle |
 | Mapa, Categorías | A circle per category, larger with more stories |
 | Perfil | Saved, followed and hidden stories. Signed out, kept on that phone. Signed in, in the account, after asking whether to bring over that phone's |

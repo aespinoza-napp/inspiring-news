@@ -32,6 +32,7 @@ from src.services.graph.graph_writer import claim_id, entity_key
 from src.services.news_map.days import publication_day, zone_of
 from src.services.news_map.layout import GROUP_ORDER, LAYOUT_VERSION, anchors, frame, place, topic_key
 from src.services.news_map.search import SearchContext
+from src.services.news_map.walk import StoryWalk
 from src.services.reader.views import card
 
 logger = getLogger(__name__)
@@ -44,6 +45,10 @@ CLAIM_WEIGHT = 3.0
 EVIDENCE_WEIGHT = 1.5
 ENTITY_WEIGHT = 2.0  # divided by the number of articles mentioning it
 TOPIC_WEIGHT = 0.3
+
+# The same strengths for For you's walk (walk.py), which divides each
+# connection among the stories that share it itself.
+WALK_STRENGTHS = {"claim": CLAIM_WEIGHT, "evidence": EVIDENCE_WEIGHT, "entity": ENTITY_WEIGHT, "topic": TOPIC_WEIGHT}
 
 # What an article shows of its entities on the map.
 TOP_ENTITIES = 5
@@ -292,6 +297,9 @@ class MapIndex:
         self._matrix: np.ndarray | None = None
         self._matrix_ids: list[str] = []
 
+        # For you's walk, built the first time it is asked for (walk.py).
+        self._walk = StoryWalk([], WALK_STRENGTHS)
+
     # ------------------------------------------------------------------
     # Keeping in step
     # ------------------------------------------------------------------
@@ -376,6 +384,7 @@ class MapIndex:
             key: Entity(key=key, name=_spelling(names), type=kinds[key]) for key, names in spellings.items()
         }
         self._payloads = {}
+        self._walk = StoryWalk(articles, WALK_STRENGTHS)
 
         with_vectors = [a for a in articles if a.vector is not None and a.vector.size]
         sizes = {a.vector.size for a in with_vectors}
@@ -433,6 +442,7 @@ class MapIndex:
                 entity_rows=[(self._entities[key], sorted(ids)) for key, ids in self._mentions.items()],
                 matrix=self._matrix,
                 matrix_ids=list(self._matrix_ids),
+                walk=self._walk,
             )
 
     def etag(self, *parts: str) -> str:

@@ -132,7 +132,7 @@ src.main:app --port 8001`.
 | Trending: the signals (Google Trends, r/UpliftingNews...), the lens on /discover, the checked positive angle, the TikTok embed; why TikTok is never scraped | `docs/decisions/trends.md` |
 | Where the time goes; what made it faster; the model's hardware, threads and the dev laptop's integrated GPU | `docs/decisions/performance.md`, `scripts/bench_ollama.py`, `scripts/ollama_igpu.sh` |
 | Laya: typed decisions in `inference/` (`/decisions`), what was fine-tuned, what was adopted (nothing yet) | `docs/decisions/laya.md`, `backend/data/evaluation/experiments/laya/` |
-| The readers' app: the news map, search, Today, For you, accounts; its layout, renderer, threat model and budget | `docs/decisions/news-map.md` |
+| The readers' app: the news map, search, Today, accounts; its layout, renderer, threat model and budget; For you as a PageRank from the reader's own stories (`walk.py`, measured by `experiments for-you`) | `docs/decisions/news-map.md` ("For you walks the news"), `backend/data/evaluation/experiments/for_you/` |
 | Ready-to-paste `/goal` prompts for the harness, CI and the integration test | `docs/goals.md` |
 | The two editions (Positive / Devastating): what the switch changes, its sources, and why the Devastating one is not fact-checked | `docs/decisions/editions.md`, `backend/src/config/editions.py` |
 
