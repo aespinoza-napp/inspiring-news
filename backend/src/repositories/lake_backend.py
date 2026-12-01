@@ -128,8 +128,7 @@ class JsonFileLakeBackend:
 
         This is what lets a reader keep an index in step with the lake by
         re-reading only the records that changed, instead of parsing the
-        whole layer on every request (which is what /scraper/articles
-        still does). Size rides along with the mtime because two writes
+        whole layer on every request. Size rides along with the mtime because two writes
         inside one filesystem tick would otherwise look identical.
         """
 

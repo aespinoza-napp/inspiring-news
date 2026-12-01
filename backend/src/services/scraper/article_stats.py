@@ -10,11 +10,14 @@ too but never stored, so they appear in the request counts and not here.
 
 Read from the lake on demand rather than counted as articles arrive: the
 lake already is the record of what was scraped, and a second counter
-beside it would be one more thing that could disagree with it.
+beside it would be one more thing that could disagree with it. Not on
+every request, though: ArticleStatsCache keeps the last answer until a
+record changes.
 """
 
 from __future__ import annotations
 
+import threading
 from collections import Counter, defaultdict
 from datetime import datetime
 from urllib.parse import urlsplit
@@ -155,6 +158,59 @@ def article_stats(lake) -> dict:
         "daily": _daily_series(daily),
         "domains": rows,
     }
+
+
+class ArticleStatsCache:
+    """
+    `article_stats`, worked out again only when some record changed.
+
+    /scraper asks every 10 seconds for as long as it is open, and until
+    2026-12-01 each of those parsed every record of all three layers:
+    fine at tens of articles, not at tens of thousands. The layers'
+    stamps (record id -> mtime and size, from the directory listing
+    alone, as the reader's index uses them) say whether anything moved.
+    A lake that cannot give stamps is read every time, as before.
+    """
+
+    def __init__(self):
+        self._lock = threading.Lock()
+        self._lake = None
+        self._stamps: dict | None = None
+        self._stats: dict | None = None
+
+    def get(self, lake) -> dict:
+
+        with self._lock:
+
+            # Before the records are read, never after: one written
+            # meanwhile then differs from these stamps, and the next
+            # request counts it. Taken after, it could be missed for good.
+            stamps = self._read_stamps(lake)
+
+            if stamps is None:
+                return article_stats(lake)
+
+            if lake is not self._lake or stamps != self._stamps:
+                self._stats = article_stats(lake)
+                self._lake = lake
+                self._stamps = stamps
+
+            return self._stats
+
+    @staticmethod
+    def _read_stamps(lake) -> dict | None:
+
+        read = getattr(lake, "stamps", None)
+
+        if read is None:
+            return None
+
+        stamps = {layer: read(layer) for layer in DataLayer}
+
+        return None if any(value is None for value in stamps.values()) else stamps
+
+
+article_stats_cache = ArticleStatsCache()
 
 
 def _row(domain: str, entry: dict) -> dict:

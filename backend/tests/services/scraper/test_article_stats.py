@@ -1,5 +1,5 @@
 from src.models.storage.lineage import DataLayer
-from src.services.scraper.article_stats import article_stats
+from src.services.scraper.article_stats import ArticleStatsCache, article_stats
 
 
 class FakeLake:
@@ -123,3 +123,73 @@ def test_an_empty_lake_is_all_zeros():
     assert stats["totals"]["scraped"] == 0
     assert stats["domains"] == []
     assert stats["daily"] == []
+
+
+class StampedLake(FakeLake):
+    """A lake that can say what changed, and counts how often it is read."""
+
+    def __init__(self, **layers):
+        super().__init__(**layers)
+        self.reads = 0
+        self.marks = {layer: {"a": (1, 10)} for layer in DataLayer}
+
+    def stamps(self, layer):
+        return dict(self.marks[layer])
+
+    def list(self, layer, limit=None):
+        self.reads += 1
+        return super().list(layer, limit)
+
+
+def test_the_lake_is_read_again_only_when_a_record_changes():
+    """/scraper asks every 10 seconds: each used to parse the whole lake."""
+
+    lake = StampedLake(raw=[raw("https://a.com/1")])
+    cache = ArticleStatsCache()
+
+    first = cache.get(lake)
+
+    assert first["totals"]["scraped"] == 1
+    assert lake.reads == 3, "one read per layer"
+
+    assert cache.get(lake) == first
+    assert lake.reads == 3
+
+    # A change in any layer counts, not only in the raw one.
+    for expected, layer in enumerate(DataLayer, start=2):
+        lake.marks[layer]["b"] = (2, 20)
+        cache.get(lake)
+        assert lake.reads == 3 * expected
+
+
+def test_a_record_written_while_the_lake_is_read_is_counted_next_time():
+
+    lake = StampedLake(raw=[raw("https://a.com/1")])
+    cache = ArticleStatsCache()
+    read = lake.list
+
+    def written_meanwhile(layer, limit=None):
+        records = list(read(layer, limit))
+        if layer is DataLayer.RAW and len(lake.layers[layer]) == 1:
+            lake.layers[layer].append(raw("https://a.com/2"))
+            lake.marks[layer]["b"] = (2, 20)
+        return records
+
+    lake.list = written_meanwhile
+
+    assert cache.get(lake)["totals"]["scraped"] == 1
+    assert cache.get(lake)["totals"]["scraped"] == 2
+
+
+def test_a_lake_without_stamps_is_read_every_time_and_two_lakes_are_not_mixed_up():
+
+    cache = ArticleStatsCache()
+    plain = FakeLake(raw=[raw("https://a.com/1")])
+
+    assert cache.get(plain)["totals"]["scraped"] == 1
+    plain.layers[DataLayer.RAW].append(raw("https://a.com/2"))
+    assert cache.get(plain)["totals"]["scraped"] == 2
+
+    one, other = StampedLake(raw=[raw("https://a.com/1")]), StampedLake()
+    assert cache.get(one)["totals"]["scraped"] == 1
+    assert cache.get(other)["totals"]["scraped"] == 0

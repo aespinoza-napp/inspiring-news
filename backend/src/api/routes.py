@@ -34,7 +34,7 @@ from src.services.enrichment_service import NothingToEnrich
 from src.services.health import default_checks, run_checks
 from src.services.job_runner import run_analysis_job
 from src.services.run_metrics import run_metrics
-from src.services.scraper.article_stats import article_stats
+from src.services.scraper.article_stats import article_stats_cache
 from src.services.scraper.request_stats import request_stats
 
 logger = getLogger(__name__)
@@ -1209,7 +1209,7 @@ def scraped_articles():
     processed, stored and published. Read from the lake on each call.
     """
 
-    return article_stats(get_datalake_repository())
+    return article_stats_cache.get(get_datalake_repository())
 
 
 @router.get("/scraper/freshness", dependencies=[Depends(require_storage_key)])
