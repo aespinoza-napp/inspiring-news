@@ -1,4 +1,146 @@
-# Last chat - 23 Nov 2026
+# Last chat - 1 Dec 2026 (evening): only the site's posts, and one command
+
+You asked for the app to use only the articles inspiringnews.ai publishes,
+and for one command that, after each publication, does everything. **Nothing
+is committed.**
+
+| | Done | Where |
+|---|---|---|
+| **The command** | `./scripts/update_app.sh` (or `make update-app`): reads every published post from the site's WordPress API, starts what it needs, downloads the photos, brings in what is new or changed (unchecked), takes out of the app what was taken down, rebuilds the mobile prototype and checks the app against the site. `--dry-run` only looks | `scripts/update_app.py`, `backend/src/services/imports/site_sync.py`, `wordpress_site.py` |
+| **Only the site's posts** | `MAP_SITE_ONLY=true` in `backend/.env`. Nothing is deleted from the lake or the graph | `docs/decisions/news-map.md`, "Only the site's posts, and one command" |
+| **No password needed** | Published posts are public. `WORDPRESS_URL` is set; `WORDPRESS_USER` and an application password are optional | `backend/.env` |
+| **First run** | 206 published: 69 brought in (18 new, 16 moved, 35 retitled), none failed, about 11 s each. The second run took 28 s with nothing to do. The app shows exactly the 206, each with its photo; so does the prototype | |
+| **Safeguards** | Refuses part of the list; stops if many posts vanish at once; a post counts only once the graph has it; a fact-checked story keeps its verdict | tests in `backend/tests/` |
+
+**Yours to decide:** your own post "De un selfi casual a la cooperación
+indígena..." is shown as FALSE, under its old title: the small local model
+checked it on 16 Nov. `./scripts/update_app.sh --replace-checked` would bring
+it in like the others, without a verdict.
+
+**Note:** the laptop slept during the first run, which is why it took longer.
+The root disk is at 97%.
+
+---
+
+# Last chat - 1 Dec 2026 (afternoon): For you
+
+## Summary: everything done in this session
+
+You asked to continue with the roadmap page
+(<https://claude.ai/artifact/9CP4FAmRWxLL8w5LkoEcLP>). The morning's session
+had done almost everything that needed only the computer (`docs/roadmap.md`,
+"Dec 1"), so this one did the rest, then the app's For you, which you asked
+for. **Nothing is committed, by your choice.** The plan's hours did not move.
+
+### What was done
+
+| | Done | Where |
+|---|---|---|
+| **For you** | It ranks with a PageRank that starts from what a reader follows or saved and moves through what stories share. Each pick says why | `backend/src/services/news_map/walk.py`, `for_you.py` |
+| **A fault fixed** | Since 23 Nov, saving a story had changed nothing: it compared embeddings, and the app's map has none. The PageRank needs none | the same |
+| **The prototype** | Para ti does the same. Its checks work out the first pick separately and pass | `mobile/prototype/` |
+| **Measured** | By a rule written before the run (below) | `experiments/for_you/`, `experiments for-you` |
+| **livecheck** | Its answer judge: 34 of 38, against 14 for the old one. Claude wrote and labelled the pairs and nobody reviewed them, so this is not its accuracy on speech | `livecheck/README.md` ("Measured") |
+| **CLAUDE.md** | Its two lists, checked wherever the code or the running stack could say. Two entries corrected: the model names in `.env` also label every lake record, and this laptop's LLM limits are 2 calls and 60 s | `CLAUDE.md` |
+| **Written up** | The decisions, experiments and roadmap docs, the READMEs of `mobile/` and `livecheck/`, and two passages of the thesis | `docs/decisions/news-map.md` ("For you walks the news") |
+| **The stack** | Only the dev backend was rebuilt, with no analysis running. For you is live on it | `docker-backend-1` |
+| **The page** | Published (versions 66 and 67), with a section on the app and my recommendations | its `#app` section |
+
+### For you: the result
+
+| Test | Before | PageRank | Change [95%] |
+|---|---|---|---|
+| One saved post: do the posts editors tagged alike come back? (nDCG@10, 42 posts) | 0.200 | 0.336 | **+0.136** [0.019, 0.261] |
+| One followed topic: how many of the first ten are from its section? (precision@10, 23 topics) | 0.504 | 0.435 | **-0.070** [-0.143, 0.000] |
+
+**Better for saved stories, and it looks worse for followed topics.** For saved
+stories it also beat one step of direct connections, only just (+0.084
+[0.001, 0.175]). The rule puts topics and names back to direct matches only if
+the topic test's whole interval is below 0. It ends exactly at 0, so they use
+the PageRank, and the rule was not changed after the result. No reader was
+asked, and names were not tested on their own.
+
+### Your decisions
+
+- Stories and checked articles are one list **in the app**, "the real important
+  part". `/reader` keeps its two. Recorded, not built: the prototype's
+  Novedades has only the site's own stories.
+- For you ranks with something like a PageRank, based on the news.
+- Update the page, and commit nothing.
+
+Asked again and not answered: whether the public reader may show the
+Devastating edition, and what the guide says about accuracy. Neither was
+changed.
+
+### Found on the way
+
+- **A Climate follower's first pick is a story marked FALSE**, with the old
+  ranking and the new, and no card shows its verdict. Not changed.
+- **Two faults in the new code, both fixed, each with a test.** A map whose
+  stories share nothing would have made For you fail (found by a test before
+  it ran live). And the same story gave another reason after a rebuild (found
+  on the live app). After that fix the experiment's result is the same, byte
+  for byte, and two restarts gave the same reasons.
+- **Topics say little**: Sustainability is on 125 of the 214 stories, and a
+  story can have up to all 23 topics.
+- **Names are noisy**: a passing mention of Valencia joins unrelated stories,
+  and so does the site's own name.
+- **The lake has embeddings the app's map does not load**: all 60 of the
+  records sampled have one.
+
+### Checks
+
+- **After the last code change:** `./scripts/check.sh` passes, with 3,057
+  backend tests, 37 of `inference/`, 49 of livecheck and both typechecks.
+  **21 backend tests were skipped**: they need `inference/` on the host.
+- **Just before it** (the change was how ties are ordered): graph (7), lake
+  (0 errors, 97 warnings), e2e and universe-e2e pass.
+- The prototype's own checks pass. They are not part of `check.sh`.
+- **Not run again that afternoon:** slow and gcp. There is no LaTeX here, so
+  the thesis was not rebuilt.
+
+### Not done
+
+- **Not committed:** this session's work and the morning's, 102 paths with
+  this file.
+- **The prototype's published page** still has the old Para ti.
+- **The freshness runs** were not started. Day 30 would fall on 31 Dec, the
+  day you submit. Day 0 and day 7 can still start until about 20 Dec.
+- None of the recommendations is built.
+
+### Yours to decide
+
+1. Do followed topics and names go back to direct matches? Recommended, until
+   the topics are cleaner: `WALKED_PARTS = ("nearness",)` in
+   `backend/src/config/for_you.py`.
+2. What does For you do with stories marked FALSE or MISLEADING? Recommended:
+   show every verdict, and keep those stories on the map but out of For you.
+   Some of the FALSE verdicts are the 3B's mistakes, so true stories would
+   go too.
+3. May the public reader show the Devastating edition? Recommended: Positive
+   only.
+4. What does the guide say about accuracy? Recommended: AVeriTeC's results,
+   with their ranges and limits.
+5. Update the prototype's published page?
+6. Build the app? That needs its web address, whether it starts in Spanish
+   only, and whether yellow and black are the brand's colours.
+
+### Next
+
+- **Recommended for the app, in order:** what For you does with FALSE stories,
+  fewer topics per story, cleaner names, the lake's embeddings in the map, the
+  five readers' view of For you, news every day, and then building it.
+- **Do not tune For you on the same tags again**: they have been used.
+- **From 2 Dec:** day 3 of discovery and of trends, one run a day. The next
+  source check is due a week after 1 Dec's, and the last one no earlier than
+  15 Dec.
+- **Waiting for you:** the Windows desktop's runs (step 15, then 16 and 25),
+  the blind rounds (step 10), the 603 pages (step 17) and reading the thesis
+  before the 10 Dec draft (step 23). The page has the rest.
+
+---
+
+# The chat of 23 Nov 2026
 
 ## Summary: everything done and changed in this session
 
