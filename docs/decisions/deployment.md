@@ -431,6 +431,49 @@ back `UNVERIFIED` (`searchUnavailable`) and the search alert fires. The
 fix is then an engine with an API key (`docs/decisions/retrieval.md`,
 "What would fix it", item 1), not a different VM.
 
+## The smoke and load tests (2026-12-01)
+
+Step 33 of the plan, on the production compose files on the dev laptop.
+**Not on a VM, and not the whole production stack.**
+
+**Never start `docker-compose.prod.yml` beside the dev stack as the runbook
+writes it.** Both are the compose project `docker`, so it replaces the dev
+containers and uses their volumes: the load test would have stored its
+articles in the real lake and graph. These runs used another project
+(`-p inspiring-smoke`), its own data and graphs, and ports 18000 and 13000.
+What differed from production:
+
+- **The LLM was the host's Ollama.** `ollama/ollama:0.35.0` is a 3.75 GB
+  download before it is unpacked, and the root disk had 14 GB free. So
+  production's own Ollama container and its model pull were **not tested**.
+- Groq was off, and the models' cache was the dev stack's volume.
+
+**Smoke test** (`scripts/smoke.sh <url> <key> --claim`): 8 of 8 checks, with
+one real claim judged TRUE from 5 sources, in 1 min 34 s. The frontend
+answered `/reader` and `/robots.txt`, and `/universe` was a 404, as a
+stack that does not serve it should answer.
+
+**Load test** (`scripts/load_test_analyze.py`, 4 analyses at once): 4 of 4
+succeeded and all 15 selected claims were checked, in 22 to 27 minutes an
+article (`docs/decisions/concurrency.md`, "Load test"). Memory once it had
+ended, of each cap:
+
+| Service | Memory | Cap |
+|---|---|---|
+| `inference` | 3.99 GiB | 6 GiB |
+| `neo4j` | 943 MiB | 1.5 GiB |
+| `neo4j-devastating` | 798 MiB | 1.5 GiB |
+| `backend` | 521 MiB | 1 GiB |
+| `searxng` | 214 MiB | 256 MiB, the closest |
+| `frontend` | 32 MiB | 256 MiB |
+
+The peaks during the run were not recorded. The load script could not have
+passed here before that day: it sent no API key, and production refuses an
+analysis without one.
+
+**Left:** the same on a VM, with the Ollama container, and sustained load
+on `/analyze/jobs`.
+
 ## The first deploy: the universe and /discover (2026-11-26)
 
 Asked for by the author: "as first deploy I would like only to deploy the

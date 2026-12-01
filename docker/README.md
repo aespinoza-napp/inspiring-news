@@ -38,6 +38,12 @@ after the allowlist was measured. A change to the engines is now a commit, then
 docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file ../backend/.env up -d --build
 ```
 
+**Not on a machine that runs the dev stack.** Both are the compose project
+`docker`, so that command replaces the dev containers and writes into their
+lake, graphs and vector store. To try it beside them, give it a project
+(`-p`), data and ports of its own (`docs/decisions/deployment.md`, "The
+smoke and load tests").
+
 `docker-compose.prod.yml` is layered on top of this file and changes what a server needs: only the
 API and the UI are published, on `127.0.0.1:8000` and `127.0.0.1:3000` (a reverse proxy in front of
 them); every service restarts after a crash or reboot and rotates its logs (5 × 10MB);

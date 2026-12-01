@@ -19,12 +19,26 @@ same stack `scripts/dev.sh` brings up, or run backend/inference directly:
 Usage:
     python scripts/load_test_analyze.py --concurrency 4
     python scripts/load_test_analyze.py --concurrency 8 --urls-file urls.txt
+    STORAGE_API_KEY=... python scripts/load_test_analyze.py --base-url http://127.0.0.1:8000
+
+Every analysis is stored: point it at a stack whose lake and graph may
+take test articles. A production stack refuses a request without its
+key, read from STORAGE_API_KEY or --api-key.
+
+What a result means (fixed 2026-12-01, so earlier counts differ):
+- /analyze answers 200 for an article it could not fetch or analyse, with
+  the error inside. Each was counted as a success; it is a failure.
+- "Claims checked" is the pipeline's own count. It was the length of the
+  claims list, which also holds the claims that were never selected.
+- An article turned away before the fact-check is fast and is not a
+  failure, so it is counted apart, beside the latency it shortens.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import statistics
 import sys
 import time
@@ -58,6 +72,7 @@ class Result:
     error: str | None = None
     claims_checked: int = 0
     llm_unreachable_claims: int = 0
+    admitted: bool = True
 
 
 @dataclass
@@ -76,6 +91,8 @@ class Summary:
             f"requests:            {len(self.results)}",
             f"succeeded:           {len(ok)}",
             f"failed:              {len(failed)}",
+            f"turned away:         {sum(not r.admitted for r in ok)} (of those that succeeded; not fact-checked)",
+            f"claims checked:      {sum(r.claims_checked for r in ok)}",
         ]
 
         if latencies:
@@ -100,7 +117,9 @@ class Summary:
         return "\n".join(lines)
 
 
-def _one_request(base_url: str, url: str, force_refresh: bool, timeout: float) -> Result:
+def _one_request(
+    base_url: str, url: str, force_refresh: bool, timeout: float, api_key: str | None = None,
+) -> Result:
 
     started = time.monotonic()
 
@@ -108,6 +127,7 @@ def _one_request(base_url: str, url: str, force_refresh: bool, timeout: float) -
         response = httpx.post(
             f"{base_url}/analyze",
             json={"urls": [url], "forceRefresh": force_refresh},
+            headers={"X-API-Key": api_key} if api_key else {},
             timeout=timeout,
         )
     except httpx.TimeoutException as exc:
@@ -121,16 +141,23 @@ def _one_request(base_url: str, url: str, force_refresh: bool, timeout: float) -
         return Result(url=url, ok=False, status=response.status_code, seconds=elapsed, error=response.text[:300])
 
     try:
-        body = response.json()
-        claims = body["results"][0].get("claims", [])
-    except (json.JSONDecodeError, KeyError, IndexError) as exc:
-        return Result(url=url, ok=False, status=response.status_code, seconds=elapsed, error=f"unexpected body: {exc}")
+        result = response.json()["results"][0]
+        error = result.get("error")
+        claims = [] if error else result["claims"]
+        checked = 0 if error else result["factCheck"]["claimsChecked"]
+        admitted = False if error else result["validity"]["isValid"]
+    except (json.JSONDecodeError, KeyError, IndexError, TypeError) as exc:
+        return Result(url=url, ok=False, status=response.status_code, seconds=elapsed, error=f"unexpected body: {exc!r}")
 
-    unreachable = sum(1 for c in claims if c.get("llmUnreachable"))
+    # A 200 all the same: the route reports each article's failure inside.
+    if error:
+        return Result(url=url, ok=False, status=response.status_code, seconds=elapsed, error=str(error)[:300])
 
     return Result(
         url=url, ok=True, status=response.status_code, seconds=elapsed,
-        claims_checked=len(claims), llm_unreachable_claims=unreachable,
+        claims_checked=checked if admitted else 0,
+        llm_unreachable_claims=sum(1 for c in claims if c.get("llmUnreachable")),
+        admitted=admitted,
     )
 
 
@@ -143,6 +170,8 @@ def main() -> int:
     parser.add_argument("--force-refresh", action="store_true", default=True)
     parser.add_argument("--no-force-refresh", dest="force_refresh", action="store_false")
     parser.add_argument("--urls-file", type=str, default=None, help="one URL per line; defaults to DEFAULT_URLS")
+    parser.add_argument("--api-key", default=os.environ.get("STORAGE_API_KEY"),
+                        help="sent as X-API-Key (default: STORAGE_API_KEY from the environment)")
     args = parser.parse_args()
 
     if args.urls_file:
@@ -162,7 +191,7 @@ def main() -> int:
 
     with ThreadPoolExecutor(max_workers=args.concurrency) as pool:
         futures = [
-            pool.submit(_one_request, args.base_url, url, args.force_refresh, args.timeout)
+            pool.submit(_one_request, args.base_url, url, args.force_refresh, args.timeout, args.api_key)
             for url in batch
         ]
         for future in as_completed(futures):

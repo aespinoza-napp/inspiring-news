@@ -162,7 +162,24 @@ pipeline instead of hitting the cache.
 | 4 | 4 | 0 | 156s | 160s | 163s | 163s |
 | 6 | 6 | 1 (client-side 240s timeout) | 196s | 211s | 215s+ | 242s |
 
-Findings:
+**Again on 2026-12-01, on the production stack's own limits** (one model
+call at a time, two claims at once, a 180 s model limit; the steps are in
+`docs/decisions/deployment.md`, "The smoke and load tests"), with
+`llama3.2:3b` on the laptop's CPU:
+
+| Concurrency | Requests | Failed | Claims checked | p50 | max | wall clock |
+|---|---|---|---|---|---|---|
+| 4 | 4 | 0 | 15 of 15 | 1,558 s | 1,642 s | 1,642 s |
+
+No claim's model call was unreachable, no container restarted or ran out of
+memory, and the backend logged no error. It is slow: **22 to 27 minutes an
+article** with four at once, so whatever calls `/analyze` with a shorter
+limit sees a failure where there is none. `/analyze/jobs` is the route that
+does not keep a request open. The script's counts changed that day (a
+failure inside a 200 counts as one, "claims checked" is the pipeline's own
+number), so the table above this one is not comparable line by line.
+
+Findings from 2026-09-22:
 
 - **The per-service semaphores hold.** At concurrency 4, every request
   succeeded with zero `llm_unreachable` claims — `LLM_MAX_CONCURRENCY=2`
