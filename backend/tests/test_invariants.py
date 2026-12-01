@@ -232,6 +232,7 @@ NON_THRESHOLD_SETTINGS = {
     # Where the news map reads its articles: deployment, like LAKE_PATH
     # (src/services/news_map/graph_source.py).
     "MAP_SOURCE", "MAP_GRAPH_SOURCE_ID", "MAP_GRAPH_LABELS", "MAP_IMAGES_DIR",
+    "MAP_SITE_ONLY", "SITE_PATH",
 }
 
 # These two files are where the thresholds are defined and defaulted, so

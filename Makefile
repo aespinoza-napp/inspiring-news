@@ -3,7 +3,7 @@
 # anywhere bash does, including Git Bash on Windows where make usually
 # is not installed.
 
-.PHONY: check fast slow graph backend frontend init dev dev-docker stop
+.PHONY: check fast slow graph backend frontend init dev dev-docker stop update-app
 
 check:
 	@./scripts/check.sh all
@@ -41,3 +41,7 @@ dev-docker:
 
 stop:
 	@./scripts/dev.sh stop
+
+# After each publication on the site: the app brought up to date with it.
+update-app:
+	@./scripts/update_app.sh

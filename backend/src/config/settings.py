@@ -46,6 +46,9 @@ class Settings(BaseSettings):
     # written ad hoc by scripts and tests, while the lake holds
     # lineage-stamped records and must not be mixed with them.
     LAKE_PATH: Path = STORAGE_PATH / "lake"
+    # The posts the site publishes, as the app shows them
+    # (services/imports/site_sync.py). Beside the other imports.
+    SITE_PATH: Path = STORAGE_PATH / "imports" / "site" / "site.json"
 
     # Whether the pipeline writes to the lake at all. Off makes
     # AnalysisService pure (no side effects) for tests/dry runs.
@@ -102,6 +105,10 @@ class Settings(BaseSettings):
     # its REST API with an application password (Users -> Profile ->
     # Application Passwords). All three or nothing: unset, a package is
     # files to import by hand (post.xml) and nothing leaves this machine.
+    #
+    # scripts/update_app.py reads the site's published posts from the same
+    # address, and signs in when the other two are set; it reads them from
+    # .env itself, so the backend need not restart.
     WORDPRESS_URL: str | None = None
     WORDPRESS_USER: str | None = None
     WORDPRESS_APP_PASSWORD: SecretStr | None = None
@@ -137,6 +144,12 @@ class Settings(BaseSettings):
     # "wordpress:inspiringnews.ai") narrows the map to that set, as it was
     # from 17 to 23 Nov.
     MAP_GRAPH_SOURCE_ID: str = ""
+    # With MAP_SOURCE=graph, only what the site publishes now: the posts in
+    # SITE_PATH, kept by POST /imports/site (scripts/update_app.py). Asked
+    # for by the author on 2026-12-01, for now, so it is set in .env and
+    # off by default. With no list yet the map answers 503 and says so,
+    # never every story.
+    MAP_SITE_ONLY: bool = False
     # With MAP_SOURCE=graph, optionally: the WordPress labels the research
     # notebook writes (research/wordpress-import/data/wordpress-labels.json),
     # shown on each story and used to place the ones our classifier gave no

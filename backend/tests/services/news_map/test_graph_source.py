@@ -533,3 +533,126 @@ def test_the_related_stories_carry_their_thumbnails(tmp_path):
 
     assert [(r["id"], r["thumb"]) for r in index.links(tigres)["related"]] == [(lobos, "/images/7345-thumbnail.png")]
     assert [(r["id"], r["thumb"]) for r in index.links(lobos)["related"]] == [(tigres, PHOTO)]
+
+
+# --- Only what the site publishes (MAP_SITE_ONLY, imports/site_sync.py) -----
+
+
+def site_file(tmp_path, *slugs, **labels):
+
+    path = tmp_path / "site.json"
+    path.write_text(json.dumps({"site": "inspiringnews.ai", "posts": {
+        str(i): {"url": f"https://inspiringnews.ai/medio-ambiente/{slug}/", **labels} for i, slug in enumerate(slugs)
+    }}), encoding="utf-8")
+
+    return path
+
+
+class Clock:
+    def __init__(self):
+        self.now = 0.0
+
+    def __call__(self):
+        return self.now
+
+
+def rows(*slugs, **extra):
+    return ReadResult(["url"], [row(slug, **extra) for slug in slugs], False, [])
+
+
+def titles(index):
+    return sorted(article.title for article in index.articles())
+
+
+def test_only_the_posts_the_site_publishes_are_shown(tmp_path):
+
+    other = {**row("otra"), "url": "https://www.theguardian.com/una-historia", "title": "De otro medio"}
+    read = ReadResult(["url"], [row("uno"), row("retirada"), other], False, [])
+
+    index = GraphMapIndex(RecordingGraphClient([read]), site_path=site_file(tmp_path, "uno"), site_only=True)
+    assert titles(index) == ["Una historia sobre uno"]
+
+    # Not asked for: every story, as before, and the list only labels.
+    index = GraphMapIndex(RecordingGraphClient([read]), site_path=site_file(tmp_path, "uno"))
+    assert len(titles(index)) == 3
+
+
+def test_a_moved_post_is_one_story_although_the_graph_has_two(tmp_path):
+
+    moved = {**row("uno"), "url": "https://inspiringnews.ai/cultura/uno/", "title": "En su nueva dirección"}
+    path = tmp_path / "site.json"
+    path.write_text(json.dumps({"posts": {"1": {"url": moved["url"]}}}), encoding="utf-8")
+
+    index = GraphMapIndex(
+        RecordingGraphClient([ReadResult(["url"], [row("uno"), moved], False, [])]), site_path=path, site_only=True,
+    )
+
+    assert titles(index) == ["En su nueva dirección"]
+
+
+def test_a_post_taken_down_leaves_with_the_next_read_and_its_etag_changes(tmp_path):
+
+    clock = Clock()
+    client_ = RecordingGraphClient([rows("uno", "dos"), rows("uno", "dos")])
+    index = GraphMapIndex(client_, site_path=site_file(tmp_path, "uno", "dos"), site_only=True, clock=clock)
+    assert len(titles(index)) == 2
+    before = index.etag("articles")
+
+    site_file(tmp_path, "dos")
+    clock.now += graph_source.REFRESH_SECONDS + 1
+
+    assert titles(index) == ["Una historia sobre dos"] and index.etag("articles") != before
+
+
+def test_with_no_list_yet_there_is_nothing_to_show_and_the_route_says_what_to_run(tmp_path, monkeypatch):
+
+    for path in (tmp_path / "none.json", None):
+        index = GraphMapIndex(RecordingGraphClient([rows("uno")]), site_path=path, site_only=True)
+        with pytest.raises(graph_source.SiteNotRead):
+            index.articles()
+
+    monkeypatch.setattr(map_routes, "get_map_index", lambda: index)
+    response = TestClient(app).get("/map/articles")
+    assert response.status_code == 503 and "update_app.sh" in response.json()["detail"]
+
+    broken = tmp_path / "broken.json"
+    broken.write_text("{", encoding="utf-8")
+    with pytest.raises(graph_source.SiteNotRead):
+        GraphMapIndex(RecordingGraphClient([rows("uno")]), site_path=broken, site_only=True).articles()
+
+    # Not asked for, no list is no problem.
+    assert titles(GraphMapIndex(RecordingGraphClient([rows("uno")]), site_path=tmp_path / "none.json"))
+
+
+@pytest.mark.parametrize("spoil", [lambda path: path.unlink(), lambda path: path.write_text("{", encoding="utf-8")])
+def test_a_list_lost_or_broken_later_never_shows_everything(tmp_path, spoil):
+
+    clock = Clock()
+    path = site_file(tmp_path, "uno")
+    index = GraphMapIndex(
+        RecordingGraphClient([rows("uno", "dos"), rows("uno", "dos")]), site_path=path, site_only=True, clock=clock,
+    )
+    assert titles(index) == ["Una historia sobre uno"]
+
+    spoil(path)
+    clock.now += graph_source.REFRESH_SECONDS + 1
+
+    assert titles(index) == ["Una historia sobre uno"]
+
+
+def test_the_sites_labels_come_from_its_list_and_place_a_story_without_a_topic(tmp_path):
+
+    path = site_file(tmp_path, "uno", "dos", categories=["MEDIO AMBIENTE"], tags=["Océanos", "Berlín"])
+    notebook = labels_file(tmp_path, {row("uno")["url"]: {"closest_topic": "arts", "topics_wordpress": ["arts"], "tags": ["vieja"]}})
+    read = ReadResult(["url"], [row("uno", topic=None), row("dos", topic="climate")], False, [])
+
+    index = GraphMapIndex(RecordingGraphClient([read]), labels_path=notebook, site_path=path, site_only=True)
+    by_title = {article.title: article for article in index.articles()}
+
+    placed = by_title["Una historia sobre uno"]
+    assert [key for key, _ in placed.topics] == ["nature"] and placed.approximate == "wordpress_topic"
+
+    found = index.links(placed.id)["wordpress"]
+    assert found["section"] == "Medio ambiente" and found["categories"] == ["Medio ambiente"]
+    assert found["tags"] == ["Océanos", "Berlín"] and found["topicFrom"] == "WordPress"
+    assert index.links(by_title["Una historia sobre dos"].id)["wordpress"]["topicFrom"] == "classifier"

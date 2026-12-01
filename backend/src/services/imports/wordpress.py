@@ -348,7 +348,8 @@ def _date(value: str | None) -> str | None:
         return None
 
     try:
-        moment = datetime.strptime(value.strip(), "%Y-%m-%d %H:%M:%S")
+        # A space in the export, a "T" from the site's API.
+        moment = datetime.strptime(value.strip().replace("T", " "), "%Y-%m-%d %H:%M:%S")
     except ValueError:
         return None
 
@@ -517,6 +518,53 @@ def _title_key(title: str) -> str:
     return re.sub(r"\W+", " ", title.lower()).strip()
 
 
+def build_post(markup: Markup, own_host: str, *, featured: dict | None, attachments: dict[int, dict], **known) -> Post | None:
+    """
+    A post from its markup and what WordPress says of it: the same whether
+    it came from an export or from the site's API (wordpress_site.py). None
+    when its text is empty.
+    """
+
+    lines, source_list = split_sources(markup.lines, markup.anchors, own_host)
+    text = "\n\n".join(lines)
+
+    if not text:
+        return None
+
+    images = post_images(featured, markup.images, attachments)
+
+    return Post(
+        text=text,
+        # The site's declared language is not used; the enrichment detects
+        # each post's own from its text, which is what decides its lexicon.
+        language=None,
+        sources=_outside_links(markup.links, own_host),
+        source_list=source_list,
+        images=images,
+        image_url=images[0]["url"] if images else None,
+        content_hash=hashlib.sha256(text.encode("utf-8")).hexdigest(),
+        **known,
+    )
+
+
+def in_order(posts: list[Post]) -> None:
+    """Oldest first, each repeated text or title naming the first post that had it."""
+
+    posts.sort(key=lambda post: (post.published_at or "9999", post.wp_id))
+
+    seen_text: dict[str, int] = {}
+    seen_title: dict[str, int] = {}
+
+    for post in posts:
+
+        key = _title_key(post.title)
+        post.duplicate_of = seen_text.get(post.content_hash) or (seen_title.get(key) if key else None)
+
+        seen_text.setdefault(post.content_hash, post.wp_id)
+        if key:
+            seen_title.setdefault(key, post.wp_id)
+
+
 def read(path: str | Path, statuses: tuple[str, ...] = ("publish",)) -> Export:
     """
     The posts of `path` whose status is in `statuses`, oldest first. The
@@ -583,54 +631,30 @@ def parse(data: bytes, statuses: tuple[str, ...] = ("publish",)) -> Export:
         if status not in statuses:
             continue
 
-        markup = read_markup(item.findtext("content:encoded", namespaces=NS))
-        lines, source_list = split_sources(markup.lines, markup.anchors, own_host)
-        text, links = "\n\n".join(lines), markup.links
-
-        if not text:
-            continue
-
-        featured_id = _int(_postmeta(item).get("_thumbnail_id"))
-        images = post_images(attachments.get(featured_id) if featured_id else None, markup.images, attachments)
-
         wp_id = int(item.findtext("wp:post_id", namespaces=NS) or 0)
-        url = (item.findtext("link") or "").strip() or f"{base_url.rstrip('/')}/?p={wp_id}"
+        featured_id = _int(_postmeta(item).get("_thumbnail_id"))
         login = (item.findtext("dc:creator", namespaces=NS) or "").strip()
 
-        posts.append(Post(
+        post = build_post(
+            read_markup(item.findtext("content:encoded", namespaces=NS)),
+            own_host,
+            featured=attachments.get(featured_id) if featured_id else None,
+            attachments=attachments,
             wp_id=wp_id,
-            url=url,
+            url=(item.findtext("link") or "").strip() or f"{base_url.rstrip('/')}/?p={wp_id}",
             title=html.unescape((item.findtext("title") or "").strip()),
-            text=text,
             status=status,
             published_at=_date(item.findtext("wp:post_date_gmt", namespaces=NS)),
             modified_at=_date(item.findtext("wp:post_modified_gmt", namespaces=NS)),
-            # The site's declared language; the enrichment detects each
-            # post's own from its text, which is what decides its lexicon.
-            language=None,
             author=authors.get(login),
             categories=[c.text.strip() for c in item.findall("category") if c.get("domain") == "category" and c.text],
             tags=[c.text.strip() for c in item.findall("category") if c.get("domain") == "post_tag" and c.text],
-            sources=_outside_links(links, own_host),
-            source_list=source_list,
-            images=images,
-            image_url=images[0]["url"] if images else None,
-            content_hash=hashlib.sha256(text.encode("utf-8")).hexdigest(),
-        ))
+        )
 
-    posts.sort(key=lambda post: (post.published_at or "9999", post.wp_id))
+        if post is not None:
+            posts.append(post)
 
-    seen_text: dict[str, int] = {}
-    seen_title: dict[str, int] = {}
-
-    for post in posts:
-
-        key = _title_key(post.title)
-        post.duplicate_of = seen_text.get(post.content_hash) or (seen_title.get(key) if key else None)
-
-        seen_text.setdefault(post.content_hash, post.wp_id)
-        if key:
-            seen_title.setdefault(key, post.wp_id)
+    in_order(posts)
 
     return Export(
         site=(channel.findtext("title") or "").strip(),

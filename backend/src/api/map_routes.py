@@ -43,9 +43,12 @@ def graph_reachable():
     """
 
     from src.database.neo4j_client import GraphUnavailable
+    from src.services.news_map.graph_source import SiteNotRead
 
     try:
         yield
+    except SiteNotRead as exc:
+        raise HTTPException(status_code=503, detail=f"{exc} Run ./scripts/update_app.sh (MAP_SITE_ONLY).")
     except GraphUnavailable as exc:
         raise HTTPException(
             status_code=503,

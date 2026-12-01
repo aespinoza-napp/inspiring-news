@@ -72,7 +72,9 @@ from datetime import datetime
 from logging import getLogger
 from pathlib import Path
 
+from src.config.wordpress_labels import labels_of
 from src.database.neo4j_client import GraphUnavailable
+from src.services.imports.site_sync import read_site_file
 from src.services.news_map.days import publication_day, zone_of
 from src.services.news_map.index import MapArticle, MapIndex, ranked_entities
 from src.services.news_map.layout import anchors, place, topic_key
@@ -260,6 +262,19 @@ def article_from_graph(row: dict, countries: dict[str, str], labels: dict | None
     )
 
 
+class SiteNotRead(RuntimeError):
+    """The map shows only what the site publishes (MAP_SITE_ONLY), and there is no list of it."""
+
+
+def _topic_from(article: MapArticle) -> str:
+    """Whose topic places a story, in the notebook's words."""
+
+    if article.approximate == "wordpress_topic":
+        return "WordPress"
+
+    return "classifier" if article.topics else "none"
+
+
 class GraphMapIndex(MapIndex):
     """
     MapIndex over the graph's articles: all of them, or one source_id's.
@@ -279,7 +294,8 @@ class GraphMapIndex(MapIndex):
     reader_pages = False
 
     def __init__(self, graph, source_id: str | None = None, countries: dict[str, str] | None = None, clock=time.monotonic,
-                 labels_path: str | None = None, images_dir: str | None = None):
+                 labels_path: str | None = None, images_dir: str | None = None,
+                 site_path: str | Path | None = None, site_only: bool = False):
 
         super().__init__(lake=None, reader=None, names=None, countries=countries)
 
@@ -300,6 +316,39 @@ class GraphMapIndex(MapIndex):
         self.images_dir = Path(images_dir) if images_dir else None
         self._photos: dict[str, list[dict]] = {}
         self._image_files: frozenset[str] = frozenset()
+
+        # The posts the site publishes now (imports/site_sync.py), by map id:
+        # each one's labels and, with `site_only`, the only stories shown.
+        self.site_path = Path(site_path) if site_path else None
+        self.site_only = site_only
+        self._site: dict[str, dict] | None = None
+
+    def _read_site(self) -> tuple[str, dict[str, dict]]:
+        """
+        (a stamp of the list, its posts by map id). With `site_only` a list
+        that cannot be read is never "show everything": the last one read is
+        kept, and before any there is nothing to show (SiteNotRead).
+        """
+
+        found, stamp = None, ""
+
+        if self.site_path:
+            try:
+                stamp = str(self.site_path.stat().st_mtime_ns)
+                found = read_site_file(self.site_path)
+            except FileNotFoundError:
+                pass
+            except (OSError, ValueError):
+                logger.warning("News map: the site's list at %s could not be read", self.site_path, exc_info=True)
+
+        if found is not None:
+            self._site = {reader_id(post["url"]): post for post in found["posts"].values()}
+            return stamp, self._site
+
+        if self.site_only and self._site is None:
+            raise SiteNotRead("The app shows only what the site publishes, and it has not been read yet.")
+
+        return "kept", self._site or {}
 
     def _read_labels(self) -> tuple[str, dict[str, dict]]:
         """(a stamp of the file, its entries by URL). A missing or broken file is no labels, said once per read."""
@@ -403,6 +452,7 @@ class GraphMapIndex(MapIndex):
                 self._fetched_at = self.clock()
                 return
 
+            site_stamp, site = self._read_site()
             stamp, labels_by_url = self._read_labels()
             images_stamp, photos_by_url, image_files = self._read_images()
             by_id: dict[str, tuple[float, MapArticle]] = {}
@@ -411,8 +461,17 @@ class GraphMapIndex(MapIndex):
 
             for row in rows:
                 url = str(row.get("url"))
+                post = site.get(reader_id(url))
+
+                if self.site_only and post is None:
+                    continue
+
+                # The site's own labels, as they are now, before the
+                # notebook's of 17 Nov.
+                own = labels_of(post["url"], post.get("categories") or [], post.get("tags") or []) if post else labels_by_url.get(url)
+
                 try:
-                    article = article_from_graph(row, self.countries, labels_by_url.get(url), photos_by_url.get(url))
+                    article = article_from_graph(row, self.countries, own, photos_by_url.get(url))
                 except Exception:  # noqa: BLE001 - one odd node must not empty the map
                     logger.warning("News map skips graph article %s", row.get("url"), exc_info=True)
                     continue
@@ -423,15 +482,16 @@ class GraphMapIndex(MapIndex):
                 kept = by_id.get(article.id)
                 if kept is None or analysed > kept[0]:
                     by_id[article.id] = (analysed, article)
-                    if url in labels_by_url:
-                        labels[article.id] = labels_by_url[url]
+                    if own:
+                        labels[article.id] = {**own, "topic_from": own.get("topic_from") or _topic_from(article)}
                     if url in photos_by_url:
                         photos[article.id] = photos_by_url[url]
 
             articles = sorted((article for _, article in by_id.values()), key=lambda a: (-a.sort_at, a.id))
             # The labels move stories (a closest topic) and the photos change
             # what each shows, so both are part of the version, and of the ETag.
-            version = tuple(sorted(a.record_id for a in articles)) + (f"labels:{stamp}", f"images:{images_stamp}")
+            version = tuple(sorted(a.record_id for a in articles)) + (
+                f"labels:{stamp}", f"images:{images_stamp}", f"site:{site_stamp}")
 
             with self._lock:
                 if version != self._version:

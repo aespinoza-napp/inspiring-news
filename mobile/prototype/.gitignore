@@ -1,2 +1,4 @@
 # The site's photos, copied by build_stories.py. This repository is public: they stay out of it.
 img/
+img.part/
+*.part

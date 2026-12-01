@@ -89,6 +89,7 @@ _graph_writers: dict = {}
 _graph_readers: dict = {}
 
 _wordpress_import = None
+_site_sync = None
 
 _reader_index = None
 _map_index = None
@@ -503,6 +504,27 @@ def get_wordpress_import():
     return _wordpress_import
 
 
+def get_site_sync():
+    """
+    Backs /imports/site (services/imports/site_sync.py): the posts the site
+    publishes, brought in and kept as the app's list. In this process for
+    the same reason as the import above.
+    """
+
+    global _site_sync
+
+    if _site_sync is None:
+        with _lock:
+            if _site_sync is None:
+                from src.services.imports.site_sync import SiteSync
+
+                _site_sync = SiteSync(
+                    get_analysis_service(), get_graph_client(), get_datalake_repository(), settings.SITE_PATH,
+                )
+
+    return _site_sync
+
+
 def get_reader_index():
     """
     Backs /reader/*. A singleton because it *is* a cache: the feed index
@@ -565,6 +587,8 @@ def get_map_index():
                         {source.id: source.country for source in sources},
                         labels_path=settings.MAP_GRAPH_LABELS,
                         images_dir=settings.MAP_IMAGES_DIR,
+                        site_path=settings.SITE_PATH,
+                        site_only=settings.MAP_SITE_ONLY,
                     )
 
                     return _map_index

@@ -169,8 +169,25 @@ def main(argv=None) -> int:
         print(f"Not an export this can read: {exc}", file=sys.stderr)
         return 2
 
-    own = host_of(export.base_url)
     out = args.out or ROOT / "backend" / "data" / "imports" / args.export.stem / "images"
+
+    summary = download(
+        export, out, sizes, featured_only=args.featured_only, workers=args.workers, timeout=args.timeout,
+        source=args.export.name, statuses=args.statuses.split(","),
+    )
+
+    return 0 if not summary["failed"] else 1
+
+
+def download(export, out: Path, sizes, *, featured_only: bool = False, workers: int = 4, timeout: float = 30.0,
+             source: str = "", statuses=("publish",)) -> dict:
+    """
+    Every photo of the export's posts that is not in `out` yet, and the
+    manifest of all of them; its summary. The posts may come from a file or
+    from the site itself (scripts/update_app.py).
+    """
+
+    own = host_of(export.base_url)
     out.mkdir(parents=True, exist_ok=True)
 
     # Every file to fetch, once: a photo two posts show is one download.
@@ -184,7 +201,7 @@ def main(argv=None) -> int:
 
         for image in post.images:
 
-            if args.featured_only and not image.get("featured"):
+            if featured_only and not image.get("featured"):
                 continue
 
             files: dict[str, str] = {}
@@ -228,12 +245,12 @@ def main(argv=None) -> int:
     def one(item: tuple[str, str]) -> tuple[str, int | None, str | None]:
         name, url = item
         try:
-            return name, fetch(url, out / name, args.timeout), None
+            return name, fetch(url, out / name, timeout), None
         except (urllib.error.URLError, OSError, ValueError) as exc:
             return name, None, str(getattr(exc, "reason", None) or exc)
 
     try:
-        with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
             # map keeps the input order, so the progress reads in post order.
             for done, (name, size, error) in enumerate(pool.map(one, sorted(missing.items())), start=1):
                 if error:
@@ -246,17 +263,25 @@ def main(argv=None) -> int:
     except KeyboardInterrupt:
         print("Stopped; run it again to fetch the rest.", file=sys.stderr)
 
-    # A file that is not there is not in the manifest: the map serves only what it lists.
+    # A file that is not there is not in the manifest: the map serves only what
+    # it lists. A WebP copy already made (optimize_map_photos.py) stays listed,
+    # or the map would serve the larger files until it is run again.
+    copies = {
+        image["url"]: {size: name for size, name in (image.get("files") or {}).items() if size.endswith("_webp")}
+        for entry in _manifest(out).get("posts", {}).values() for image in entry.get("images") or []
+    }
+
     for entry in posts.values():
         for image in entry["images"]:
-            image["files"] = {size: name for size, name in image["files"].items() if (out / name).is_file()}
+            files = {**(copies.get(image["url"], {}) if image["files"] else {}), **image["files"]}
+            image["files"] = {size: name for size, name in files.items() if (out / name).is_file()}
 
     manifest = {
-        "export": args.export.name,
+        "export": source,
         "site": export.base_url,
-        "statuses": args.statuses.split(","),
-        "sizes": sizes,
-        "featuredOnly": args.featured_only,
+        "statuses": list(statuses),
+        "sizes": list(sizes),
+        "featuredOnly": featured_only,
         "downloadedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "summary": {
             "posts": len(posts),
@@ -270,14 +295,28 @@ def main(argv=None) -> int:
         "posts": posts,
     }
 
-    (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    # Whole, then put in place: the map reads it while this writes.
+    partial = out / "manifest.json.part"
+    partial.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
+    partial.replace(out / "manifest.json")
 
     summary = manifest["summary"]
     print(f"Fetched {fetched} files ({written / 1e6:.1f} MB) in {time.perf_counter() - started:.0f} s; "
           f"{summary['files']} of {len(wanted)} here ({summary['bytes'] / 1e6:.0f} MB), {summary['failed']} failed.")
     print(f"Kept in {out}")
 
-    return 0 if not failed else 1
+    return summary
+
+
+def _manifest(out: Path) -> dict:
+    """The manifest as it is, or {}: the first download has none."""
+
+    try:
+        found = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+    return found if isinstance(found, dict) and isinstance(found.get("posts"), dict) else {}
 
 
 if __name__ == "__main__":

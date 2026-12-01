@@ -37,13 +37,16 @@ made-up stories.
 - **The settings** (`backend/.env`, `backend/.env-example`):
   - `MAP_SOURCE=graph`, the default, reads the graph. `lake` is the map of
     published articles only.
+  - `MAP_SITE_ONLY=true` (in `.env-example` since 1 Dec 2026) shows only what
+    the site publishes now. `./scripts/update_app.sh` keeps that list: run it
+    after each publication. Until it has been run once, the map says so and
+    shows nothing.
   - `MAP_GRAPH_SOURCE_ID`, empty by default, is every article.
     `wordpress:inspiringnews.ai` is the import only.
   - `MAP_GRAPH_LABELS` adds the research labels, and `MAP_IMAGES_DIR` serves
-    the photos. Both are optional. The photos are not in git:
-    `python3 scripts/wordpress_images.py <the export's .xml>` downloads them,
-    and `cd backend && uv run python ../scripts/optimize_map_photos.py
-    <the images folder>` makes the light WebP copies the universe prefers
+    the photos. Both are optional for the map; the command above needs the
+    photos' folder. The photos are not in git: `./scripts/update_app.sh`
+    downloads them and makes the light WebP copies the universe prefers
     (`docs/decisions/storage.md`, "Imports"). Docker mounts both and sets
     its own paths (`docker/docker-compose.yml`).
 - **A backend on the host** instead: `cd backend && uv run uvicorn src.main:app

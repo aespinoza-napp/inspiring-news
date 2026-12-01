@@ -53,10 +53,14 @@ src.main:app --port 8001`.
   with the verdict the graph recorded ("Reading from the graph", "The whole
   graph"); `MAP_SOURCE=lake` is the published articles' map. `MAP_IMAGES_DIR`
   serves the import's downloaded photos ("Photos, and names without the sources").
+  **Since 2026-12-01 the app shows only what the site publishes** (`MAP_SITE_ONLY`
+  in `.env`, the author's choice for now): `./scripts/update_app.sh` after each
+  publication does everything ("Only the site's posts, and one command").
 - `mobile/` — the readers' mobile app: **only a clickable prototype** (30 Nov 2026,
   `mobile/prototype/`), static, with real stories and a demonstration sign-in; no
   backend behind it. Its photos are not in git (public repository):
-  `build_stories.py` copies them. `check.py` tests it in Chrome and is not in
+  `./scripts/update_app.sh` builds them and its stories from the site's posts
+  (`build_stories.py`). `check.py` tests it in Chrome and is not in
   `check.sh`. See `mobile/README.md`.
 - `docker/` — compose (Neo4j, SearXNG, inference, backend) and the three
   Dockerfiles; `docker-compose.prod.yml` (+ Ollama, + the frontend) and
@@ -94,6 +98,7 @@ src.main:app --port 8001`.
 | Claude Code in this repo: the skills (`/verify`, `/debug-verdict`, `/fact-check-change`, `/iterate-fact-check`, `/audit`, `/commit`, `/write-constructive-article`, `/write-devastating-article`) and hooks | `.claude/skills/`, `.claude/hooks/` |
 | The thesis defence: likely questions, the structural gaps, what to do next | `docs/thesis-defense-brief.md` (3 Nov), `docs/audit-2026-10-28.md` |
 | One article's journey across every stage (round → job → lake → reader → draft) | `/trace` (`frontend/CLAUDE.md`), `GET /trace`, `backend/src/services/trace.py` |
+| Bringing the app up to date after a publication, in one command: the site's published posts by its API, what is new or changed into the lake and the graph, what was taken down out of the app, the photos, the prototype | `./scripts/update_app.sh` (`--dry-run` to look), `scripts/update_app.py`, `backend/src/services/imports/site_sync.py`, `wordpress_site.py`, `POST /imports/site`, `docs/decisions/news-map.md` ("Only the site's posts, and one command") |
 | Bringing in a WordPress export unverified, to compare on the same articles (lake + graph, not the reader); its list of sources cut from the text, its photos kept and downloaded | `scripts/import_wordpress.py`, `scripts/wordpress_images.py` (then `optimize_map_photos.py`, WebP), `backend/src/services/imports/`, `POST /imports/wordpress`, `docs/decisions/storage.md` ("Imports") |
 | Pipeline stages, entry points, container | `backend/CLAUDE.md` |
 | What decides whether an article is checked at all | `backend/src/services/admission/README.md` |

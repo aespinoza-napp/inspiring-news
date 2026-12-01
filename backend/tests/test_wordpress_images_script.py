@@ -125,3 +125,37 @@ def test_a_file_name_with_accents_is_asked_for_percent_encoded():
     )
     already = "https://inspiringnews.ai/wp-content/uploads/2026/09/9_2024_%C2%A9Isabelle.jpg"
     assert images.address(already) == already
+
+
+def test_a_second_download_keeps_the_light_copies_listed(tmp_path, monkeypatch):
+
+    monkeypatch.setattr(images, "fetch", fake_fetch([]))
+    out = tmp_path / "images"
+    export_file = str(an_export(tmp_path))
+    assert images.main([export_file, "--out", str(out), "--workers", "1"]) == 0
+
+    manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    (post,) = manifest["posts"].values()
+    post["images"][0]["files"].update({"small_webp": "267-small.webp", "full_webp": "267-gone.webp"})
+    (out / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    (out / "267-small.webp").write_bytes(b"webp")
+
+    assert images.main([export_file, "--out", str(out), "--workers", "1"]) == 0
+
+    (post,) = json.loads((out / "manifest.json").read_text(encoding="utf-8"))["posts"].values()
+    files = post["images"][0]["files"]
+    # Without it, the map would serve the larger PNG until the copies were
+    # made again. One that is not there is not listed.
+    assert files["small_webp"] == "267-small.webp" and "full_webp" not in files and "full" in files
+    assert not list(out.glob("*.part"))
+
+
+def test_a_broken_manifest_does_not_stop_a_download(tmp_path, monkeypatch):
+
+    monkeypatch.setattr(images, "fetch", fake_fetch([]))
+    out = tmp_path / "images"
+    out.mkdir()
+    (out / "manifest.json").write_text("{", encoding="utf-8")
+
+    assert images.main([str(an_export(tmp_path)), "--out", str(out), "--workers", "1"]) == 0
+    assert json.loads((out / "manifest.json").read_text(encoding="utf-8"))["summary"]["failed"] == 0

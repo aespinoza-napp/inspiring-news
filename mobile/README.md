@@ -1,14 +1,15 @@
 # mobile
 
 The readers' mobile app. **Only a prototype so far** (`prototype/`, 30 Nov
-2026): a page to try the design on, with 183 real stories of inspiringnews.ai
-and nothing behind it. No backend, no accounts, no live news. The app itself
+2026): a page to try the design on, with the real stories of inspiringnews.ai
+and nothing behind it. No backend, no accounts, and its news is as of the last
+`./scripts/update_app.sh`. The app itself
 is not started.
 
 ## Trying it
 
 ```bash
-python3 mobile/prototype/build_stories.py              # the photos, see below
+./scripts/update_app.sh                                # its stories and photos, see below
 python3 -m http.server 8090 --directory mobile/prototype   # http://localhost:8090
 python3 mobile/prototype/check.py                      # its checks, in Chrome
 ```
@@ -17,10 +18,11 @@ On a wide screen it shows three phones that work, the first two signed in to
 the same example profile. On a phone it fills the screen.
 
 **The photos are not in git.** This repository is public, and no import's
-photos are kept in it. `build_stories.py` copies them into `prototype/img/`
-(ignored) from the 17 Nov import's photos (`scripts/wordpress_images.py`), and
-writes `stories.json` again. Without them the prototype still works, with
-colours where the photos would be.
+photos are kept in it. `./scripts/update_app.sh`, run after each publication,
+builds `stories.json` and `prototype/img/` (ignored) from the posts the site
+publishes (`build_stories.py`). A post needs a category below and a photo to
+be in it. Without the photos the prototype still works, with colours where
+they would be. The prototype's page on claude.ai does not change with it.
 
 ## What it shows
 
@@ -55,6 +57,12 @@ does not connect to Google and has no field to type in.
   (React, TypeScript, Vite) over the backend's `/map` and `/account` routes.
   It could be packaged for the app stores later, where signing in, which rests
   on a browser cookie, would have to change.
+- **Other outlets' checked articles, not now.** On 1 Dec the author first
+  decided that stories and checked articles are one list in the app, and
+  later that day that **for now the app has only what the site publishes**.
+  If they come back: each must say what it is, and it must be decided what
+  For you does with a story marked FALSE (`docs/decisions/news-map.md`, "For
+  you walks the news").
 - **Google sign-in**: not built. It needs an HTTPS address, an OAuth client
   ID, the token checked by the backend and linked to one account, and a
   privacy policy. Deleting an account asks for its password, which an account

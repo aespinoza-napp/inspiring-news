@@ -113,6 +113,13 @@ The gold set has its own checks: `tests/test_gold_set_integrity.py`.
 
 ## Imports
 
+**The site itself, without an export, since 2026-12-01:**
+`./scripts/update_app.sh` reads its published posts from its API and
+`POST /imports/site` brings in what is new or changed, by the same rules as
+below (`docs/decisions/news-map.md`, "Only the site's posts, and one
+command"). What follows is the export, still how private posts and drafts
+come in.
+
 A WordPress export comes in through `POST /imports/wordpress`
 (`services/imports/`, `scripts/import_wordpress.py`): the text in the file, never
 a fetched page, through the same three layers as any analysis, the file's post
@@ -149,8 +156,10 @@ their content hashes differ for the 104 posts that list their sources.
   then makes WebP copies in the sizes the universe shows (150 px, 480, 768,
   at most 1600), listed in the same manifest beside the PNGs: 1,312 copies in
   59 s on 23 Nov, the 768 px and thumbnail sizes 82 MB as PNG and 12.5 MB as
-  WebP. Run it again after `wordpress_images.py`, which writes the manifest
-  anew (`docs/decisions/news-map.md`, "Photos that wait for the reader").
+  WebP. Run it again after `wordpress_images.py` to make the new photos'
+  (`docs/decisions/news-map.md`, "Photos that wait for the reader"); since
+  2026-12-01 that keeps the copies already listed, and both put the manifest
+  in place whole, because the running map reads it.
 - **An unverified import keeps its entities** (`unchecked_entities`): the
   rule of 17 Nov (`docs/decisions/writing.md`, "Checked twice") would
   otherwise give it none, since it never checks out, and its names are what

@@ -22,6 +22,7 @@ from src.container import (
     get_source_probe,
     get_text_corrector,
     get_trend_service,
+    get_site_sync,
     get_wordpress_import,
     job_store,
 )
@@ -32,6 +33,7 @@ from src.models.core.job import JobStatus
 from src.models.storage.lineage import DataLayer
 from src.services.enrichment_service import NothingToEnrich
 from src.services.health import default_checks, run_checks
+from src.services.imports.wordpress import Export, Post
 from src.services.job_runner import run_analysis_job
 from src.services.run_metrics import run_metrics
 from src.services.scraper.article_stats import article_stats_cache
@@ -1206,7 +1208,8 @@ def scraped_articles():
     What the scraper has to show for its requests: articles stored in the
     lake's raw layer, per domain - how many, how many distinct, how many
     arrived with a title, author and date, and how many went on to be
-    processed, stored and published. Read from the lake on each call.
+    processed, stored and published. Read from the lake, again only when
+    one of its records changed: the page asks every 10 seconds.
     """
 
     return article_stats_cache.get(get_datalake_repository())
@@ -1593,6 +1596,54 @@ def wordpress_import_snapshot():
         raise HTTPException(status_code=404, detail="No import has been run by this process.")
 
     return PlainTextResponse(path.read_text(encoding="utf-8"), media_type="application/x-ndjson")
+
+
+class SitePosts(BaseModel):
+    """Every post the site publishes now, as imports/wordpress_site.py reads them."""
+
+    baseUrl: str = Field(max_length=500)
+    # How many the site says it publishes: one with no text is not in `posts`.
+    items: int = Field(ge=1, le=100_000)
+    posts: list[Post] = Field(min_length=1, max_length=100_000)
+
+
+@router.post("/imports/site", status_code=202, dependencies=[Depends(require_storage_key)])
+def start_site_sync(
+    body: SitePosts,
+    dry: bool = Query(False),
+    allowRemovals: bool = Query(False),
+    replaceChecked: bool = Query(False),
+):
+    """
+    Bring the app into step with what the site publishes: what is new or
+    says something else is brought in, unchecked like an export's, and what
+    is gone is no longer shown (src/services/imports/site_sync.py,
+    scripts/update_app.py). `dry` only says what it would do. 202, then
+    poll the GET. 409 while one runs, or when more posts are gone than is
+    likely on purpose; 503 when Neo4j is down, since the app reads it.
+    """
+
+    from src.database.neo4j_client import GraphUnavailable
+    from src.services.imports.site_sync import SiteRefused
+
+    export = Export(site=body.baseUrl, base_url=body.baseUrl, language=None, items=body.items, posts=body.posts)
+
+    try:
+        return get_site_sync().start(export, dry=dry, allow_removals=allowRemovals, replace_checked=replaceChecked)
+    except GraphUnavailable as exc:
+        raise HTTPException(status_code=503, detail=f"Neo4j is not reachable, and the app reads it: {exc}")
+    except SiteRefused as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except RuntimeError as exc:
+        # One already running, or TooManyRemovals.
+        raise HTTPException(status_code=409, detail=str(exc))
+
+
+@router.get("/imports/site", dependencies=[Depends(require_storage_key)])
+def site_sync_state():
+    """The running or last update of the app: its plan, its progress, each post's line and a summary."""
+
+    return get_site_sync().state()
 
 
 # ---------------------------------------------------------------------

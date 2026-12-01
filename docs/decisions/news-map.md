@@ -1051,5 +1051,101 @@ works out its first recommendation separately and compares.
 
 **One list, in the app** (the author, 1 Dec, about roadmap step 29): the
 newsroom's stories and the checked articles belong together in the readers'
-app, not on `/reader`, which keeps its two lists. The prototype's Novedades
-is one list, newest first, but so far holds only the site's own stories.
+app, not on `/reader`, which keeps its two lists. Later that day the author
+narrowed it: **for now the app has only what the site publishes** (below).
+
+## Only the site's posts, and one command (2026-12-01)
+
+Asked for by the author: "right now I only want to use in the app the
+articles published inside Inspiring News web", and after each publication
+"by simply executing a command the whole pipeline of upload and extract the
+news articles and everything will be done", reading the WordPress site.
+
+```bash
+./scripts/update_app.sh              # after each publication; make update-app
+./scripts/update_app.sh --dry-run    # only say what it would do
+```
+
+**What it does** (`scripts/update_app.py`), in this order:
+
+1. **Reads every published post from the site's REST API**
+   (`backend/src/services/imports/wordpress_site.py`, `WORDPRESS_URL`), into
+   the same `Post` an export gives, through the same reader of its text, list
+   of sources and photos (`wordpress.build_post`). Published posts are
+   public, so it needs no credentials; with `WORDPRESS_USER` and an
+   application password in `WORDPRESS_APP_PASSWORD` it signs in. Only https,
+   and no redirect is followed, since urllib would send the credentials on.
+   **It refuses anything less than the whole list**, because what is missing
+   from it is taken out of the app: a failed page would take out every post
+   on it. A post behind a password of its own is left out.
+2. **Starts Neo4j, `inference/` and the backend** when they are this
+   machine's and not running. It stops nothing, and asks for neither the
+   search nor the language model.
+3. **Asks the backend for a plan** (`POST /imports/site?dry=true`) and prints
+   it. With `--dry-run` it stops there.
+4. **Downloads the photos** not yet here, and makes their WebP copies
+   (`wordpress_images.download`, `optimize_map_photos.py`), before the posts,
+   so that a story never shows without its own photo.
+5. **Brings in what is new or changed** (`backend/src/services/imports/
+   site_sync.py`, `POST /imports/site`): enriched, through admission
+   (recorded, deciding nothing), into the lake and the graph, not
+   fact-checked, never publishable, never evidence: an export's rules
+   (`docs/decisions/storage.md`, "Imports").
+6. **Rebuilds the mobile prototype** from the posts the app shows
+   (`mobile/prototype/build_stories.py`, now a function this calls).
+7. **Checks that the app shows exactly what the site publishes**, and exits
+   0 only then, with every photo downloaded.
+
+**What counts as changed.** WordPress's own modified date says nothing: on
+1 Dec it called 185 of the 187 imported posts modified. Their words were the
+same apart from how WordPress dresses them (curled quotes and dashes, and a
+video's address turned into a player: 136 and 4 posts), and 35 had a new
+title. So a post is compared by its title, words and date with that taken
+out (`wordpress_site.plain`, `site_sync.fingerprint`). A post at a new address
+is another story in the graph (the category is part of its address here; 16
+had moved), so it is brought in again and its old story is never shown
+again. What was brought in before is read from `site.json`, and the first
+time from the lake, which holds the export's import.
+
+**What the app shows.** `MAP_SITE_ONLY=true` (in `.env` and
+`.env-example`) makes the map show only the posts in `site.json`
+(`SITE_PATH`, beside the imports), each at the address its story has in the
+graph, with the site's labels as they are now (`config/wordpress_labels.py`,
+the notebook's mapping of 17 Nov, held to it by a test). A post taken down
+leaves that list before anything new is brought in. **Nothing is deleted**:
+the lake keeps every run and the graph every story. Without a list the map
+answers 503 and says what to run, never every story, and a list that later
+cannot be read keeps the last one.
+
+**Safeguards.**
+
+- A post counts as brought in only when the graph has it. The graph's write
+  never fails an analysis, so without this a post could be "imported" and
+  never reach the app; it is tried again the next time.
+- More than 5 posts, and more than 10% of them, gone at once stops before
+  anything changes (`--allow-removals`).
+- A story already fact-checked is kept with its verdict and named; only
+  `--replace-checked` brings it in again, with none.
+- One at a time (409); Neo4j down stops it before anything changes (503).
+
+**The first run, 1 Dec.** 206 published posts: 18 new, 16 moved, 35 changed,
+136 the same, 1 fact-checked and kept. 1,120 photo files (64 MB) in 93 s, one
+of which timed out; 69 posts brought in, none failed, at about 11 s each; 753
+s of the laptop awake. The second run brought in nothing, fetched that photo
+and took 28 s. The app then showed exactly the 206 posts, each with its
+photo, and so did the prototype.
+
+**Known limits.**
+
+- **The one fact-checked post** is the site's own "De un selfi casual a la
+  cooperación indígena...", analysed by URL on 16 Nov: the app shows it as
+  FALSE, under the title it had then ("la increíble historia detrás de la
+  Victoria colombiana"). Whether to bring it in again without its verdict
+  (`--replace-checked`) is the author's decision.
+- Nothing runs by itself: the command is run by hand after a publication.
+  A timer or a WordPress webhook could run it.
+- **A WebP copy can take the place of the file WordPress made.** Since
+  November the site serves WebP, so the copy of a photo's 768 px size has
+  the same file name as WordPress's own 768 px file and can replace it
+  (`optimize_map_photos.copy_name`). Both are 768 px wide.
+- A story with no topic of ours (27 of 206) is placed by the site's.

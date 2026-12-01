@@ -215,11 +215,31 @@ dependency is down. To run the pieces without Docker, see
 ./scripts/check.sh fast       # the invariants only, in seconds
 ```
 
+### After each publication
+
+```bash
+./scripts/update_app.sh              # or: make update-app
+./scripts/update_app.sh --dry-run    # only say what it would do
+```
+
+The app shows only what inspiringnews.ai publishes (`MAP_SITE_ONLY=true`). This
+one command reads the site's published posts, starts what it needs, and
+downloads their photos. It brings in what is new or changed (topics, names and
+embeddings, not fact-checked), takes down what is no longer published, rebuilds
+the mobile prototype, and checks that the app shows exactly what the site
+publishes. With nothing new it takes seconds, and whatever failed is tried
+again the next time.
+
+It needs `WORDPRESS_URL` in `backend/.env` (set in `.env-example`). Published
+posts are public, so it needs no password. To sign in anyway, add
+`WORDPRESS_USER` and `WORDPRESS_APP_PASSWORD`: an application password from
+WordPress (Users > Profile > Application Passwords), never your login's own.
+
 ### Inspiring News Universe
 
 The readers' 3D universe is its own app in [`universe/`](universe/). It shows
-every article of the knowledge graph: the WordPress import with its photos, and
-every analysis with its verdict. With the Docker stack running:
+the articles inspiringnews.ai publishes, with their photos, as of the last
+update above. With the Docker stack running:
 
 ```bash
 cd universe && npm ci && cd ..        # once
