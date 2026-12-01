@@ -10,6 +10,10 @@ analysis the pipeline wrote.
     python scripts/preview_universe.py [--port 4321] [--build]
     python scripts/preview_universe.py --backend http://127.0.0.1:8010
 
+A story's link to its checks (/reader/<id>) is sent to the frontend, as
+Caddy sends it to the newsroom: NEWSROOM_URL, http://localhost:3000 unless
+set.
+
 Then open http://127.0.0.1:4321/. Ctrl-C stops it. With no backend
 answering it says so and stops, rather than showing made-up stories.
 
@@ -32,6 +36,7 @@ from __future__ import annotations
 import argparse
 import errno
 import json
+import os
 import subprocess
 import sys
 import threading
@@ -117,12 +122,23 @@ class Local:
         return {"query": query, "results": results, "semantic": "skipped"}
 
 
-def handler_for(backend: str, local: Local | None = None):
+def handler_for(backend: str, local: Local | None = None, site: Path = UNIVERSE / "dist"):
 
     class Universe(SimpleHTTPRequestHandler):
 
         def __init__(self, *args, **kwargs):
-            super().__init__(*args, directory=str(UNIVERSE / "dist"), **kwargs)
+            super().__init__(*args, directory=str(site), **kwargs)
+
+        def _reader(self) -> bool:
+            path = self.path.split("?", 1)[0]
+            if path != "/reader" and not path.startswith("/reader/"):
+                return False
+            newsroom = os.environ.get("NEWSROOM_URL", "http://localhost:3000").rstrip("/")
+            self.send_response(302)
+            self.send_header("Location", newsroom + self.path)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return True
 
         def _local(self) -> bool:
             if local is None:
@@ -171,7 +187,7 @@ def handler_for(backend: str, local: Local | None = None):
             return False
 
         def do_GET(self):
-            if not self._local() and not self._proxy("GET"):
+            if not self._reader() and not self._local() and not self._proxy("GET"):
                 super().do_GET()
 
         def do_POST(self):

@@ -7,8 +7,8 @@ export const dynamic = "force-dynamic";
  * Every public page, for a search engine: the reader, the guide, each of
  * our stories and each checked article - with its other two languages as
  * alternates (`hreflang`, the same page under `?lang=`). Under /reader/
- * because Caddy serves nothing else without the password; a robots.txt
- * would have to name this address, and the site has none yet.
+ * because it belongs to the pages Caddy serves without the password; the
+ * robots.txt (app/robots.txt) names this address.
  */
 export async function GET(request: Request) {
   const origin = siteOrigin(request);

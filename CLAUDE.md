@@ -18,6 +18,7 @@ in `docs/decisions/`, linked below — read those when you open that area.
 ./scripts/check.sh gcp       # deploy/gcp/ applied to Floci (local GCP emulator); Docker only
 ./scripts/check.sh livecheck # the live-conversation listener, no models
 ./scripts/check.sh e2e       # built frontend in headless Chrome, stub backend
+./scripts/check.sh universe-e2e # built universe in headless Chrome, synthetic stories
 ./scripts/check.sh lake      # the lake's lineage holds together (read-only)
 ```
 

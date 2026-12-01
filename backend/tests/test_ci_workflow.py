@@ -38,7 +38,7 @@ CASE_BRANCH = re.compile(r"^\s*([A-Za-z0-9_-]+)\)")
 # workflow's header: real models, the whole corpus, a running Neo4j,
 # Docker. A job calling one of them would either fail on every run or
 # take an hour - and a CI that is always red is a CI nobody reads.
-LOCAL_ONLY = {"inference", "slow", "graph", "gcp", "lake"}
+LOCAL_ONLY = {"inference", "slow", "graph", "gcp", "lake", "universe-e2e"}
 
 
 @pytest.fixture(scope="module")
@@ -116,8 +116,9 @@ def test_the_workflow_runs_the_ci_targets_and_none_of_the_local_ones(workflow):
 
     called = {target for targets in called_targets(workflow).values() for target in targets}
 
-    # The labeller's job went with the labeller (2026-11-17).
-    assert called == {"backend", "frontend", "e2e"}
+    # The labeller's job went with the labeller (2026-11-17); the
+    # universe's came on 2026-12-01.
+    assert called == {"backend", "frontend", "e2e", "universe"}
     assert called.isdisjoint(LOCAL_ONLY)
 
 

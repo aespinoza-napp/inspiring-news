@@ -604,10 +604,26 @@ app with an interface of its own; they suggested Astro. Built as
     proxy's image (`docker/caddy.Dockerfile`), its own block of the
     Caddyfile, held by `backend/tests/test_deployment_config.py` and run in
     front of the dev stack's backend (`docs/decisions/deployment.md`, "The
-    first deploy"). *Not done yet*: e2e checks for the universe. Today `./scripts/check.sh universe` (part of `all`)
-    typechecks it, and it was looked at in screenshots on the Intel GPU:
-    the whole galaxy, a flight to Science, a selected story, Today, and
-    a phone.
+    first deploy"). `./scripts/check.sh universe` (part of `all`, and a CI
+    job since 2026-12-01, on Node 22: Astro 7 refuses 20) typechecks it,
+    and it was looked at in screenshots on the Intel GPU: the whole
+    galaxy, a flight to Science, a selected story, Today, and a phone.
+  - *Done 2026-12-01*: the newsroom's menu links to it through
+    `/universe`, a route that redirects to `UNIVERSE_ADDRESS` as it is
+    when clicked (the pages are prerendered, so an address in the link
+    would be the build's), and `./scripts/check.sh universe-e2e` checks
+    the built site in headless Chrome with software WebGL
+    (`scripts/e2e_universe.py`). Not in CI: that WebGL has not been tried
+    on its runner.
+  - *Fixed 2026-12-01: "Its checks" went nowhere.* A story's link is
+    `/reader/<id>` on the universe's own site (`READER_BASE` in `ui.ts` is
+    empty unless `PUBLIC_READER_BASE` is set at build time, and nothing
+    sets it), which serves no reader: a 404 in production and in the
+    preview. Caddy now sends `/reader/*` on to the newsroom's domain, or
+    says it has none; `preview_universe.py` sends it to `NEWSROOM_URL`
+    (port 3000). Tried in Caddy 2.10.2 both ways, the query string kept.
+    In a Caddyfile that redirect needs its own matcher: `redir` runs
+    before `respond` whatever order they are written in.
 
 ### Interconnections, and the last week (2026-10-29)
 

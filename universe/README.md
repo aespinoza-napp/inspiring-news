@@ -83,18 +83,17 @@ choice. On a slow connection or with data saving on, they start off.
 ## Checking it
 
 ```bash
-./scripts/check.sh universe   # typecheck; also part of ./scripts/check.sh
+./scripts/check.sh universe      # typecheck; also part of ./scripts/check.sh, and in CI
+./scripts/check.sh universe-e2e  # the built site in headless Chrome, on synthetic stories
 ```
 
 ## What is not done
 
-- **Not served in production yet.** Caddy should serve `universe/dist` and
-  pass `/api/map` and `/api/account` to the backend, but that site and its
-  test are not written.
-- **Not linked from the newsroom's menu.** The 2D map, Today, For you and
-  Account pages are in the frontend (`frontend/src/app/map/` and next to it).
-- **No end-to-end checks for the universe.** It has been looked at in
-  screenshots only.
+- **Never deployed.** Caddy's site for it is written and tested
+  (`docker/caddy/`), and the newsroom's menu links to it, but no public
+  server has run it.
+- **Its browser checks are not in CI.** They draw with software WebGL,
+  which has not been tried on CI's machines.
 - **`astro dev` is not used.** With no terminal, Astro 7 starts it as a
   background daemon, so `preview_universe.py` serves a static build instead,
   the way production will.

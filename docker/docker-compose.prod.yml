@@ -188,6 +188,11 @@ services:
       # without it. The same variable as the backend's, so the two can
       # never disagree. Read at request time, never baked into the image.
       - STORAGE_API_KEY=${STORAGE_API_KEY:?set STORAGE_API_KEY in backend/.env - the frontend sends it on every call}
+      # Where the menu's Universe link goes (frontend/src/app/universe):
+      # the address Caddy serves it at, which only docker-compose.gcp.yml
+      # does. Unset, the name nothing resolves to, and the link says the
+      # site does not serve it.
+      - UNIVERSE_ADDRESS=${UNIVERSE_ADDRESS:-http://universe.invalid}
     # No depends_on: the frontend starts without the API, and each route
     # answers 502 "could not reach the backend" until it is up - on a
     # first boot that is the 10-15 minutes the models take to download,

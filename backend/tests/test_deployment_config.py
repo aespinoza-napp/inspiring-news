@@ -318,8 +318,16 @@ def test_only_the_reader_view_is_served_without_the_password():
     assert matcher, "the @reader matcher is gone"
     assert matcher.group(1).split() == [
         "/reader", "/reader/*", "/api/reader/*", "/map", "/map/*", "/today", "/for-you", "/api/map/*",
-        "/account", "/api/account/*", "/_next/static/*", "/favicon.ico",
+        "/account", "/api/account/*", "/universe", "/robots.txt", "/_next/static/*", "/favicon.ico",
     ]
+
+    # /universe only redirects, to an address from the environment and
+    # never from the request: an open route that sent a visitor wherever
+    # its URL said would lend this site's name to anyone.
+    universe = (FRONTEND / "src" / "app" / "universe" / "route.ts").read_text(encoding="utf-8")
+    assert "export async function GET() {" in universe
+    assert "process.env.UNIVERSE_ADDRESS" in universe
+    assert "fetch(" not in universe
 
     reader = dict(caddy_handles())["@reader"]
     assert reader.strip() == "reverse_proxy frontend:3000"
@@ -763,6 +771,32 @@ def test_the_universe_reaches_the_backend_only_for_its_open_routes():
 
     assert "frontend:" not in universe_code()
     assert "basic_auth" not in universe_code()
+
+
+def test_a_storys_link_to_its_checks_is_sent_to_the_newsroom():
+    """
+    The universe links to /reader/<id> on its own site, which serves no
+    reader: each link was a 404 until 2026-12-01. Sent on only when the
+    newsroom has a domain, and the redirect must carry that condition:
+    Caddy runs redir before respond, so a bare one would always win.
+    """
+
+    script = (DOCKER.parent / "universe" / "src" / "scripts" / "ui.ts").read_text(encoding="utf-8")
+    assert "${READER_BASE}/reader/${data.ids[index]}" in script
+
+    code = universe_code()
+    assert re.search(r"^\s*@reader\s+path\s+/reader\s+/reader/\*$", code, flags=re.MULTILINE)
+
+    handles = caddy_handles(code)
+    body = dict(handles)["@reader"]
+    assert '@newsroom expression `"{$SITE_ADDRESS::80}" != ":80"`' in body
+    assert re.findall(r"^\s*redir\s+(.+)$", body, flags=re.MULTILINE) == [
+        "@newsroom https://{$SITE_ADDRESS::80}{uri} 302",
+    ]
+    assert re.search(r'respond\s+".*"\s+404', body)
+
+    matchers = [matcher for matcher, _ in handles]
+    assert matchers.index("@reader") < matchers.index("")
 
 
 def test_every_backend_route_the_universe_can_reach_is_open_by_design():

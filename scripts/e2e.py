@@ -39,6 +39,10 @@ What it holds:
   round sent meanwhile was recorded as the person's alone); the comparison
   then shows, a kept photo relayed as an image through the rounds proxy
   and a feed's picture shown from its own link.
+- **The universe's link and robots.txt**: /universe redirects to the
+  address in the environment, whatever its URL asks for, and robots.txt
+  lets a crawler read only pages served without the password, with the
+  sitemap's absolute address.
 - **A story from a trend loads nothing from TikTok until the reader
   clicks** (docs/decisions/trends.md, "The story"): Chrome is told that
   tiktok.com is a local port that only counts connections - http, https
@@ -541,6 +545,23 @@ def get(url: str, headers: dict | None = None) -> tuple[int, str]:
             return response.status, response.read().decode("utf-8")
     except urllib.error.HTTPError as error:
         return error.code, error.read().decode("utf-8", "replace")
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """Answers with the redirect itself, so its target is what gets checked."""
+
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def redirect(url: str) -> tuple[int, str | None]:
+    """A URL's status and the Location it answers with, without going there."""
+
+    try:
+        with urllib.request.build_opener(_NoRedirect).open(url, timeout=30) as response:
+            return response.status, response.headers.get("Location")
+    except urllib.error.HTTPError as error:
+        return error.code, error.headers.get("Location")
 
 
 def dom(chrome: str, url: str, lang: str = "en", extra: list[str] | None = None) -> str:
@@ -1069,6 +1090,8 @@ def main(argv=None) -> int:
     env = {**BUILD_ENV, "BACKEND_URL": f"http://127.0.0.1:{stub_port}"}
     env.pop("STORAGE_API_KEY", None)
     env.pop("PUBLIC_SITE_URL", None)
+    # A bare name, as Terraform writes a domain: /universe must make it HTTPS.
+    env["UNIVERSE_ADDRESS"] = "universe.example"
 
     # Its own process group, killed whole at the end: `npx`/`next start`
     # leave a node child that outlives its parent, and a stale server on
@@ -1242,6 +1265,20 @@ def run(checks: Checks, chrome: str, base: str, tiktok: Connections) -> None:
     checks.check("on a first visit, For you asks what to follow", "Choose at least 3" in page and "Show my stories" in page)
     ok, detail = for_you_with_interests(chrome, base)
     checks.check("with interests kept in the browser, the stories come with their reasons", ok, detail)
+
+    print("The universe and the crawlers")
+    status, target = redirect(f"{base}/universe?to=https://elsewhere.example&next=//elsewhere.example")
+    checks.check("the menu's Universe goes to this deployment's address, whatever the URL asks",
+                 status == 307 and target == "https://universe.example/", f"got {status} to {target}")
+    page = dom(chrome, f"{base}/reader")
+    checks.check("the menu links to the universe", 'href="/universe"' in page)
+    status, robots = get(f"{base}/robots.txt")
+    checks.check(
+        "robots.txt lets a crawler read the reader and nothing behind the password",
+        status == 200 and "Allow: /reader\n" in robots and "Disallow: /\n" in robots
+        and not any(f"Allow: {path}" in robots for path in ("/discover", "/drafts", "/graph", "/account", "/for-you"))
+        and f"Sitemap: {base}/reader/sitemap.xml" in robots, robots,
+    )
 
     print("Reader accounts")
     page = dom(chrome, f"{base}/account")

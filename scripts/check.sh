@@ -19,6 +19,7 @@
 #   ./scripts/check.sh frontend   frontend only
 #   ./scripts/check.sh livecheck  the live-conversation listener, no models
 #   ./scripts/check.sh universe   the News Universe app (universe/): typecheck
+#   ./scripts/check.sh universe-e2e  the same app, built, in headless Chrome (needs Chrome)
 #   ./scripts/check.sh slow       the slow model-stack tests, only
 #   ./scripts/check.sh graph      the graph against a real Neo4j - fails,
 #                                 not skips, when it is not running
@@ -152,6 +153,17 @@ run_universe() {
   fi
 }
 
+# The built universe in headless Chrome, on synthetic stories. Not part of
+# `all`, for e2e's reasons below.
+run_universe_e2e() {
+  step "Universe end to end (built, headless Chrome with software WebGL)"
+  if (cd "$ROOT" && python3 scripts/e2e_universe.py); then
+    pass "universe e2e"
+  else
+    fail "universe e2e"
+  fi
+}
+
 # Builds the frontend and needs Chrome, so not part of `all` (like graph,
 # which needs Neo4j). Standard library only.
 run_e2e() {
@@ -184,11 +196,12 @@ case "$TARGET" in
   frontend)  run_frontend ;;
   livecheck) run_livecheck ;;
   universe)  run_universe ;;
+  universe-e2e) run_universe_e2e ;;
   e2e)       run_e2e ;;
   lake)      run_lake ;;
   all)       run_backend; run_inference; run_frontend; run_livecheck; run_universe ;;
   *)
-    echo "Unknown target '$TARGET'. Use: all | fast | slow | graph | gcp | backend | inference | frontend | livecheck | universe | e2e | lake" >&2
+    echo "Unknown target '$TARGET'. Use: all | fast | slow | graph | gcp | backend | inference | frontend | livecheck | universe | universe-e2e | e2e | lake" >&2
     exit 2
     ;;
 esac

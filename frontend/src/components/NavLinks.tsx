@@ -9,7 +9,9 @@ import { usePathname } from "next/navigation";
 // inside one stage on its own: one claim, one enrichment, the scraper,
 // the sources, the graph, the evaluation. Trace leads them: it is the one
 // that joins every stage for one article, and links out to the rest.
-const GROUPS = [
+type NavLink = { href: string; label: string; elsewhere?: boolean };
+
+const GROUPS: { label: string; links: NavLink[] }[] = [
   {
     label: "Newsroom",
     links: [
@@ -27,6 +29,8 @@ const GROUPS = [
     // The readers' app (docs/decisions/news-map.md): public, like the reader.
     label: "Readers",
     links: [
+      // Another site: /universe only redirects to it (app/universe/route.ts).
+      { href: "/universe", label: "Universe", elsewhere: true },
       { href: "/map", label: "Map" },
       { href: "/today", label: "Today" },
       { href: "/for-you", label: "For you" },
@@ -72,6 +76,15 @@ export function NavLinks() {
           </span>
           {group.links.map((link) => {
             const active = isActive(pathname, link.href);
+            // A plain link: next/link would prefetch the redirect and try to
+            // render the other site as one of this app's pages.
+            if (link.elsewhere) {
+              return (
+                <a key={link.href} href={link.href} className="nav-link">
+                  {link.label}
+                </a>
+              );
+            }
             return (
               <Link
                 key={link.href}

@@ -18,6 +18,8 @@
 #   graph      - needs a running Neo4j, and fails (not skips) without one.
 #   gcp        - needs Docker and two images (Floci, Terraform).
 #   lake       - reads the running stack's lake; a runner has none.
+#   universe-e2e - draws with software WebGL, not tried on a runner, and
+#                needs the backend's environment beside the universe's.
 #
 # No linter or formatter runs: none is configured (no ruff, black or
 # mypy), and that is a decision for now, not an omission - adding one is
@@ -94,6 +96,28 @@ jobs:
 
       - name: ./scripts/check.sh frontend
         run: ./scripts/check.sh frontend
+
+  # The readers' 3D app (universe/), typechecked. Node 22, not the
+  # frontend's 20: Astro 7 refuses to start below 22.12.
+  universe:
+    name: universe (./scripts/check.sh universe)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: universe/package-lock.json
+
+      - name: npm ci
+        working-directory: universe
+        run: npm ci
+
+      - name: ./scripts/check.sh universe
+        run: ./scripts/check.sh universe
 
   # The built frontend in headless Chrome, against a stub backend: the
   # polling guards, the reader in three languages, Trace, the dock. Linux

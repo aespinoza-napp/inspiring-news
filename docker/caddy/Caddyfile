@@ -36,8 +36,10 @@
 	# the backend's four /map routes, open by design like /reader's. A
 	# reader's account is too (/account): its proxy forwards only the seven
 	# account routes, whose capability is the session cookie, not the
-	# password (src/api/account_routes.py).
-	@reader path /reader /reader/* /api/reader/* /map /map/* /today /for-you /api/map/* /account /api/account/* /_next/static/* /favicon.ico
+	# password (src/api/account_routes.py). /universe only redirects to the
+	# site in the last block, and /robots.txt tells a crawler which of
+	# these pages to read; neither reaches the backend.
+	@reader path /reader /reader/* /api/reader/* /map /map/* /today /for-you /api/map/* /account /api/account/* /universe /robots.txt /_next/static/* /favicon.ico
 	handle @reader {
 		reverse_proxy frontend:3000
 	}
@@ -113,6 +115,19 @@
 
 	handle /api/* {
 		respond "Not here: the universe reaches only /api/map and /api/account." 404
+	}
+
+	# A story's "Its checks" link is /reader/<id> on this site
+	# (universe/src/scripts/ui.ts), and the reader is the newsroom's: sent
+	# there. Until 2026-12-01 nothing answered it, and every one was a 404.
+	# Without a domain the newsroom has no public address to send it to
+	# (SITE_ADDRESS is ":80"), and this says so. The redirect needs its
+	# matcher: Caddy runs `redir` before `respond`, whatever their order here.
+	@reader path /reader /reader/*
+	handle @reader {
+		@newsroom expression `"{$SITE_ADDRESS::80}" != ":80"`
+		redir @newsroom https://{$SITE_ADDRESS::80}{uri} 302
+		respond "The checks behind a story are on the newsroom's site, which has no public address here." 404
 	}
 
 	# Astro names its bundles by their content: a new build is a new name.
