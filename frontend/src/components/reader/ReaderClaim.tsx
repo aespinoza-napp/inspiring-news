@@ -186,7 +186,8 @@ function SourceRow({ source, judged, t }: { source: ReaderSource; judged: boolea
         source.snippet && <p className="reader-snippet">{source.snippet}</p>
       )}
 
-      <div className="trace-ratings" aria-label={t.whyTrusted}>
+      {/* A label needs a role: on a plain div a screen reader may ignore it. */}
+      <div className="trace-ratings" role="group" aria-label={t.whyTrusted}>
         <Rating
           label={t.rating.reliability}
           value={source.reliabilityKnown ? source.scores.reliability : null}

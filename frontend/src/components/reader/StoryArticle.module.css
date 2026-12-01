@@ -6,6 +6,19 @@
   overflow-wrap: anywhere;
 }
 
+/* Links among other text are underlined, as colour alone does not mark
+   them (WCAG 1.4.1): axe measured 1.03:1 between these links and the text
+   around them, where 3:1 is the least (2026-12-01). The site's own rule
+   underlines a link only under the pointer. A [n] in the body is marked
+   by its brackets and its size. */
+.disclosure a,
+.source a,
+.checkSources a,
+.footer a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .headline {
   font-size: 1.9rem;
 }

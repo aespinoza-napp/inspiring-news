@@ -65,7 +65,8 @@ export function StoryArticle({ story, lang }: { story: PublishedStory; lang: Rea
       )}
 
       {story.metadata.tags.length > 0 && (
-        <div className={`chip-row ${styles.tags}`} aria-label={t.tags} lang={story.language}>
+        // A label needs a role: on a plain div a screen reader may ignore it.
+        <div className={`chip-row ${styles.tags}`} role="group" aria-label={t.tags} lang={story.language}>
           {story.metadata.tags.map((tag) => (
             <span key={tag} className="chip">
               {tag}
