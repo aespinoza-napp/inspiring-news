@@ -6,7 +6,12 @@ MiniCheck - stubbed here; the real model is tested in inference/.
 
 from src.models.writer.draft import DraftContent, DraftSource
 from src.services.inference_client import InferenceUnavailable
-from src.services.writer.draft_fact_check import DraftFactChecker, check_and_attach, cited_sentences
+from src.services.writer.draft_fact_check import (
+    PAIRS_PER_REQUEST,
+    DraftFactChecker,
+    check_and_attach,
+    cited_sentences,
+)
 from src.services.writer.draft_store import DraftStore, revise
 from tests.factories import create_draft
 
@@ -19,12 +24,15 @@ class StubGrounding:
         self.calls = []
 
     def grounding(self, pairs, languages=None, translate=True):
+        # A draft is checked in several requests: `supports` is one list
+        # over all of them, in the order the pairs are sent.
+        sent = sum(len(asked) for asked, _, _ in self.calls)
         self.calls.append((pairs, languages, translate))
         if self.raises:
             raise self.raises
         return {"model": "lytang/MiniCheck-Flan-T5-Large", "scores": [
             {"support": self.supports[i] if i < len(self.supports) else 0.0, "chunk": 0, "chunks": 1, "translated": []}
-            for i in range(len(pairs))
+            for i in range(sent, sent + len(pairs))
         ]}
 
 
@@ -88,6 +96,71 @@ def test_an_unreachable_model_is_an_error_never_a_pass():
     check = DraftFactChecker(StubGrounding(raises=InferenceUnavailable("down"))).check(draft)
 
     assert check.error and check.sentences == []
+
+
+def long_draft(sentences: int = 5):
+    """Each sentence cites both sources: two pairs each."""
+
+    body = " ".join(f"The town planted {number} new trees this year [1][2]." for number in range(1, sentences + 1))
+
+    return draft_with(body)
+
+
+def test_a_long_draft_is_asked_in_small_requests_each_score_kept_with_its_sentence():
+    """
+    All of a draft's pairs went in one request until 2026-12-01: a Spanish
+    draft's 52 took minutes against a limit of 120 s, so its check never
+    finished, and a draft with no check cannot be approved.
+    """
+
+    # Sentence 1 is supported by its first source, 3 by its second, 5 by
+    # its first: an order kept only if no score moves between requests.
+    supports = [0.9, 0.1, 0.1, 0.2, 0.1, 0.8, 0.3, 0.1, 0.7, 0.2]
+    grounding = StubGrounding(supports)
+
+    check = DraftFactChecker(grounding).check(long_draft())
+
+    sizes = [len(pairs) for pairs, _, _ in grounding.calls]
+    assert sum(sizes) == 10
+    assert max(sizes) <= PAIRS_PER_REQUEST
+    assert all(len(languages) == len(pairs) for pairs, languages, _ in grounding.calls)
+
+    assert [sentence.supported for sentence in check.sentences] == [True, False, True, False, True]
+    assert [sentence.best_source for sentence in check.sentences] == [1, 2, 2, 1, 1]
+    assert check.model == "lytang/MiniCheck-Flan-T5-Large"
+    assert not check.error
+
+
+def test_one_failed_request_leaves_the_whole_draft_unchecked():
+    """The first requests answered: their sentences must not read as a check."""
+
+    class FailsLater(StubGrounding):
+
+        def grounding(self, pairs, languages=None, translate=True):
+            if len(self.calls) == 2:
+                raise InferenceUnavailable("timed out")
+            return super().grounding(pairs, languages, translate)
+
+    grounding = FailsLater([0.9] * 10)
+    check = DraftFactChecker(grounding).check(long_draft())
+
+    assert len(grounding.calls) == 2, "it stops at the failure"
+    assert check.error
+    assert check.sentences == []
+
+
+def test_a_missing_score_leaves_the_draft_unchecked_not_unsupported():
+
+    class OneShort(StubGrounding):
+
+        def grounding(self, pairs, languages=None, translate=True):
+            answer = super().grounding(pairs, languages, translate)
+            return {**answer, "scores": answer["scores"][:-1]}
+
+    check = DraftFactChecker(OneShort([0.9] * 10)).check(long_draft())
+
+    assert check.error
+    assert check.sentences == []
 
 
 def test_a_check_is_attached_to_the_text_it_read_and_cleared_by_an_edit(tmp_path):

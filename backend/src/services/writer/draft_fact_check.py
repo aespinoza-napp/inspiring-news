@@ -39,6 +39,17 @@ logger = getLogger(__name__)
 # MiniCheck's own threshold (its authors', untuned here).
 DEFAULT_THRESHOLD = 0.5
 
+# How many (source, sentence) pairs go in one request. All of a draft's
+# went in one until 2026-12-01: a Spanish draft's 52 pairs are about five
+# minutes of work on the dev laptop's CPU (6-8 s each, with the source's
+# 2,500 characters) against INFERENCE_TIMEOUT's 120 s in Docker, so its
+# check could never finish, however often it was asked again - and a draft
+# with no check cannot be approved. The model service went on with each
+# request given up on, slowing the next. Two pairs fit the 30 s default
+# too. Only here: MiniCheck as the verifier sends a claim's few sources as
+# it always did, since other batches could move its scores.
+PAIRS_PER_REQUEST = 2
+
 # A sentence ends, and a capitalised one begins: the split draft_checks.py
 # uses, so the two agree on what a sentence is.
 _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý¿¡\"“«])")
@@ -107,8 +118,29 @@ class DraftFactChecker:
         if self._grounding is None:
             self._grounding = InferenceClient()
 
+        model = None
+        scores: list[dict] = []
+
         try:
-            answer = self._grounding.grounding(pairs, languages=languages, translate=True) if pairs else {"model": None, "scores": []}
+            for start in range(0, len(pairs), PAIRS_PER_REQUEST):
+
+                asked = pairs[start:start + PAIRS_PER_REQUEST]
+                answer = self._grounding.grounding(
+                    asked, languages=languages[start:start + PAIRS_PER_REQUEST], translate=True,
+                )
+                answered = answer.get("scores") or []
+
+                # A missing score would read as "not supported" for a
+                # sentence nobody checked, and move every later score to
+                # another sentence.
+                if len(answered) != len(asked):
+                    raise InferenceUnavailable(f"{len(answered)} score(s) for {len(asked)} pairs")
+
+                model = answer.get("model") or model
+                scores.extend(answered)
+
+        # One failed request leaves the whole draft unchecked: part of a
+        # check would look like all of one.
         except InferenceUnavailable as exc:
             logger.warning("Draft %s: the grounding model was unreachable: %s", draft.id, exc)
             return DraftCheck(
@@ -120,7 +152,7 @@ class DraftFactChecker:
 
         best: dict[int, tuple[float, int, bool]] = {}
 
-        for (index, number), score in zip(owners, answer.get("scores") or []):
+        for (index, number), score in zip(owners, scores):
             support = float(score.get("support") or 0.0)
             translated = bool(score.get("translated"))
             if index not in best or support > best[index][0]:
@@ -141,7 +173,7 @@ class DraftFactChecker:
 
         return DraftCheck(
             checked_at=now(),
-            model=answer.get("model"),
+            model=model,
             threshold=self.threshold,
             sentences=checked,
             uncited=uncited,

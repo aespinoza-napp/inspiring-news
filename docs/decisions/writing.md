@@ -582,6 +582,56 @@ publish.**
   not be reached); unsupported sentences do not block, the person decides, as with the review.
   `DraftCheckPanel` on `/drafts/[id]`.
 
+### The check asks in small requests (2026-12-01)
+
+**A long Spanish draft could not be checked, so it could not be approved.** All its pairs
+of sentence and source went in one request with `INFERENCE_TIMEOUT` (120 s in Docker) to
+answer. The first live draft under the five-part prompt had 52 pairs, 104,000 characters of
+sources: 6-8 s a long pair on the dev laptop's CPU, translation under 1 s of it. The
+service does not stop when the backend gives up, so each retry ran beside the request
+before it and slowed both. Now:
+
+- **Two pairs a request** (`PAIRS_PER_REQUEST`, `draft_fact_check.py`). On that draft: 26
+  requests, 391 s, all 18 cited sentences checked. A failed request, or one that answers
+  with a score missing, leaves the whole draft *not checked*. A missing score used to read
+  as "not supported".
+- **MiniCheck as the verifier still sends a claim's sources together**: other batches
+  could move its scores, and that needs `/fact-check-change`.
+- **Scoring and translating take a lock, a batch at a time** (`inference/src/loading.py`).
+  `/grounding` had one only for loading its model.
+- **The first check in a new `model-cache` volume also downloads its models** (5.9 GB
+  MiniCheck, 0.6 GB for the translator). That day's first attempt was downloading MiniCheck
+  as it ran, so its timeout was at least partly the download. Run one check before it matters.
+
+### A live draft, judged (2026-12-01)
+
+One draft, so an example and not a measure: `4b8c04b0f30acc5e`, Spanish, from SINC's
+article on the Euclid quasar, written by `openai/gpt-oss-120b` on Groq in about 14 s, with
+`/write-constructive-article`. It was judged by Claude against its 12 source excerpts and
+not by a person. It was not edited, approved or published. **Not publishable as written:**
+
+| What is wrong | `draft_checks` | MiniCheck |
+|---|---|---|
+| Quasars known above redshift 7 went "from 12 to 31": [1] says 31 found, 12 of them above 7 | not caught (both numbers are in [1]) | **not caught: 0.956** |
+| Who funds the mission, cited to [9], which does not say | not caught | caught, 0.025 |
+| "Researchers say" more observations are needed, in neither source cited | not caught | caught, 0.387 |
+| Models "predict" black holes should not be that large: the sources say it challenges them | not caught | not caught, 0.517 |
+| A last sentence with no citation, and a passage copied word for word from [1] | caught | not its job |
+
+- **The house style:** 664 words of the 800 to 1,200; the five parts in order, but each
+  under its label, which the style forbids; a 94-character title (about 60); no person in
+  the opening, though [12] quotes the astronomer who named the quasar; *corrimiento al
+  rojo* and *masas solares* never explained; and it says what "the article" and "the
+  available sources" leave out. It leaves out that this is the first quasar above
+  redshift 8.
+- **A wrong number made of two right ones passes both checks.** A person has to read every
+  figure against its source before approving.
+- MiniCheck flagged 6 of the 18 sentences. At least one, the redshift and the 40 million
+  years, is in its sources: a flag is a reason to read, not a verdict.
+- The writer ran on Groq. With no Groq, `WRITER_LLM_MODEL=qwen3.5:4b` in `backend/.env` is
+  Ollama's default context and not the 16k `writer` model, so Ollama would cut the prompt
+  without saying so ("The model").
+
 Not measured: whether the draft check's unsupported sentences are the ones a person would
 flag. The planted-defect texts of the writing benchmark are the obvious first test.
 
