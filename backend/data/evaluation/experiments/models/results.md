@@ -47,6 +47,26 @@ differs. Per-source verifier, about 4.75 model calls a claim.
 changed figure (3 million where [1] says 1.2); every model found the
 claim judged FALSE stated as fact.
 
+### The 4B, added on 2026-12-01
+
+`qwen3.5:4b-bench`, run `b99893dca423`, the re-run left over from 19 Oct,
+with the settings above (thinking off, one call at a time, a 600 s limit),
+on a laptop with no other job of its own running. All six local models side
+by side: `writing-comparison-2026-12-01.md` (`.json`).
+
+| Model | Format (gate 95%) | Detection [95% CI] | vs the 3B [95% CI] | Defect named | Median s a text |
+|---|---|---|---|---|---|
+| `qwen3.5:4b` | 97% of the 35 texts judged | 93% [84, 100], 29 pairs | +14 [+5, +22] | 86% | 46.8 |
+
+- **It passes the gate only as the gate is written**, over the texts judged:
+  34 of 35. `en-solar-style` got no answer after two attempts, 22 min 43 s in
+  all. Counted against the model, 34 of 36 is 94%, under the gate. A model
+  that loops is recorded as unreachable (`docs/decisions/evaluation.md`);
+  whether this one looped was not checked, and the text was not run again.
+  `en-library-fabrication` gave four of its five scores.
+- **Nothing is adopted**: `gemma4:e4b` answered all 36 texts, and the 4B was
+  not given the 29 October seeded draft.
+
 ## What went wrong on the way
 
 - `logs/baseline-llama3.2:3b-bench.log` holds only a Qdrant lock error:

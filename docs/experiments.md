@@ -63,7 +63,19 @@ links**; a pair 0.76-0.94× the sources and 0.40-0.50× the links.
 Environment is the lopsided one: 36 candidates, 30 of them English
 (Spanish feeds are filtered by title words, and few Spanish titles name
 the environment); Culture leans the other way (11 en / 15 es) from 9
-sources. Days 2-5 are still to run.
+sources.
+
+**Day 2, 2026-12-01 09:15 UTC** (`discovery/20261201T091530Z/`), six weeks
+after day 1 and not on its sources: the list changed in between (eighteen
+outlets added on 11 Nov, some others switched off), and the baseline read
+**47 sources, not 33**, and 1,723 links for 138 candidates (en 90 / es 48). One group alone read 0.40-0.49× the sources and
+**0.12-0.34× the links**; a pair 0.64-0.83× the sources and 0.37-0.68× the
+links. Culture moved most, from 0.14× the links to 0.34× (9 sources to 23);
+Environment is still lopsided (28 English candidates, 12 Spanish). Positive
+News refused every request (403) and Gatopardo's feed answered 404. **Do
+not pool the two days' counts or shares**: they measure two source lists.
+Each day's shares of its own baseline hold for that day; an interval over
+days needs the rest of them on one list. Days 3-5 are still to run.
 
 ## sources
 
@@ -94,6 +106,26 @@ lake was emptied since the earlier measurements, so that column fills
 only as rounds are analysed again.
 
 ## selection and blind-ai
+**Second check, 2026-12-01** (`sources/20261201T091754Z/`), six weeks after the first
+rather than one, so it is not "week 2" of four consecutive weeks: 57
+enabled sources (33 then), 51 up, 5 degraded, **1 down**; 272 of 280
+sample articles extracted (97.1%).
+
+- **Positive News is down**: no feed and no section links. Discovery, the
+  same morning, got 403 for its feed and its home page. It was up on
+  20 Oct. It was not investigated further.
+- **Degraded**: El País (2 of 5 samples extracted, as before), ESA and
+  Gatopardo (no feed links; found through their section pages, 5 of 5
+  extracted), National Geographic and SINC, as known.
+- **The cascade's later steps now matter**: 259 samples by trafilatura,
+  12 by the headless browser (all five of Crisis Group's and all five of
+  The Atlantic's) and 1 by BeautifulSoup. On 20 Oct they saved nothing.
+- **Search**: 59 results in English and 50 in Spanish, from Yahoo, Yandex
+  and the scholarly engines; DuckDuckGo, PrivacyWall and PubMed did not
+  answer.
+- **Time to reception** has one or two articles behind each of the few
+  sources that have any. It is still not a median to lean on.
+
 
 ```bash
 uv run python -m src.evaluation.experiments selection
@@ -268,6 +300,28 @@ classified as environment.
 
 Second run, 2026-10-20, 58 articles (the 139 facts; 27 articles enriched
 anew through the dev stack's `/enrich`, 31 from the cache):
+**With 24 picks, the rule proposes a starting point, 2026-11-26**
+(`admission/20261126T134657Z/`). 40 rounds read: 11 Devastating and 17 with
+no choice left out, so 12 positive-edition rounds, all labelled by what was
+sent (none recorded on `/discover` yet), and 5 candidates marked not for us.
+190 articles enriched and labelled (8 failed), **24 of them picks**, over
+both of the rule's floors.
+
+- **Today's defaults (0.35, 0.3) lose 3 of the 24 picks** (recall 0.875) and
+  admit 67% of the rest.
+- **The starting point is (0.30, 0.25)**: it loses 1 (recall 0.958) and
+  admits 78% of the rest. Three cells keep 95%, all at a topic minimum of
+  0.30, and this is the one of the three that admits the fewest of the rest.
+  It is where the tuning starts: no default changes.
+- **Both scores follow the editor a little**: the impact score's AUC is
+  0.661 [0.551, 0.769] and the best topic's confidence's 0.671 [0.541,
+  0.792]. Neither interval includes a coin now; the second did on 25 Nov.
+- The picks it rates lowest are still light culture stories, and the not
+  chosen it rates highest still earnest constructive reports.
+- Twenty-four picks from sends of a few each is still little, and one pick
+  moves recall by 4 points. The rerun after step 10's twenty rounds is the
+  one to tune from.
+
 top-1 topic 0.67 [0.55, 0.79], gold in top 3 0.88 [0.79, 0.95], group
 0.83 [0.72, 0.91], no topic at the floor 0.02 [0.00, 0.05]
 (`experiments/topics/20261020T093630Z/`). Every figure is up, inside
@@ -616,9 +670,30 @@ funnel to chosen, admitted and published.
 | Day | Labelled by | Worth offering | Clearly positive | New stories | Private subject |
 |---|---|---|---|---|---|
 | 2026-10-26 | Claude, blind | 12 of 20 | 5 | 12 | 5 |
+| 2026-12-01 | Claude, blind | 5 of 20 | 0 | 5 | 4 |
 
-r/UpliftingNews: 9 of its 10 worth offering; Upworthy 2 of 6; Google
-Trends 1 of 4. Four days to go; nothing is decided before the five
+Day 1: r/UpliftingNews 9 of its 10 worth offering; Upworthy 2 of 6; Google
+Trends 1 of 4.
+
+**Day 2 (`trends/days/2026-12-01/`, report `trends/20261201T101702Z/`) is
+not day 1 again**, and the rule asks for one version of the code over the
+five days:
+
+- **r/UpliftingNews answered 404**, in the round and once more when asked
+  by hand, so day 1's best signal is missing. Why is not known. Upworthy
+  gave 3 of its 8 worth offering, Google Trends 2 of 8, Know Your Meme 0
+  of 4.
+- **The code changed in between**: a trending round keeps 20 at most
+  (23 Nov), eighteen outlets were added and republishers are ranked lower
+  (11 Nov), and what a person marks as not for us reorders a round (24 Nov).
+- The labeller saw that the signal was missing, in the run's log, before
+  labelling, but none of the round's scores.
+
+Over the two days, 17 of the 40 were worth offering and none of the 17 was
+in the same day's topic rounds (0.425 [0.25, 0.6] a day). That is past the
+rule's bound of ten, which counts only over five days. No signal is
+disabled either: Know Your Meme is at 100% not worth offering on 4
+labelled, and the rule needs 10. Three days to go; nothing is decided before the five
 (`docs/decisions/trends.md`, "Five trending rounds").
 
 ## Thresholds of the fact-check itself

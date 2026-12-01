@@ -1,0 +1,206 @@
+{
+ "day": "2026-12-01",
+ "how": "Label each from what it shows, before looking at the round's scores: hand 0/1/2 (not worth offering / worth offering / clearly positive), angle story/possible/none, private true when its subject is a private person or a child in a video. rule.md.",
+ "items": [
+  {
+   "url": "https://elpais.com/espana/2026-11-30/la-hija-mayor-de-zapatero-niega-irregularidades-y-transferencias-de-dinero-al-expresidente.html",
+   "title": "La hija mayor de Zapatero niega irregularidades y transferencias de dinero al expresidente",
+   "summary": null,
+   "outlet": "EL PAÍS",
+   "language": "es",
+   "trend": "hija",
+   "signal": "Google Trends · Spain",
+   "n": 1
+  },
+  {
+   "url": "https://knowyourmeme.com/editorials/guides/why-are-ai-generated-elvis-pompadours-all-over-twitter-the-elvis-hairspray-bimbofication-and-pompadour-fetish-memes-explained",
+   "title": "Why Are AI-Generated Elvis Pompadours All Over Twitter? The 'Elvis Hairspray Bimbofication' And 'Pompadour Fetish' Memes Explained",
+   "summary": "A niche internet fetish revolving around men transforming into exaggerated versions of Elvis Presley and 1950s greasers is gaining renewed attention thanks to AI-generated videos. Here's what \"greaserification\" is and how it became a viral topic online.",
+   "outlet": "knowyourmeme.com",
+   "language": "en",
+   "trend": "Why Are AI-Generated Elvis Pompadours All Over Twitter? The 'Elvis Hairspray Bimbofication' And 'Pompadour Fetish' Memes Explained",
+   "signal": "Know Your Meme",
+   "n": 2
+  },
+  {
+   "url": "https://www.upworthy.com/in-2005-kurt-vonnegut-said-he-buys-one-envelope-at-a-time-his-words-are-more-relevant-than-ever/",
+   "title": "In 2005, Kurt Vonnegut said he buys one envelope at a time. His words are more relevant than ever.",
+   "summary": "We live in a time where many of our day to day problems have been solved by technology. For example, there’s simply less and less of a need to run tedious errands when Amazon can deliver almost anything that exists in a matter of 48 hours or less. The more money you have, the less friction you need to endure in your day to day life. Famous author Kurt Vonnegut , himself no stranger to wealth and…",
+   "outlet": "upworthy.com",
+   "language": "en",
+   "trend": "In 2005, Kurt Vonnegut said he buys one envelope at a time. His words are more relevant than ever.",
+   "signal": "Upworthy",
+   "n": 3
+  },
+  {
+   "url": "https://www.upworthy.com/someone-asked-gen-x-for-their-version-of-ok-boomer-here-are-their-8-best-answers-ex1/",
+   "title": "Someone asked Gen X for their version of ‘OK Boomer.’ Here are the 8 best answers.",
+   "summary": "Generation X is often known, or at least broadly categorized, as the middle child of generations. So many of us kept our heads down as we latch-keyed ourselves into empty homes to make Pop Tarts for dinner. Sure, we sometimes side-eyed our elders, but when we were criticized, our “Who cares?” response exemplified the cynical, proverbial shrug heard all through the ’70s, ’ 80s , and early ’90s.…",
+   "outlet": "upworthy.com",
+   "language": "en",
+   "trend": "Someone asked Gen X for their version of ‘OK Boomer.’ Here are the 8 best answers.",
+   "signal": "Upworthy",
+   "n": 4
+  },
+  {
+   "url": "https://www.ksl.com/article/news/us/super-el-nio-is-getting-stronger-heres-how-it-will-affect-global-regions/51648661",
+   "title": "Super El Niño is getting stronger. Here's how it will affect global regions",
+   "summary": null,
+   "outlet": "KSL",
+   "language": "en",
+   "trend": "el nino",
+   "signal": "Google Trends · United States",
+   "n": 5
+  },
+  {
+   "url": "https://knowyourmeme.com/memes/one-day-little-viking",
+   "title": "'Viking Slop' Song 'One Day Little Viking' Sails Across Social Media, Inspiring Memes",
+   "summary": "One Day Little Viking is an AI-generated Viking slop song and video in which a Viking and his son sing about how his son will one day be a great and powerful Viking. The song was originally posted to the @iron.peak TikTok and Instagram pages in mid-November 2026, and went viral in the latter half of the month as it was reposted on sites like X / Twitter. It inspired reactions and memes that…",
+   "outlet": "knowyourmeme.com",
+   "language": "en",
+   "trend": "'Viking Slop' Song 'One Day Little Viking' Sails Across Social Media, Inspiring Memes",
+   "signal": "Know Your Meme",
+   "n": 6
+  },
+  {
+   "url": "https://www.bozemandailychronicle.com/wire/business/nonprofits-emphasize-small-gifts-value-as-year-end-fundraisers-collide-with-persistent-high-prices/article_3b51008e-5da2-50c7-998f-a6d70573bb55.html",
+   "title": "Nonprofits emphasize small gifts' value as year-end fundraisers collide with persistent high prices",
+   "summary": null,
+   "outlet": "Bozeman Daily Chronicle",
+   "language": "en",
+   "trend": "fundraiser",
+   "signal": "Google Trends · United States",
+   "n": 7
+  },
+  {
+   "url": "https://www.upworthy.com/people-are-admitting-these-15-parenting-trends-need-to-end-immediately-ex1/",
+   "title": "People are admitting that these 15 parenting trends need to end ‘immediately’",
+   "summary": "After politics and religion, parenting might be one of the most hotly-debated topics online. Parents get super passionate about the differences between gentle and authoritative parenting or how parents interact with teachers. It’s not hard to find people with strong opinions about parents sharing photos of their children on social media, allowing them to use screens at a young age, or their…",
+   "outlet": "upworthy.com",
+   "language": "en",
+   "trend": "People are admitting that these 15 parenting trends need to end ‘immediately’",
+   "signal": "Upworthy",
+   "n": 8
+  },
+  {
+   "url": "https://www.espn.com/nba/story/_/id/50646923/pacers-haliburton-hamstring-set-return-16-game-absence",
+   "title": "Pacers' Haliburton (hamstring) set to return after 16-game absence",
+   "summary": null,
+   "outlet": "ESPN",
+   "language": "en",
+   "trend": "tyrese haliburton",
+   "signal": "Google Trends · United States",
+   "n": 9
+  },
+  {
+   "url": "https://www.upworthy.com/after-a-tough-moment-on-the-field-a-young-rugby-player-gave-his-teammate-the-speech-of-a-lifetime/",
+   "title": "After a tough moment on the field, a young rugby player gave his teammate the speech of a lifetime",
+   "summary": "Every so often, a viral video starts making the rounds again just when humanity might need it most. Such was the case for a brief pep talk given by a young boy to his rugby teammate in the U.K. His words are filled with such joyous conviction, many have revisited the moment. In the clip , which originally went viral in 2022, we see a young lad in a neon yellow windbreaker comforting his…",
+   "outlet": "upworthy.com",
+   "language": "en",
+   "trend": "After a tough moment on the field, a young rugby player gave his teammate the speech of a lifetime",
+   "signal": "Upworthy",
+   "n": 10
+  },
+  {
+   "url": "https://wamu.org/story/26/11/24/this-holiday-season-as-need-grows-so-do-opportunities-to-lend-a-hand/",
+   "title": "This holiday season, as need grows, so do opportunities to lend a hand",
+   "summary": null,
+   "outlet": "WAMU",
+   "language": "en",
+   "trend": "fundraiser",
+   "signal": "Google Trends · United States",
+   "n": 11
+  },
+  {
+   "url": "https://knowyourmeme.com/memes/jason-with-two-apples-2apples",
+   "title": "Jason And His Two Apples Have Become One Of The Biggest 'GTA 6' Memes Yet",
+   "summary": "Jason With Two Apples or #2apples is an exploitable meme format based on a clip of Jason Duval from Grand Theft Auto VI holding two apples, one in each hand, and dancing. The video was originally posted to X / Twitter by user @_SchizoPosting on November 22nd, 2026, with the caption, \"That feeling when you got 2 apples.\" The post went viral and inspired a variety of memes, including green screen…",
+   "outlet": "knowyourmeme.com",
+   "language": "en",
+   "trend": "Jason And His Two Apples Have Become One Of The Biggest 'GTA 6' Memes Yet",
+   "signal": "Know Your Meme",
+   "n": 12
+  },
+  {
+   "url": "https://www.upworthy.com/therapist-shares-3-daily-life-changing-quotes-ex1/",
+   "title": "Therapist shares 3 life-changing quotes she uses ‘almost daily’ with her patients",
+   "summary": "Millions of Americans seek the help of therapists for mental health struggles, and many more could use some psychological care but aren’t getting it due to affordability, lack of access, or other barriers. In one 2026 survey , 41% of Americans cited cost as a barrier to care, up from 25% the year before. One of the positives to come out of the social media era is professionals sharing thoughts,…",
+   "outlet": "upworthy.com",
+   "language": "en",
+   "trend": "Therapist shares 3 life-changing quotes she uses ‘almost daily’ with her patients",
+   "signal": "Upworthy",
+   "n": 13
+  },
+  {
+   "url": "https://www.lasprovincias.es/economia/precio-luz-cambia-martes-horas-baratas-encender-20261130203513-nt.html",
+   "title": "El precio de la luz cambia este martes: las horas más baratas para encender los electrodomésticos",
+   "summary": null,
+   "outlet": "Las Provincias",
+   "language": "es",
+   "trend": "1 de diciembre",
+   "signal": "Google Trends · Spain",
+   "n": 14
+  },
+  {
+   "url": "https://www.upworthy.com/singer-in-hospice-performs-landslide-cover-one-last-time-ex1/",
+   "title": "Singer in hospice performs soulful ‘Landslide’ cover ‘one last time’",
+   "summary": "The final performance of singer Marirose Powell moved people to tears on TikTok because of the soulful way she sang “ Landslide ” by Fleetwood Mac while in hospice care. Powell performed as Stevie Nicks in a Fleetwood Mac cover band for over twenty years, so the song was a major part of her life. A week before she died from cancer, some friends showed up at her home and asked what she would like…",
+   "outlet": "upworthy.com",
+   "language": "en",
+   "trend": "Singer in hospice performs soulful ‘Landslide’ cover ‘one last time’",
+   "signal": "Upworthy",
+   "n": 15
+  },
+  {
+   "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/ravens-great-haloti-ngata-dies-at-42",
+   "title": "Ravens great Haloti Ngata dies at 42",
+   "summary": null,
+   "outlet": "NBC Sports",
+   "language": "es",
+   "trend": "haloti ngata",
+   "signal": "Google Trends · Spain",
+   "n": 16
+  },
+  {
+   "url": "https://www.upworthy.com/pn-esther-perel-sons-breakfast-rule/",
+   "title": "Esther Perel had one rule for her sons: If a girl slept over, she came to breakfast",
+   "summary": "When Esther Perel’s two sons were living at home , overnight guests came with a condition . If a girl spent the night , she was expected at the breakfast table the next morning. Perel, the Belgian-born psychotherapist behind the podcast “ Where Should We Begin? ” and the bestseller “ Mating in Captivity ,” talked about the rule on the Nov. 3 episode of “ Reclaiming with Monica Lewinsky. “…",
+   "outlet": "upworthy.com",
+   "language": "en",
+   "trend": "Esther Perel had one rule for her sons: If a girl slept over, she came to breakfast",
+   "signal": "Upworthy",
+   "n": 17
+  },
+  {
+   "url": "https://www.upworthy.com/mom-tattoos-keyboard-on-her-arm-so-her-nonverbal-son-can-always-communicate-with-her-ex1/",
+   "title": "Mom tattoos keyboard on her arm so nonverbal son can always communicate with her",
+   "summary": "Nearly all parents would agree that being able to meet your child’s needs is most important. But for one mom, that basic desire hit a roadblock when her nonverbal autistic son’s electronic communication device stopped working. Jessica Fletcher and her 11-year-old son, Hunter, ran into a little frustration while they were out to dinner one night. Hunter’s communication device stopped working…",
+   "outlet": "upworthy.com",
+   "language": "en",
+   "trend": "Mom tattoos keyboard on her arm so nonverbal son can always communicate with her",
+   "signal": "Upworthy",
+   "n": 18
+  },
+  {
+   "url": "https://www.nme.com/the-cover/untitled-halo-30-11-2026-3977234",
+   "title": "Untitled (Halo) have all they need in each other",
+   "summary": null,
+   "outlet": "NME",
+   "language": "es",
+   "trend": "nme",
+   "signal": "Google Trends · Spain",
+   "n": 19
+  },
+  {
+   "url": "https://knowyourmeme.com/memes/jason-duval-method-of-conversation",
+   "title": "'GTA 6' Protagonist Jason Duval's Very Specific Way Of Speaking Inspires 'Jason Method' Memes",
+   "summary": "The Jason Duval Method of Conversation refers to memes about the way that Jason Duval, the male protagonist of Grand Theft Auto VI, speaks by providing short, often one-word answers that do not facilitate conversation. Memes about the way Jason talks were popularized online in late November 2026, following the release of GTA VI. Some of the memes depict Jason talking with Emoji responses, as he…",
+   "outlet": "knowyourmeme.com",
+   "language": "en",
+   "trend": "'GTA 6' Protagonist Jason Duval's Very Specific Way Of Speaking Inspires 'Jason Method' Memes",
+   "signal": "Know Your Meme",
+   "n": 20
+  }
+ ]
+}

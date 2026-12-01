@@ -1,0 +1,25 @@
+{
+ "day": "2026-12-01",
+ "trendingRound": "b639eefeb819433b",
+ "topicRounds": [
+  "ba57737b18664096",
+  "01917bf928c94806"
+ ],
+ "rule": "data/evaluation/experiments/trends/rule.md",
+ "settings": {
+  "perTrend": 2,
+  "perSource": 3,
+  "search": false,
+  "dayGroups": [
+   [
+    "society",
+    "science",
+    "environment"
+   ],
+   [
+    "culture",
+    "health"
+   ]
+  ]
+ }
+}

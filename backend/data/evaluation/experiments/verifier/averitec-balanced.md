@@ -142,10 +142,13 @@ completion tokens a claim, at `prices.json`'s $0.15 and $0.60 per million).
   of model a claim), and the only one that is not self-hosted: every claim and
   its sources go to Groq.
 - **The 3B is no better than always answering Refuted**, 10 of 40 each, kappa
-  0.000. On claims 21-40 it answered FALSE 10 times and was right twice. This
-  agrees with the full split, where it scored 54.0% [44, 64] on the first 100
-  dev claims (`49e4c76106c6`), against always-Refuted's 58.0%. On both samples
-  its verdicts carry no information beyond the majority class.
+  0.000. On claims 21-40 it answered FALSE 10 times and was right twice. On
+  the first 100 dev claims (`49e4c76106c6`) its accuracy is not distinguishable
+  from always-Refuted's either: 54.0% [44, 64] against 58.0%. *Corrected
+  2026-12-01: this said that on both samples its verdicts carry no information
+  beyond the majority class. That holds for these 40 and not for the 100, where
+  its kappa is 0.224 [0.081, 0.369] and its macro-F1 0.339 [0.260, 0.417]
+  against always-Refuted's 0.184 (that run's `report.md`).*
 - **The 9B and MiniCheck are not distinguishable from the 3B.** The 9B is +7.5
   points [-7.5, +22.5] at four times the 3B's model seconds (109 against 26).
   MiniCheck is +2.5 [-12.5, +17.5]; it is the most cautious (UNVERIFIED to 27

@@ -1,0 +1,126 @@
+{
+ "day": "2026-12-01",
+ "labelledBy": "Claude (AI), blind to scores, from to-label.json; not yet checked by the author",
+ "labels": {
+  "https://elpais.com/espana/2026-11-30/la-hija-mayor-de-zapatero-niega-irregularidades-y-transferencias-de-dinero-al-expresidente.html": {
+   "hand": 0,
+   "angle": "none",
+   "private": true,
+   "why": "a former president's daughter answers accusations: court politics, and she holds no public office"
+  },
+  "https://knowyourmeme.com/editorials/guides/why-are-ai-generated-elvis-pompadours-all-over-twitter-the-elvis-hairspray-bimbofication-and-pompadour-fetish-memes-explained": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a meme about a niche fetish"
+  },
+  "https://www.upworthy.com/in-2005-kurt-vonnegut-said-he-buys-one-envelope-at-a-time-his-words-are-more-relevant-than-ever/": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "an old quote by a famous writer, as life advice: nothing changed"
+  },
+  "https://www.upworthy.com/someone-asked-gen-x-for-their-version-of-ok-boomer-here-are-their-8-best-answers-ex1/": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a list of jokes between generations"
+  },
+  "https://www.ksl.com/article/news/us/super-el-nio-is-getting-stronger-heres-how-it-will-affect-global-regions/51648661": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a forecast of harm, with no response to it in what is shown"
+  },
+  "https://knowyourmeme.com/memes/one-day-little-viking": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a viral AI-made song and its memes"
+  },
+  "https://www.bozemandailychronicle.com/wire/business/nonprofits-emphasize-small-gifts-value-as-year-end-fundraisers-collide-with-persistent-high-prices/article_3b51008e-5da2-50c7-998f-a6d70573bb55.html": {
+   "hand": 1,
+   "angle": "possible",
+   "private": false,
+   "why": "charities under rising prices: what small gifts still achieve is an angle it supports"
+  },
+  "https://www.upworthy.com/people-are-admitting-these-15-parenting-trends-need-to-end-immediately-ex1/": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a list of opinions on parenting"
+  },
+  "https://www.espn.com/nba/story/_/id/50646923/pacers-haliburton-hamstring-set-return-16-game-absence": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a player's return from injury"
+  },
+  "https://www.upworthy.com/after-a-tough-moment-on-the-field-a-young-rugby-player-gave-his-teammate-the-speech-of-a-lifetime/": {
+   "hand": 1,
+   "angle": "story",
+   "private": true,
+   "why": "a boy comforts a teammate: kindness, in a 2022 video of children"
+  },
+  "https://wamu.org/story/26/11/24/this-holiday-season-as-need-grows-so-do-opportunities-to-lend-a-hand/": {
+   "hand": 1,
+   "angle": "possible",
+   "private": false,
+   "why": "local ways to help as need grows: people helping is an angle it supports"
+  },
+  "https://knowyourmeme.com/memes/jason-with-two-apples-2apples": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a video game meme"
+  },
+  "https://www.upworthy.com/therapist-shares-3-daily-life-changing-quotes-ex1/": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "personal advice"
+  },
+  "https://www.lasprovincias.es/economia/precio-luz-cambia-martes-horas-baratas-encender-20261130203513-nt.html": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a service page: today's electricity prices"
+  },
+  "https://www.upworthy.com/singer-in-hospice-performs-landslide-cover-one-last-time-ex1/": {
+   "hand": 1,
+   "angle": "possible",
+   "private": true,
+   "why": "a dying singer's last song among friends: moving, and about a private person's death"
+  },
+  "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/ravens-great-haloti-ngata-dies-at-42": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "an obituary"
+  },
+  "https://www.upworthy.com/pn-esther-perel-sons-breakfast-rule/": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a celebrity therapist's rule at home"
+  },
+  "https://www.upworthy.com/mom-tattoos-keyboard-on-her-arm-so-her-nonverbal-son-can-always-communicate-with-her-ex1/": {
+   "hand": 1,
+   "angle": "story",
+   "private": true,
+   "why": "a mother's way to let her nonverbal son always communicate: a solution, with a named child"
+  },
+  "https://www.nme.com/the-cover/untitled-halo-30-11-2026-3977234": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a band's cover interview"
+  },
+  "https://knowyourmeme.com/memes/jason-duval-method-of-conversation": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a video game meme"
+  }
+ }
+}
