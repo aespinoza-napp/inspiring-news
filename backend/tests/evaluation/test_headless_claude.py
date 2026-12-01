@@ -28,6 +28,11 @@ def _rate(five=0.10, week=0.20, **extra):
 def _fake_claude(tmp_path, monkeypatch, events, record_to=None):
     """A `claude` that prints `events` as stream-json and keeps its argv and stdin."""
 
+    # Windows cannot start a file with no extension by its "#!" line, so
+    # the fake would never run (among the failures there on 2026-11-12).
+    if os.name == "nt":
+        pytest.skip("the fake claude is a #! script, which Windows cannot start")
+
     script = tmp_path / "bin" / "claude"
     script.parent.mkdir()
     lines = "\n".join(json.dumps(e) for e in events)
