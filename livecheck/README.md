@@ -64,7 +64,7 @@ skipped and the report says how much.
 
 ## What it gets wrong
 
-Measured limits are in the section below. By construction:
+What was measured is under "Measured", below. By construction:
 
 - **Two voices at once**, and interruptions, go to one speaker or the other.
 - **A sentence holds one speaker.** A turn that changes with no pause and no
@@ -80,3 +80,27 @@ Measured limits are in the section below. By construction:
 - **The fact-checker's verdicts are often wrong**: see "The LLM's accuracy" in
   the root `CLAUDE.md`, and its figures on altered claims. The report says so at
   the top, and every verdict lists its sources and timestamp to go back to.
+
+### Measured
+
+**The answer judge**, on 1 Dec 2026, with `llama3.2:3b` on the laptop's CPU
+and the 38 pairs of `evaluation/answers.jsonl`. Claude wrote and labelled
+them, no person reviewed them, and they were written with this judge. They
+check the failure of 5 Nov. **They are not its accuracy on speech.**
+
+| | Right | Answered | Partly | Not answered | Spanish | Median |
+|---|---|---|---|---|---|---|
+| `parts` (the one used: the parts asked for, and the words that give them) | **34 of 38** | 24 of 26 | 3 of 3 | 7 of 9 | 7 of 10 | 5.7 s |
+| `label` (until 6 Nov: the model picks the status) | 14 of 38 | 5 of 26 | 0 of 3 | 9 of 9 | 4 of 10 | 4.1 s |
+
+- The old judge called 19 of the 26 answered questions not answered.
+- A wrong or misheard answer is still an answer. The new judge counted 8 of
+  those 9 as answered, the old one 2.
+- The new judge's four mistakes: a refusal in Spanish ("No voy a entrar en
+  eso ahora") read as an answer, a change of subject read as a partial one,
+  a full answer marked down for parts nobody had asked for, and a false
+  answer read as no answer.
+- Every judgement: `evaluation/results/`.
+
+`listen` has still never run on a live stream, and neither the words nor
+the voices have been measured.
