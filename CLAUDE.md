@@ -262,7 +262,8 @@ write them down than to have each be rediscovered.
   overrides both. Running Ollama CPU-only locally needs the same. On
   2026-10-22 the dev machine's `backend/.env` named `llama3.1` (the 8B)
   as the verifier with these limits; it now has `llama3.2:3b`, 1 call,
-  180 s - check yours before reading any time or verdict from the app.
+  180 s, but the laptop's had 2 calls and 60 s on 2026-12-01 - check
+  yours before reading any time or verdict from the app.
 - **The app may not run the thorough pipeline.** `FACT_CHECK_PROFILE` in
   `backend/.env` (`thorough` | `fast` | `fast_snippets`) chooses the
   defaults every run takes, the evaluation harness's included; the
@@ -331,7 +332,9 @@ write them down than to have each be rediscovered.
 - **`SENTIMENT_MODEL` and `EMBEDDING_MODEL` in `backend/.env` are
   documentary.** The models load in `inference/`, from
   `inference/src/config.py`'s own defaults. Editing the backend values
-  changes nothing — a real trap the split introduced. `EMBEDDING_DIMENSION`
+  changes no model — a real trap the split introduced — only the name every
+  lake record and enriched article gives as its model, so a wrong one
+  mislabels them (they agreed on 2026-12-01). `EMBEDDING_DIMENSION`
   *is* still live (it sizes the Qdrant collection), which is why
   `tests/services/embeddings/test_embedding_dimension_live.py` exists.
 
