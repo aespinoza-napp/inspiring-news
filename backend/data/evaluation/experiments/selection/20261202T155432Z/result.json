@@ -1,0 +1,343 @@
+{
+ "roundsRead": 53,
+ "roundsUsable": 18,
+ "summary": {
+  "blind": {
+   "rounds": 18,
+   "precision": {
+    "mean": 0.2852,
+    "low": 0.1722,
+    "high": 0.4112,
+    "n": 18
+   },
+   "recall": {
+    "mean": 0.4153,
+    "low": 0.2407,
+    "high": 0.5973,
+    "n": 18
+   },
+   "jaccard": {
+    "mean": 0.2116,
+    "low": 0.1102,
+    "high": 0.3347,
+    "n": 18
+   },
+   "kappa": {
+    "mean": 0.1861,
+    "low": 0.0444,
+    "high": 0.3387,
+    "n": 18
+   },
+   "aucAiScore": 0.6297,
+   "byReason": {},
+   "scoredPicked": 44,
+   "scoredSkipped": 280
+  },
+  "assisted": {
+   "rounds": 0,
+   "precision": {
+    "mean": null,
+    "low": null,
+    "high": null,
+    "n": 0
+   },
+   "recall": {
+    "mean": null,
+    "low": null,
+    "high": null,
+    "n": 0
+   },
+   "jaccard": {
+    "mean": null,
+    "low": null,
+    "high": null,
+    "n": 0
+   },
+   "kappa": {
+    "mean": null,
+    "low": null,
+    "high": null,
+    "n": 0
+   },
+   "aucAiScore": null,
+   "byReason": {},
+   "scoredPicked": 0,
+   "scoredSkipped": 0
+  }
+ },
+ "rounds": [
+  {
+   "id": "d8a9f5d1ab8f4064",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [],
+   "candidates": 20,
+   "proposed": 1,
+   "final": 3,
+   "kept": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "jaccard": 0.0,
+   "kappa": -0.0811
+  },
+  {
+   "id": "76fe3c7de9ed4a06",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [
+    "environment"
+   ],
+   "candidates": 14,
+   "proposed": 2,
+   "final": 2,
+   "kept": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "jaccard": 0.0,
+   "kappa": -0.1667
+  },
+  {
+   "id": "10394ad365484a6a",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [
+    "science"
+   ],
+   "candidates": 22,
+   "proposed": 2,
+   "final": 3,
+   "kept": 1,
+   "precision": 0.5,
+   "recall": 0.3333,
+   "jaccard": 0.25,
+   "kappa": 0.3265
+  },
+  {
+   "id": "7609e4597d714dff",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [
+    "society"
+   ],
+   "candidates": 16,
+   "proposed": 2,
+   "final": 3,
+   "kept": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "jaccard": 0.0,
+   "kappa": -0.1765
+  },
+  {
+   "id": "9a60f27c596e4789",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [
+    "health"
+   ],
+   "candidates": 17,
+   "proposed": 2,
+   "final": 7,
+   "kept": 1,
+   "precision": 0.5,
+   "recall": 0.1429,
+   "jaccard": 0.125,
+   "kappa": 0.048
+  },
+  {
+   "id": "65ab0a6085f1494e",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [],
+   "candidates": 20,
+   "proposed": 1,
+   "final": 1,
+   "kept": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "jaccard": 1.0,
+   "kappa": 1.0
+  },
+  {
+   "id": "4c680be815dd48b6",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [
+    "environment"
+   ],
+   "candidates": 17,
+   "proposed": 2,
+   "final": 4,
+   "kept": 1,
+   "precision": 0.5,
+   "recall": 0.25,
+   "jaccard": 0.2,
+   "kappa": 0.2093
+  },
+  {
+   "id": "8933fd189e504d7d",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [
+    "science"
+   ],
+   "candidates": 20,
+   "proposed": 2,
+   "final": 4,
+   "kept": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "jaccard": 0.0,
+   "kappa": -0.1538
+  },
+  {
+   "id": "c7cc274436744b3b",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [
+    "society"
+   ],
+   "candidates": 16,
+   "proposed": 2,
+   "final": 2,
+   "kept": 1,
+   "precision": 0.5,
+   "recall": 0.5,
+   "jaccard": 0.3333,
+   "kappa": 0.4286
+  },
+  {
+   "id": "c084ef3c22bc4118",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [],
+   "candidates": 20,
+   "proposed": 3,
+   "final": 4,
+   "kept": 1,
+   "precision": 0.3333,
+   "recall": 0.25,
+   "jaccard": 0.1667,
+   "kappa": 0.1379
+  },
+  {
+   "id": "ea1cdd39ee594a38",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [],
+   "candidates": 20,
+   "proposed": 5,
+   "final": 2,
+   "kept": 1,
+   "precision": 0.2,
+   "recall": 0.5,
+   "jaccard": 0.1667,
+   "kappa": 0.1667
+  },
+  {
+   "id": "17d915ffbad54fc3",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [],
+   "candidates": 20,
+   "proposed": 5,
+   "final": 1,
+   "kept": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "jaccard": 0.2,
+   "kappa": 0.2727
+  },
+  {
+   "id": "d59802050c2a4180",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [],
+   "candidates": 20,
+   "proposed": 5,
+   "final": 1,
+   "kept": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "jaccard": 0.0,
+   "kappa": -0.0909
+  },
+  {
+   "id": "a49864dd2c754f40",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [],
+   "candidates": 20,
+   "proposed": 5,
+   "final": 2,
+   "kept": 1,
+   "precision": 0.2,
+   "recall": 0.5,
+   "jaccard": 0.1667,
+   "kappa": 0.1667
+  },
+  {
+   "id": "ff68c10ec23d4db1",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [
+    "health"
+   ],
+   "candidates": 17,
+   "proposed": 2,
+   "final": 1,
+   "kept": 1,
+   "precision": 0.5,
+   "recall": 1.0,
+   "jaccard": 0.5,
+   "kappa": 0.6383
+  },
+  {
+   "id": "4a5e1dbaa4e64e8f",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [
+    "society"
+   ],
+   "candidates": 16,
+   "proposed": 2,
+   "final": 1,
+   "kept": 1,
+   "precision": 0.5,
+   "recall": 1.0,
+   "jaccard": 0.5,
+   "kappa": 0.6364
+  },
+  {
+   "id": "ccc73211e34f4f5d",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [],
+   "candidates": 20,
+   "proposed": 5,
+   "final": 1,
+   "kept": 1,
+   "precision": 0.2,
+   "recall": 1.0,
+   "jaccard": 0.2,
+   "kappa": 0.2727
+  },
+  {
+   "id": "e873e9fd842d4957",
+   "mode": "blind",
+   "editor": "sent",
+   "groups": [
+    "culture"
+   ],
+   "candidates": 9,
+   "proposed": 2,
+   "final": 2,
+   "kept": 0,
+   "precision": 0.0,
+   "recall": 0.0,
+   "jaccard": 0.0,
+   "kappa": -0.2857
+  }
+ ],
+ "compared": []
+}

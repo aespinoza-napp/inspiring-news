@@ -510,9 +510,13 @@ const en: ReaderText = {
       "have no reliability rating of ours: they are marked unrated, not given a score they have not earned.",
     accuracyTitle: "How often are we right?",
     accuracy:
-      "We measure the verdicts against claims a person checked by hand. That set is still being reviewed, so no " +
-      "accuracy figure is published here yet; it will be, with its margin of error, once the review is done. Until " +
-      "then, read each verdict with its sources.",
+      "We measure the verdicts on AVeriTeC, a public set of real claims checked by professional fact-checkers, with no " +
+      "evidence from after each claim's date. On 40 of its claims, balanced so that giving the same answer every time " +
+      "gets 25% right, the model that now weighs our evidence (gpt-oss-120b) was right on 18 when given the set's own " +
+      "evidence: 45%, between 30% and 60% with the margin of error. The whole process, searching the web itself, has " +
+      "only been measured with the smaller model it falls back on: 11 to 15 of the 40, depending on how it searches. " +
+      "Forty claims is a small sample, and no version can yet answer \"the evidence conflicts\", one of the set's four " +
+      "answers. Read each verdict with its sources.",
   },
 };
 
@@ -823,9 +827,13 @@ const es: ReaderText = {
       "sitios no tiene una valoración de fiabilidad nuestra: se marcan sin valorar, sin darles una nota que no se han ganado.",
     accuracyTitle: "¿Cuántas veces acertamos?",
     accuracy:
-      "Medimos los veredictos frente a afirmaciones que una persona comprobó a mano. Ese conjunto aún se está revisando, " +
-      "así que todavía no publicamos aquí ninguna cifra de acierto; lo haremos, con su margen de error, cuando termine " +
-      "la revisión. Mientras tanto, lee cada veredicto con sus fuentes.",
+      "Medimos los veredictos con AVeriTeC, un conjunto público de afirmaciones reales comprobadas por verificadores " +
+      "profesionales, sin pruebas posteriores a la fecha de cada afirmación. En 40 de ellas, equilibradas para que dar " +
+      "siempre la misma respuesta acierte el 25%, el modelo que ahora sopesa nuestras pruebas (gpt-oss-120b) acertó 18 " +
+      "con las pruebas del propio conjunto: un 45%, entre el 30% y el 60% con su margen de error. El proceso completo, " +
+      "buscando él mismo en la web, solo se ha medido con el modelo más pequeño al que recurre si el otro falla: de 11 a " +
+      "15 de las 40, según cómo busque. Cuarenta afirmaciones son una muestra pequeña, y ninguna versión sabe aún " +
+      "responder «las pruebas se contradicen», una de las cuatro respuestas del conjunto. Lee cada veredicto con sus fuentes.",
   },
 };
 
@@ -1142,9 +1150,13 @@ const ca: ReaderText = {
       "majoria de llocs no tenen una valoració de fiabilitat nostra: es marquen sense valorar, sense donar-los una nota que no s'han guanyat.",
     accuracyTitle: "Quantes vegades l'encertem?",
     accuracy:
-      "Mesurem els veredictes amb afirmacions que una persona ha comprovat a mà. Aquest conjunt encara s'està revisant, " +
-      "així que encara no publiquem aquí cap xifra d'encert; ho farem, amb el seu marge d'error, quan acabi la revisió. " +
-      "Mentrestant, llegeix cada veredicte amb les seves fonts.",
+      "Mesurem els veredictes amb AVeriTeC, un conjunt públic d'afirmacions reals comprovades per verificadors " +
+      "professionals, sense proves posteriors a la data de cada afirmació. En 40 d'elles, equilibrades perquè donar " +
+      "sempre la mateixa resposta l'encerti un 25%, el model que ara sospesa les nostres proves (gpt-oss-120b) n'encertà " +
+      "18 amb les proves del mateix conjunt: un 45%, entre el 30% i el 60% amb el seu marge d'error. El procés complet, " +
+      "cercant ell mateix al web, només s'ha mesurat amb el model més petit al qual recorre si l'altre falla: d'11 a 15 " +
+      "de les 40, segons com cerqui. Quaranta afirmacions són una mostra petita, i cap versió no sap encara respondre " +
+      "«les proves es contradiuen», una de les quatre respostes del conjunt. Llegeix cada veredicte amb les seves fonts.",
   },
 };
 

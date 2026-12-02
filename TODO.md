@@ -14,7 +14,9 @@ goes to the director around **10 Dec**; the thesis is submitted on **31 Dec**.
   20 (18 with the trending round of 2 Dec 15:12). The app's own AI selection
   was run on each after the fact, so each is a blind round (the AI never ran
   before you chose); then `experiments selection --backend
-  http://127.0.0.1:8000`, its result committed. Caveats to write beside it:
+  http://127.0.0.1:8000`, committed: **blind, 18 rounds, precision 0.29
+  [0.17, 0.41], recall 0.42 [0.24, 0.60], kappa 0.19 [0.04, 0.34]**
+  (`selection/20261202T155432Z/`, `docs/experiments.md`). Caveats beside it:
   they are sends of 1-7, not five you would publish, and in a one-group round
   the AI proposes at most 2 (`AI_PICKS_PER_TOPIC`). The ten assisted rounds
   are still to do: **Let the AI choose** first, then record your 5, three
@@ -22,9 +24,13 @@ goes to the director around **10 Dec**; the thesis is submitted on **31 Dec**.
 - **Step 24: the public reader does not show the Devastating edition.** To
   build: `/reader` lists the Positive edition unless an operator asks, with a
   test.
-- **Step 29: the guide states AVeriTeC's results with their ranges.** To
-  build: the guide's accuracy line in every language, from
-  `docs/decisions/evaluation.md` ("AVeriTeC"), with the limits beside it.
+- **Step 29: the guide states AVeriTeC's results with their ranges.** Done
+  on 2 Dec in en/es/ca (`frontend/src/lib/readerText.ts`): gpt-oss-120b right
+  on 18 of 40 balanced claims with the set's own evidence (45%, [30, 60])
+  against 25% for always the same answer; the whole pipeline on the web only
+  measured with the fallback 3B (11 to 15 of 40); 40 is small, and no version
+  answers Conflicting. Left of step 29: checked articles in the app's one list,
+  and a native read of the es/ca text (step 26).
 - **Commit and push.** Done on 2 Dec.
 
 ## You
@@ -47,7 +53,7 @@ for Escuchar, "build it").
 
 ## Claude
 
-- Steps 24 and 29, as decided above, with their tests.
+- Step 24, as decided above, with its tests.
 - 3 and 4 Dec: discovery and trends, days 4 and 5, labelled blind.
 - 8 Dec: the third source check (`experiments sources`).
 - After the assisted rounds: the selection report again.

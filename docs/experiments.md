@@ -181,6 +181,30 @@ page's URL (`?round=`), and run `blind-ai`. Every round also keeps the
 AI's score and reason for each candidate, so a threshold other than 6/10
 can be studied afterwards without asking the model again.
 
+**First comparison, 2026-12-02** (`selection/20261202T155432Z/`), the
+author's decision that afternoon: the rounds already sent count as the blind
+ones. The app's own AI selection (`POST /ingest/rounds/{id}/ai-selection`,
+`openai/gpt-oss-120b` on Groq, as on `/discover`) was run after the fact on
+each of the 18 positive-edition rounds the author had sent (20 Oct - 2 Dec),
+so every one is blind: the AI never ran before the choice.
+
+| Mode | Rounds | Precision | Recall | Jaccard | Kappa | AUC of the AI's score |
+|---|---|---|---|---|---|---|
+| blind | 18 | 0.29 [0.17, 0.41] | 0.42 [0.24, 0.60] | 0.21 [0.11, 0.33] | 0.19 [0.04, 0.34] | 0.630 |
+
+- Of the AI's picks, about three in ten were the author's; of the author's,
+  about four in ten were the AI's. Kappa's interval is above 0, so they agree
+  a little more than chance, and not much more.
+- **Not the protocol's rounds of five against five.** These are sends of 1 to
+  7 picks, made to analyse, not five the author would publish, and in a
+  one-group round the AI proposes at most 2 (`AI_PICKS_PER_TOPIC`, 10 Nov):
+  10 of the 18 rounds are one group, 8 trending (up to 5). Precision and
+  recall move a lot with one pick. Six rounds share no story.
+- The sent rounds are not kept whole in `result.json` (only recorded ones
+  are); the per-round table is.
+- **Assisted: none yet.** The ten assisted rounds (Let the AI choose, then
+  record your five, three groups a round) are what is left of step 10.
+
 ## feedback: does what a person rejects teach the ranking?
 
 ```bash
