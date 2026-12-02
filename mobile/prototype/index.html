@@ -5,16 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Inspiring News móvil</title>
+<link rel="icon" href="brand/icon-64.png">
+<link rel="apple-touch-icon" href="brand/icon-180.png">
+<meta name="theme-color" content="#effd2d">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 /* VOICE everyday: a news app people open on the bus
    IDEA every story is a colour card; its colour is its category, everywhere it appears
    PICTURE the app itself, live; its map joins stories as photo circles ringed in their category's colour
-   COLOUR Inspiring News yellow and black frame it; seven category colours carry the content
+   COLOUR Inspiring News yellow (#effd2d, the brand's) and black frame it; seven category colours carry the content
+   BRAND the wordmark heads Novedades and the "In" is the icon (brand/, made from the author's files on 2 Dec)
    TYPE Figtree throughout, heavy titles
    LAYOUT three live phones on a laptop, two in a narrow window, the app full screen on a phone */
-:root{color-scheme:light dark;--brand:#ffd21f;--onbrand:#15130b;--ground:light-dark(#ffd21f,#0e0d08);--bg:light-dark(#ffffff,#1b1912);--ink:light-dark(#15130b,#faf6e8);--soft:light-dark(#f4f1e4,#2c291f);--muted:light-dark(#5a5544,#bfb8a1);--line:light-dark(#ded8c4,#433e2f);--bezel:light-dark(#15130b,#4a4535)}
+:root{color-scheme:light dark;--brand:#effd2d;--onbrand:#15130b;--ground:light-dark(#effd2d,#0e0d08);--bg:light-dark(#ffffff,#1b1912);--ink:light-dark(#15130b,#faf6e8);--soft:light-dark(#f4f1e4,#2c291f);--muted:light-dark(#5a5544,#bfb8a1);--line:light-dark(#ded8c4,#433e2f);--bezel:light-dark(#15130b,#4a4535)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -110,8 +114,20 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 @keyframes fly{from{transform:translate(var(--fx),var(--fy)) scale(.75)}to{transform:none}}
 .top .seg{margin:0;padding:3px;background:color-mix(in srgb,var(--onbrand) 14%,var(--brand))}
 .top .seg button{padding:0 9px;font-size:14px;white-space:nowrap;color:var(--onbrand)}
-.top .seg button[aria-pressed=true]{background:var(--onbrand);color:#fff}
-.here{flex:none;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;padding:10px var(--gr) 0 var(--gl)}
+.top .seg button[aria-pressed=true]{background:var(--onbrand);color:var(--brand)}
+.top .logo{line-height:0}
+.top .logo img{display:block;height:50px;width:auto}
+.pill{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 15px 0 11px;border-radius:22px;background:var(--onbrand);color:var(--brand);font-size:15px;font-weight:700;white-space:nowrap}
+.pill svg.i{width:20px;height:20px}
+.big.speaking{outline:4px solid var(--ink);outline-offset:3px}
+.row.speaking{background:var(--soft);border-radius:18px;padding-inline:8px;margin-inline:calc(var(--gl) - 8px) calc(var(--gr) - 8px)}
+.fig .branch rect{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.fig .branch.topic rect{stroke-dasharray:5 4}
+.fig .branch text{font:700 13px Figtree,system-ui,sans-serif;stroke:none;fill:var(--ink)}
+.fig .branch[aria-pressed=true] rect{fill:var(--ink);stroke-dasharray:none}
+.fig .branch[aria-pressed=true] text{fill:var(--bg)}
+.fig .branch:focus-visible rect{stroke-width:4}
+.here{flex:none;display:grid;grid-template-columns:44px minmax(0,1fr) 44px 44px;align-items:center;gap:10px;padding:10px var(--gr) 0 var(--gl)}
 .here .title{font-size:16px;line-height:1.2;letter-spacing:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .here .dot{width:44px;height:44px}
 .here .dot svg.i{width:24px;height:24px}
@@ -173,6 +189,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .controls button:disabled{opacity:.35;cursor:default}
 .now .btn.ghost{justify-self:center;background:var(--bg)}
 .mini{padding:0 8px 6px;background:var(--bg)}
+.mini>div.prog{grid-template-columns:minmax(0,1fr) 44px 44px 44px}
 .mini>div{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:6px;align-items:center;padding:6px 8px 6px 6px;border-radius:20px;background:var(--c);color:var(--on)}
 .mini .open{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center}
 .mini img{display:block;width:48px;height:48px;border-radius:14px;object-fit:cover;background:var(--soft)}
@@ -230,14 +247,19 @@ const CATS = {
   ambiente: {name: 'Medio ambiente', c: '#237d3a', on: '#ffffff'},
   ciencia: {name: 'Ciencia', c: '#1d6bc0', on: '#ffffff'},
   salud: {name: 'Salud', c: '#0b7a70', on: '#ffffff'},
-  semana: {name: 'Buenas de la semana', short: 'La semana', c: '#ffd21f', on: '#15130b'},
+  semana: {name: 'Buenas de la semana', short: 'La semana', c: '#f2a01c', on: '#15130b'},
   tecnologia: {name: 'Tecnología', c: '#6546d6', on: '#ffffff'},
 };
 const TABS = [['novedades', 'Novedades'], ['parati', 'Para ti'], ['mapa', 'Mapa'], ['perfil', 'Perfil']];
 const KEY = 'inspiring-news-movil-2';
-// Five connections at a time: more made the circles too small to tap.
+// Five connections at a time: more made the circles too small to tap. Those that share the same name
+// or topic come together, in the order of the strongest, as one branch of the map holds them.
 const LINKS = 5;
-const linked = id => S[id].r.slice(0, LINKS);
+const linked = id => {
+  const r = S[id].r.slice(0, LINKS), first = {};
+  r.forEach(x => { first[x[1] + x[2]] ??= Object.keys(first).length; });
+  return r.map((x, i) => [x, i]).sort((a, b) => first[a[0][1] + a[0][2]] - first[b[0][1] + b[0][2]] || a[1] - b[1]).map(([x]) => x);
+};
 const esc = s => String(s).replace(/[&<>"']/g, ch => `&#${ch.charCodeAt(0)};`);
 const paint = c => `--c:${CATS[c].c};--on:${CATS[c].on}`;
 const when = d => new Date(d + 'T12:00:00Z').toLocaleDateString('es-ES', {day: 'numeric', month: 'short', year: 'numeric'});
@@ -380,41 +402,69 @@ function label(text, rows) {
   return out.map(line => cut(line, 16));
 }
 
-// The map of one story: its HTML, and where each connected story stands.
+// The map of one story, read from the top down (2 Dec 2026, asked for by the author: a better way to
+// show the news as a graph). The story; what it shares with others, a name or a topic, each once
+// however many stories it reaches; and those stories. It says why two stories are near, which the
+// ring of 30 Nov said once a circle ("Espacio" three times). A topic's branch is drawn dashed.
+// Returns its HTML and where each connected story stands, from the middle of the story on top.
 function constellation(W, H, id, picked, uid, fly) {
   const mid = S[id], links = linked(id), n = links.length, cx = W / 2;
-  const turn = i => -Math.PI / 2 + i * 2 * Math.PI / n, sins = links.map((r, i) => Math.sin(turn(i)));
-  // The outermost circles stand 60 px in from the edges, so their labels fit.
-  const rx = (W / 2 - 60) / Math.max(.5, ...links.map((r, i) => Math.abs(Math.cos(turn(i)))));
-  // The ring fills the height whatever its shape: five circles reach further up than down.
-  // The circles are as large as they can be with 14 px of line showing between them and the middle.
-  const low = Math.min(...sins), tall = Math.max(...sins) - low;
-  const fit = rows => {
-    const pad = 12 + 17 * rows;
-    for (let R = Math.min(43, W * .112); ; R--) {
-      const ry = (H - 2 * (R + pad)) / tall;
-      if (R <= 22 || links.every((r, i) => Math.hypot(rx * Math.cos(turn(i)), ry * sins[i]) >= R * 2.44 + 14)) return {R, ry, pad, rows};
+  const branches = [];
+  links.forEach((r, i) => {
+    let b = branches.find(b => b.kind === r[1] && b.label === r[2]);
+    if (!b) branches.push(b = {kind: r[1], label: r[2], items: []});
+    b.items.push(i);
+  });
+  // The stories along the bottom, as large as the width lets them be with room to tap between.
+  const side = 8, step = (W - 2 * side) / Math.max(n, 1);
+  const R = Math.max(20, Math.min(38, (step - 18) / 2.28)), big = R * 1.14;
+  const B = Math.max(26, Math.min(46, H * .13)), cy = B + 6, sy = H - big - 10;
+  const xs = links.map((r, i) => side + step * (i + .5));
+  // The branches between, over their own stories, pushed apart where they would touch; cut short
+  // where the width has no room for them all.
+  const CH = 7.6, LINE = 16, rows = sy - big - cy - B >= 2 * LINE + 52 ? 2 : 1;
+  const place = chars => {
+    for (const b of branches) {
+      b.text = chars ? [cut(b.label, chars)] : label(b.label, rows);
+      b.w = Math.max(...b.text.map(t => t.length)) * CH + 24;
+      b.h = b.text.length * LINE + 12;
+      b.x = b.items.reduce((t, i) => t + xs[i], 0) / b.items.length;
     }
+    if (branches.length) branches[0].x = Math.max(branches[0].x, 4 + branches[0].w / 2);
+    for (let k = 1; k < branches.length; k++) branches[k].x = Math.max(branches[k].x, branches[k - 1].x + (branches[k - 1].w + branches[k].w) / 2 + 6);
+    const last = branches.at(-1);
+    if (last) last.x = Math.min(last.x, W - 4 - last.w / 2);
+    for (let k = branches.length - 2; k >= 0; k--) branches[k].x = Math.min(branches[k].x, branches[k + 1].x - (branches[k].w + branches[k + 1].w) / 2 - 6);
+    return !branches.length || branches[0].x - branches[0].w / 2 >= 4;
   };
-  const two = fit(2), {R, ry, pad, rows} = two.R >= 33 ? two : fit(1);
-  const big = R * 1.14, B = R * 1.3, cy = R + pad - low * ry;
+  if (!place(0)) place(Math.max(4, Math.floor(((W - 8 - 6 * (branches.length - 1)) / branches.length - 24) / CH)));
+  const py = (cy + B + sy - big) / 2;
   const top = Math.max(...links.map(r => r[3]), .1);
-  const spots = links.map((r, i) => ({r, i, s: S[r[0]], x: cx + rx * Math.cos(turn(i)), y: cy + ry * sins[i], dx: rx * Math.cos(turn(i)), dy: ry * sins[i], up: sins[i] < -.2}));
+  const spots = links.map((r, i) => ({r, i, s: S[r[0]], x: xs[i], y: sy, dx: xs[i] - cx, dy: sy - cy}));
   const badge = (s, x, y, r) => `<circle cx="${x + r * .71}" cy="${y + r * .71}" r="13" fill="${CATS[s.c].c}" stroke="var(--bg)" stroke-width="3"/><svg x="${x + r * .71 - 8}" y="${y + r * .71 - 8}" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${CATS[s.c].on}" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round">${ICON[s.c]}</svg>`;
   const disc = (s, x, y, r, w, key) => `<clipPath id="${uid}-${key}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath>
     <circle cx="${x}" cy="${y}" r="${r}" fill="${CATS[s.c].c}"/>
     <image href="img/${esc(s.p)}" x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${uid}-${key})"/>
     <circle class="ring" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${CATS[s.c].c}" stroke-width="${w}"/>`;
-  const html = spots.map(p => {
-    const d = Math.hypot(p.dx, p.dy), ux = p.dx / d, uy = p.dy / d, on = p.i === picked;
-    return `<line x1="${cx + ux * (B + 4)}" y1="${cy + uy * (B + 4)}" x2="${p.x - ux * (R + 3)}" y2="${p.y - uy * (R + 3)}" stroke="${CATS[p.s.c].c}" stroke-width="${(on ? 5 : 2) + 4 * p.r[3] / top}" stroke-linecap="round" opacity="${on ? 1 : .6}"/>`;
-  }).join('') + `<g class="node${fly ? ' fly' : ''}" style="--fx:${fly?.x ?? 0}px;--fy:${fly?.y ?? 0}px">${disc(mid, cx, cy, B, 7, 'mid')}${badge(mid, cx, cy, B)}</g>` + spots.map(p => {
-    const on = p.i === picked, r = on ? big : R, text = label(p.r[2], rows);
-    const y = p.up ? p.y - big - 9 - 17 * (text.length - 1) : p.y + big + 19;
-    return `<g class="node" role="button" tabindex="0" data-a="pick" data-v="${p.i}" data-k="pick-${p.i}" aria-pressed="${on}" aria-label="${esc(p.s.t)}. ${esc(reason(p.r))}">
-      <circle cx="${p.x}" cy="${p.y}" r="${R + 12}" fill="transparent"/>${on ? `<circle cx="${p.x}" cy="${p.y}" r="${r + 6}" fill="var(--ink)"/>` : ''}${disc(p.s, p.x, p.y, r, 5, p.i)}${badge(p.s, p.x, p.y, r)}
-      ${text.map((line, k) => `<text x="${p.x}" y="${y + 17 * k}"${on ? ' style="font-weight:800"' : ''}>${esc(line)}</text>`).join('')}</g>`;
-  }).join('');
+  const curve = (x1, y1, x2, y2) => `M${x1} ${y1}C${x1} ${(y1 + y2) / 2} ${x2} ${(y1 + y2) / 2} ${x2} ${y2}`;
+  const chosen = b => b.items.includes(picked);
+  const html = branches.map(b => `<path d="${curve(cx, cy + B + 4, b.x, py - b.h / 2)}" fill="none" stroke="var(--ink)" stroke-width="${chosen(b) ? 4 : 2 + b.items.length}" stroke-linecap="round" opacity="${chosen(b) ? 1 : .35}"/>`).join('')
+    + spots.map(p => {
+      const b = branches.find(b => b.items.includes(p.i)), on = p.i === picked;
+      return `<path d="${curve(b.x, py + b.h / 2, p.x, p.y - (on ? big + 6 : R + 3))}" fill="none" stroke="${CATS[p.s.c].c}" stroke-width="${(on ? 5 : 2) + 4 * p.r[3] / top}" stroke-linecap="round" opacity="${on ? 1 : .6}"/>`;
+    }).join('')
+    + `<g class="node${fly ? ' fly' : ''}" style="--fx:${fly?.x ?? 0}px;--fy:${fly?.y ?? 0}px">${disc(mid, cx, cy, B, 7, 'mid')}${badge(mid, cx, cy, B)}</g>`
+    + branches.map((b, k) => {
+      const y = py - b.h / 2, says = b.kind === 'n' ? `Las mencionan ${b.label}` : b.kind === 't' ? `Tema en común: ${b.label}` : `También de ${b.label}`;
+      return `<g class="node branch${b.kind === 't' ? ' topic' : ''}" role="button" tabindex="0" data-a="pick" data-v="${b.items[0]}" data-k="branch-${k}" aria-pressed="${chosen(b)}" aria-label="${esc(says)}: ${count(b.items.length)}">
+        <rect x="${b.x - b.w / 2}" y="${y}" width="${b.w}" height="${b.h}" rx="${Math.min(b.h / 2, 16)}"/>
+        ${b.text.map((line, j) => `<text x="${b.x}" y="${y + 6 + LINE * j + 12}">${esc(line)}</text>`).join('')}</g>`;
+    }).join('')
+    + spots.map(p => {
+      const on = p.i === picked, r = on ? big : R;
+      return `<g class="node" role="button" tabindex="0" data-a="pick" data-v="${p.i}" data-k="pick-${p.i}" aria-pressed="${on}" aria-label="${esc(p.s.t)}. ${esc(reason(p.r))}">
+      <circle cx="${p.x}" cy="${p.y}" r="${Math.min(R + 10, step / 2)}" fill="transparent"/>${on ? `<circle cx="${p.x}" cy="${p.y}" r="${r + 6}" fill="var(--ink)"/>` : ''}${disc(p.s, p.x, p.y, r, 5, p.i)}${badge(p.s, p.x, p.y, r)}</g>`;
+    }).join('');
   return [html, spots];
 }
 
@@ -456,7 +506,7 @@ const wordsIn = parts => parts.join(' ').split(' ').length;
 const minutes = n => Math.max(1, Math.round(n / (PACE * voice.rate)));
 const rateName = () => `${String(voice.rate).replace('.', ',')}×`;
 
-const voice = {id: null, owner: null, parts: [], at: 0, piece: 0, state: 'idle', rate: 1, run: 0, by: null, none: false};
+const voice = {id: null, kind: 'story', title: '', marks: [], centre: null, owner: null, parts: [], at: 0, piece: 0, state: 'idle', rate: 1, run: 0, by: null, none: false};
 try { const r = +localStorage.getItem(RATE_KEY); if (RATES.includes(r)) voice.rate = r; } catch {}
 const refresh = () => apps.forEach(a => a.voiced());
 // The phone's Spanish voice: its default one, else Spain's, else any. None at all is said, and it
@@ -489,7 +539,7 @@ function hear(s, owner) {
   if (!speech) return;
   if (voice.id === s.id && voice.state === 'paused') return resume(owner);
   hush();
-  Object.assign(voice, {id: s.id, owner, parts: [], at: 0, piece: 0, state: 'loading'});
+  Object.assign(voice, {id: s.id, kind: 'story', title: '', marks: [], centre: null, owner, parts: [], at: 0, piece: 0, state: 'loading'});
   const go = p => {
     if (voice.id !== s.id || voice.state !== 'loading') return;
     if (!p) voice.state = 'none';
@@ -516,13 +566,66 @@ function faster() {
   if (voice.state === 'playing') { hush(); say(); }
   refresh();
 }
-const stop = () => { hush(); Object.assign(voice, {id: null, owner: null, parts: [], at: 0, piece: 0, state: 'idle'}); refresh(); };
+const stop = () => { hush(); Object.assign(voice, {id: null, kind: 'story', title: '', marks: [], centre: null, owner: null, parts: [], at: 0, piece: 0, state: 'idle'}); refresh(); };
 const remaining = () => minutes(wordsIn(voice.parts.slice(voice.at).flat().slice(voice.piece)));
 const progress = () => {
   if (voice.state === 'ended') return 100;
   const all = voice.parts.flat(), before = voice.parts.slice(0, voice.at).flat().length + voice.piece;
   return all.length ? Math.round(100 * all.slice(0, before).join(' ').length / all.join(' ').length) : 0;
 };
+
+// Resumen and Explicar (2 Dec 2026, asked for by the author: a voice that reads by itself and explains
+// everything). The same voice says a programme, the latest stories one after another or the map of
+// one story, and the screen follows it: the story being told is marked in the list, and on the map the
+// connection being told is the one chosen. A programme is said as a story is, in paragraphs (here one
+// a story or a connection) cut in pieces; each paragraph marks the story it is about.
+const BRIEF = 8;
+const ORDINAL = ['La primera', 'La segunda', 'La tercera', 'La cuarta', 'La quinta', 'La sexta', 'La séptima', 'La octava'];
+const ended = t => /[.!?…»"”]$/.test(t) ? t : t + '.';
+// A title in quotes; one quoting someone keeps its own quotes as the inner ones (“ ”), not «« »».
+const quoted = t => `«${sayable(t).replace(/[.\s]+$/, '').replaceAll('«', '“').replaceAll('»', '”')}»`;
+const shares = r => r[1] === 'n' ? `las dos mencionan ${r[2]}` : r[1] === 't' ? `comparten el tema ${r[2]}` : `las dos son de ${r[2]}`;
+// A story's opening, one or two sentences and some 300 characters: enough to know what it is about.
+// Nothing when its words have not come (they are asked for as the list is drawn).
+function opening(s) {
+  const first = words[s.id] && readable(s, words[s.id]).slice(1).find(p => p.split(' ').length >= 12);
+  if (!first) return '';
+  const [one, two] = first.split(/(?<=[.!?…][»”"')\]]*)\s+/);
+  return two && (one + ' ' + two).length <= 300 ? one + ' ' + two : one;
+}
+function briefing(list, cat) {
+  const parts = [`Hola, esto es Inspiring News. Te cuento ${list.length === 1 ? 'la historia más reciente' : `las ${list.length} historias más recientes`}${cat ? ` de ${CATS[cat].name}` : ''}.`], marks = [{}];
+  list.forEach((s, i) => {
+    const r = s.r[0];
+    parts.push([`${ORDINAL[i]}, de ${CATS[s.c].name}: ${ended(sayable(s.t))}`, opening(s), r ? `Se conecta con ${quoted(S[r[0]].t)}: ${shares(r)}.` : ''].filter(Boolean).join(' '));
+    marks.push({id: s.id});
+  });
+  parts.push('Eso es todo por ahora. Abre cualquiera para leerla entera o escucharla.');
+  marks.push({});
+  return {parts, marks};
+}
+function explaining(id) {
+  const mid = S[id], links = linked(id), shared = new Set(links.map(r => r[1] + r[2])).size;
+  const parts = [`En el centro del mapa, ${quoted(mid.t)}, de ${CATS[mid.c].name}. Se conecta con ${links.length === 1 ? 'una historia' : `${links.length} historias`}, por ${shared === 1 ? 'una cosa que comparten' : `${shared} cosas que comparten`}.`], marks = [{}];
+  links.forEach((r, i) => {
+    const s = S[r[0]], same = i > 0 && links[i - 1][1] + links[i - 1][2] === r[1] + r[2];
+    const why = r[1] === 'n' ? `Por ${r[2]}, que mencionan las dos` : r[1] === 't' ? `Por el tema ${r[2]}` : `Por ${r[2]}`;
+    parts.push(`${same ? 'Por lo mismo' : why}: ${quoted(s.t)}, de ${CATS[s.c].name}.`);
+    marks.push({id: s.id, pick: i});
+  });
+  parts.push('Toca una para abrirla, o «Explorar desde aquí» para ponerla en el centro.');
+  marks.push({});
+  return {parts, marks};
+}
+// Said from the tap itself, as a story is: everything a programme says is already here.
+function tell(key, kind, title, {parts, marks}, owner, centre = null) {
+  if (!speech) return;
+  hush();
+  Object.assign(voice, {id: key, kind, title, marks, centre, owner, parts: parts.map(pieces), at: 0, piece: 0, state: 'playing'});
+  pickVoice();
+  say();
+  refresh();
+}
 
 function App(root, {local, ...init}, uid) {
   const st = {tab: 'novedades', cat: '', shown: 12, story: null, from: [], mode: 'conexiones', centre: 0, trail: [], pick: 0, fly: null, bubble: 'ambiente', picker: false, undo: null, in: false, by: 'google', list: 'saved', sure: false, ...init};
@@ -534,8 +637,8 @@ function App(root, {local, ...init}, uid) {
 
   const saveBtn = (s, cls) => `<button class="${cls}" data-a="save" data-v="${s.id}" data-k="save-${s.id}" aria-pressed="${store.saved.has(s.id)}" aria-label="Guardar: ${esc(s.t)}">${icon('guardado')}</button>`;
   const meta = s => `${when(s.d)}, ${s.m} min de lectura`;
-  const big = (s, why) => `<article class="big" style="${paint(s.c)}"><button class="open" data-a="open" data-v="${s.id}" data-k="open-${s.id}"><img src="img/${esc(s.p)}" alt="" loading="lazy"><span class="txt"><span class="kind">${icon(s.c)}${CATS[s.c].name}</span><span class="title">${esc(s.t)}</span><span class="${why ? 'why' : 'meta'}">${esc(why ?? meta(s))}</span></span></button>${saveBtn(s, 'save')}</article>`;
-  const row = (s, why) => `<article class="row" style="${paint(s.c)}"><button class="open" data-a="open" data-v="${s.id}" data-k="open-${s.id}"><img src="img/${esc(s.p)}" alt="" loading="lazy"><span class="body"><span class="kind"><span class="dot">${icon(s.c)}</span>${CATS[s.c].name}</span><span class="title">${esc(s.t)}</span><span class="meta">${esc(why ?? meta(s))}</span></span></button>${saveBtn(s, 'keep')}</article>`;
+  const big = (s, why) => `<article class="big" data-id="${s.id}" style="${paint(s.c)}"><button class="open" data-a="open" data-v="${s.id}" data-k="open-${s.id}"><img src="img/${esc(s.p)}" alt="" loading="lazy"><span class="txt"><span class="kind">${icon(s.c)}${CATS[s.c].name}</span><span class="title">${esc(s.t)}</span><span class="${why ? 'why' : 'meta'}">${esc(why ?? meta(s))}</span></span></button>${saveBtn(s, 'save')}</article>`;
+  const row = (s, why) => `<article class="row" data-id="${s.id}" style="${paint(s.c)}"><button class="open" data-a="open" data-v="${s.id}" data-k="open-${s.id}"><img src="img/${esc(s.p)}" alt="" loading="lazy"><span class="body"><span class="kind"><span class="dot">${icon(s.c)}</span>${CATS[s.c].name}</span><span class="title">${esc(s.t)}</span><span class="meta">${esc(why ?? meta(s))}</span></span></button>${saveBtn(s, 'keep')}</article>`;
   const followChip = key => {
     const on = store.follow.has(key), cat = key.startsWith('cat:') && key.slice(4);
     return `<button class="chip plain" data-a="follow" data-v="${esc(key)}" data-k="follow-${esc(key)}" aria-pressed="${on}" style="${cat ? paint(cat) : '--c:var(--ink);--on:var(--bg)'}">${icon(on ? 'check' : 'plus')}${esc(followed(key))}</button>`;
@@ -545,7 +648,7 @@ function App(root, {local, ...init}, uid) {
     const s = S[r[0]];
     return `<div class="panel" style="${paint(s.c)}"><img src="img/${esc(s.p)}" alt=""><div><span class="why">${esc(reason(r))}</span><span class="title">${esc(s.t)}</span></div><div class="acts"><button class="btn" data-a="open" data-v="${s.id}" data-k="deck-open-${i}">Abrir</button><button class="btn" data-a="centre" data-v="${s.id}" data-k="deck-go-${i}">Explorar desde aquí</button></div></div>`;
   }).join('')}</div>`;
-  const here = s => `<div class="here" style="${paint(s.c)}">${st.trail.length ? `<button class="round" data-a="uncentre" data-k="uncentre" aria-label="Volver a la historia anterior">${icon('back')}</button>` : `<span class="dot">${icon(s.c)}</span>`}<button class="open" data-a="open" data-v="${s.id}" data-k="here-open"><span class="small">En el centro</span><span class="title">${esc(s.t)}</span></button><button class="round" data-a="shuffle" data-k="shuffle" aria-label="Empezar por otra historia">${icon('otra')}</button></div>`;
+  const here = s => `<div class="here" style="${paint(s.c)}">${st.trail.length ? `<button class="round" data-a="uncentre" data-k="uncentre" aria-label="Volver a la historia anterior">${icon('back')}</button>` : `<span class="dot">${icon(s.c)}</span>`}<button class="open" data-a="open" data-v="${s.id}" data-k="here-open"><span class="small">En el centro</span><span class="title">${esc(s.t)}</span></button>${speech ? `<button class="round" data-a="explain" data-k="explain" aria-label="Explicar el mapa en voz alta">${icon('escuchar')}</button>` : '<span></span>'}<button class="round" data-a="shuffle" data-k="shuffle" aria-label="Empezar por otra historia">${icon('otra')}</button></div>`;
 
   // Escuchar: a button while it is not this story playing, its player while it is.
   const listenCard = s => {
@@ -572,9 +675,15 @@ function App(root, {local, ...init}, uid) {
       <button class="btn ghost" data-a="vstop" data-k="vstop">${icon('cerrar')}Dejar de escuchar</button></div>`;
   };
   const miniBar = () => {
-    const s = S[voice.id], playing = voice.state === 'playing';
+    const prog = voice.kind !== 'story', mark = voice.marks[voice.at] ?? {}, s = prog ? S[mark.id] : S[voice.id];
+    const playing = voice.state === 'playing', name = prog ? `${voice.title}${s ? ': ' + s.t : ''}` : s.t;
     const what = voice.state === 'ended' ? 'Has llegado al final' : voice.state === 'loading' ? 'Preparando la lectura…' : `${playing ? 'Escuchando' : 'En pausa'}. Quedan ${remaining()} min`;
-    return `<div style="${paint(s.c)}"><button class="open" data-a="vopen" data-k="mini-open" aria-label="Abrir la historia que escuchas: ${esc(s.t)}"><img src="img/${esc(s.p)}" alt=""><span class="body"><span class="title">${esc(s.t)}</span><span class="small">${what}</span></span></button>${voice.state === 'ended' || voice.state === 'loading' ? '<span></span>' : `<button class="round" data-a="${playing ? 'vpause' : 'vplay'}" data-k="mini-toggle" aria-label="${playing ? 'Pausar' : 'Seguir escuchando'}">${icon(playing ? 'pausa' : 'play')}</button>`}<button class="round" data-a="vstop" data-k="mini-stop" aria-label="Dejar de escuchar">${icon('cerrar')}</button></div>`;
+    return `<div${prog ? ' class="prog"' : ''} style="${s ? paint(s.c) : '--c:var(--brand);--on:var(--onbrand)'}"><button class="open" data-a="vopen" data-k="mini-open" aria-label="${prog ? 'Ir a' : 'Abrir la historia que escuchas'}: ${esc(name)}"><img src="${s ? `img/${esc(s.p)}` : 'brand/icon-192.png'}" alt=""><span class="body"><span class="title">${esc(name)}</span><span class="small">${what}</span></span></button>${voice.state === 'ended' || voice.state === 'loading' ? '<span></span>' : `<button class="round" data-a="${playing ? 'vpause' : 'vplay'}" data-k="mini-toggle" aria-label="${playing ? 'Pausar' : 'Seguir escuchando'}">${icon(playing ? 'pausa' : 'play')}</button>`}${prog ? `<button class="round" data-a="vnext" data-k="mini-next" aria-label="Siguiente"${voice.state === 'ended' ? ' disabled' : ''}>${icon('siguiente')}</button>` : ''}<button class="round" data-a="vstop" data-k="mini-stop" aria-label="Dejar de escuchar">${icon('cerrar')}</button></div>`;
+  };
+  // Resumen: to start the latest stories, and while they are said to pause and go on.
+  const briefBtn = () => {
+    const mine = voice.kind === 'brief' && voice.owner === uid, playing = mine && voice.state === 'playing';
+    return speech ? `<button class="pill" data-a="brief" data-k="brief" aria-label="${playing ? 'Pausar el resumen' : mine && voice.state === 'paused' ? 'Seguir con el resumen' : 'Escuchar el resumen de las novedades'}">${icon(playing ? 'pausa' : 'escuchar')}${playing ? 'Pausa' : 'Resumen'}</button>` : '';
   };
   // Redrawn in place, as the voice moves on, without redrawing the screen under the reader.
   function voiced() {
@@ -584,7 +693,22 @@ function App(root, {local, ...init}, uid) {
       const on = box.querySelector('.on');
       if (on) box.scrollTop = on.getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
     });
-    const show = voice.id !== null && voice.owner === uid && st.story !== voice.id && !['idle', 'none'].includes(voice.state);
+    view.querySelectorAll('[data-a=brief]').forEach(b => { b.outerHTML = briefBtn(); });
+    const mark = voice.owner === uid && voice.kind !== 'story' && ['playing', 'paused'].includes(voice.state) ? voice.marks[voice.at] : null;
+    view.querySelectorAll('article.speaking').forEach(a => { if (+a.dataset.id !== mark?.id) a.classList.remove('speaking'); });
+    if (mark?.id != null && voice.kind === 'brief' && st.story === null && st.tab === 'novedades') {
+      const card = view.querySelector(`article[data-id="${mark.id}"]`);
+      if (card && !card.classList.contains('speaking')) {
+        card.classList.add('speaking');
+        card.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'});
+      }
+    }
+    if (mark?.pick != null && voice.kind === 'map' && st.story === null && st.tab === 'mapa' && st.mode === 'conexiones' && st.centre === voice.centre && st.pick !== mark.pick) {
+      st.pick = mark.pick;
+      draw();
+      slide(true);
+    }
+    const show = voice.id !== null && voice.owner === uid && (voice.kind !== 'story' || st.story !== voice.id) && !['idle', 'none'].includes(voice.state);
     mini.hidden = !show;
     mini.innerHTML = show ? miniBar() : '';
     root.classList.toggle('playing', show);
@@ -597,7 +721,7 @@ function App(root, {local, ...init}, uid) {
   const screens = {
     novedades() {
       const list = S.filter(s => !st.cat || s.c === st.cat);
-      return `<header class="top"><h1>Inspiring News</h1></header>
+      return `<header class="top"><h1 class="logo"><img src="brand/logo.png" alt="Inspiring News" width="139" height="50"></h1>${briefBtn()}</header>
         <div class="chips stick" role="group" aria-label="Categorías" data-keep="cats"><button class="chip plain" style="--c:var(--ink);--on:var(--bg)" data-a="cat" data-v="" data-k="cat-" aria-pressed="${!st.cat}">Todas</button>${Object.keys(CATS).map(c => `<button class="chip" style="${paint(c)}" data-a="cat" data-v="${c}" data-k="cat-${c}" aria-pressed="${st.cat === c}"><span class="dot">${icon(c)}</span>${CATS[c].name}</button>`).join('')}</div>
         ${st.cat ? `<div class="chips wrap">${followChip('cat:' + st.cat)}</div>` : ''}
         ${list.slice(0, st.shown).map((s, i) => i % 4 === 0 ? big(s) : row(s)).join('').replaceAll('</article><article class="big"', '</article><div style="height:12px"></div><article class="big"')}
@@ -710,6 +834,8 @@ function App(root, {local, ...init}, uid) {
     where = next;
     voiced();
     if (st.story !== null && !(st.story in words)) fetchWords(st.story).then(voiced);
+    // The Resumen's openings are asked for as the list is drawn, so its first tap can say them.
+    if (st.story === null && st.tab === 'novedades') S.filter(s => !st.cat || s.c === st.cat).slice(0, BRIEF).forEach(s => fetchWords(s.id));
   }
 
   const act = {
@@ -748,7 +874,25 @@ function App(root, {local, ...init}, uid) {
     vnext() { jump(1); return 'drawn'; },
     vrate() { faster(); return 'drawn'; },
     vstop() { stop(); return 'drawn'; },
-    vopen() { act.open(voice.id); },
+    vopen() {
+      if (voice.kind === 'story') return act.open(voice.id);
+      const mark = voice.marks[voice.at] ?? {};
+      if (voice.kind === 'map') {
+        Object.assign(st, {story: null, from: [], tab: 'mapa', mode: 'conexiones'});
+        if (st.centre !== voice.centre) { st.trail.push(st.centre); st.centre = voice.centre; }
+        st.pick = mark.pick ?? 0;
+        return;
+      }
+      if (mark.id != null) return act.open(mark.id);
+      Object.assign(st, {story: null, from: [], tab: 'novedades'});
+    },
+    brief() {
+      if (voice.kind === 'brief' && voice.owner === uid && voice.state === 'playing') pause();
+      else if (voice.kind === 'brief' && voice.owner === uid && voice.state === 'paused') resume(uid);
+      else tell('brief:' + st.cat, 'brief', 'Resumen', briefing(S.filter(s => !st.cat || s.c === st.cat).slice(0, BRIEF), st.cat), uid);
+      return 'drawn';
+    },
+    explain() { tell('map:' + st.centre, 'map', 'El mapa', explaining(st.centre), uid, st.centre); return 'drawn'; },
   };
   const run = el => {
     use();

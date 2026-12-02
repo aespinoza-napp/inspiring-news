@@ -30,9 +30,11 @@ page on claude.ai does not change with it.
 
 | Screen | What |
 |---|---|
-| Novedades | Photo cards, newest first, filtered by category. A story has its link to the site, what can be followed from it and **Sigue leyendo**, each with its reason. No map there: the map is only in Mapa |
+| Novedades | The brand's wordmark, and photo cards, newest first, filtered by category. A story has its link to the site, what can be followed from it and **Sigue leyendo**, each with its reason. No map there: the map is only in Mapa |
+| Novedades, **Resumen** | The voice says the 8 latest stories of the list one after another (of one category when one is chosen): each one's category, title, opening (one or two sentences) and what it connects to and why. The list marks the one being told and scrolls to it; the small player says which, and steps to the next |
 | Para ti | A PageRank over the app's own connections that keeps going back to what the reader follows and saved (since 1 Dec, the backend's For you made small), each with why, and **No me interesa** |
-| Mapa, Conexiones | One story in the middle and five around it. The cards and the circles choose the same story, by swipe or by tap. **Explorar desde aquí** puts it in the middle |
+| Mapa, Conexiones | A tree, read from the top (since 2 Dec): one story; what it shares with others, each name or topic once as a label (a topic's dashed); and the five stories they reach. It says why stories are near, which the ring before it said once a circle. The cards, the circles and the labels choose the same story, by swipe or by tap. **Explorar desde aquí** puts it on top |
+| Mapa, **Explicar** | The voice explains the tree: the story on top, how many it connects to and by how many things, then each connection with why. The map chooses each one as it is said, and its card comes with it |
 | Mapa, Categorías | A circle per category, larger with more stories |
 | Perfil | Saved, followed and hidden stories. Signed out, kept on that phone. Signed in, in the account, after asking whether to bring over that phone's |
 | A story, **Escuchar** | Its title and text read aloud by the phone's own voice, with how long it takes. Pause, the paragraph before or after, the speed (1×, 1,25×, 1,5×, 0,8×, kept on the phone), and the piece being said shown and highlighted. On another screen a small player stays above the tabs: what plays, pause, stop, and a tap back to the story |
@@ -43,10 +45,16 @@ page on claude.ai does not change with it.
 
   | Sociedad | Cultura | Medio ambiente | Ciencia | Salud | Tecnología | Buenas de la semana |
   |---|---|---|---|---|---|---|
-  | `#cf3f25` | `#b72e7e` | `#237d3a` | `#1d6bc0` | `#0b7a70` | `#6546d6` | `#ffd21f` |
+  | `#cf3f25` | `#b72e7e` | `#237d3a` | `#1d6bc0` | `#0b7a70` | `#6546d6` | `#f2a01c` |
 
   Cultura is golden yellow in `universe/`, too near the app's yellow to be
-  told apart. The yellow and black are still to be confirmed as the brand's.
+  told apart. Buenas de la semana was `#ffd21f`, the old frame, and is amber
+  since the frame took the brand's yellow (2 Dec).
+- **The brand, since 2 Dec** (the author's files): the yellow `#effd2d` and
+  black frame the app; the wordmark heads Novedades and the "In" on the
+  yellow is the icon (`prototype/brand/`: `logo.png` is the wordmark trimmed
+  and at twice its size on screen, `icon-*.png` the "In" cut from its
+  transparent square onto the yellow).
 - **Five connections at a time, not the whole network**: more made the circles
   too small to tap. Their size comes from the space there is, so they never
   touch, on a short screen either.
@@ -103,5 +111,12 @@ requires. The voice is the phone's Spanish one (its default, else Spain's,
 else any), named under the player; a phone with none reads with the voice it
 has, and says so. `check.py` tests it with a stand-in voice and made-up
 words: headless Chrome has no voices.
+
+**Resumen and Explicar** (2 Dec) are programmes the same voice says: one
+paragraph a story or a connection, cut and said as a story is, each marking
+the story it is about, which the screen follows. All they say is in the app
+when they start (the openings are asked for as the list is drawn), so they
+too start in the tap. A title that quotes someone keeps its quotes as the
+inner ones (“ ”).
 
 It has been tried in Chrome, not on a real phone.

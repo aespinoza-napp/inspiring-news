@@ -1,7 +1,8 @@
 """
 The mobile prototype in a real Chrome, in real time: the layout at four phone
-sizes and on a desktop, the map's taps and swipes, the profile, and listening
-to a story (with a stand-in for the phone's voice, and made-up words).
+sizes and on a desktop, the brand, the map's tree, taps and swipes, the
+profile, and listening: to a story, to the Resumen of the latest and to the
+map explained (with a stand-in for the phone's voice, and made-up words).
 
     python3 mobile/prototype/check.py [folder for screenshots]
 
@@ -92,7 +93,8 @@ class Page:
         self.b.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []}, self.b.session)
 
     def picked(self, n=0):
-        return self.js("return [...v.querySelectorAll('g[aria-pressed=true]')].map(g=>g.dataset.k).join()", n)
+        """The story circle chosen (its branch is marked too, and not counted here)."""
+        return self.js("return [...v.querySelectorAll('g[aria-pressed=true][data-k^=pick-]')].map(g=>g.dataset.k).join()", n)
 
     def card(self, n=0):
         return self.js("const d=v.querySelector('.deck'),s=d.children[1].offsetLeft-d.children[0].offsetLeft;return Math.round(d.scrollLeft/s)", n)
@@ -121,14 +123,35 @@ let hit=0;for(const r of t)for(const k of c){const x=Math.max(r.left-box.left+2,
 return {gap:Math.round(gap),radius:Math.round(Math.min(...c.map(k=>k.r))),out,hit,size:Math.round(box.width)+'x'+Math.round(box.height),wide:document.documentElement.scrollWidth>innerWidth||v.scrollWidth>v.clientWidth,below:v.scrollHeight-v.clientHeight}
 """
 
+TREE = """
+const svg=v.querySelector('svg[data-draw]'),box=svg.getBoundingClientRect(),title=v.querySelector('.here .title').textContent;
+const b=[...svg.querySelectorAll('g.branch')].map(g=>({r:g.querySelector('rect').getBoundingClientRect(),on:g.getAttribute('aria-pressed')==='true',first:+g.dataset.v})).sort((x,y)=>x.first-y.first);
+let overlap=0;for(let i=0;i<b.length;i++)for(let j=i+1;j<b.length;j++){const p=b[i].r,q=b[j].r;if(p.left<q.right-1&&q.left<p.right-1&&p.top<q.bottom-1&&q.top<p.bottom-1)overlap++}
+const pick=+(v.querySelector('g[aria-pressed=true][data-k^=pick-]')?.dataset.v ?? -1),owner=b.filter(x=>x.first<=pick).at(-1);
+return {title,branches:b.length,overlap,out:b.filter(x=>x.r.left<box.left-1||x.r.right>box.right+1||x.r.top<box.top-1).length,chosen:owner&&owner.on?1:0,pressed:b.filter(x=>x.on).length}
+"""
+stories = json.loads((HERE / "stories.json").read_text(encoding="utf-8"))
+# What one story's map shares, each name or topic once: its first five connections, as the app takes them.
+shared = lambda title: len({(r[1], r[2]) for r in next(s for s in stories if s["t"] == title)["r"][:5]})
+
+print("\nthe brand (390x844)")
+page = Page(390, 844, True)
+brand = page.js("const i=v.querySelector('.top .logo img');return {yellow:getComputedStyle(document.documentElement).getPropertyValue('--brand').trim(),logo:i&&i.complete&&i.naturalWidth>0,alt:i&&i.alt,icon:[...document.querySelectorAll('link[rel~=icon],link[rel=apple-touch-icon]')].map(l=>l.getAttribute('href'))}")
+check("the brand's yellow, #effd2d, frames the app", brand["yellow"].lower() == "#effd2d", brand["yellow"])
+check("the wordmark heads Novedades, named for a screen reader", brand["logo"] and brand["alt"] == "Inspiring News", brand)
+check("the In is the app's icon", len(brand["icon"]) == 2 and all((HERE / h).is_file() for h in brand["icon"]), brand["icon"])
+check("no script errors", page.js("return __e.length") == 0, page.js("return __e.join()") or "")
+page.close()
+
 for width, height in ((360, 640), (375, 667), (390, 844), (430, 932)):
     print(f"\n{width}x{height}")
     page = Page(width, height, True)
     page.tap("tab-mapa")
-    worst = []
+    worst, trees = [], []
     for turn in range(8):
         g = page.js(GEOMETRY)
         worst.append(g)
+        trees.append(page.js(TREE))
         if turn == 0:
             page.shot(f"map-{width}.png")
         page.tap("shuffle", wait=.6)
@@ -136,6 +159,9 @@ for width, height in ((360, 640), (375, 667), (390, 844), (430, 932)):
     check("no label is cut off or on a circle", not any(g["out"] or g["hit"] for g in worst), [x for g in worst for x in g["out"]][:3] or "")
     check("nothing scrolls sideways", not any(g["wide"] for g in worst))
     check("the whole map fits the screen", worst[0]["below"] <= 1, f"{worst[0]['below']} px below")
+    check("each name or topic shared is one branch, once", all(t["branches"] == shared(t["title"]) for t in trees), [(t["branches"], shared(t["title"])) for t in trees])
+    check("the branches stay inside the map and apart", not any(t["overlap"] or t["out"] for t in trees), [t for t in trees if t["overlap"] or t["out"]][:1] or "")
+    check("the chosen story's branch is marked, and only it", all(t["pressed"] == 1 and t["chosen"] == 1 for t in trees), [(t["pressed"], t["chosen"]) for t in trees])
     page.tap("mode-t")
     g = page.js(GEOMETRY)
     check("the category circles do not overlap", g["gap"] >= -3 and not g["out"], f"closest {g['gap']} px, smallest radius {g['radius']} px")
@@ -356,7 +382,50 @@ check("a story without words says it cannot be heard yet, with no button", page.
 check("no script errors", page.js("return __e.length") == 0, page.js("return __e.join()") or "")
 page.close()
 
+print("\nResumen and Explicar (390x844)")
+page = Page(390, 844, True, VOICE + TEXTS)
+said = lambda: page.js("return __said.map(x=>x.text)")
+last = lambda: page.js("return __said.at(-1)")
+finish = lambda: page.js("return __finish()")
+speaking = lambda: page.js("return v.querySelector('article.speaking')?.dataset.id ?? null")
+time.sleep(.5)
+page.tap("brief")
+check("Resumen starts in the tap, saying what it is", said() == ["Hola, esto es Inspiring News. Te cuento las 8 historias más recientes."], said())
+finish()
+first = stories[0]
+check("then the first: its category, its title and how it opens", last()["text"].startswith(f"La primera, de Sociedad: {first['t']}. Una frase de prueba"), last()["text"][:90])
+check("the list marks the story being told", speaking() == str(first["id"]), speaking())
+while not said()[-1].startswith("La segunda, de ") and finish():
+    time.sleep(.02)
+link = stories[first["r"][0][0]]
+told = " ".join(said()[1:-1])
+inner = link["t"].rstrip(".").replace("«", "“").replace("»", "”")
+check("and says how it connects", f"Se conecta con «{inner}»:" in told, told[-90:])
+check("then it goes on by itself to the next, and the list follows", speaking() == str(stories[1]["id"]), speaking())
+page.shot("brief-playing.png")
+page.tap("mini-next")
+check("next goes to the one after, and the list follows", last()["text"].startswith("La tercera, de ") and speaking() == str(stories[2]["id"]), (last()["text"][:40], speaking()))
+page.tap("brief")
+check("the Resumen button pauses it", not finish() and page.js("return v.querySelector('[data-k=brief]').getAttribute('aria-label')") == "Seguir con el resumen")
+page.tap("mini-stop", "tab-mapa", "explain")
+centre = page.js("return v.querySelector('.here .title').textContent")
+check("Explicar says what is in the middle of the map", last()["text"].startswith(f"En el centro del mapa, «{centre.rstrip('.')}»"), last()["text"][:80])
+while said()[-1].startswith("En el centro") and finish():
+    time.sleep(.02)
+check("then each connection, with why, and the map chooses it", last()["text"].startswith("Por ") and page.picked() == "pick-0", (last()["text"][:60], page.picked()))
+finish()
+time.sleep(1.4)
+check("the next one moves the map and its card", page.picked() == "pick-1" and page.card() == 1, f"{page.picked()}, card {page.card()}")
+mini = page.js("return p.querySelector('.mini').textContent")
+check("the small player names the map and the story told", mini.startswith("El mapa: "), mini[:60])
+page.shot("explain-playing.png")
+page.tap("mini-stop")
+check("no script errors", page.js("return __e.length") == 0, page.js("return __e.join()") or "")
+page.close()
+
 page = Page(390, 844, True, "Object.defineProperty(window,'speechSynthesis',{value:undefined,configurable:true});" + TEXTS)
+check("without a voice there is no Resumen, nor Explicar", page.js("return !v.querySelector('[data-k=brief]')") and (page.tap("tab-mapa") or page.js("return !v.querySelector('[data-k=explain]')")))
+page.tap("tab-novedades")
 page.tap("open-0")
 check("a browser that cannot speak says so", page.js("return v.querySelector('.listen').textContent.includes('no puede leer en voz alta')"))
 check("no script errors", page.js("return __e.length") == 0, page.js("return __e.join()") or "")

@@ -65,7 +65,7 @@ src.main:app --port 8001`.
   backend behind it. Its photos and its stories' words are not in git (public
   repository): `./scripts/update_app.sh` builds them and its stories from the
   site's posts (`build_stories.py`). Since 2 Dec a story can be listened to
-  (Escuchar: the phone's own voice, the Web Speech API). `check.py` tests it in Chrome and is not in
+  (Escuchar: the phone's own voice, the Web Speech API), and since that evening it wears the brand (`#effd2d`, the wordmark, the "In" icon), its map is a tree of what stories share, and the voice says a Resumen of the latest and explains the map. `check.py` tests it in Chrome and is not in
   `check.sh`. See `mobile/README.md`.
 - `docker/` — compose (Neo4j, SearXNG, inference, backend) and the three
   Dockerfiles; `docker-compose.prod.yml` (+ Ollama, + the frontend) and
