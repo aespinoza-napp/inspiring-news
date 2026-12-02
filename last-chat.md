@@ -1,3 +1,66 @@
+# Last chat - 1 Dec 2026 (night): committed and pushed
+
+You asked to commit and push everything to `main`. **Done: GitHub's `dev`
+and `main` are both at `03039b4`**, a fast-forward from `e58cbde`, so
+nothing on GitHub was overwritten. This note was added afterwards and is not
+committed yet.
+
+### The 15 commits, oldest first
+
+| Commit | What |
+|---|---|
+| `3398d46` | One URL in two editions at once gets two jobs |
+| `8724a00` | `/scraper/articles` reads the lake again only when a record changes |
+| `0208367` | `inference/`: one call at a time per model |
+| `87a2800` | A draft's check asks two pairs at a time, and a live draft judged (not publishable) |
+| `12dd1ec` | Universe linked from the menu, typechecked in CI, checked in Chrome; `robots.txt` |
+| `2f891af` | Reader: links underlined, two labels given a role (axe at 0 violations) |
+| `1e5ffe8` | Smoke and load tests on the production compose files, apart from the dev data |
+| `ed3287c` | The headless-Claude tests skip on Windows |
+| `d28f473` | Experiments of 1 Dec: discovery and trends day 2, the second source check, the 4B |
+| `88493a7` | Thesis drafted around AVeriTeC, and the names' noise written down |
+| `b120488` | livecheck: the answer judge measured |
+| `70c71ee` | For you: a PageRank from the reader's own stories |
+| `aa15f44` | `CLAUDE.md`: two entries of its known lists made exact |
+| `46f25cd` | The app shows only what the site publishes, kept by `./scripts/update_app.sh` |
+| `03039b4` | Notes: the roadmap and the last chat of 1 Dec |
+
+### How it was checked before the push
+
+- **`/verify` on the final files:** 3,146 backend tests (21 skipped, as
+  always on this laptop: they need `inference/` on the host), 37 of
+  `inference/` with the real models, 49 of livecheck, and the frontend and
+  universe typechecks.
+- **Each commit on its own**, in a temporary copy of the repo, since removed:
+  the full backend suite at the end of the morning's code (`ed3287c`, 3,028
+  passed) and before the site commit (`70c71ee`, 3,057 passed). Every other
+  commit got its own tests plus the API, config and deployment tests
+  (439-449 each) and an import check. The morning's frontend got a
+  typecheck. The laptop was busy (load 19 on 14 cores), so this was quicker
+  than a full suite on every commit.
+- **Nothing private:** no secret values, `.env` files, photos or private
+  email in the commits. The repository is public.
+
+### Not known yet
+
+- **CI on `main`** (run `46733364979`, with the universe typecheck job, which
+  had never run on GitHub) was still running when GitHub stopped answering
+  unsigned status checks: their hourly limit was used up. Look at the repo's
+  Actions tab.
+- **The roadmap page** (`https://claude.ai/artifact/9CP4FAmRWxLL8w5LkoEcLP`)
+  is reported "not found" for this account: deleted or unshared.
+
+### Still yours to decide
+
+- Your post "De un selfi casual a la cooperación indígena..." is shown in the
+  app as FALSE, the small local model's verdict of 16 Nov, under its old
+  title. `./scripts/update_app.sh --replace-checked` would show it like the
+  others, with no verdict.
+- The two questions asked twice: the Devastating edition on the public reader,
+  and what the guide says about accuracy.
+
+---
+
 # Last chat - 1 Dec 2026 (evening): only the site's posts, and one command
 
 You asked for the app to use only the articles inspiringnews.ai publishes,
