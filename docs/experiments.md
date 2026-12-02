@@ -76,7 +76,17 @@ Environment is still lopsided (28 English candidates, 12 Spanish). Positive
 News refused every request (403) and Gatopardo's feed answered 404. **Do
 not pool the two days' counts or shares**: they measure two source lists.
 Each day's shares of its own baseline hold for that day; an interval over
-days needs the rest of them on one list. Days 3-5 are still to run.
+days needs the rest of them on one list.
+
+**Day 3, 2026-12-02 14:04 UTC** (`discovery/20261202T140429Z/`), on day 2's
+list: the baseline read the same **47 sources** and 1,754 links for 138
+candidates (en 90 / es 48), so days 2 and 3 pool. One group alone read
+0.40-0.49× the sources, as on day 2 (the same sources answer for each group),
+and **0.12-0.33× the links**; a pair 0.64-0.83× the sources and 0.37-0.66× the
+links. Each setting's share of the links is within 0.04 of day 2's except
+Science (0.20× then, 0.24× now). Environment is lopsided again (29 English
+candidates, 12 Spanish). Positive News still refused every request (403).
+Days 4 and 5 are still to run, on this list.
 
 ## sources
 
@@ -321,6 +331,39 @@ both of the rule's floors.
 - Twenty-four picks from sends of a few each is still little, and one pick
   moves recall by 4 points. The rerun after step 10's twenty rounds is the
   one to tune from.
+
+**With 39 picks, the same starting point, 2026-12-02**
+(`admission/20261202T145425Z/`). 52 rounds read: 11 Devastating and 24 with
+no choice left out (the five rounds the news preset made that morning among
+them: an AI's choice is not a label). That leaves 17 positive-edition rounds,
+all labelled by what was sent (still none recorded on `/discover`), and 19
+candidates marked not for us. 269 articles enriched and labelled (12 failed),
+**39 of them picks**: the 24 of 26 Nov plus that day's four sends (health 7,
+society 3, science 3, environment 2) and one of 27 Nov.
+
+- **Today's defaults (0.35, 0.3) lose 4 of the 39** (recall 0.897) and
+  admit 65% of the rest.
+- **The starting point is still (0.30, 0.25)**: it loses 1 (recall 0.974)
+  and admits 77% of the rest.
+- **AUC:** the impact score 0.640 [0.554, 0.725], the best topic's
+  confidence 0.648 [0.551, 0.738], both a little lower than on 26 Nov and
+  both still clear of a coin.
+- The same gap: the picks it rates lowest are light stories (the "Torn"
+  songwriter, Korea Girl, a mother's allergy-free cookies), and the not
+  chosen it rates highest are earnest constructive reports.
+- Still sends of a few each, not step 10's rounds of five.
+
+**The backend ran out of memory during this run.** The first attempt
+killed the dev compose's backend (`mem_limit: 512m`, `restart: no`, so it
+stayed down): OOM on an Atlantic newsletter, which only the headless browser
+extracts. The next 66 pages failed on the closed connection and were
+recorded as errors. Those lines were taken out of `enrich_cache.jsonl` and
+fetched again; the Atlantic page keeps its error, so it is not sent again.
+On the retry the backend's memory rose from 185 to 446 MiB in 55 `/enrich`
+calls, so it was restarted before the last 11. `/enrich` holds on to
+something between calls, or the headless browser keeps growing; which one is
+not known. A run of more than about 60 new pages on the dev stack needs a
+restart part way.
 
 First run, 2026-10-05, the 41 labelled facts' articles: at the defaults
 (0.35, 0.3 from `.env`) 71% would be admitted; at a topic minimum of 0.40,
@@ -694,6 +737,7 @@ funnel to chosen, admitted and published.
 |---|---|---|---|---|---|
 | 2026-10-26 | Claude, blind | 12 of 20 | 5 | 12 | 5 |
 | 2026-12-01 | Claude, blind | 5 of 20 | 0 | 5 | 4 |
+| 2026-12-02 | Claude, blind | 2 of 20 | 0 | 2 | 3 |
 
 Day 1: r/UpliftingNews 9 of its 10 worth offering; Upworthy 2 of 6; Google
 Trends 1 of 4.
@@ -716,8 +760,25 @@ Over the two days, 17 of the 40 were worth offering and none of the 17 was
 in the same day's topic rounds (0.425 [0.25, 0.6] a day). That is past the
 rule's bound of ten, which counts only over five days. No signal is
 disabled either: Know Your Meme is at 100% not worth offering on 4
-labelled, and the rule needs 10. Three days to go; nothing is decided before the five
-(`docs/decisions/trends.md`, "Five trending rounds").
+labelled, and the rule needs 10.
+
+**Day 3 (`trends/days/2026-12-02/`, report `trends/20261202T140946Z/`)** ran
+on day 2's code (nothing under selection, trends or the sources changed in
+between). r/UpliftingNews answered 404 again. 2 of 20 were worth offering:
+an 80-year-old who learned the guitar, and a non-speaking autistic boy's
+first letter. Neither is clearly positive: the first is one family's video,
+and the method the second credits (Spelling to Communicate) is disputed. Both
+are private people's stories. Both are new, and both came
+from Upworthy (2 of its 6). Google Trends gave none of its 13 (7 from the US,
+6 from Spain): films leaving Netflix, college football, a corruption sentence.
+
+- Over three days, **19 of 60** were worth offering and new, so the rule's
+  bound of ten is already passed (it is judged over five days).
+- **Both Google Trends signals are past the disabling line** on at least
+  ten labelled: Spain 11 of 12 not worth offering, the US 11 of 13. Know
+  Your Meme is at 5 of 5, short of ten.
+- Nothing is decided before day 5. Two days to go
+  (`docs/decisions/trends.md`, "Five trending rounds").
 
 ## Thresholds of the fact-check itself
 

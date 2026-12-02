@@ -1,0 +1,195 @@
+{
+ "perSource": 3,
+ "settings": [
+  {
+   "groups": null,
+   "label": "all (baseline)",
+   "topics": 23,
+   "sources": 47,
+   "attempts": 54,
+   "failedAttempts": 8,
+   "links": 1754,
+   "candidates": 138,
+   "candidatesByLanguage": {
+    "en": 90,
+    "es": 48
+   },
+   "sourcesFindingNothing": 1,
+   "seconds": 17.99,
+   "sourcesVsBaseline": 1.0,
+   "attemptsVsBaseline": 1.0,
+   "linksVsBaseline": 1.0
+  },
+  {
+   "groups": [
+    "society"
+   ],
+   "label": "society",
+   "topics": 4,
+   "sources": 22,
+   "attempts": 28,
+   "failedAttempts": 8,
+   "links": 386,
+   "candidates": 52,
+   "candidatesByLanguage": {
+    "en": 27,
+    "es": 25
+   },
+   "sourcesFindingNothing": 2,
+   "seconds": 13.58,
+   "sourcesVsBaseline": 0.468,
+   "attemptsVsBaseline": 0.519,
+   "linksVsBaseline": 0.22
+  },
+  {
+   "groups": [
+    "science"
+   ],
+   "label": "science",
+   "topics": 4,
+   "sources": 23,
+   "attempts": 28,
+   "failedAttempts": 5,
+   "links": 421,
+   "candidates": 62,
+   "candidatesByLanguage": {
+    "en": 36,
+    "es": 26
+   },
+   "sourcesFindingNothing": 0,
+   "seconds": 6.86,
+   "sourcesVsBaseline": 0.489,
+   "attemptsVsBaseline": 0.519,
+   "linksVsBaseline": 0.24
+  },
+  {
+   "groups": [
+    "environment"
+   ],
+   "label": "environment",
+   "topics": 5,
+   "sources": 19,
+   "attempts": 27,
+   "failedAttempts": 11,
+   "links": 212,
+   "candidates": 41,
+   "candidatesByLanguage": {
+    "en": 29,
+    "es": 12
+   },
+   "sourcesFindingNothing": 3,
+   "seconds": 7.18,
+   "sourcesVsBaseline": 0.404,
+   "attemptsVsBaseline": 0.5,
+   "linksVsBaseline": 0.121
+  },
+  {
+   "groups": [
+    "culture"
+   ],
+   "label": "culture",
+   "topics": 5,
+   "sources": 23,
+   "attempts": 29,
+   "failedAttempts": 7,
+   "links": 570,
+   "candidates": 64,
+   "candidatesByLanguage": {
+    "en": 37,
+    "es": 27
+   },
+   "sourcesFindingNothing": 1,
+   "seconds": 13.13,
+   "sourcesVsBaseline": 0.489,
+   "attemptsVsBaseline": 0.537,
+   "linksVsBaseline": 0.325
+  },
+  {
+   "groups": [
+    "health"
+   ],
+   "label": "health",
+   "topics": 5,
+   "sources": 19,
+   "attempts": 24,
+   "failedAttempts": 6,
+   "links": 351,
+   "candidates": 44,
+   "candidatesByLanguage": {
+    "es": 12,
+    "en": 32
+   },
+   "sourcesFindingNothing": 1,
+   "seconds": 9.73,
+   "sourcesVsBaseline": 0.404,
+   "attemptsVsBaseline": 0.444,
+   "linksVsBaseline": 0.2
+  },
+  {
+   "groups": [
+    "environment",
+    "science"
+   ],
+   "label": "environment, science",
+   "topics": 9,
+   "sources": 35,
+   "attempts": 41,
+   "failedAttempts": 7,
+   "links": 648,
+   "candidates": 95,
+   "candidatesByLanguage": {
+    "en": 61,
+    "es": 34
+   },
+   "sourcesFindingNothing": 1,
+   "seconds": 7.84,
+   "sourcesVsBaseline": 0.745,
+   "attemptsVsBaseline": 0.759,
+   "linksVsBaseline": 0.369
+  },
+  {
+   "groups": [
+    "culture",
+    "health"
+   ],
+   "label": "culture, health",
+   "topics": 10,
+   "sources": 39,
+   "attempts": 48,
+   "failedAttempts": 10,
+   "links": 1157,
+   "candidates": 113,
+   "candidatesByLanguage": {
+    "es": 42,
+    "en": 71
+   },
+   "sourcesFindingNothing": 1,
+   "seconds": 16.76,
+   "sourcesVsBaseline": 0.83,
+   "attemptsVsBaseline": 0.889,
+   "linksVsBaseline": 0.66
+  },
+  {
+   "groups": [
+    "society",
+    "health"
+   ],
+   "label": "society, health",
+   "topics": 9,
+   "sources": 30,
+   "attempts": 37,
+   "failedAttempts": 8,
+   "links": 642,
+   "candidates": 81,
+   "candidatesByLanguage": {
+    "es": 34,
+    "en": 47
+   },
+   "sourcesFindingNothing": 1,
+   "seconds": 14.73,
+   "sourcesVsBaseline": 0.638,
+   "attemptsVsBaseline": 0.685,
+   "linksVsBaseline": 0.366
+  }
+ ]
+}

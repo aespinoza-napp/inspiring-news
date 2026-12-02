@@ -1,0 +1,265 @@
+{
+ "articles": 281,
+ "enriched": 269,
+ "failed": 12,
+ "labelled": 269,
+ "chosen": 39,
+ "noTopicAtAll": 31,
+ "aucImpactScore": 0.6398,
+ "impactAuc": {
+  "auc": 0.64,
+  "low": 0.554,
+  "high": 0.725,
+  "n": 269,
+  "positives": 39
+ },
+ "topicAuc": {
+  "auc": 0.648,
+  "low": 0.551,
+  "high": 0.738,
+  "n": 269,
+  "positives": 39
+ },
+ "highestNotChosen": [
+  {
+   "url": "https://www.nih.gov/news-events/nih-research-matters/stroke-recovery-tracked-wearable-device",
+   "title": "Stroke recovery tracked with wearable device. An NIH-funded study found that wrist sensors could track improvements in arm use after stroke, potentially making rehabilitation assessments more sensitive to everyday movement.",
+   "impactScore": 0.814
+  },
+  {
+   "url": "https://www.elmundo.es/espana/2026/12/02/6b0fc2d3d458235619ec580f-directo.html",
+   "title": null,
+   "impactScore": 0.806
+  },
+  {
+   "url": "https://timesofindia.indiatimes.com/world/rest-of-world/a-canadian-ranch-familys-two-decade-effort-to-protect-native-prairie-now-covers-more-than-55000-acres-auditors-have-verified-its-first-grassland-carbon-credit-issuance-under-a-national-protocol/articleshow/135682184.cms",
+   "title": "A Canadian ranch family's two-decade effort to protect native prairie now covers more than 55,000 acres; auditors have verified its first grassland carbon-credit issuance under a national protocol.",
+   "impactScore": 0.804
+  },
+  {
+   "url": "https://www.independent.co.uk/news/suriname-amazon-rainforest-chinese-brazil-french-guiana-b3073509.html",
+   "title": "Suriname’s Saamaka tribe are using modern technology to map and document their ancestral lands in effort to protect the Amazon rainforest and strengthen their case for government recognition",
+   "impactScore": 0.795
+  },
+  {
+   "url": "https://www.theguardian.com/society/2026/oct/07/gene-therapy-can-partly-restore-sight-in-blind-people-researchers-reveal",
+   "title": "Gene therapy can partly restore sight in blind people, researchers reveal",
+   "impactScore": 0.793
+  }
+ ],
+ "lowestChosen": [
+  {
+   "url": "https://www.upworthy.com/before-natalie-imbruglia-sang-torn-its-songwriter-recorded-a-version-with-a-very-different-bite/",
+   "title": "Before Natalie Imbruglia sang ‘Torn,’ its songwriter recorded a version with a very different bite",
+   "impactScore": 0.063
+  },
+  {
+   "url": "https://www.upworthy.com/korea-girl-was-a-forgotten-90s-band-until-gen-zers-found-their-song-and-played-it-92-million-times/",
+   "title": "Korea Girl was a forgotten ’90s band until Gen Zers found their song and played it 92 million times",
+   "impactScore": 0.251
+  },
+  {
+   "url": "https://www.upworthy.com/pn-mom-behind-girl-scouts-allergy-friendly-cookie/",
+   "title": "Mom started baking Girl Scouts cookies her allergic daughter could eat. Now she’s raised $30 million.",
+   "impactScore": 0.306
+  },
+  {
+   "url": "https://www.goodnewsnetwork.org/one-in-a-million-yellow-fish-with-mutated-pigmentation-caught-by-scientists/",
+   "title": "‘One in a Million’ Yellow Fish with Mutated Pigmentation Caught by Scientists",
+   "impactScore": 0.312
+  },
+  {
+   "url": "https://www.nature.com/articles/d41586-026-03801-w",
+   "title": "Life-saving cancer drug pumped out by a plant",
+   "impactScore": 0.321
+  }
+ ],
+ "defaults": {
+  "topicMin": 0.35,
+  "impactMin": 0.3
+ },
+ "grid": [
+  {
+   "topicMin": 0.3,
+   "impactMin": 0.1,
+   "admitted": 246,
+   "rate": 0.9145,
+   "precision": 0.1545,
+   "recall": 0.9744,
+   "picksLost": 1,
+   "notChosenAdmitted": 0.9043
+  },
+  {
+   "topicMin": 0.3,
+   "impactMin": 0.2,
+   "admitted": 230,
+   "rate": 0.855,
+   "precision": 0.1652,
+   "recall": 0.9744,
+   "picksLost": 1,
+   "notChosenAdmitted": 0.8348
+  },
+  {
+   "topicMin": 0.3,
+   "impactMin": 0.25,
+   "admitted": 214,
+   "rate": 0.7955,
+   "precision": 0.1776,
+   "recall": 0.9744,
+   "picksLost": 1,
+   "notChosenAdmitted": 0.7652
+  },
+  {
+   "topicMin": 0.3,
+   "impactMin": 0.3,
+   "admitted": 195,
+   "rate": 0.7249,
+   "precision": 0.1897,
+   "recall": 0.9487,
+   "picksLost": 2,
+   "notChosenAdmitted": 0.687
+  },
+  {
+   "topicMin": 0.35,
+   "impactMin": 0.1,
+   "admitted": 225,
+   "rate": 0.8364,
+   "precision": 0.16,
+   "recall": 0.9231,
+   "picksLost": 3,
+   "notChosenAdmitted": 0.8217
+  },
+  {
+   "topicMin": 0.35,
+   "impactMin": 0.2,
+   "admitted": 214,
+   "rate": 0.7955,
+   "precision": 0.1682,
+   "recall": 0.9231,
+   "picksLost": 3,
+   "notChosenAdmitted": 0.7739
+  },
+  {
+   "topicMin": 0.35,
+   "impactMin": 0.25,
+   "admitted": 199,
+   "rate": 0.7398,
+   "precision": 0.1809,
+   "recall": 0.9231,
+   "picksLost": 3,
+   "notChosenAdmitted": 0.7087
+  },
+  {
+   "topicMin": 0.35,
+   "impactMin": 0.3,
+   "admitted": 184,
+   "rate": 0.684,
+   "precision": 0.1902,
+   "recall": 0.8974,
+   "picksLost": 4,
+   "notChosenAdmitted": 0.6478
+  },
+  {
+   "topicMin": 0.4,
+   "impactMin": 0.1,
+   "admitted": 163,
+   "rate": 0.6059,
+   "precision": 0.184,
+   "recall": 0.7692,
+   "picksLost": 9,
+   "notChosenAdmitted": 0.5783
+  },
+  {
+   "topicMin": 0.4,
+   "impactMin": 0.2,
+   "admitted": 158,
+   "rate": 0.5874,
+   "precision": 0.1899,
+   "recall": 0.7692,
+   "picksLost": 9,
+   "notChosenAdmitted": 0.5565
+  },
+  {
+   "topicMin": 0.4,
+   "impactMin": 0.25,
+   "admitted": 151,
+   "rate": 0.5613,
+   "precision": 0.1987,
+   "recall": 0.7692,
+   "picksLost": 9,
+   "notChosenAdmitted": 0.5261
+  },
+  {
+   "topicMin": 0.4,
+   "impactMin": 0.3,
+   "admitted": 141,
+   "rate": 0.5242,
+   "precision": 0.2057,
+   "recall": 0.7436,
+   "picksLost": 10,
+   "notChosenAdmitted": 0.487
+  },
+  {
+   "topicMin": 0.45,
+   "impactMin": 0.1,
+   "admitted": 85,
+   "rate": 0.316,
+   "precision": 0.2353,
+   "recall": 0.5128,
+   "picksLost": 19,
+   "notChosenAdmitted": 0.2826
+  },
+  {
+   "topicMin": 0.45,
+   "impactMin": 0.2,
+   "admitted": 83,
+   "rate": 0.3086,
+   "precision": 0.241,
+   "recall": 0.5128,
+   "picksLost": 19,
+   "notChosenAdmitted": 0.2739
+  },
+  {
+   "topicMin": 0.45,
+   "impactMin": 0.25,
+   "admitted": 80,
+   "rate": 0.2974,
+   "precision": 0.25,
+   "recall": 0.5128,
+   "picksLost": 19,
+   "notChosenAdmitted": 0.2609
+  },
+  {
+   "topicMin": 0.45,
+   "impactMin": 0.3,
+   "admitted": 75,
+   "rate": 0.2788,
+   "precision": 0.2667,
+   "recall": 0.5128,
+   "picksLost": 19,
+   "notChosenAdmitted": 0.2391
+  }
+ ],
+ "startingPoint": {
+  "proposed": true,
+  "topicMin": 0.3,
+  "impactMin": 0.25,
+  "recall": 0.9744,
+  "notChosenAdmitted": 0.7652,
+  "keepsRecall": true,
+  "rule": {
+   "recallKept": 0.95,
+   "minLabelled": 100,
+   "minChosen": 20
+  }
+ },
+ "labels": {
+  "roundsRead": 52,
+  "rounds": 17,
+  "recorded": 0,
+  "sent": 17,
+  "rejected": 19,
+  "devastatingLeftOut": 11,
+  "unlabelledRounds": 24
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "day": "2026-12-02",
+ "how": "Label each from what it shows, before looking at the round's scores: hand 0/1/2 (not worth offering / worth offering / clearly positive), angle story/possible/none, private true when its subject is a private person or a child in a video. rule.md.",
+ "items": [
+  {
+   "url": "https://www.foxnews.com/food-drink/trader-joes-holiday-mini-tote-bags-spark-backlash-shoppers-slam-new-designs",
+   "title": "Trader Joe’s holiday mini tote bags spark backlash as shoppers slam new designs",
+   "summary": null,
+   "outlet": "Fox News",
+   "language": "en",
+   "trend": "trader joes tote bag",
+   "signal": "Google Trends · United States",
+   "n": 1
+  },
+  {
+   "url": "https://www.polygon.com/anya-taylor-joy-fantasy-epic-the-northman/",
+   "title": "Anya Taylor-Joy's Dark Fantasy Masterpiece Is Officially Being Removed From Netflix",
+   "summary": null,
+   "outlet": "Polygon.com",
+   "language": "es",
+   "trend": "anya taylor-joy",
+   "signal": "Google Trends · Spain",
+   "n": 2
+  },
+  {
+   "url": "https://www.upworthy.com/communications-expert-shares-how-to-confidently-interrupt-someone-who-wont-stop-talking-ex1-2/",
+   "title": "Communications expert shares how to confidently interrupt someone who won’t stop talking",
+   "summary": "People who talk too much are doubly rude because they put the person they’re talking to in a terrible situation. First, they have to listen to them go on and on with little care for their feelings. Second, they make the person listening feel rude when they eventually have to tell them to be quiet or walk away from the conversation. Whether it’s someone at a party who wants to tell you all about…",
+   "outlet": "upworthy.com",
+   "language": "en",
+   "trend": "Communications expert shares how to confidently interrupt someone who won’t stop talking",
+   "signal": "Upworthy",
+   "n": 3
+  },
+  {
+   "url": "https://knowyourmeme.com/memes/o-algo-frutiger-aero-frutiger-aero-is-so-nostalgic",
+   "title": "Frutiger Aero Is So Nostalgic Copypasta Explained",
+   "summary": "O Algo Frutiger Aero refers to a viral trend centered on the Meximutt / O Algo meme character, which was derived from the Soyjak family of Wojak memes, and the Frutiger Aero aesthetic. As Frutiger Aero increasingly became a topic of discussion online, the character was used to mock young internet users who claim to be nostalgic for an era they did not experience, with many videos opening with the…",
+   "outlet": "knowyourmeme.com",
+   "language": "en",
+   "trend": "Frutiger Aero Is So Nostalgic Copypasta Explained",
+   "signal": "Know Your Meme",
+   "n": 4
+  },
+  {
+   "url": "https://foro3d.com/en/2026/noviembre/the-northman-deja-netflix-en-diciembre-y-estas-son-las-semanas-que-que.html",
+   "title": "The Northman leaves Netflix in December and these are the weeks left to watch it",
+   "summary": null,
+   "outlet": "Foro3D",
+   "language": "es",
+   "trend": "anya taylor-joy",
+   "signal": "Google Trends · Spain",
+   "n": 5
+  },
+  {
+   "url": "https://news.pollstar.com/2026/12/01/insomniac-tomorrowland-to-bring-unity-back-to-sphere-in-2027/",
+   "title": "Insomniac, Tomorrowland To Bring UNITY Back To Sphere In 2027",
+   "summary": null,
+   "outlet": "Pollstar News",
+   "language": "en",
+   "trend": "tomorrowland",
+   "signal": "Google Trends · United States",
+   "n": 6
+  },
+  {
+   "url": "https://www.espn.com/college-football/story/_/id/50636574/2026-week-13-college-football-playoff-bowl-projections",
+   "title": "2026-27 Week 13 College Football Playoff, bowl projections",
+   "summary": null,
+   "outlet": "ESPN",
+   "language": "en",
+   "trend": "bowl projections 2026",
+   "signal": "Google Trends · United States",
+   "n": 7
+  },
+  {
+   "url": "https://www.onefootdown.com/notre-dame-fighting-irish-football/87831/national-signing-day-notre-dame-pushes-to-flip-two-5-star-defensive-players",
+   "title": "NATIONAL SIGNING DAY: Notre Dame pushes to flip two 5-Star defensive players",
+   "summary": null,
+   "outlet": "One Foot Down",
+   "language": "en",
+   "trend": "marcus fakatou",
+   "signal": "Google Trends · United States",
+   "n": 8
+  },
+  {
+   "url": "https://www.upworthy.com/researchers-discover-one-phrase-to-end-arguments-quickly-ex1/",
+   "title": "Researchers discovered 1 phrase that can stop an argument before it spirals out of control",
+   "summary": "Conflict is a natural and healthy part of our daily lives, so it can be very productive when we know how to have productive disagreements . In fact, you can argue that learning to have difficult and challenging, even confrontational conversations with others is essential to a happy life. However, it’s extremely difficult to keep conflicts from spinning out of control into arguments. Has getting…",
+   "outlet": "upworthy.com",
+   "language": "en",
+   "trend": "Researchers discovered 1 phrase that can stop an argument before it spirals out of control",
+   "signal": "Upworthy",
+   "n": 9
+  },
+  {
+   "url": "https://www.upworthy.com/an-80-year-old-man-picked-up-the-guitar-out-of-the-blue-5-years-later-hes-singing-to-his-family-ex1/",
+   "title": "An 80-year-old man picked up the guitar ‘out of the blue.’ 5 years later, he’s singing to his family.",
+   "summary": "So many of us have that one thing we’re gonna get to one day. Maybe it’s learning a new language, putting together a band , or taking a cooking class. Often, time slips by and we never quite do it, though the dream remains. For one man, his dream of learning to play the guitar finally came true at 80 years old . A woman named Emma posted a video of her father, Donald (aka Don), playing guitar and…",
+   "outlet": "upworthy.com",
+   "language": "en",
+   "trend": "An 80-year-old man picked up the guitar ‘out of the blue.’ 5 years later, he’s singing to his family.",
+   "signal": "Upworthy",
+   "n": 10
+  },
+  {
+   "url": "https://www.upworthy.com/women-recognized-their-single-lives-in-a-comedians-rant-a-survey-asked-who-actually-wants-a-date/",
+   "title": "Women recognized their single lives in a comedian’s rant. A survey asked who actually wants a date",
+   "summary": "Last year, comedian Éros Brousson shared a relatable dating video on TikTok that went viral for all the right reasons, according to single women. In it, he perfectly described what modern-day dating is like for women—and why those who have been single for an extended period of time “don’t want to date anymore.” Brousson began listing off things single women value about their single lives, noting:…",
+   "outlet": "upworthy.com",
+   "language": "en",
+   "trend": "Women recognized their single lives in a comedian’s rant. A survey asked who actually wants a date",
+   "signal": "Upworthy",
+   "n": 11
+  },
+  {
+   "url": "https://www.foxsports.com/stories/nfl/aaron-rodgers-unprecedented-ultimatum-resulted-his-departure",
+   "title": "Inside Aaron Rodgers’ Unprecedented Ultimatum That Resulted In His Departure",
+   "summary": null,
+   "outlet": "FOX Sports",
+   "language": "en",
+   "trend": "aaron rodgers mike mccarthy steelers",
+   "signal": "Google Trends · United States",
+   "n": 12
+  },
+  {
+   "url": "https://www.fox5vegas.com/2026/12/01/unity-returns-sphere-super-bowl-weekend-with-zhu-alok-maddix/",
+   "title": "UNITY returns to Sphere for Super Bowl weekend with ZHU, Alok and Maddix",
+   "summary": null,
+   "outlet": "FOX5 Vegas",
+   "language": "en",
+   "trend": "tomorrowland",
+   "signal": "Google Trends · United States",
+   "n": 13
+  },
+  {
+   "url": "https://www.elnortedecastilla.es/valladolid/condenan-anos-prision-exviceconsejero-rafael-delgado-trama-20261202131542-nt.html",
+   "title": "Condenan a 15 años de prisión al exviceconsejero Rafael Delgado por la trama eólica",
+   "summary": null,
+   "outlet": "El Norte de Castilla",
+   "language": "es",
+   "trend": "rafael delgado",
+   "signal": "Google Trends · Spain",
+   "n": 14
+  },
+  {
+   "url": "https://www.eldiario.es/castilla-y-leon/tribunales/justicia-condena-seis-acusados-trama-eolica-31-anos-prision-multas-428-millones-euros_1_13710980.html",
+   "title": "La Justicia condena a seis de los acusados por la Trama Eólica de Castilla y León a 31 años de prisión y multas de 428 millones",
+   "summary": null,
+   "outlet": "elDiario.es",
+   "language": "es",
+   "trend": "rafael delgado",
+   "signal": "Google Trends · Spain",
+   "n": 15
+  },
+  {
+   "url": "https://nypost.com/2026/12/02/us-news/ms-rachel-criticizes-insults-of-mamdani-and-el-sayed-suggesting-everyone-learn-arabic/",
+   "title": "Ms. Rachel criticizes insults of Mamdani and El-Sayed, suggests everyone ‘learn Arabic’",
+   "summary": null,
+   "outlet": "New York Post",
+   "language": "en",
+   "trend": "miss rachel",
+   "signal": "Google Trends · United States",
+   "n": 16
+  },
+  {
+   "url": "https://musically.com/2026/12/02/youtube-amazon-music-and-audiomack-launch-end-of-2026-recaps/",
+   "title": "YouTube, Amazon Music and Audiomack launch end-of-2026 recaps",
+   "summary": null,
+   "outlet": "Music Ally",
+   "language": "es",
+   "trend": "youtube wrapped",
+   "signal": "Google Trends · Spain",
+   "n": 17
+  },
+  {
+   "url": "https://www.upworthy.com/the-3-magic-phrases-to-be-more-likable-ex1/",
+   "title": "Social skills expert shares 3 ‘magic phrases’ that make you more likable",
+   "summary": "A familiar misstep people make when trying to be likable is trying to impress others. They want to show they are funny, intelligent , and a great storyteller. They think being the life of the party is the road to likability. However, study after study shows that it’s a lot easier to be likable. All you have to do is show interest in others. To put it simply: If you like people, you will become…",
+   "outlet": "upworthy.com",
+   "language": "en",
+   "trend": "Social skills expert shares 3 ‘magic phrases’ that make you more likable",
+   "signal": "Upworthy",
+   "n": 18
+  },
+  {
+   "url": "https://www.upworthy.com/a-non-speaking-autistic-boy-learned-to-spell-his-first-letter-to-his-family-brought-them-to-tears/",
+   "title": "A non-speaking autistic boy learned to spell. His first letter to his family brought them to tears.",
+   "summary": "Mom of three and autism advocate Lauren Flack had an extra-special Thanksgiving holiday this year: her family celebrated a major “first” in their son Channing’s life. Channing, 10, who is autistic and non-speaking, was able to express himself for the first time through a touching letter he wrote after recently learning how to spell. “Channing started Spelling To Communicate lessons two years ago…",
+   "outlet": "upworthy.com",
+   "language": "en",
+   "trend": "A non-speaking autistic boy learned to spell. His first letter to his family brought them to tears.",
+   "signal": "Upworthy",
+   "n": 19
+  },
+  {
+   "url": "https://people.com/drew-barrymore-grateful-time-spent-in-psychiatric-ward-at-13-12293726",
+   "title": "Drew Barrymore Says She’s ‘Grateful’ for the Time She Spent in a Psychiatric Ward at 13: ‘I Bless that Time’",
+   "summary": null,
+   "outlet": "People.com",
+   "language": "es",
+   "trend": "drew barrymore",
+   "signal": "Google Trends · Spain",
+   "n": 20
+  }
+ ]
+}

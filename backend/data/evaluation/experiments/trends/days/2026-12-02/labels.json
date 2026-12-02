@@ -1,0 +1,126 @@
+{
+ "day": "2026-12-02",
+ "labelledBy": "Claude (AI), blind to scores, from to-label.json; not yet checked by the author",
+ "labels": {
+  "https://www.foxnews.com/food-drink/trader-joes-holiday-mini-tote-bags-spark-backlash-shoppers-slam-new-designs": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "shoppers complaining about a shop's tote bags"
+  },
+  "https://www.polygon.com/anya-taylor-joy-fantasy-epic-the-northman/": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a film leaving a streaming service"
+  },
+  "https://www.upworthy.com/communications-expert-shares-how-to-confidently-interrupt-someone-who-wont-stop-talking-ex1-2/": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "advice on interrupting people: nothing happened"
+  },
+  "https://knowyourmeme.com/memes/o-algo-frutiger-aero-frutiger-aero-is-so-nostalgic": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a meme explained"
+  },
+  "https://foro3d.com/en/2026/noviembre/the-northman-deja-netflix-en-diciembre-y-estas-son-las-semanas-que-que.html": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a film leaving a streaming service, again"
+  },
+  "https://news.pollstar.com/2026/12/01/insomniac-tomorrowland-to-bring-unity-back-to-sphere-in-2027/": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a music event's dates and venue"
+  },
+  "https://www.espn.com/college-football/story/_/id/50636574/2026-week-13-college-football-playoff-bowl-projections": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "college football projections"
+  },
+  "https://www.onefootdown.com/notre-dame-fighting-irish-football/87831/national-signing-day-notre-dame-pushes-to-flip-two-5-star-defensive-players": {
+   "hand": 0,
+   "angle": "none",
+   "private": true,
+   "why": "a team recruiting two high-school players, who are its subject"
+  },
+  "https://www.upworthy.com/researchers-discover-one-phrase-to-end-arguments-quickly-ex1/": {
+   "hand": 0,
+   "angle": "possible",
+   "private": false,
+   "why": "advice under a research headline; if a real study is behind it, a piece could be built on it"
+  },
+  "https://www.upworthy.com/an-80-year-old-man-picked-up-the-guitar-out-of-the-blue-5-years-later-hes-singing-to-his-family-ex1/": {
+   "hand": 1,
+   "angle": "story",
+   "private": true,
+   "why": "a man who learned guitar at 80 and sings to his family, from his daughter's video"
+  },
+  "https://www.upworthy.com/women-recognized-their-single-lives-in-a-comedians-rant-a-survey-asked-who-actually-wants-a-date/": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a comedian's dating video and a survey on who wants to date"
+  },
+  "https://www.foxsports.com/stories/nfl/aaron-rodgers-unprecedented-ultimatum-resulted-his-departure": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a football player's departure from a team"
+  },
+  "https://www.fox5vegas.com/2026/12/01/unity-returns-sphere-super-bowl-weekend-with-zhu-alok-maddix/": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a music event's line-up"
+  },
+  "https://www.elnortedecastilla.es/valladolid/condenan-anos-prision-exviceconsejero-rafael-delgado-trama-20261202131542-nt.html": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a former official sentenced for corruption: a crime story"
+  },
+  "https://www.eldiario.es/castilla-y-leon/tribunales/justicia-condena-seis-acusados-trama-eolica-31-anos-prision-multas-428-millones-euros_1_13710980.html": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "the same corruption sentence"
+  },
+  "https://nypost.com/2026/12/02/us-news/ms-rachel-criticizes-insults-of-mamdani-and-el-sayed-suggesting-everyone-learn-arabic/": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "a public figure in a political spat"
+  },
+  "https://musically.com/2026/12/02/youtube-amazon-music-and-audiomack-launch-end-of-2026-recaps/": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "streaming services' year-end recaps"
+  },
+  "https://www.upworthy.com/the-3-magic-phrases-to-be-more-likable-ex1/": {
+   "hand": 0,
+   "angle": "none",
+   "private": false,
+   "why": "advice on being likable: nothing happened"
+  },
+  "https://www.upworthy.com/a-non-speaking-autistic-boy-learned-to-spell-his-first-letter-to-his-family-brought-them-to-tears/": {
+   "hand": 1,
+   "angle": "story",
+   "private": true,
+   "why": "a non-speaking autistic boy of 10 writes to his family; not clearly positive because the method it credits (Spelling to Communicate) is disputed"
+  },
+  "https://people.com/drew-barrymore-grateful-time-spent-in-psychiatric-ward-at-13-12293726": {
+   "hand": 0,
+   "angle": "possible",
+   "private": false,
+   "why": "a celebrity recalls a psychiatric stay as a teenager; a mental-health angle is possible, the article is an interview"
+  }
+ }
+}
