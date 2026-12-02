@@ -18,7 +18,8 @@ publication, and it does everything.
    date or address): topics, names and embeddings into the lake and the
    graph, not fact-checked. A post taken down is no longer shown; nothing
    is deleted.
-5. **Rebuilds the mobile prototype** from the same posts.
+5. **Rebuilds the mobile prototype** from the same posts: its stories, photos
+   and each story's words, which it reads aloud (Escuchar).
 6. **Checks the app shows exactly** what the site publishes.
 7. **Brings the news the pipeline proposes into the database**
    (scripts/update_news.py, 2026-12-02): for each topic group, what its
@@ -376,6 +377,8 @@ def build_prototype(export, document: dict, folder: Path) -> int:
         articles.append({
             "url": post.url, "title": post.title, "section": section_of(post.url), "published": post.published_at,
             "words": len(post.text.split()),
+            # Its words, for the prototype's Escuchar (2026-12-02); not in git.
+            "text": post.text,
             # The site's own topic, where ours gave none, only places a story.
             "topics": [] if columns["approx"][i] == "wordpress_topic" else [keys[t] for t in columns["t"][i]],
         })

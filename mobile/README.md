@@ -17,12 +17,14 @@ python3 mobile/prototype/check.py                      # its checks, in Chrome
 On a wide screen it shows three phones that work, the first two signed in to
 the same example profile. On a phone it fills the screen.
 
-**The photos are not in git.** This repository is public, and no import's
-photos are kept in it. `./scripts/update_app.sh`, run after each publication,
-builds `stories.json` and `prototype/img/` (ignored) from the posts the site
+**The photos and the stories' words are not in git.** This repository is
+public, and no import's photos are kept in it, nor the posts' text.
+`./scripts/update_app.sh`, run after each publication, builds `stories.json`,
+`prototype/img/` and `prototype/text/` (both ignored) from the posts the site
 publishes (`build_stories.py`). A post needs a category below and a photo to
 be in it. Without the photos the prototype still works, with colours where
-they would be. The prototype's page on claude.ai does not change with it.
+they would be; without the words a story cannot be heard. The prototype's
+page on claude.ai does not change with it.
 
 ## What it shows
 
@@ -33,6 +35,7 @@ they would be. The prototype's page on claude.ai does not change with it.
 | Mapa, Conexiones | One story in the middle and five around it. The cards and the circles choose the same story, by swipe or by tap. **Explorar desde aquí** puts it in the middle |
 | Mapa, Categorías | A circle per category, larger with more stories |
 | Perfil | Saved, followed and hidden stories. Signed out, kept on that phone. Signed in, in the account, after asking whether to bring over that phone's |
+| A story, **Escuchar** | Its title and text read aloud by the phone's own voice, with how long it takes. Pause, the paragraph before or after, the speed (1×, 1,25×, 1,5×, 0,8×, kept on the phone), and the piece being said shown and highlighted. On another screen a small player stays above the tabs: what plays, pause, stop, and a tap back to the story |
 
 - **The categories are the website's**, not the pipeline's five groups:
   Tecnología is one of its own, and so is the weekly Buenas de la semana. Each
@@ -73,7 +76,32 @@ does not connect to Google and has no field to type in.
   Other outlets' stories have no website category.
 - **Better reasons**: some topics are wrong. "Siesta nórdica" is joined to
   other stories by Nutrición.
-- **The whole article**: the map's routes send no article text, so a story
-  opens on the site.
+- **The whole article to read**: the prototype has each story's words for
+  listening (`text/`) and the backend serves a site post's
+  (`GET /map/articles/{id}/text`), but a story still opens on the site to be
+  read.
+- **A voice of its own** (2 Dec: listening was asked for, and built with
+  what each phone has). The browser's speech (the Web Speech API) is free and
+  needs no server, but how it sounds is the phone's, it stops when the screen
+  locks on an iPhone, and nothing shows on the lock screen. Audio files made
+  once per story by a voice model running here (Piper, for example, free and
+  self-hosted) would sound the same everywhere and play in the background
+  with lock-screen controls, at about 1 MB a story to store and serve. Not
+  decided.
+
+### How Escuchar works
+
+`index.html`, "Escuchar". What is said is the title, then the post's
+paragraphs, without what only the page needs: the reading time (37 of the
+206 posts open with "Tiempo estimado de lectura"), a photo's credit, emoji
+and bare links. It is said a piece at a time, whole sentences up to 180
+characters, since Chrome's voices stop by themselves after some 15 seconds of
+one utterance. Pausing cancels and playing says the piece again, as
+`pause()` does not hold on Android. A story's words are fetched as it opens,
+so the first word is said in the tap itself, which Safari on the iPhone
+requires. The voice is the phone's Spanish one (its default, else Spain's,
+else any), named under the player; a phone with none reads with the voice it
+has, and says so. `check.py` tests it with a stand-in voice and made-up
+words: headless Chrome has no voices.
 
 It has been tried in Chrome, not on a real phone.

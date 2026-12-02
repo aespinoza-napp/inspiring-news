@@ -1,6 +1,7 @@
 """
 The mobile prototype in a real Chrome, in real time: the layout at four phone
-sizes and on a desktop, the map's taps and swipes, and the profile.
+sizes and on a desktop, the map's taps and swipes, the profile, and listening
+to a story (with a stand-in for the phone's voice, and made-up words).
 
     python3 mobile/prototype/check.py [folder for screenshots]
 
@@ -48,12 +49,14 @@ def check(name, ok, seen=""):
 
 
 class Page:
-    def __init__(self, width, height, mobile):
+    def __init__(self, width, height, mobile, before=""):
         self.profile = tempfile.mkdtemp()
         self.b = Browser(find_chrome(), self.profile)
         self.mobile = mobile
         self.b.send("Page.enable", {}, self.b.session)
         self.b.send("Page.addScriptToEvaluateOnNewDocument", {"source": "window.__e=[];addEventListener('error',e=>__e.push(e.message));addEventListener('unhandledrejection',e=>__e.push(String(e.reason)))"}, self.b.session)
+        if before:
+            self.b.send("Page.addScriptToEvaluateOnNewDocument", {"source": before}, self.b.session)
         self.b.send("Emulation.setDeviceMetricsOverride", {"width": width, "height": height, "deviceScaleFactor": 1, "mobile": mobile}, self.b.session)
         if mobile:
             self.b.send("Emulation.setTouchEmulationEnabled", {"enabled": True}, self.b.session)
@@ -271,6 +274,91 @@ check("a new save on phone 1 appears on phone 3", page.nums(2)[0] == 3, page.num
 page.touch("pick-2", n=1)
 time.sleep(1.6)
 check("a click on a circle brings its card", page.picked(1) == "pick-2" and page.card(1) == 2, f"{page.picked(1)}, card {page.card(1)}")
+check("no script errors", page.js("return __e.length") == 0, page.js("return __e.join()") or "")
+page.close()
+
+print("\nEscuchar (390x844)")
+# The phone's voice, stood in for: it says one piece until the check calls __finish(), and keeps
+# what it was asked to say. Headless Chrome has no voices, and a real one would make it slow.
+VOICE = """
+window.__said=[];
+window.SpeechSynthesisUtterance=class{constructor(t){this.text=t;this.lang='';this.rate=1;this.voice=null;this.onend=null;this.onerror=null}};
+(()=>{const q=[],note=u=>__said.push({text:u.text,rate:u.rate,lang:u.lang,voice:u.voice&&u.voice.name});
+const fake={getVoices:()=>[{name:'Voz de prueba',lang:'es-ES',default:true,localService:true}],
+ speak(u){q.push(u);if(q.length===1)note(u)},
+ cancel(){q.splice(0).forEach(u=>u.onerror&&u.onerror({error:'interrupted'}))},
+ pause(){},resume(){},addEventListener(){},removeEventListener(){}};
+window.__finish=()=>{const u=q.shift();if(!u)return false;if(q[0])note(q[0]);u.onend&&u.onend({});return true};
+Object.defineProperty(window,'speechSynthesis',{value:fake,configurable:true})})();
+"""
+# Made-up words for every story but the second, which has none: what a post opens with that is
+# not said, a long paragraph, a short one, and one with a link and an emoji.
+LONG = " ".join(["Una frase de prueba sobre 1.900 parques."] * 12)
+WORDS = ["⏱️ Tiempo estimado de lectura: 3 minutos", "Fotografía por Alguien", LONG, "Segundo párrafo, corto.",
+         "Tercero, con un enlace https://example.org/x y un emoji \U0001F331."]
+TEXTS = """
+(()=>{const real=window.fetch.bind(window);
+window.fetch=(url,...a)=>{const m=/text\\/(\\d+)\\.json$/.exec(String(url));if(!m)return real(url,...a);
+ if(m[1]==='1')return Promise.resolve(new Response('',{status:404}));
+ return Promise.resolve(new Response(JSON.stringify({p:%s}),{status:200,headers:{'content-type':'application/json'}}))}})();
+""" % json.dumps(WORDS)
+
+page = Page(390, 844, True, VOICE + TEXTS)
+said = lambda: page.js("return __said.map(x=>x.text)")
+last = lambda: page.js("return __said.at(-1)")
+finish = lambda: page.js("return __finish()")
+title = stories[0]["t"]
+page.tap("open-0")
+check("a story offers to listen to it, and says for how long", page.js("return /^Escuchar · \\d+ min$/.test(v.querySelector('[data-k=listen-0]')?.textContent.trim())"),
+      page.js("return v.querySelector('.listen')?.textContent.trim()"))
+page.shot("listen-story.png")
+page.tap("listen-0")
+check("it says the title first, in Spanish, with the phone's Spanish voice", said() == [title] and last()["lang"] == "es-ES" and last()["voice"] == "Voz de prueba", last())
+while "Segundo párrafo, corto." not in said() and finish():
+    time.sleep(.05)
+parts = said()[1:-1]
+check("the reading time and the photo's credit are not said", not any("Tiempo estimado" in x or "Fotografía" in x for x in said()), said()[:3])
+check("a long paragraph is said whole, in pieces of a sentence or more under 180 characters",
+      " ".join(parts) == LONG and len(parts) > 1 and all(len(x) <= 180 and x.endswith("parques.") for x in parts), [len(x) for x in parts])
+page.shot("listen-playing.png")
+check("it shows the piece being said", page.js("return v.querySelector('.said .on')?.textContent") == "Segundo párrafo, corto.")
+page.tap("vtoggle")
+check("a pause stops the voice", not finish() and page.js("return v.querySelector('[data-k=vtoggle]').getAttribute('aria-label')") == "Seguir escuchando")
+page.tap("vtoggle")
+check("and playing again says that piece again", said()[-2:] == ["Segundo párrafo, corto."] * 2)
+page.tap("vprev")
+check("back goes to the paragraph before", last()["text"] == parts[0], last()["text"][:40])
+page.tap("vnext", "vnext")
+check("next goes on, and a link and an emoji are not said", last()["text"] == "Tercero, con un enlace y un emoji.", last()["text"])
+page.tap("vrate")
+check("faster says the piece again, faster", last()["rate"] == 1.25 and said()[-1] == said()[-2] and page.js("return v.querySelector('[data-k=vrate]').textContent") == "1,25×")
+page.tap("back", "tab-parati")
+mini = page.js("const m=p.querySelector('.mini'),r=m.getBoundingClientRect();return {shown:!m.hidden,text:m.textContent,covers:v.getBoundingClientRect().bottom>r.top+1}")
+check("on another screen, a small player says what plays, under the screen, not over it", mini["shown"] and title[:20] in mini["text"] and not mini["covers"], mini)
+page.shot("listen-mini.png")
+page.tap("mini-toggle")
+check("it pauses there", not finish() and "En pausa" in page.js("return p.querySelector('.mini').textContent"))
+page.tap("mini-open")
+check("and opens its story, where the small one goes", page.js("return !!v.querySelector('.now')&&p.querySelector('.mini').hidden"))
+page.tap("vtoggle")
+while finish():
+    time.sleep(.02)
+check("at the end it says so, and offers to start again", page.js("return v.querySelector('.said').textContent") == "Has llegado al final." and page.js("return !!v.querySelector('[data-k=vagain]')"))
+page.tap("vagain")
+check("starting again starts with the title", last()["text"] == title)
+page.tap("vstop")
+check("stopping silences it and leaves the button", not finish() and page.js("return !!v.querySelector('[data-k=listen-0]')&&p.querySelector('.mini').hidden"))
+page.load()
+page.tap("open-0", "listen-0")
+check("the speed is kept on the phone", last()["rate"] == 1.25, last()["rate"])
+page.tap("vstop", "back", "open-1")
+check("a story without words says it cannot be heard yet, with no button", page.js("return v.querySelector('.listen').textContent.includes('aún no se puede escuchar')&&!v.querySelector('[data-k=listen-1]')"))
+check("no script errors", page.js("return __e.length") == 0, page.js("return __e.join()") or "")
+page.close()
+
+page = Page(390, 844, True, "Object.defineProperty(window,'speechSynthesis',{value:undefined,configurable:true});" + TEXTS)
+page.tap("open-0")
+check("a browser that cannot speak says so", page.js("return v.querySelector('.listen').textContent.includes('no puede leer en voz alta')"))
 check("no script errors", page.js("return __e.length") == 0, page.js("return __e.join()") or "")
 page.close()
 

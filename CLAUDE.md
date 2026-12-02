@@ -62,9 +62,10 @@ src.main:app --port 8001`.
   pipeline proposes, a story's words, and how it connects").
 - `mobile/` — the readers' mobile app: **only a clickable prototype** (30 Nov 2026,
   `mobile/prototype/`), static, with real stories and a demonstration sign-in; no
-  backend behind it. Its photos are not in git (public repository):
-  `./scripts/update_app.sh` builds them and its stories from the site's posts
-  (`build_stories.py`). `check.py` tests it in Chrome and is not in
+  backend behind it. Its photos and its stories' words are not in git (public
+  repository): `./scripts/update_app.sh` builds them and its stories from the
+  site's posts (`build_stories.py`). Since 2 Dec a story can be listened to
+  (Escuchar: the phone's own voice, the Web Speech API). `check.py` tests it in Chrome and is not in
   `check.sh`. See `mobile/README.md`.
 - `docker/` — compose (Neo4j, SearXNG, inference, backend) and the three
   Dockerfiles; `docker-compose.prod.yml` (+ Ollama, + the frontend) and

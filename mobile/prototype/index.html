@@ -27,7 +27,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .stage{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding-block:20px 16px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .phones{display:flex;justify-content:center;gap:clamp(18px,2.6vw,42px);width:100%}
-.phone{--gl:16px;--gr:16px;position:relative;flex:0 1 390px;height:clamp(620px,calc(100svh - 92px),844px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;border:9px solid var(--bezel);border-radius:46px;overflow:hidden;background:var(--bg)}
+.phone{--gl:16px;--gr:16px;position:relative;flex:0 1 390px;height:clamp(620px,calc(100svh - 92px),844px);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;border:9px solid var(--bezel);border-radius:46px;overflow:hidden;background:var(--bg)}
 .note{font-size:14px;color:var(--ink);text-align:center;text-wrap:balance}
 .status{display:flex;justify-content:space-between;align-items:center;padding:9px 24px 3px;background:var(--brand);color:var(--onbrand);font-size:14px;font-weight:700}
 .status svg{width:46px;height:14px;fill:currentColor}
@@ -138,7 +138,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .stage{display:block;height:100%;padding:0}
 .phones{height:100%}
 .phone{--gl:max(5vw,16px,env(safe-area-inset-left,0px));--gr:max(5vw,16px,env(safe-area-inset-right,0px));flex:1 1 100%;height:100%;border:0;border-radius:0}
-.phone{grid-template-rows:minmax(0,1fr) auto}
+.phone{grid-template-rows:minmax(0,1fr) auto auto}
 .status,.note{display:none}
 .top{padding-top:12px}
 .tabs{padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
@@ -156,7 +156,32 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .deck .panel .why{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .panel.one{margin-bottom:8px;padding:11px 14px}
 }
-@media(prefers-reduced-motion:reduce){.node,.fly{animation:none}}
+/* Escuchar: the story's card, its player and the small one under every screen while it plays */
+.listen{margin:16px var(--gr) 0 var(--gl)}
+.listen>.wide{width:100%;margin:0;background:var(--ink);color:var(--bg)}
+.listen>.small{padding:4px 2px 0}
+.now{display:grid;gap:12px;padding:16px;border-radius:24px;background:var(--soft)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--c);transition:width .3s}
+.said{font-size:17px;line-height:1.45;max-height:9.6em;overflow:auto;overscroll-behavior:contain;color:var(--muted)}
+.said .on{color:var(--ink);background:color-mix(in srgb,var(--c) 16%,transparent);border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.controls{display:flex;align-items:center;justify-content:center;gap:12px}
+.controls .round,.rate{background:var(--bg)}
+.playbig{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--c);color:var(--on)}
+.playbig svg.i{width:30px;height:30px}
+.rate{min-width:60px;min-height:44px;padding:0 10px;border-radius:22px;text-align:center;font-weight:800}
+.controls button:disabled{opacity:.35;cursor:default}
+.now .btn.ghost{justify-self:center;background:var(--bg)}
+.mini{padding:0 8px 6px;background:var(--bg)}
+.mini>div{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px;gap:6px;align-items:center;padding:6px 8px 6px 6px;border-radius:20px;background:var(--c);color:var(--on)}
+.mini .open{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:center}
+.mini img{display:block;width:48px;height:48px;border-radius:14px;object-fit:cover;background:var(--soft)}
+.mini .body{display:grid}
+.mini .title{font-size:15px;line-height:1.2;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .small{color:inherit;font-size:13px}
+.mini .round{background:color-mix(in srgb,var(--on) 20%,var(--c))}
+.phone.playing .toast{bottom:152px}
+@media(prefers-reduced-motion:reduce){.node,.fly{animation:none}.bar span{transition:none}}
 </style>
 </head>
 <body>
@@ -188,6 +213,12 @@ const ICON = {
   otra: '<path d="M4 7h3.500c4 0 5 10 9 10H20M4 17h3.500c1.500 0 2.600-1.400 3.500-3M13.500 10c.800-1.700 1.700-3 3-3H20M17.500 4.500L20 7l-2.500 2.500M17.500 14.500L20 17l-2.500 2.500"/>',
   salir: '<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/>',
   borrar: '<path d="M5 7h14M10 4h4M7 7l1 13h8l1-13M10.500 11v5M13.500 11v5"/>',
+  escuchar: '<path d="M4 15.5V12a8 8 0 0 1 16 0v3.5"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>',
+  play: '<path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/>',
+  pausa: '<rect fill="currentColor" x="6.5" y="5" width="4" height="14" rx="1.2"/><rect fill="currentColor" x="13.5" y="5" width="4" height="14" rx="1.2"/>',
+  anterior: '<path d="M6.5 5.5v13"/><path fill="currentColor" d="M18.5 6v12l-9-6z"/>',
+  siguiente: '<path d="M17.5 5.5v13"/><path fill="currentColor" d="M5.5 6v12l9-6z"/>',
+  cerrar: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
   back: '<path d="M15 5l-7 7 7 7"/>', plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="M5 12.500l4.500 4.500L19 7.500"/>',
 };
 const icon = k => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
@@ -387,13 +418,119 @@ function constellation(W, H, id, picked, uid, fly) {
   return [html, spots];
 }
 
+// Escuchar (2 Dec 2026, asked for by the author): the phone's own voice reads a story aloud, through
+// the browser's speech (the Web Speech API). Free, with nothing behind it, as nothing is behind this
+// prototype; how it sounds is the phone's. One voice for the page, as a phone has one speaker: the
+// phone that started it keeps a small player under every screen.
+// - A piece at a time, at most PIECE characters cut where a sentence ends: Chrome's voices stop by
+//   themselves after some 15 seconds of one utterance.
+// - Pausing cancels, and playing says that piece again: pause() and resume() do not hold on Android.
+// - Each utterance knows the run it belongs to, so the end of a cancelled one moves nothing.
+const PIECE = 180, PACE = 160;   // characters a piece; words a minute at 1× (Spanish voices say 150-180)
+const RATES = [1, 1.25, 1.5, .8];
+const RATE_KEY = 'inspiring-news-movil-voz';
+const speech = typeof speechSynthesis === 'object' && typeof SpeechSynthesisUtterance === 'function' ? speechSynthesis : null;
+const words = {}, asked = {};   // a story's paragraphs (null: it has none), and the fetch of them
+const fetchWords = id => asked[id] ??= fetch(`text/${id}.json`)
+  .then(r => r.ok ? r.json() : null)
+  .then(d => Array.isArray(d?.p) ? d.p.filter(p => typeof p === 'string' && p.trim()) : null)
+  .catch(() => null)
+  .then(p => { words[id] = p?.length ? p : null; return words[id]; });
+
+// What is said: the title, then the story, without what only the page needs - the reading time
+// (37 of the 206 posts open with it), a photo's credit, emoji and bare links.
+const SILENT = [/tiempo estimado de lectura/i, /^(fotograf[ií]a|foto|imagen)\b/i];
+const sayable = p => p.replace(/https?:\/\/\S+/g, '').replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').replace(/ ([.,;:!?])/g, '$1').trim();
+const readable = (s, paragraphs) => [sayable(s.t), ...paragraphs
+  .filter((p, i) => !(i < 3 && p.split(' ').length <= 12 && SILENT.some(r => r.test(sayable(p)))))
+  .map(sayable).filter(p => /\p{L}/u.test(p))];
+const joinUp = (parts, max) => parts.reduce((out, part) => {
+  const last = out.length ? out[out.length - 1] : null;
+  if (last !== null && (last + ' ' + part).length <= max) out[out.length - 1] = last + ' ' + part; else out.push(part);
+  return out;
+}, []);
+// Whole sentences where they fit; a long one at its commas, and a clause with none at its spaces.
+const pieces = p => joinUp(p.split(/(?<=[.!?…][»”"')\]]*)\s+/).flatMap(sentence => sentence.length <= PIECE ? [sentence]
+  : sentence.split(/(?<=[,;:])\s+/).flatMap(c => c.length <= PIECE ? [c] : joinUp(c.split(' '), PIECE))), PIECE);
+const wordsIn = parts => parts.join(' ').split(' ').length;
+const minutes = n => Math.max(1, Math.round(n / (PACE * voice.rate)));
+const rateName = () => `${String(voice.rate).replace('.', ',')}×`;
+
+const voice = {id: null, owner: null, parts: [], at: 0, piece: 0, state: 'idle', rate: 1, run: 0, by: null, none: false};
+try { const r = +localStorage.getItem(RATE_KEY); if (RATES.includes(r)) voice.rate = r; } catch {}
+const refresh = () => apps.forEach(a => a.voiced());
+// The phone's Spanish voice: its default one, else Spain's, else any. None at all is said, and it
+// reads with whatever voice the phone has.
+const pickVoice = () => {
+  const all = speech?.getVoices?.() ?? [], es = all.filter(v => /^es([-_]|$)/i.test(v.lang));
+  voice.by = es.find(v => v.default) ?? es.find(v => /^es[-_]ES$/i.test(v.lang)) ?? es[0] ?? null;
+  voice.none = all.length > 0 && !es.length;
+};
+speech?.addEventListener?.('voiceschanged', () => { pickVoice(); refresh(); });
+
+function say() {
+  const run = ++voice.run, u = new SpeechSynthesisUtterance(voice.parts[voice.at][voice.piece]);
+  u.lang = voice.by?.lang ?? 'es-ES';
+  if (voice.by) u.voice = voice.by;
+  u.rate = voice.rate;
+  u.onend = () => { if (run === voice.run) onward(); };
+  u.onerror = e => { if (run === voice.run && !['interrupted', 'canceled'].includes(e.error)) { voice.state = 'failed'; refresh(); } };
+  speech.speak(u);
+}
+function onward() {
+  if (++voice.piece < voice.parts[voice.at].length) { say(); return refresh(); }
+  if (voice.at + 1 < voice.parts.length) { voice.at++; voice.piece = 0; say(); } else { voice.piece = 0; voice.state = 'ended'; }
+  refresh();
+}
+const hush = () => { voice.run++; speech?.cancel(); };
+// With its words already here (they are fetched when the story opens), the first word is said in
+// the tap itself: Safari on the iPhone speaks only from a tap.
+function hear(s, owner) {
+  if (!speech) return;
+  if (voice.id === s.id && voice.state === 'paused') return resume(owner);
+  hush();
+  Object.assign(voice, {id: s.id, owner, parts: [], at: 0, piece: 0, state: 'loading'});
+  const go = p => {
+    if (voice.id !== s.id || voice.state !== 'loading') return;
+    if (!p) voice.state = 'none';
+    else { voice.parts = readable(s, p).map(pieces); voice.state = 'playing'; pickVoice(); say(); }
+    refresh();
+  };
+  if (s.id in words) go(words[s.id]); else { refresh(); fetchWords(s.id).then(go); }
+}
+const pause = () => { if (voice.state === 'playing') { hush(); voice.state = 'paused'; refresh(); } };
+function resume(owner) { if (voice.state !== 'paused') return; voice.owner = owner; voice.state = 'playing'; say(); refresh(); }
+// Back starts the paragraph again, and goes to the one before only from its beginning.
+function jump(d) {
+  if (!voice.parts.length) return;
+  const at = d < 0 && voice.piece > 0 ? voice.at : Math.max(0, Math.min(voice.parts.length - 1, voice.at + d));
+  hush();
+  Object.assign(voice, {at, piece: 0});
+  if (voice.state === 'ended') voice.state = 'paused';
+  if (voice.state === 'playing') say();
+  refresh();
+}
+function faster() {
+  voice.rate = RATES[(RATES.indexOf(voice.rate) + 1) % RATES.length];
+  try { localStorage.setItem(RATE_KEY, voice.rate); } catch {}
+  if (voice.state === 'playing') { hush(); say(); }
+  refresh();
+}
+const stop = () => { hush(); Object.assign(voice, {id: null, owner: null, parts: [], at: 0, piece: 0, state: 'idle'}); refresh(); };
+const remaining = () => minutes(wordsIn(voice.parts.slice(voice.at).flat().slice(voice.piece)));
+const progress = () => {
+  if (voice.state === 'ended') return 100;
+  const all = voice.parts.flat(), before = voice.parts.slice(0, voice.at).flat().length + voice.piece;
+  return all.length ? Math.round(100 * all.slice(0, before).join(' ').length / all.join(' ').length) : 0;
+};
+
 function App(root, {local, ...init}, uid) {
   const st = {tab: 'novedades', cat: '', shown: 12, story: null, from: [], mode: 'conexiones', centre: 0, trail: [], pick: 0, fly: null, bubble: 'ambiente', picker: false, undo: null, in: false, by: 'google', list: 'saved', sure: false, ...init};
   const use = () => { store = st.in ? account : local; };
   const pos = {};
   let where = '';
-  root.innerHTML = `<div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 46 14"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="8" rx="1"/><rect x="10" y="2" width="3" height="11" rx="1"/><path d="M22 1h19a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H22a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z"/></svg></div><div class="view" tabindex="-1"></div><div class="toast" role="status" hidden></div><nav class="tabs" aria-label="Secciones"></nav>`;
-  const view = root.querySelector('.view'), nav = root.querySelector('.tabs'), toast = root.querySelector('.toast');
+  root.innerHTML = `<div class="status" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 46 14"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="8" rx="1"/><rect x="10" y="2" width="3" height="11" rx="1"/><path d="M22 1h19a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H22a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3z"/></svg></div><div class="view" tabindex="-1"></div><div class="mini" role="region" aria-label="Escuchando" hidden></div><div class="toast" role="status" hidden></div><nav class="tabs" aria-label="Secciones"></nav>`;
+  const view = root.querySelector('.view'), nav = root.querySelector('.tabs'), toast = root.querySelector('.toast'), mini = root.querySelector('.mini');
 
   const saveBtn = (s, cls) => `<button class="${cls}" data-a="save" data-v="${s.id}" data-k="save-${s.id}" aria-pressed="${store.saved.has(s.id)}" aria-label="Guardar: ${esc(s.t)}">${icon('guardado')}</button>`;
   const meta = s => `${when(s.d)}, ${s.m} min de lectura`;
@@ -409,6 +546,53 @@ function App(root, {local, ...init}, uid) {
     return `<div class="panel" style="${paint(s.c)}"><img src="img/${esc(s.p)}" alt=""><div><span class="why">${esc(reason(r))}</span><span class="title">${esc(s.t)}</span></div><div class="acts"><button class="btn" data-a="open" data-v="${s.id}" data-k="deck-open-${i}">Abrir</button><button class="btn" data-a="centre" data-v="${s.id}" data-k="deck-go-${i}">Explorar desde aquí</button></div></div>`;
   }).join('')}</div>`;
   const here = s => `<div class="here" style="${paint(s.c)}">${st.trail.length ? `<button class="round" data-a="uncentre" data-k="uncentre" aria-label="Volver a la historia anterior">${icon('back')}</button>` : `<span class="dot">${icon(s.c)}</span>`}<button class="open" data-a="open" data-v="${s.id}" data-k="here-open"><span class="small">En el centro</span><span class="title">${esc(s.t)}</span></button><button class="round" data-a="shuffle" data-k="shuffle" aria-label="Empezar por otra historia">${icon('otra')}</button></div>`;
+
+  // Escuchar: a button while it is not this story playing, its player while it is.
+  const listenCard = s => {
+    const state = voice.id === s.id ? voice.state : 'idle', p = words[s.id];
+    let body;
+    if (!speech) body = '<p class="small">Este navegador no puede leer en voz alta.</p>';
+    else if (p === null || state === 'none') body = '<p class="small">Esta historia aún no se puede escuchar aquí.</p>';
+    else if (state === 'idle' || state === 'failed') body = `<button class="btn wide" data-a="listen" data-v="${s.id}" data-k="listen-${s.id}">${icon('escuchar')}Escuchar${p ? ` · ${minutes(wordsIn(readable(s, p)))} min` : ''}</button>${state === 'failed' ? '<p class="small">No se ha podido leer. Vuelve a intentarlo.</p>' : ''}`;
+    else body = player(s, state);
+    return `<section class="listen" data-id="${s.id}" aria-label="Escuchar la historia">${body}</section>`;
+  };
+  const player = (s, state) => {
+    const waiting = state === 'loading', ended = state === 'ended', playing = state === 'playing', n = voice.parts.length;
+    // The paragraph being read, and in it the piece being said, to follow with the eyes.
+    const said = waiting ? 'Preparando la lectura…' : ended ? 'Has llegado al final.'
+      : (voice.parts[voice.at] ?? []).map((piece, i) => `<span${i === voice.piece ? ' class="on"' : ''}>${esc(piece)}</span>`).join(' ');
+    const toggle = ended ? `<button class="playbig" data-a="listen" data-v="${s.id}" data-k="vagain" aria-label="Volver a escuchar">${icon('play')}</button>`
+      : `<button class="playbig" data-a="${playing ? 'vpause' : 'vplay'}" data-k="vtoggle" aria-label="${playing ? 'Pausar' : 'Seguir escuchando'}"${waiting ? ' disabled' : ''}>${icon(playing ? 'pausa' : 'play')}</button>`;
+    return `<div class="now" style="${paint(s.c)}">
+      <div class="bar" role="progressbar" aria-label="Párrafo ${Math.min(voice.at + 1, n || 1)} de ${n || 1}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress()}"><span style="width:${progress()}%"></span></div>
+      <p class="said" lang="es">${said}</p>
+      <div class="controls"><button class="round" data-a="vprev" data-k="vprev" aria-label="Párrafo anterior"${waiting ? ' disabled' : ''}>${icon('anterior')}</button>${toggle}<button class="round" data-a="vnext" data-k="vnext" aria-label="Párrafo siguiente"${waiting || ended ? ' disabled' : ''}>${icon('siguiente')}</button><button class="rate" data-a="vrate" data-k="vrate" aria-label="Velocidad ${rateName()}, cambiar">${rateName()}</button></div>
+      <p class="small">${ended || waiting ? '' : `Quedan ${remaining()} min. `}La lee la voz de este móvil${voice.by ? ` (${esc(voice.by.name)})` : ''}.${voice.none ? ' No tiene voz en español: la lee con la que tiene.' : ''}</p>
+      <button class="btn ghost" data-a="vstop" data-k="vstop">${icon('cerrar')}Dejar de escuchar</button></div>`;
+  };
+  const miniBar = () => {
+    const s = S[voice.id], playing = voice.state === 'playing';
+    const what = voice.state === 'ended' ? 'Has llegado al final' : voice.state === 'loading' ? 'Preparando la lectura…' : `${playing ? 'Escuchando' : 'En pausa'}. Quedan ${remaining()} min`;
+    return `<div style="${paint(s.c)}"><button class="open" data-a="vopen" data-k="mini-open" aria-label="Abrir la historia que escuchas: ${esc(s.t)}"><img src="img/${esc(s.p)}" alt=""><span class="body"><span class="title">${esc(s.t)}</span><span class="small">${what}</span></span></button>${voice.state === 'ended' || voice.state === 'loading' ? '<span></span>' : `<button class="round" data-a="${playing ? 'vpause' : 'vplay'}" data-k="mini-toggle" aria-label="${playing ? 'Pausar' : 'Seguir escuchando'}">${icon(playing ? 'pausa' : 'play')}</button>`}<button class="round" data-a="vstop" data-k="mini-stop" aria-label="Dejar de escuchar">${icon('cerrar')}</button></div>`;
+  };
+  // Redrawn in place, as the voice moves on, without redrawing the screen under the reader.
+  function voiced() {
+    const had = root.contains(document.activeElement) ? document.activeElement.dataset?.k : null;
+    view.querySelectorAll('.listen').forEach(card => { card.outerHTML = listenCard(S[+card.dataset.id]); });
+    view.querySelectorAll('.said').forEach(box => {
+      const on = box.querySelector('.on');
+      if (on) box.scrollTop = on.getBoundingClientRect().top - box.getBoundingClientRect().top - 8;
+    });
+    const show = voice.id !== null && voice.owner === uid && st.story !== voice.id && !['idle', 'none'].includes(voice.state);
+    mini.hidden = !show;
+    mini.innerHTML = show ? miniBar() : '';
+    root.classList.toggle('playing', show);
+    if (!had || document.activeElement?.dataset?.k === had) return;
+    // The button pressed may have become another: from Escuchar to the player's, and back.
+    const k = sel => root.querySelector(`[data-k="${CSS.escape(sel)}"]`);
+    (k(had) ?? (had.startsWith('listen-') || had === 'vagain' ? k('vtoggle') : had.startsWith('v') ? k('listen-' + st.story) : null) ?? view).focus({preventScroll: true});
+  }
 
   const screens = {
     novedades() {
@@ -454,6 +638,7 @@ function App(root, {local, ...init}, uid) {
     story() {
       const s = S[st.story];
       return `<article><div class="hero" style="${paint(s.c)}"><button class="back" data-a="back" data-k="back" aria-label="Volver">${icon('back')}</button><img src="img/${esc(s.p)}" alt="">${saveBtn(s, 'save')}<div class="txt"><span class="kind">${icon(s.c)}${CATS[s.c].name}</span><h2 class="title">${esc(s.t)}</h2><span class="meta">${meta(s)}</span></div></div>
+        ${listenCard(s)}
         ${s.u.startsWith('https://') ? `<a class="btn wide" href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">Leer en inspiringnews.ai</a>` : ''}
         <h3 class="sub">Sigue lo que te interesa</h3><div class="chips wrap">${['cat:' + s.c, ...s.n.slice(0, 3).map(n => 'name:' + n)].map(followChip).join('')}</div>
         ${s.r.length ? `<h3 class="sub">Sigue leyendo</h3>${s.r.map(r => row(S[r[0]], reason(r))).join('')}` : ''}<div style="height:20px"></div></article>`;
@@ -523,6 +708,8 @@ function App(root, {local, ...init}, uid) {
     view.scrollTop = pos[next] ?? 0;
     if (focus) (root.querySelector(`[data-k="${CSS.escape(focus)}"]`) ?? view).focus({preventScroll: true});
     where = next;
+    voiced();
+    if (st.story !== null && !(st.story in words)) fetchWords(st.story).then(voiced);
   }
 
   const act = {
@@ -553,6 +740,15 @@ function App(root, {local, ...init}, uid) {
     follow(v) { flip(store.follow, v); return true; },
     hide(v) { store.hidden.add(+v); st.undo = +v; return true; },
     undo() { store.hidden.delete(st.undo); st.undo = null; return true; },
+    // Escuchar: drawn in place by voiced(), never the whole screen.
+    listen(v) { hear(S[+v], uid); return 'drawn'; },
+    vpause() { pause(); return 'drawn'; },
+    vplay() { resume(uid); return 'drawn'; },
+    vprev() { jump(-1); return 'drawn'; },
+    vnext() { jump(1); return 'drawn'; },
+    vrate() { faster(); return 'drawn'; },
+    vstop() { stop(); return 'drawn'; },
+    vopen() { act.open(voice.id); },
   };
   const run = el => {
     use();
@@ -564,7 +760,7 @@ function App(root, {local, ...init}, uid) {
     const el = e.target.closest('g[data-a]');
     if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); run(el); }
   });
-  return {render, keep: () => ({in: st.in, by: st.by, local: flat(local)})};
+  return {render, voiced, keep: () => ({in: st.in, by: st.by, local: flat(local)})};
 }
 
 async function start(data) {

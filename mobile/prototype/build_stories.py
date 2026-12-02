@@ -1,6 +1,7 @@
 """
-The mobile prototype's stories.json, and its photos in img/ (not in git),
-from the posts the app shows. Not run by itself:
+The mobile prototype's stories.json, its photos in img/ and each story's
+words in text/ (neither in git), from the posts the app shows. Not run by
+itself:
 
     ./scripts/update_app.sh
 
@@ -47,13 +48,24 @@ SKIP = {"BBC", "Infobae", "The Guardian", "Science", "Nature", "Plataforma Edito
 SIZES = ("medium_large_webp", "medium_large", "full")
 
 
+def paragraphs(text):
+    """A post's text as the site wrote it, a paragraph at a time: blank lines part them."""
+
+    return [" ".join(part.split()) for part in (text or "").split("\n\n") if part.strip()]
+
+
 def build(articles, entities, manifest, images, out=OUT):
     """
-    stories.json and img/ in `out`; how many stories. `articles` are dicts of
-    url, title, section, published, words and topics (ours, best first),
-    `entities` of url, name and kind, `manifest` the photos' posts by url and
-    `images` their folder. Only a story in one of the categories and with a
-    WebP photo is kept. Nothing changes when none is left.
+    stories.json, img/ and text/ in `out`; how many stories. `articles` are
+    dicts of url, title, section, published, words, topics (ours, best
+    first) and text (the post's), `entities` of url, name and kind,
+    `manifest` the photos' posts by url and `images` their folder. Only a
+    story in one of the categories and with a WebP photo is kept. Nothing
+    changes when none is left.
+
+    text/<id>.json is a story's words, {"p": [paragraph, ...]}, read when the
+    reader asks to hear it (2026-12-02). Out of git like the photos: the
+    repository is public, and the posts are the site's.
     """
     images, out = Path(images), Path(out)
 
@@ -89,6 +101,9 @@ def build(articles, entities, manifest, images, out=OUT):
     fresh = out / "img.part"
     shutil.rmtree(fresh, ignore_errors=True)
     fresh.mkdir(parents=True)
+    words = out / "text.part"
+    shutil.rmtree(words, ignore_errors=True)
+    words.mkdir(parents=True)
 
     rows = []
     for i, a in enumerate(S):
@@ -124,6 +139,9 @@ def build(articles, entities, manifest, images, out=OUT):
                 break
         name = f"{i}.webp"
         shutil.copyfile(images / photo(a["url"]), fresh / name)
+        if paragraphs(a.get("text")):
+            (words / f"{i}.json").write_text(json.dumps({"p": paragraphs(a["text"])}, ensure_ascii=False, separators=(",", ":")),
+                                             encoding="utf-8")
         rows.append({"id": i, "t": " ".join(a["title"].split()), "c": CAT[a["section"]], "d": a["published"][:10],
                      "m": max(1, round(int(a["words"]) / 200)), "u": a["url"], "p": name,
                      "n": sorted(names[i], key=lambda n: (-len(shared[n]), n))[:8],
@@ -134,6 +152,8 @@ def build(articles, entities, manifest, images, out=OUT):
         "[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in rows) + "\n]\n", encoding="utf-8")
     shutil.rmtree(out / "img", ignore_errors=True)
     os.replace(fresh, out / "img")
+    shutil.rmtree(out / "text", ignore_errors=True)
+    os.replace(words, out / "text")
     os.replace(partial, out / "stories.json")
     return len(rows)
 

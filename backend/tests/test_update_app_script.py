@@ -419,6 +419,9 @@ def test_the_prototype_is_built_from_the_same_posts(tmp_path, monkeypatch):
     # Both name Ada and Vic, and are about space.
     assert sorted(built[0]["n"]) == ["Ada", "Vic"] and built[0]["r"][0][0] == 1
     assert sorted(path.name for path in (out / "img").iterdir()) == ["0.webp", "1.webp"]
+    # Each story's words, for listening to it, a paragraph at a time as the site parts them.
+    assert sorted(path.name for path in (out / "text").iterdir()) == ["0.json", "1.json"]
+    assert json.loads((out / "text" / "0.json").read_text(encoding="utf-8")) == {"p": [" ".join(["Un texto."] * 300)]}
     assert not list(out.glob("*.part"))
 
 
@@ -433,6 +436,22 @@ def test_the_prototype_is_left_alone_when_there_is_nothing_to_build_it_from(tmp_
         stories.build([article], [], {}, tmp_path / "images", tmp_path)
 
     assert (tmp_path / "img" / "0.webp").read_bytes() == b"old" and (tmp_path / "stories.json").read_text() == "old"
+
+
+def test_a_story_s_words_keep_its_paragraphs_and_one_without_any_has_none(tmp_path):
+
+    shown = [post(1), post(2)]
+    folder = tmp_path / "images"
+    manifest = photos(folder, *shown)
+    texts = {shown[0].url: "Primero,\n con un salto.\n\n\n  Segundo.  \n\n", shown[1].url: "  "}
+    articles = [{"url": p.url, "title": p.title, "section": "Sociedad", "published": f"2026-11-0{p.wp_id}", "words": 2,
+                 "topics": [], "text": texts[p.url]} for p in shown]
+
+    assert stories.build(articles, [], manifest, folder, tmp_path / "out") == 2
+
+    # The newest first: story 0 is post 2, which has no words, so no file and no Escuchar.
+    assert [path.name for path in (tmp_path / "out" / "text").iterdir()] == ["1.json"]
+    assert json.loads((tmp_path / "out" / "text" / "1.json").read_text(encoding="utf-8")) == {"p": ["Primero, con un salto.", "Segundo."]}
 
 
 def test_the_prototype_is_the_same_every_time(tmp_path):
