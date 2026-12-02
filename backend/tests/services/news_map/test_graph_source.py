@@ -656,3 +656,52 @@ def test_the_sites_labels_come_from_its_list_and_place_a_story_without_a_topic(t
     assert found["section"] == "Medio ambiente" and found["categories"] == ["Medio ambiente"]
     assert found["tags"] == ["Océanos", "Berlín"] and found["topicFrom"] == "WordPress"
     assert index.links(by_title["Una historia sobre dos"].id)["wordpress"]["topicFrom"] == "classifier"
+
+
+# --- The story's own words (2026-12-02, GET /map/articles/{id}/text) --------
+
+
+def test_a_site_post_s_text_is_served_in_paragraphs_with_its_sources(tmp_path):
+
+    path = site_file(
+        tmp_path, "uno",
+        text="Primer párrafo.\n\n  Segundo, con tres palabras más. \n\n\n",
+        sources=[{"text": "Euronews ES", "url": "https://es.euronews.com/x"}, {"text": "Un libro", "url": None},
+                 {"text": "Otro", "url": "javascript:alert(1)"}, {"text": "  "}, "no es un dict"],
+    )
+    other = {**row("otra"), "url": "https://www.theguardian.com/una-historia", "title": "De otro medio"}
+    index = GraphMapIndex(RecordingGraphClient([ReadResult(["url"], [row("uno"), other], False, [])]), site_path=path)
+
+    found = index.text(reader_id(row("uno")["url"]))
+
+    assert found["paragraphs"] == ["Primer párrafo.", "Segundo, con tres palabras más."] and found["words"] == 7
+    assert found["title"] == "Una historia sobre uno" and found["url"] == row("uno")["url"]
+    # Only http(s) links leave, and an item with no words is no item.
+    assert found["sources"] == [
+        {"text": "Euronews ES", "url": "https://es.euronews.com/x"}, {"text": "Un libro", "url": None},
+        {"text": "Otro", "url": None},
+    ]
+
+    # Another outlet's body never leaves the server, nor anything for no story.
+    assert index.text(reader_id(other["url"])) is None and index.text("0" * 16) is None
+
+
+def test_a_post_brought_in_before_its_text_was_kept_has_none_yet(tmp_path):
+
+    index = GraphMapIndex(RecordingGraphClient([rows("uno")]), site_path=site_file(tmp_path, "uno"), site_only=True)
+
+    assert index.text(reader_id(row("uno")["url"])) is None
+
+
+def test_the_route_serves_a_site_post_s_text_and_404_for_any_other_story(tmp_path, monkeypatch):
+
+    path = site_file(tmp_path, "uno", text="Un texto.")
+    index = GraphMapIndex(RecordingGraphClient([rows("uno")]), site_path=path, site_only=True)
+    monkeypatch.setattr(map_routes, "get_map_index", lambda: index)
+    client = TestClient(app)
+
+    response = client.get(f"/map/articles/{reader_id(row('uno')['url'])}/text")
+    assert response.status_code == 200 and response.json()["paragraphs"] == ["Un texto."]
+
+    assert client.get(f"/map/articles/{'0' * 16}/text").status_code == 404
+    assert client.get("/map/articles/not-an-id/text").status_code == 422

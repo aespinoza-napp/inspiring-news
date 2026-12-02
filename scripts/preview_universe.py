@@ -61,7 +61,7 @@ def fold(text: str) -> str:
 
 
 class Local:
-    """What the stub cannot answer for a synthetic map: links and search."""
+    """What the stub cannot answer for a synthetic map: links, a story's words and search."""
 
     def __init__(self, document: dict):
 
@@ -97,6 +97,18 @@ class Local:
             "related": [{"id": a["id"][j], "title": a["title"][j], "x": a["x"][j], "y": a["y"][j],
                          "score": round(sum(r["weight"] for r in why), 4), "via": why} for j, why in ranked],
         }
+
+    def text(self, article_id: str) -> dict | None:
+        """A made-up story's words, as GET /map/articles/{id}/text gives a site post's; every other one has none."""
+
+        a = self.document["articles"]
+        i = self.index.get(article_id)
+        if i is None or i % 2:
+            return None
+        paragraphs = [f"{a['title'][i]}: the opening of a made-up story, long enough to be read as one, with nothing in it."]
+        paragraphs += [f"Paragraph {n} of a story nobody wrote, here so the panel has more to open." for n in range(2, 6)]
+        return {"id": article_id, "title": a["title"][i], "url": None, "paragraphs": paragraphs,
+                "words": sum(len(p.split()) for p in paragraphs), "sources": [{"text": "A source", "url": "https://example.org/"}]}
 
     def search(self, query: str) -> dict:
 
@@ -147,8 +159,9 @@ def handler_for(backend: str, local: Local | None = None, site: Path = UNIVERSE 
 
             parts = urlsplit(self.path)
             answer = None
-            if parts.path.startswith("/api/map/articles/") and parts.path.endswith("/links"):
-                answer = local.links(parts.path.split("/")[4])
+            if parts.path.startswith("/api/map/articles/") and parts.path.endswith(("/links", "/text")):
+                ask = local.links if parts.path.endswith("/links") else local.text
+                answer = ask(parts.path.split("/")[4])
                 if answer is None:
                     self.send_error(404)
                     return True

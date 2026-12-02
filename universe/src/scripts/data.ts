@@ -173,6 +173,18 @@ export interface Links {
   related: { id: string; title: string; thumb?: string | null; x: number; y: number; score: number; via: { kind: string; via: string; weight: number }[] }[];
 }
 
+// A story's own words (2026-12-02): only the site's own posts have them;
+// any other story answers 404, since another outlet's body never leaves the
+// backend (map_routes.py GET /map/articles/{id}/text).
+export interface StoryText {
+  id: string;
+  title: string;
+  url: string | null;
+  paragraphs: string[];
+  words: number;
+  sources: { text: string; url: string | null }[];
+}
+
 export interface SearchResult {
   kind: "article" | "entity";
   id?: string;
@@ -219,6 +231,8 @@ async function json<T>(response: Response): Promise<T> {
 export const api = {
   universe: () => fetch("/api/map/articles", { cache: "no-cache" }).then((r) => json<MapDocument>(r)).then(decode),
   links: (id: string) => fetch(`/api/map/articles/${id}/links`).then((r) => json<Links>(r)),
+  // null when the story has no text of ours: not an error.
+  text: (id: string) => fetch(`/api/map/articles/${id}/text`).then((r) => (r.status === 404 ? null : json<StoryText>(r))),
   search: (q: string, semantic: boolean) =>
     fetch(`/api/map/search?q=${encodeURIComponent(q)}&semantic=${semantic}`).then((r) => json<{ results: SearchResult[]; semantic: string }>(r)),
   forYou: (body: unknown) =>

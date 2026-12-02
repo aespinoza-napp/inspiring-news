@@ -384,3 +384,24 @@ def test_a_post_says_the_same_whatever_the_dates_precision():
 
     assert fingerprint("A", "b", "2026-12-01T14:54:54+00:00") == fingerprint("A", "b", "2026-12-01T14:54:54Z")
     assert fingerprint("A", "b", None) != fingerprint("A b", "", None)
+
+
+def test_the_list_keeps_each_posts_text_and_sources_for_the_app(tmp_path):
+
+    made = Made(tmp_path)
+    made.update(post(1, source_list=[{"text": "Euronews ES", "url": "https://es.euronews.com/x"}]))
+
+    entry = read_site_file(made.path)["posts"]["1"]
+    assert entry["text"] == "El texto de la historia 1." and entry["sources"] == [{"text": "Euronews ES", "url": "https://es.euronews.com/x"}]
+
+
+def test_a_changed_post_keeps_its_old_text_until_the_new_one_is_in(tmp_path):
+
+    made = Made(tmp_path)
+    made.update(post(1))
+    made.reaches_the_graph = False
+
+    made.update(replace(post(1), text="Otro texto."))
+
+    # Not in the graph, so the app still shows the old story, with its old words.
+    assert read_site_file(made.path)["posts"]["1"]["text"] == "El texto de la historia 1."

@@ -66,6 +66,10 @@ OPEN_ENDPOINTS = {
     # A story's photo, downloaded from the site that shows it to anyone; only
     # a file the images manifest lists (news_map/graph_source.py).
     ("GET", "/map/images/{name}"),
+    # A story's own words, only for one of the site's own posts, which the
+    # site shows anyone; any other story's body is a 404
+    # (news_map/graph_source.py GraphMapIndex.text).
+    ("GET", "/map/articles/{article_id}/text"),
     # Searching those same articles and their names. The part that costs
     # (embedding the query in inference/) is limited per client
     # (src/services/news_map/search.py).

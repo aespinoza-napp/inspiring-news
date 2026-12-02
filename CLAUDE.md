@@ -55,7 +55,11 @@ src.main:app --port 8001`.
   serves the import's downloaded photos ("Photos, and names without the sources").
   **Since 2026-12-01 the app shows only what the site publishes** (`MAP_SITE_ONLY`
   in `.env`, the author's choice for now): `./scripts/update_app.sh` after each
-  publication does everything ("Only the site's posts, and one command").
+  publication does everything ("Only the site's posts, and one command"), and
+  since 2026-12-02 also brings the news the pipeline proposes into the lake and
+  the graph, unchecked and not shown (`--no-news` skips it). A site post's panel
+  shows its text, and every story a web of the names it shares ("The news the
+  pipeline proposes, a story's words, and how it connects").
 - `mobile/` — the readers' mobile app: **only a clickable prototype** (30 Nov 2026,
   `mobile/prototype/`), static, with real stories and a demonstration sign-in; no
   backend behind it. Its photos are not in git (public repository):
@@ -99,6 +103,7 @@ src.main:app --port 8001`.
 | The thesis defence: likely questions, the structural gaps, what to do next | `docs/thesis-defense-brief.md` (3 Nov), `docs/audit-2026-10-28.md` |
 | One article's journey across every stage (round → job → lake → reader → draft) | `/trace` (`frontend/CLAUDE.md`), `GET /trace`, `backend/src/services/trace.py` |
 | Bringing the app up to date after a publication, in one command: the site's published posts by its API, what is new or changed into the lake and the graph, what was taken down out of the app, the photos, the prototype | `./scripts/update_app.sh` (`--dry-run` to look), `scripts/update_app.py`, `backend/src/services/imports/site_sync.py`, `wordpress_site.py`, `POST /imports/site`, `docs/decisions/news-map.md` ("Only the site's posts, and one command") |
+| The news the pipeline proposes into the database in one command: a discovery round per topic group, the AI's picks downloaded, enriched (unchecked) into the lake and the graph, never over an article already there or one being checked; not shown in the app | `./scripts/update_news.sh` (step 7 of `update_app.sh`), `scripts/update_news.py`, `backend/src/services/imports/news_sync.py`, `POST /imports/news`, `docs/decisions/news-map.md` ("The news the pipeline proposes") |
 | Bringing in a WordPress export unverified, to compare on the same articles (lake + graph, not the reader); its list of sources cut from the text, its photos kept and downloaded | `scripts/import_wordpress.py`, `scripts/wordpress_images.py` (then `optimize_map_photos.py`, WebP), `backend/src/services/imports/`, `POST /imports/wordpress`, `docs/decisions/storage.md` ("Imports") |
 | Pipeline stages, entry points, container | `backend/CLAUDE.md` |
 | What decides whether an article is checked at all | `backend/src/services/admission/README.md` |
@@ -137,7 +142,7 @@ src.main:app --port 8001`.
 | Trending: the signals (Google Trends, r/UpliftingNews...), the lens on /discover, the checked positive angle, the TikTok embed; why TikTok is never scraped | `docs/decisions/trends.md` |
 | Where the time goes; what made it faster; the model's hardware, threads and the dev laptop's integrated GPU | `docs/decisions/performance.md`, `scripts/bench_ollama.py`, `scripts/ollama_igpu.sh` |
 | Laya: typed decisions in `inference/` (`/decisions`), what was fine-tuned, what was adopted (nothing yet) | `docs/decisions/laya.md`, `backend/data/evaluation/experiments/laya/` |
-| The readers' app: the news map, search, Today, accounts; its layout, renderer, threat model and budget; For you as a PageRank from the reader's own stories (`walk.py`, measured by `experiments for-you`) | `docs/decisions/news-map.md` ("For you walks the news"), `backend/data/evaluation/experiments/for_you/` |
+| The readers' app: the news map, search, Today, accounts; its layout, renderer, threat model and budget; For you as a PageRank from the reader's own stories (`walk.py`, measured by `experiments for-you`); how a story connects (the web of names it shares, `universe/src/scripts/web.ts`) and a site post's own text | `docs/decisions/news-map.md` ("For you walks the news", "how it connects"), `backend/data/evaluation/experiments/for_you/` |
 | Ready-to-paste `/goal` prompts for the harness, CI and the integration test | `docs/goals.md` |
 | The two editions (Positive / Devastating): what the switch changes, its sources, and why the Devastating one is not fact-checked | `docs/decisions/editions.md`, `backend/src/config/editions.py` |
 

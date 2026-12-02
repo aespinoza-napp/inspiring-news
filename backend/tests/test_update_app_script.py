@@ -70,10 +70,13 @@ def document(*posts):
 class Backend:
     """The backend, as `call` reaches it."""
 
-    def __init__(self, shown, failed=0, plan_status=202):
+    def __init__(self, shown, failed=0, plan_status=202, news=None):
         self.shown, self.failed, self.plan_status = shown, failed, plan_status
         self.asked: list[str] = []
         self.sent = None
+        # What GET /imports/news ends with (scripts/update_news.py).
+        self.news = news or news_state()
+        self.news_sent = None
         self.health = {"neo4j": {"ok": True}, "inference": {"ok": True}, "llm": {"ok": False}}
 
     def __call__(self, base, method, path, body=None, timeout=0):
@@ -82,6 +85,12 @@ class Backend:
 
         if path == "/healthz":
             return 503, {"ok": False, "checks": self.health}
+
+        if path == "/imports/news":
+            if method == "POST":
+                self.news_sent = body
+                return 202, {"running": True}
+            return 200, self.news
 
         if method == "POST":
             self.sent = body
@@ -96,6 +105,22 @@ class Backend:
                          "summary": {"broughtIn": 1 - self.failed, "failed": self.failed, "shown": 2}}
 
         return 200, self.shown
+
+
+def news_state(failed=0, rounds_failed=0, error=None):
+    """GET /imports/news at the end of a run: one article brought in, one already there."""
+
+    results = [
+        {"group": "health", "kind": "new", "title": "Una vacuna", "url": "https://example.org/a", "seconds": 12.3,
+         **({"error": "no Neo4j"} if failed else {})},
+        {"group": "health", "kind": "stored", "title": "Ya estaba", "url": "https://example.org/b", "seconds": 0.0},
+    ]
+    rounds = [{"group": "health", "candidates": 9, "picks": 2, "error": None},
+              {"group": "culture", "candidates": 0, "picks": 0, "error": "The AI's selection failed: LLM down" if rounds_failed else None}]
+
+    return {"running": False, "stage": "finished", "error": error, "results": results, "rounds": rounds,
+            "summary": None if error else {"broughtIn": 1 - failed, "alreadyStored": 1, "beingAnalysed": 0, "failed": failed,
+                                           "roundsFailed": rounds_failed}}
 
 
 @pytest.fixture
@@ -141,13 +166,17 @@ def test_everything_in_order_and_0_when_the_app_and_the_site_agree(ready, capsys
     # Looked at first, then the photos, so that a story is never shown without its own.
     assert ready.backend.asked == [
         "GET /healthz", "POST /imports/site?dry=true", "POST /imports/site", "GET /imports/site", "GET /map/articles",
+        # Then the news the pipeline proposes, into the database.
+        "POST /imports/news", "GET /imports/news",
     ]
     assert ready.order == ["photos", "prototype"]
+    assert ready.backend.news_sent == {"groups": ["society", "science", "environment", "culture", "health"], "perGroup": 2}
     assert ready.signed == (SITE, "editor", "abcd efgh")
     assert ready.backend.sent["items"] == 2 and ready.backend.sent["posts"][0]["wp_id"] == 1
 
     said = capsys.readouterr()
-    assert "exactly what the site publishes" in said.out
+    assert "exactly what the site publishes, and the news are in the database" in said.out
+    assert "Una vacuna" in said.out and "already in the database" in said.out
     assert not any(secret in said.out + said.err for secret in ("abcd efgh", "key-secret", "editor"))
 
 
@@ -157,7 +186,8 @@ def test_a_dry_run_only_looks(ready, capsys):
 
     assert app.main(["--dry-run"]) == 0
     assert ready.backend.asked == ["GET /healthz", "POST /imports/site?dry=true"] and ready.order == []
-    assert "1 new" in capsys.readouterr().out
+    said = capsys.readouterr().out
+    assert "1 new" in said and "would read the sources of 5 topic groups" in said
 
 
 def test_a_site_that_could_not_be_read_changes_nothing(ready, monkeypatch, capsys):
@@ -230,10 +260,50 @@ def test_the_options_reach_the_backend_both_times(ready):
     ready.use(Backend(document(post(1), post(2))))
     app.main(["--allow-removals", "--replace-checked"])
 
-    assert [asked for asked in ready.backend.asked if asked.startswith("POST")] == [
+    assert [asked for asked in ready.backend.asked if asked.startswith("POST /imports/site")] == [
         "POST /imports/site?dry=true&allowRemovals=true&replaceChecked=true",
         "POST /imports/site?allowRemovals=true&replaceChecked=true",
     ]
+
+
+# --- the news the pipeline proposes (scripts/update_news.py) ----------------
+
+
+def test_the_news_options_reach_the_backend_and_no_news_skips_them(ready, capsys):
+
+    ready.use(Backend(document(post(1), post(2))))
+    assert app.main(["--groups", "health", "culture", "--per-group", "1", "--min-score", "7.5", "--scorer", "laya"]) == 0
+    assert ready.backend.news_sent == {"groups": ["health", "culture"], "perGroup": 1, "minScore": 7.5, "scorer": "laya"}
+
+    ready.use(Backend(document(post(1), post(2))))
+    assert app.main(["--no-news"]) == 0
+    assert not any("news" in asked for asked in ready.backend.asked)
+    assert "skipped (--no-news)" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("state, says", [
+    (news_state(failed=1), "FAILED: no Neo4j"),
+    (news_state(rounds_failed=1), "culture: The AI's selection failed"),
+    (news_state(error="inference down"), "The run stopped: inference down"),
+])
+def test_news_that_were_not_all_brought_in_are_not_complete(ready, capsys, state, says):
+
+    ready.use(Backend(document(post(1), post(2)), news=state))
+
+    assert app.main([]) == 1
+
+    said = capsys.readouterr().out
+    assert says in said and "NOT complete" in said
+
+
+def test_a_backend_without_the_news_step_says_to_rebuild_it(ready, capsys):
+
+    backend = Backend(document(post(1), post(2)))
+    ready.use(lambda base, method, path, body=None, timeout=0: (404, {"detail": "Not Found"}) if path == "/imports/news"
+              else backend(base, method, path, body, timeout))
+
+    assert app.main([]) == 1
+    assert "--build --no-deps backend" in capsys.readouterr().err
 
 
 def test_what_is_missing_in_the_settings_is_said(ready, capsys):

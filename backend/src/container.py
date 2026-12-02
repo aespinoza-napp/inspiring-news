@@ -90,6 +90,7 @@ _graph_readers: dict = {}
 
 _wordpress_import = None
 _site_sync = None
+_news_sync = None
 
 _reader_index = None
 _map_index = None
@@ -523,6 +524,35 @@ def get_site_sync():
                 )
 
     return _site_sync
+
+
+def get_news_sync():
+    """
+    Backs /imports/news (services/imports/news_sync.py): the news the
+    pipeline proposes, discovered, chosen by the AI and brought in unchecked.
+    A singleton because it runs in the background, one at a time; in this
+    process because it writes the lake and the graph as an analysis does.
+    Its runs are kept beside the site's list, under imports/news/.
+    """
+
+    global _news_sync
+
+    if _news_sync is None:
+        with _lock:
+            if _news_sync is None:
+                from src.services.imports.news_sync import NewsSync
+
+                _news_sync = NewsSync(
+                    get_selection_service(),
+                    get_analysis_service(),
+                    get_graph_client(),
+                    get_ingestion_service().stored_urls,
+                    settings.SITE_PATH.parent.parent / "news",
+                    # Left to a full check a person started meanwhile.
+                    busy_urls=job_store.in_flight,
+                )
+
+    return _news_sync
 
 
 def get_reader_index():

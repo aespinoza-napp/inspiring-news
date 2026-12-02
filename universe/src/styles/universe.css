@@ -754,6 +754,129 @@ button {
   text-decoration: underline;
 }
 
+/* A story's own words (2026-12-02): only the site's own posts have them. */
+.hud-label .count {
+  margin-left: 0.5rem;
+  font-family: var(--mono);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.story-text p {
+  margin: 0 0 0.7rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.story-more {
+  font-weight: 600;
+}
+
+.story-sources {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* How a story connects (web.ts): the story in the middle, the names it
+   shares round it, the stories they reach outside. */
+.web-figure {
+  margin: 0 -0.4rem;
+}
+
+svg.web {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.web-line {
+  stroke-opacity: 0.45;
+  stroke-width: 1.1;
+  transition: stroke-opacity 0.2s;
+}
+
+.web-line.spoke {
+  stroke-opacity: 0.6;
+}
+
+.web-node {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.2s;
+}
+
+.web-node circle,
+.web-node rect {
+  stroke: #fff;
+  stroke-width: 1.6;
+}
+
+.web-node text {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.web-node.centre {
+  cursor: default;
+}
+
+.web-node.centre circle {
+  stroke-width: 3;
+}
+
+/* Pointed at or focused: its lines and what they reach, the rest faded. */
+svg.web.lit .web-line {
+  stroke-opacity: 0.08;
+}
+
+svg.web.lit .web-line.hot {
+  stroke-opacity: 0.95;
+  stroke-width: 2.2;
+}
+
+svg.web.lit .web-node:not(.hot):not(.centre) {
+  opacity: 0.35;
+}
+
+.web-node.hot circle,
+.web-node.hot rect,
+.web-node:focus-visible circle,
+.web-node:focus-visible rect {
+  stroke: var(--ink);
+  stroke-width: 2.2;
+}
+
+.web-figure figcaption {
+  min-height: 2.6em;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.chip .diamond {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.4rem;
+  transform: rotate(45deg);
+  background: var(--tint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .web-line,
+  .web-node {
+    transition: none;
+  }
+}
+
 .tooltip {
   max-width: 19rem;
   padding: 0.55rem 0.75rem;

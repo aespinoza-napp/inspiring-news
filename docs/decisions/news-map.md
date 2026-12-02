@@ -1149,3 +1149,129 @@ photo, and so did the prototype.
   the same file name as WordPress's own 768 px file and can replace it
   (`optimize_map_photos.copy_name`). Both are 768 px wide.
 - A story with no topic of ours (27 of 206) is placed by the site's.
+
+## The news the pipeline proposes, a story's words, and how it connects (2026-12-02)
+
+Asked for by the author: "preset the pipeline for updating the app according
+to the actual news proposed by the pipeline, download them from the web and
+insert it to the knowledge graph", enrich them, "include the text to the news
+app", and "the latest news that are not in the pipeline ... just keep right
+now in the database". Asked what that meant, they answered: the news are
+enriched only, **not fact-checked**; what the database holds is **never
+changed** ("we assume them are not change it"), and each run takes only what
+is new; and **the app shows only what it shows now**, the site's posts.
+Then: "if you find another way better to show the interconnections inside
+the app, do it".
+
+```bash
+./scripts/update_app.sh              # the site's posts, then the news (step 7)
+./scripts/update_app.sh --no-news    # the site's posts only
+./scripts/update_news.sh             # the news only; --groups, --per-group, --dry-run
+```
+
+**The news step** (`scripts/update_news.py`, `POST /imports/news`,
+`backend/src/services/imports/news_sync.py`). For each of the five topic
+groups in turn:
+
+1. **A round**, as `/discover` makes one: the group's sources, read from their
+   feeds and section pages, ranked best first, leaving out what the lake holds
+   and what the person marked not for us. It is saved with the others and
+   marked `preset: "news"`, so `/discover` lists it and its picks can still be
+   sent to a full check from there.
+2. **The AI's choice of it**, `start_ai_selection` and then polled: the same
+   selection the page asks for, Groq first, one at a time, so a person's own on
+   `/discover` is waited for, never run over.
+3. **Up to `--per-group` of its picks, best first**, at most 2: the AI
+   proposes no more from one topic group, the author's rule of 10 Nov for a
+   short list (`ai_selector.AI_PICKS_PER_TOPIC`), so a run brings in ten at
+   most. The first run asked for 4 and every round gave 2; more needs that
+   rule changed. They are downloaded with the
+   extraction cascade and brought in as the site's posts are: enriched,
+   through admission (recorded, deciding nothing), into the lake and the
+   graph, not fact-checked, never publishable, never evidence, with their
+   names. One counts only when the graph took it.
+
+**What is never written over.** A graph node is merged by its URL, so writing
+an article again would replace what is there, a fact-checked one's verdict
+included. A pick is therefore `stored`, and neither fetched nor written,
+when the lake or the graph holds it by host and path (also under the address
+its page gives); `analysing`, and left alone, when an analysis of it is queued
+or running (`JobStore.in_flight`: on the first run a person was sending
+articles to a full check from `/discover` at the same time); and the graph is
+asked again just before the write. A full check a person starts later does
+replace the unchecked node, as it should.
+
+**The first run** (2 Dec, 15 minutes, with the laptop busy and a person
+running full checks from `/discover` at the same time): five rounds of 20
+candidates, the AI's choice of each by `openai/gpt-oss-120b` in about 2 s,
+**9 articles brought in** (UN News twice, MIT, NASA, La Vanguardia, Good News
+Network twice, Smithsonian, Muy Interesante), 12 to 34 names each, none
+already in the database. **One failed**: Good News Network's page about a baby
+"given weeks to live" could not be extracted. A second run, for health alone
+after the backend was rebuilt, brought in one more (a $40 HIV prevention shot)
+and failed on the same page again: it answers a reader without its cookies
+with a redirect to its own address, a loop (`Too many redirects`), while the
+site's other pages came in. It is not stored, so each run tries it again while
+the AI keeps choosing it. The app still showed exactly the site's 206 posts.
+
+**Each run is kept** in the backend's `data/imports/news/<id>.json`: its rounds,
+the AI's picks and each article's line. The rounds are in
+`lake/stats/selection/` like any other, and the AI's scores in the judgements
+log; they are not in the judgements dataset, which holds only rounds a person
+judged.
+
+**A story's words.** The universe showed no text at all: the graph keeps no
+body. Each entry of `site.json` now carries the post's text and its list of
+sources, written by `POST /imports/site` (`site_sync._entry`), and
+`GET /map/articles/{id}/text` serves them, open like the rest of the map,
+since the site shows these posts to anyone. **Only the site's own posts**:
+any other story is a 404, as another outlet's body never leaves the server
+(`map_routes.py`). The text is the version the app shows: a changed post
+keeps its old entry, old words included, until the new one is in the graph.
+The panel shows the opening, about 70 words in whole paragraphs (a post's
+first paragraph is often a four-word photo credit), the rest on a click, and
+the post's sources as links. The first `update_app.sh` of 2 Dec gave all 206
+posts their text.
+
+**How it connects** (`universe/src/scripts/web.ts`). The panel listed a
+story's "Connected" stories, joined mostly by a shared topic ("both about
+Climate", which every Climate story is), and the universe drew a thread from
+every name to every story naming it. Neither said *why* two stories belong
+together. Now the panel opens on a web:
+
+- **the story in the middle, the names it shares round it, the stories they
+  reach outside**, a line for every name a story shares; a story two names
+  reach sits between them. Pointing at a name lights its lines and its
+  stories, and the caption says what it is; clicking a story opens it,
+  clicking a name shows its stories. Every node is a button for the keyboard.
+- **A rare name counts for more**: each shared name adds 1 / log2(the stories
+  naming it), so two stories naming the same small foundation are closer than
+  two naming España, which 42 of the 206 posts do. The 10 closest stories are
+  drawn, through at most 7 names, and listed under the web with the names
+  they share ("both name Brasil, Colombia and UNICEF").
+- **Outlets and platforms are left out**: a story citing the BBC is not about
+  the BBC (12 posts name it, The Guardian 5, the site's own name 14). The list
+  is the one `mobile/prototype/build_stories.py` already used to join its
+  stories (`SKIP`), with "Inspiring News". The network of names in space
+  leaves them out too (`notASubject`); the search still finds them.
+- **The arcs in space go to the same stories.** A story that shares no name
+  (24 of the 206) keeps the backend's list, joined by a topic or a claim, and
+  says so.
+- **A name's panel says who it comes up with**: the names most often in the
+  same stories, twice at least ("UNICEF: Brasil · 3, Barcelona · 3, Papa
+  Francisco · 2..."), each a way to its own stories.
+
+All of it is built in the browser from the map's payload, which already
+carries every name of every story: nothing new is asked of the backend.
+`./scripts/check.sh universe-e2e` checks the web, a click in it, the text
+and a story without one.
+
+**Known limits.**
+
+- The AI's choice is the backend's model, Groq first; with Groq's free day
+  spent it falls to the local one, minutes a round. A round whose choice
+  fails is said and the others go on; the run then exits 1.
+- With `MAP_SITE_ONLY=false` the news would show in the app, as "not checked".
+- The web's list of outlets is fixed: a new outlet's name joins stories until
+  it is added. Two spellings of one name (OMS, Organización Mundial de la
+  Salud) are two names.

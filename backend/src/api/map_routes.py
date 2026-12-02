@@ -6,7 +6,9 @@ Open, like /reader, and for the same reason: each route returns what the
 public reader page already shows anyone - publishable articles, their
 title, outlet, day, topics, entities and verdict - and nothing of a body,
 a lineage or a scraped page (src/services/news_map/index.py). A key the
-frontend attaches for every visitor would protect nothing.
+frontend attaches for every visitor would protect nothing. The one body
+served is the site's own post's, which the site shows anyone (2026-12-02,
+GET /map/articles/{id}/text).
 
 The articles come gzipped with an ETag that changes only when the set of
 published articles or the layout does, so a reader's browser revalidates
@@ -128,6 +130,25 @@ def map_article_links(
         raise HTTPException(status_code=404, detail="No published article with this id.")
 
     return links
+
+
+@router.get("/articles/{article_id}/text")
+def map_article_text(article_id: str = Path(pattern=r"^[0-9a-f]{16}$")):
+    """
+    The story's own words, for the app to show it (2026-12-02): the text and
+    list of sources of one of the site's own posts, as the site publishes
+    them (site.json, kept by ./scripts/update_app.sh). 404 for any other
+    story: another outlet's body never leaves the server, as the module
+    says. Open like the rest of the map: the site shows these posts to anyone.
+    """
+
+    with graph_reachable():
+        found = get_map_index().text(article_id)
+
+    if found is None:
+        raise HTTPException(status_code=404, detail="No text of ours for this story.")
+
+    return found
 
 
 @router.get("/images/{name}")

@@ -2,8 +2,9 @@
 // (search, modes, the legend, the story panel, the list, For you and the
 // account), wired to the backend's /map and /account routes.
 
-import { account, api, madridToday, NO_GROUP, photoUrl, webUrl, type Interest, type Links, type Photo, type SearchResult, type Universe } from "./data";
+import { account, api, madridToday, NO_GROUP, photoUrl, webUrl, type Interest, type Links, type Photo, type SearchResult, type StoryText, type Universe } from "./data";
 import { GROUP_COLORS, KINDS, kindOf, UniverseScene, type KindKey, type NetworkNode } from "./scene";
+import { bindWeb, namedTogether, notASubject, storyWeb, webSvg, type StoryWeb } from "./web";
 
 // Not "today": at the 30-60 stories a day the newsroom publishes, one day
 // is too few stars to read as a picture (the author, 29 Oct).
@@ -83,6 +84,45 @@ function wordpressLabels(wp: NonNullable<Links["wordpress"]>, labelOf: (kind: "c
     <div class="chips">${wp.categories.map((c) => chip("category", c, " category")).join("")}${wp.tags.map((t) => chip("tag", t)).join("")}</div>
     ${wp.topics.length ? `<p class="muted small">Its labels point to ${wp.topics.map((t) => `<button type="button" class="link" data-topic="${escape(t.key)}">${escape(t.name)}</button>`).join(", ")}.</p>` : ""}
     ${wp.topicFrom === "WordPress" ? `<p class="muted small">Placed by these labels: our classifier gave it no topic.</p>` : ""}`;
+}
+
+// A story's own words in its panel (2026-12-02: "include the text to the
+// news app"): the opening, about this many words in whole paragraphs, and
+// the rest a click away, then its sources. Only the site's own posts have
+// any (StoryText). Counted in words, not paragraphs: a post's first one is
+// often a photo credit of four.
+const OPENING_WORDS = 70;
+
+function storyText(text: StoryText): string {
+  let words = 0;
+  const opening = text.paragraphs.findIndex((p) => (words += p.split(/\s+/).length) >= OPENING_WORDS) + 1 || text.paragraphs.length;
+  const rest = text.paragraphs.length - opening;
+  const paragraph = (p: string, i: number) => `<p${i >= opening ? " data-rest hidden" : ""}>${escape(p)}</p>`;
+  const sources = text.sources.map((source) => {
+    const href = webUrl(source.url);
+    return `<li>${href ? `<a href="${escape(href)}" target="_blank" rel="noopener noreferrer">${escape(source.text)} ↗</a>` : escape(source.text)}</li>`;
+  });
+  return `
+    <p class="hud-label">The story <span class="count">${text.words.toLocaleString("en")} words</span></p>
+    <div class="story-text" lang="es">${text.paragraphs.map(paragraph).join("")}</div>
+    ${rest > 0 ? `<button type="button" class="link story-more" aria-expanded="false">Read the whole story</button>` : ""}
+    ${sources.length ? `<p class="hud-label">Its sources</p><ul class="story-sources">${sources.join("")}</ul>` : ""}`;
+}
+
+function bindStoryText(root: HTMLElement): void {
+  const more = root.querySelector<HTMLButtonElement>(".story-more");
+  more?.addEventListener("click", () => {
+    const open = more.getAttribute("aria-expanded") !== "true";
+    root.querySelectorAll<HTMLElement>("[data-rest]").forEach((p) => (p.hidden = !open));
+    more.setAttribute("aria-expanded", String(open));
+    more.textContent = open ? "Show less" : "Read the whole story";
+  });
+}
+
+// What joins a connected story to the selected one, in words.
+function viaText(web: StoryWeb, via: number[]): string {
+  const names = via.map((n) => web.names[n].name);
+  return `both name ${names.length > 2 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names.join(" and ")}`;
 }
 
 // "www.theguardian.com" -> "theguardian.com", for "Read it on ...".
@@ -221,7 +261,8 @@ export function start(): void {
     stories.forEach((named, ref) => {
       const entity = data.entities[ref];
       const kind = entity ? kindOf(entity.t) : null;
-      if (!kind || named.length < minStories) return;
+      // An outlet a story cites is not what it is about (2026-12-02, web.ts).
+      if (!kind || named.length < minStories || notASubject(entity.n)) return;
 
       const byTopic = new Map<number, number>();
       for (const i of named) {
@@ -344,9 +385,21 @@ export function start(): void {
     const n = nodes[node];
     if (!state.data || !n) return;
     const kind = KINDS.find((k) => k.key === n.kind)!;
-    showStories(n.stories, { kind: kind.one, color: kind.color, name: n.name, note: `named ${n.name}`, lead: "Named in" }, false);
+    showStories(n.stories, { kind: kind.one, color: kind.color, name: n.name, note: `named ${n.name}`, lead: "Named in", extra: together(n.key) }, false);
     scene.highlightNode(node);
     scene.flyToNode(node);
+  }
+
+  // The names a name comes up with (web.ts namedTogether), for its panel:
+  // who and what its stories are also about, each a way to its own stories.
+  function together(key: string): string {
+    const data = state.data!;
+    const ref = data.entities.findIndex((e) => e.k === key);
+    const found = ref >= 0 ? namedTogether(data, ref) : [];
+    if (!found.length) return "";
+    return `
+      <p class="hud-label">Named together with it</p>
+      <div class="chips">${found.map((f) => `<button type="button" class="chip" data-entity="${escape(f.key)}" title="In ${f.count} of the same stories"><span class="diamond" style="--tint:${f.color}"></span>${escape(f.name)} · ${f.count}</button>`).join("")}</div>`;
   }
 
   // ---- a concept, clicked -------------------------------------------------
@@ -365,6 +418,8 @@ export function start(): void {
     note: string;
     // "Named in 12 stories", "About it: 12 stories".
     lead: string;
+    // More of the panel under the lead, before the list: a name's company.
+    extra?: string;
   }
 
   function storiesWhere(test: (i: number) => boolean): number[] {
@@ -421,6 +476,7 @@ export function start(): void {
       <button type="button" class="close" aria-label="Close">×</button>
       <p class="hud-label" style="color:${concept.color}">${escape(concept.kind)}</p>
       <h2>${escape(concept.name)}</h2>
+      ${concept.extra ?? ""}
       <p class="muted">${escape(concept.lead)} ${stories.length} ${stories.length === 1 ? "story" : "stories"}${stories.length > newest.length ? `; the ${newest.length} newest` : ""}${stories.length ? ":" : "."}</p>
       <ol class="related with-thumbs">${newest.map((i) => `<li>${thumb(data.thumbs[i])}<div><button type="button" class="link" data-story="${data.ids[i]}">${escape(data.titles[i])}</button><span class="muted"> · ${escape(data.sources[data.sourceOf[i]])}${data.days[i] ? ` · ${data.days[i]}` : ""}</span></div></li>`).join("")}</ol>`;
     panel.querySelector(".close")!.addEventListener("click", () => {
@@ -430,6 +486,7 @@ export function start(): void {
       refresh();
     });
     panel.querySelectorAll<HTMLButtonElement>("[data-story]").forEach((b) => b.addEventListener("click", () => void select(data.indexOf.get(b.dataset.story!)!)));
+    bindConcepts(panel);
   }
 
   function focusEntity(key: string): void {
@@ -445,7 +502,7 @@ export function start(): void {
     const kindKey = entity ? kindOf(entity.t) : null;
     const kind = KINDS.find((k) => k.key === kindKey);
     const name = entity?.n ?? key.split(":").slice(1).join(":");
-    showStories(storiesWhere((i) => data.entitiesOf[i].includes(ref)), { kind: kind?.one ?? "Name", color: kind?.color ?? "#587069", name, note: `named ${name}`, lead: "Named in" });
+    showStories(storiesWhere((i) => data.entitiesOf[i].includes(ref)), { kind: kind?.one ?? "Name", color: kind?.color ?? "#587069", name, note: `named ${name}`, lead: "Named in", extra: together(key) });
   }
 
   function focusTopic(key: string): void {
@@ -859,6 +916,7 @@ export function start(): void {
       <p class="muted"><button type="button" class="concept" data-source="${data.sourceOf[index]}" title="Its stories in the universe">${escape(data.sources[data.sourceOf[index]])}</button>${data.days[index] ? ` · ${data.days[index]}` : ""}</p>
       <p><button type="button" class="verdict concept v-${(data.verdicts[index] ?? "none").toLowerCase()}" data-verdict="${data.verdicts[index] ?? ""}" title="Every story with it, in the universe">${verdictText(data.verdicts[index])}</button></p>
       <p class="read-links" id="panel-read"></p>
+      <section id="panel-story" hidden></section>
       <div id="panel-links"><p class="muted">Tracing its connections…</p></div>`;
     panel.querySelector(".close")!.addEventListener("click", () => void select(-1));
     bindConcepts(panel);
@@ -868,6 +926,19 @@ export function start(): void {
       if (main) openPhoto(main.full ?? main.src, main.alt ?? data.titles[index], main.caption);
     });
     syncPhotos();
+
+    // Its own words come alongside, and only shown if they come: a story with
+    // none of ours (another outlet's) answers 404, an error nothing at all.
+    api
+      .text(data.ids[index])
+      .then((text) => {
+        if (!text || state.selected !== index || !text.paragraphs.length) return;
+        const section = $("#panel-story");
+        section.innerHTML = storyText(text);
+        section.hidden = false;
+        bindStoryText(section);
+      })
+      .catch(() => undefined);
 
     let links: Links;
     try {
@@ -910,27 +981,68 @@ export function start(): void {
       caption.textContent = main.caption ?? "";
       caption.hidden = !main.caption;
     }
-    state.related = links.related.map((r) => data.indexOf.get(r.id)).filter((j): j is number => j !== undefined);
-    syncPhotos();
+    // How it connects (web.ts): the names it shares and the stories they
+    // reach. The arcs in space go to those same stories; only a story that
+    // shares no name falls back on the backend's, joined by a topic.
+    const connections = storyWeb(data, index);
+    const at = (j: number) => ({ x: data.positions[j * 3], y: data.positions[j * 3 + 1], z: data.positions[j * 3 + 2] });
 
-    scene.setLinks(
-      index,
-      links.related.map((r) => {
-        const j = data.indexOf.get(r.id);
-        return j !== undefined ? { x: data.positions[j * 3], y: data.positions[j * 3 + 1], z: data.positions[j * 3 + 2] } : { x: r.x, y: r.y };
-      }),
-    );
+    if (connections.stories.length) {
+      state.related = connections.stories.map((story) => story.index);
+      scene.setLinks(index, state.related.map(at));
+    } else {
+      state.related = links.related.map((r) => data.indexOf.get(r.id)).filter((j): j is number => j !== undefined);
+      scene.setLinks(
+        index,
+        links.related.map((r) => {
+          const j = data.indexOf.get(r.id);
+          return j !== undefined ? at(j) : { x: r.x, y: r.y };
+        }),
+      );
+    }
+    syncPhotos();
+    const colorOf = (j: number) => (data.group[j] === NO_GROUP ? "#8a90a6" : GROUP_COLORS[data.group[j]]);
 
     const followed = (kind: string, key: string) => state.interests.some((i) => i.kind === kind && i.key === key);
     const gallery = photos.slice(main ? 1 : 0);
     $("#panel-links").innerHTML = `
+      ${connections.stories.length
+        ? `<p class="hud-label">How it connects</p>
+           <figure class="web-figure">${webSvg(connections, { title: (j) => data.titles[j], color: colorOf })}<figcaption id="web-caption" aria-live="polite"></figcaption></figure>
+           <p class="muted small">${connections.names.length} ${connections.names.length === 1 ? "name" : "names"} it shares, and the ${connections.stories.length} closest of the ${connections.reachable} ${connections.reachable === 1 ? "story" : "stories"} they reach. A rare name joins two stories more than a common one.</p>
+           <ol class="related with-thumbs">${connections.stories.map((story) => `<li>${thumb(data.thumbs[story.index])}<div><button type="button" class="link" data-story="${data.ids[story.index]}">${escape(data.titles[story.index])}</button><span class="muted"> ${escape(viaText(connections, story.via))}</span></div></li>`).join("")}</ol>`
+        : `<p class="hud-label">Connected</p>
+           ${links.related.length ? `<p class="muted small">It shares no name with another story yet; these are joined to it by a topic or a claim.</p><ol class="related with-thumbs">${links.related.map((r) => `<li>${thumb(photoUrl(r.thumb))}<div><button type="button" class="link" data-story="${r.id}">${escape(r.title)}</button><span class="muted"> ${escape(r.via.slice(0, 2).map((v) => (v.kind === "entity" ? `both name ${v.via}` : v.kind === "topic" ? `both about ${v.via}` : v.kind === "claim" ? "the same claim" : "a shared source")).join("; "))}</span></div></li>`).join("")}</ol>` : `<p class="muted">Nothing else published shares a claim, a source, a name or a topic with it yet.</p>`}`}
       ${gallery.length ? `<p class="hud-label">Its photos</p><div class="gallery">${gallery.map((photo, g) => `<button type="button" class="gallery-photo" data-photo="${g}" aria-label="${escape(photo.alt ?? photo.caption ?? "A photo of the story")}"><img src="${escape(photo.thumb ?? photo.src)}" alt="" loading="lazy" decoding="async" /></button>`).join("")}</div>` : ""}
       <p class="hud-label">Topics</p>
       <div class="chips">${links.topics.map((t) => `<span class="chip-pair"><button type="button" class="chip" data-topic="${escape(t.key)}" title="The topic in the universe">${escape(t.name)}</button><button type="button" class="chip follow" data-follow="topic" data-key="${escape(t.key)}" data-label="${escape(t.name)}" aria-pressed="${followed("topic", t.key)}" aria-label="${followed("topic", t.key) ? "Stop following" : "Follow"} ${escape(t.name)}" title="${followed("topic", t.key) ? "Following: click to stop" : "Follow it in For you"}">${followed("topic", t.key) ? "✓" : "+"}</button></span>`).join("")}</div>
       ${links.entities.length ? `<p class="hud-label">Names</p><div class="chips">${links.entities.map((e) => `<button type="button" class="chip" data-entity="${escape(e.key)}">${escape(e.name)}${e.articles > 1 ? ` · ${e.articles}` : ""}</button>`).join("")}</div>` : ""}
-      ${links.wordpress ? wordpressLabels(links.wordpress, labelOf) : ""}
-      <p class="hud-label">Connected</p>
-      ${links.related.length ? `<ol class="related with-thumbs">${links.related.map((r) => `<li>${thumb(photoUrl(r.thumb))}<div><button type="button" class="link" data-story="${r.id}">${escape(r.title)}</button><span class="muted"> ${escape(r.via.slice(0, 2).map((v) => (v.kind === "entity" ? `both name ${v.via}` : v.kind === "topic" ? `both about ${v.via}` : v.kind === "claim" ? "the same claim" : "a shared source")).join("; "))}</span></div></li>`).join("")}</ol>` : `<p class="muted">Nothing else published shares a claim, a source, a name or a topic with it yet.</p>`}`;
+      ${links.wordpress ? wordpressLabels(links.wordpress, labelOf) : ""}`;
+
+    const caption = document.querySelector<HTMLElement>("#web-caption");
+    const idle = `<span class="muted">Point at a story or a name; click to go to it.</span>`;
+    if (caption) {
+      caption.innerHTML = idle;
+      bindWeb($("#panel-links"), caption, idle);
+    }
+    $("#panel-links").querySelectorAll<SVGGElement>(".web-node.story").forEach((node) => {
+      const go = () => void select(Number(node.dataset.storyIndex));
+      node.addEventListener("click", go);
+      node.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          go();
+        }
+      });
+    });
+    $("#panel-links").querySelectorAll<SVGGElement>(".web-node.name").forEach((node) => {
+      node.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          focusEntity(node.dataset.entity!);
+        }
+      });
+    });
 
     $("#panel-links").querySelectorAll<HTMLButtonElement>("[data-photo]").forEach((b) =>
       b.addEventListener("click", () => {

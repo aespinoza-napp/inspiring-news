@@ -23,6 +23,7 @@ from src.container import (
     get_text_corrector,
     get_trend_service,
     get_site_sync,
+    get_news_sync,
     get_wordpress_import,
     job_store,
 )
@@ -34,6 +35,7 @@ from src.models.storage.lineage import DataLayer
 from src.services.enrichment_service import NothingToEnrich
 from src.services.health import default_checks, run_checks
 from src.services.imports.wordpress import Export, Post
+from src.services.selection.ai_selector import AI_PICKS_PER_TOPIC
 from src.services.job_runner import run_analysis_job
 from src.services.run_metrics import run_metrics
 from src.services.scraper.article_stats import article_stats_cache
@@ -1644,6 +1646,59 @@ def site_sync_state():
     """The running or last update of the app: its plan, its progress, each post's line and a summary."""
 
     return get_site_sync().state()
+
+
+class NewsRequest(BaseModel):
+    """What the news step reads and how many it brings in (services/imports/news_sync.py)."""
+
+    # The positive edition's topic groups, one round each; omitted, all five.
+    groups: list[str] | None = Field(default=None, max_length=10)
+    # How many of the AI's picks of each round are brought in, best first: it
+    # proposes at most AI_PICKS_PER_TOPIC (2) from one group.
+    perGroup: int = Field(default=AI_PICKS_PER_TOPIC, ge=1, le=AI_PICKS_PER_TOPIC)
+    # Candidates listed per source, as on /discover.
+    perSource: int = Field(default=3, ge=1, le=10)
+    # 0-10, the score a candidate needs; omitted, the selection's default.
+    minScore: float | None = Field(default=None, ge=0.0, le=10.0)
+    scorer: Literal["llm", "laya"] = "llm"
+
+
+@router.post("/imports/news", status_code=202, dependencies=[Depends(require_storage_key)])
+def start_news_sync(body: NewsRequest | None = None):
+    """
+    The news the pipeline proposes, into the database (2026-12-02,
+    scripts/update_news.py): for each topic group a round of what its
+    sources published that the lake does not hold, the AI's choice of it,
+    and up to `perGroup` (2) of its picks downloaded, enriched and written to
+    the lake and the graph, not fact-checked. What the lake or the graph
+    already holds is never fetched or written again. The app's map does not
+    show them while MAP_SITE_ONLY is on. 202, then poll the GET; 409 while
+    one runs, 422 for an unknown group, 503 without Neo4j.
+    """
+
+    from src.database.neo4j_client import GraphUnavailable
+    from src.services.imports.news_sync import NewsRefused
+
+    body = body or NewsRequest()
+
+    try:
+        return get_news_sync().start(
+            body.groups, per_group=body.perGroup, per_source=body.perSource,
+            min_score=body.minScore, scorer=body.scorer,
+        )
+    except GraphUnavailable as exc:
+        raise HTTPException(status_code=503, detail=f"Neo4j is not reachable, and the news go into it: {exc}")
+    except NewsRefused as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    except RuntimeError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+
+
+@router.get("/imports/news", dependencies=[Depends(require_storage_key)])
+def news_sync_state():
+    """The running or last news run: its rounds, its progress, each article's line and a summary."""
+
+    return get_news_sync().state()
 
 
 # ---------------------------------------------------------------------

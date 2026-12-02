@@ -583,6 +583,15 @@ class MapIndex:
 
         return None
 
+    def text(self, article_id: str) -> dict | None:
+        """
+        The story's own words for GET /map/articles/{id}/text, or None: the
+        lake's map holds other outlets' articles, whose bodies never leave
+        the server. GraphMapIndex serves the site's own posts.
+        """
+
+        return None
+
     def links(self, article_id: str, limit: int = 10) -> dict | None:
         """
         One article's topics, entities and related articles, scored as

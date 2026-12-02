@@ -27,6 +27,10 @@ Each published post is one of:
   unless `replace_checked`;
 - `same`: nothing to do. Its labels are still brought up to date.
 
+Each entry of `site.json` also carries the post's text and its list of
+sources (2026-12-02), which the app shows as the story
+(GET /map/articles/{id}/text).
+
 Each is brought in as an export's posts are (wordpress_import.py): enriched,
 not fact-checked, never publishable, never evidence. One counts as done only
 when the graph has it. The graph's write never fails an analysis
@@ -375,6 +379,15 @@ def _entry(post: Post, imported_at: str | None) -> dict:
         **_labels(post),
         "fingerprint": fingerprint(post.title, post.text, post.published_at),
         "importedAt": imported_at,
+        # What the app reads as the story (2026-12-02, asked for by the author:
+        # "include the text to the news app"): the post's own words as the site
+        # publishes them and its list of sources, each {text, url}. Kept in the
+        # entry, not beside it, so the text is always that of the version the
+        # app shows: a changed post keeps its old entry, old text included,
+        # until the new one is in the graph (_plan). The site's own posts only;
+        # another outlet's body never leaves the server (map_routes.py).
+        "text": post.text,
+        "sources": [dict(item) for item in post.source_list],
     }
 
 

@@ -136,3 +136,16 @@ def test_a_job_from_before_the_journal_is_never_evicted(tmp_path):
 
     assert early.job_id in ids
     assert store.get(early.job_id).result == {"i": 0}
+
+
+def test_the_articles_in_flight_are_those_queued_or_running_by_host_and_path():
+
+    store = JobStore()
+    running, _ = store.get_or_create("https://example.org/a/?utm_source=x")
+    done, _ = store.get_or_create("https://example.org/b")
+    store.complete(done.job_id, {})
+
+    assert store.in_flight() == {"example.org/a"}
+
+    store.fail(running.job_id, "gone")
+    assert store.in_flight() == set()

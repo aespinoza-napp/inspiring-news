@@ -120,6 +120,14 @@ below (`docs/decisions/news-map.md`, "Only the site's posts, and one
 command"). What follows is the export, still how private posts and drafts
 come in.
 
+**The news the pipeline proposes, since 2026-12-02:** `./scripts/update_news.sh`
+(also the last step of `update_app.sh`) and `POST /imports/news` bring in the
+AI's picks of a discovery round per topic group, fetched from the web, by the
+same rules: enriched, unchecked, never publishable, never evidence. An
+article the lake or the graph already holds is never fetched or written
+again, nor one a full check is running for (`services/imports/news_sync.py`;
+`docs/decisions/news-map.md`, "The news the pipeline proposes").
+
 A WordPress export comes in through `POST /imports/wordpress`
 (`services/imports/`, `scripts/import_wordpress.py`): the text in the file, never
 a fetched page, through the same three layers as any analysis, the file's post

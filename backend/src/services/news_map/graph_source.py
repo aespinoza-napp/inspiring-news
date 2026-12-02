@@ -76,7 +76,7 @@ from src.config.wordpress_labels import labels_of
 from src.database.neo4j_client import GraphUnavailable
 from src.services.imports.site_sync import read_site_file
 from src.services.news_map.days import publication_day, zone_of
-from src.services.news_map.index import MapArticle, MapIndex, ranked_entities
+from src.services.news_map.index import MapArticle, MapIndex, ranked_entities, web_address
 from src.services.news_map.layout import anchors, place, topic_key
 from src.services.reader.views import reader_id
 
@@ -421,6 +421,45 @@ class GraphMapIndex(MapIndex):
             listed = name in self._image_files
 
         return self.images_dir / name if listed else None
+
+    def text(self, article_id: str) -> dict | None:
+        """
+        The story's own words, when it is one of the site's posts (2026-12-02,
+        asked for by the author: "include the text to the news app"): the
+        text `site.json` keeps for the version the app shows, in paragraphs,
+        and the post's list of sources. None for any other story - another
+        outlet's body never leaves the server - and for a post brought in
+        before its text was kept, until the next ./scripts/update_app.sh.
+        """
+
+        self.refresh()
+
+        with self._lock:
+            article = self._by_id.get(article_id)
+
+        # Replaced whole by each read, never changed in place.
+        post = (self._site or {}).get(article_id)
+        text = post.get("text") if post else None
+
+        if article is None or not isinstance(text, str) or not text.strip():
+            return None
+
+        paragraphs = [part.strip() for part in text.split("\n\n") if part.strip()]
+
+        sources = [
+            {"text": item["text"].strip(), "url": web_address(item.get("url"))}
+            for item in post.get("sources") or []
+            if isinstance(item, dict) and isinstance(item.get("text"), str) and item["text"].strip()
+        ]
+
+        return {
+            "id": article_id,
+            "title": article.title,
+            "url": web_address(post.get("url")),
+            "paragraphs": paragraphs,
+            "words": sum(len(part.split()) for part in paragraphs),
+            "sources": sources,
+        }
 
     def photos(self, article: MapArticle) -> list[dict]:
         """Every downloaded photo of the post, the featured one first; else the one the graph links to."""

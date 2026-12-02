@@ -20,6 +20,10 @@ What it holds:
 - **A story's link to its checks goes somewhere**: /reader/<id> is sent to
   the newsroom. Until 2026-12-01 every one was a 404, and nothing had
   clicked one.
+- **How a story connects** (2026-12-02): its web draws the names it shares
+  and the stories they reach, lights a name's lines when pointed at, and
+  opens a story clicked in it; a story with words of ours shows its opening
+  and the rest on a click, one with none shows no text and no error.
 - **The search** finds a name, and choosing it lights up its stories.
 - **A phone**: nothing is laid out wider than a 375 px screen.
 - **No WebGL**: the page says so and links to the reader instead of
@@ -108,6 +112,31 @@ def run(checks: e2e.Checks, chrome: str, base: str) -> None:
                          opened and bool(title) and title in panel
                          and browser.evaluate("document.querySelector('#list-overlay').hidden"),
                          f"{title!r} / {panel[:120]!r}")
+
+            print("How it connects, and its words")
+            webbed = browser.until("document.querySelectorAll('#panel-links svg.web .web-node.story').length > 0")
+            first = browser.evaluate("(n => n && n.dataset.caption)(document.querySelector('.web-node.story'))")
+            browser.evaluate("(n => n && n.dispatchEvent(new PointerEvent('pointerenter')))(document.querySelector('.web-node.name'))")
+            lit = browser.evaluate("document.querySelector('svg.web').classList.contains('lit') && document.querySelectorAll('svg.web line.hot').length > 0")
+            checks.check("its web draws the names it shares and the stories they reach, and lights a name's lines",
+                         webbed and bool(first) and bool(lit), f"web {webbed}, lit {lit}")
+            browser.evaluate("document.querySelector('.web-node.story').dispatchEvent(new MouseEvent('click', {bubbles: true}))")
+            moved = browser.until(f"(document.querySelector('#panel h2') || {{}}).textContent === {json.dumps(first)}")
+            checks.check("a story in the web opens it", moved, str(first))
+
+            # A synthetic story has words when its index is even (preview_universe.Local.text).
+            even = e2e.MAP["articles"]["id"][0]
+            browser.evaluate(f"history.replaceState(null, '', '?story={even}'); location.reload()")
+            shown = browser.until("!document.querySelector('#panel-story')?.hidden && document.querySelectorAll('#panel-story .story-text p').length === 5")
+            hidden = browser.evaluate("[...document.querySelectorAll('#panel-story .story-text p')].filter(p => p.hidden).length")
+            browser.evaluate("document.querySelector('.story-more').click()")
+            opened = browser.evaluate("[...document.querySelectorAll('#panel-story .story-text p')].every(p => !p.hidden)")
+            checks.check("a story with words of ours shows its opening, and the rest on a click", shown and hidden > 0 and opened,
+                         f"shown {shown}, {hidden} hidden, opened {opened}")
+            odd = e2e.MAP["articles"]["id"][1]
+            browser.evaluate(f"history.replaceState(null, '', '?story={odd}'); location.reload()")
+            browser.until("document.querySelector('#panel-read a') !== null")
+            checks.check("a story with none shows no text and no error", browser.evaluate("document.querySelector('#panel-story').hidden"))
 
             link = browser.evaluate(
                 "(document.querySelector('#panel-read a[href*=\"/reader/\"]') || {getAttribute: () => null}).getAttribute('href')")

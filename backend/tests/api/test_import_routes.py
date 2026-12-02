@@ -133,3 +133,52 @@ def test_updating_the_app_needs_the_key(monkeypatch):
 
     assert client.post("/imports/site", json=site_body()).status_code == 401
     assert client.get("/imports/site").status_code == 401
+
+
+# --- /imports/news ----------------------------------------------------------
+
+
+def test_the_news_step_takes_its_options_and_is_followed(monkeypatch):
+
+    sync = Mock()
+    sync.start.return_value = {"running": True, "groups": ["health"]}
+    sync.state.return_value = {"running": False, "results": [], "rounds": []}
+    monkeypatch.setattr(routes, "get_news_sync", lambda: sync)
+
+    response = client.post("/imports/news", json={"groups": ["health"], "perGroup": 1, "minScore": 7})
+
+    assert response.status_code == 202 and response.json()["groups"] == ["health"]
+    (groups,), options = sync.start.call_args
+    assert groups == ["health"] and options == {"per_group": 1, "per_source": 3, "min_score": 7.0, "scorer": "llm"}
+    assert client.get("/imports/news").json() == {"running": False, "results": [], "rounds": []}
+
+    # No body: every group, the defaults.
+    assert client.post("/imports/news").status_code == 202
+    (groups,), options = sync.start.call_args
+    assert groups is None and options["per_group"] == 2 and options["min_score"] is None
+
+
+def test_why_the_news_were_not_started_is_its_own_status(monkeypatch):
+
+    from src.database.neo4j_client import GraphUnavailable
+    from src.services.imports.news_sync import NewsRefused
+
+    for error, status in ((GraphUnavailable("down"), 503), (NewsRefused("Unknown topic groups: x"), 422), (RuntimeError("running"), 409)):
+        sync = Mock()
+        sync.start.side_effect = error
+        monkeypatch.setattr(routes, "get_news_sync", lambda: sync)
+
+        response = client.post("/imports/news", json={})
+
+        assert response.status_code == status and str(error) in response.json()["detail"]
+
+    for body in ({"perGroup": 0}, {"perGroup": 3}, {"scorer": "claude"}, {"minScore": 11}):
+        assert client.post("/imports/news", json=body).status_code == 422
+
+
+def test_the_news_step_needs_the_key(monkeypatch):
+
+    monkeypatch.setattr(settings, "STORAGE_API_KEY", SecretStr("secret"))
+
+    assert client.post("/imports/news", json={}).status_code == 401
+    assert client.get("/imports/news").status_code == 401

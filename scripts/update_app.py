@@ -20,10 +20,16 @@ publication, and it does everything.
    is deleted.
 5. **Rebuilds the mobile prototype** from the same posts.
 6. **Checks the app shows exactly** what the site publishes.
+7. **Brings the news the pipeline proposes into the database**
+   (scripts/update_news.py, 2026-12-02): for each topic group, what its
+   sources published that the database does not hold; the AI chooses, and
+   its picks are downloaded, enriched and written to the lake and the graph,
+   not fact-checked. What is there already is never fetched or written
+   again. The app does not show them (MAP_SITE_ONLY). --no-news skips it.
 
-Run it again whenever you like: with nothing new it takes seconds, and what
-failed is tried again. It exits 0 only when the app and the site agree, with
-every photo downloaded.
+Run it again whenever you like: with nothing new the site's part takes
+seconds, and what failed is tried again. It exits 0 only when the app and
+the site agree, with every photo downloaded, and the news were brought in.
 
 It stops before changing anything when the site does not give its whole
 list, and when more posts are gone than is likely on purpose
@@ -78,6 +84,8 @@ SAID = {
 for folder in (BACKEND, ROOT / "scripts"):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))
+
+import update_news  # noqa: E402 - from scripts/, just put on the path
 
 
 class Stop(RuntimeError):
@@ -400,6 +408,8 @@ def update(args) -> int:
     show_plan(plan)
 
     if args.dry_run:
+        if not args.no_news:
+            print(f"7. The news: would read {update_news.describe(update_news.options_of(args))}.")
         print("Nothing was changed (--dry-run).")
         return 0
 
@@ -440,12 +450,25 @@ def update(args) -> int:
               + " ".join([*COMPOSE, "up", "-d", "--no-deps", "backend"]))
 
     done = not (failed or absent or extra) and photos and prototype
+
+    news = True
+
+    if args.no_news:
+        print("7. The news: skipped (--no-news).", flush=True)
+    else:
+        body = update_news.options_of(args)
+        print(f"7. The news: {update_news.describe(body)}", flush=True)
+        news = update_news.bring_in(base, body, call, pause, Stop)
+
     took = f"{time.monotonic() - started:.0f} s"
 
-    print(f"Done in {took}: the app shows exactly what the site publishes." if done
-          else f"Finished in {took}, NOT complete: see above, then run it again.")
+    if done and news:
+        print(f"Done in {took}: the app shows exactly what the site publishes"
+              + ("." if args.no_news else ", and the news are in the database."))
+    else:
+        print(f"Finished in {took}, NOT complete: see above, then run it again.")
 
-    return 0 if done else 1
+    return 0 if done and news else 1
 
 
 def main(argv=None) -> int:
@@ -455,6 +478,8 @@ def main(argv=None) -> int:
     parser.add_argument("--allow-removals", action="store_true", help="take down however many posts the site no longer publishes")
     parser.add_argument("--replace-checked", action="store_true", help="bring in again the posts fact-checked before, without their verdict")
     parser.add_argument("--backend", default=os.environ.get("BACKEND_URL", LOCAL), help=f"default {LOCAL}")
+    parser.add_argument("--no-news", action="store_true", help="only the site's posts: not the news the pipeline proposes")
+    update_news.add_options(parser)
     args = parser.parse_args(argv)
 
     try:

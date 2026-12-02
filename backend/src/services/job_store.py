@@ -95,6 +95,16 @@ class JobStore:
 
         return job, False
 
+    def in_flight(self) -> set[str]:
+        """
+        Every article an analysis is queued or running for now, by host and
+        path: what imports/news_sync.py leaves to it rather than bring in the
+        same article unchecked over its verdict.
+        """
+
+        with self._lock:
+            return {url for url, _ in self._in_flight}
+
     def get(self, job_id: str) -> Job | None:
 
         with self._lock:
