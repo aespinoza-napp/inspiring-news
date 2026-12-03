@@ -72,7 +72,10 @@ of a true claim), split 50/50 by article and frozen before any run:
 
 | Result | Value |
 |---|---|
-| Verifier accuracy, test half (70 claims) | 52.9% [41.4, 64.3] |
+| Verifier accuracy, test half (70 claims), 19 October | 52.9% [41.4, 64.3] |
+| The same half searched again on 3 December, today's verifier | 58.6% [47.1, 70.0]; always answering TRUE gets 65.7% |
+| ... with no evidence / on the annotator's own pages | 34.3% [22.9, 45.7] / 57.1% [45.7, 68.6] |
+| ... the same sources read by a 9B model | 68.6% [57.1, 78.6] |
 | Agreement with gold on the 55 natural claims | Cohen's κ −0.013: the small verifier is no better than chance there |
 | Synthetic false claims caught | 12 of 15 |
 | Same claims run twice, hours apart | 13 of 14 verdicts the same (κ 0.84); on the whole train half, 87% (κ 0.76) |
@@ -274,11 +277,10 @@ Next, until December 2026:
 
 - the runs that need days apart: discovery and trend rounds over five
   days, source health over four weeks;
-- ten blind and ten assisted selection rounds, and the admission
-  thresholds measured against those choices;
-- the custom set's test half, read once, under three evidence conditions
-  (none, retrieved, the annotator's own pages), then tuning on the train
-  half;
+- more blind selection rounds, the editor against the AI, and iterating on
+  the AI's choice from what users and journalists decide;
+- tuning on the custom set's train half (its test half was run on
+  3 December, under three evidence conditions);
 - a native speaker's read of the Spanish and Catalan reader, five readers
   trying it, and a screen-reader check;
 - the universe in production, a final bug pass, smoke and load tests;

@@ -1138,6 +1138,34 @@ order. The test half was not read.
 The rules, written before the run, and everything measured:
 `backend/data/evaluation/experiments/custom-searched/` (`protocol.md`, `results.md`).
 
+### The test half, in one sitting (2026-12-03)
+
+The plan waited for the Windows desktop's run folders. They could not be had, so its
+two replays of `66034c5fea72` were dropped (the author) and the half was run on the
+laptop with the train half's switches of 30 Nov, by rules written first. Four runs
+over the same 70 claims, 46 of them labelled TRUE:
+
+| | Right of 70 | Kappa [95% CI] | Confidently wrong | Natural (of 55) / altered (of 15) | Accuracy vs the 3B's search, paired |
+|---|---|---|---|---|---|
+| Always TRUE | 46 (65.7%) | 0 | 24 | 46 / 0 | |
+| 3B, no evidence (`d29f25af0031`) | 24 (34.3%) | 0.039 [-0.084, 0.166] | 35 | 15 / 9 | **-24.3 pts [-38.6, -10.0]** |
+| 3B, its own search (`ed5a1c8a3c37`) | 41 (58.6%) | 0.077 [-0.080, 0.249] | 24 | 38 / 3 | |
+| 3B, the annotator's pages (`e7eba4235bec`) | 40 (57.1%) | 0.256 [0.107, 0.411] | 12 | 37 / 3 | -1.4 pts [-14.3, +11.4] |
+| `qwen3.5:9b`, the search's evidence (`2018eb3b7d8f`) | 48 (68.6%) | 0.411 [0.221, 0.590] | 15 | 37 / 11 | +10.0 pts [-1.4, +21.4] |
+
+- **The search is worth 24 points to the 3B, and better pages add none.** They make it
+  more careful: half the confidently wrong answers, at 22 UNVERIFIED against 5.
+- **The 9B is the better reader by the 22 Oct rule**, on the same sources: it catches
+  11 of the 15 altered claims against 3, for one more TRUE claim called FALSE. It
+  answers V5's question on new evidence. No default changes: on this CPU a claim's
+  model time doubles.
+- **Nothing beats always answering TRUE** by an interval above 0.
+- The half had been read before (19, 20 and 22 Oct), its labels are unreviewed, every
+  FALSE claim is an altered one and no date cutoff applies. Nothing was tuned on it or
+  adopted from it, and it does not compare with October's runs.
+
+`backend/data/evaluation/experiments/test-half/` (`protocol.md`, `results.md`).
+
 ## Consistency
 
 **Built on 2026-10-19**: `backend/src/evaluation/consistency.py`, `cli
@@ -1574,7 +1602,9 @@ list verifier caught them, few true claims called false, kappa doubled -
 with no timeout, and a claim in about two minutes against the list 9B's
 three. Its natural-claim accuracy is the 9B's, not V2b's: it leaves 18
 claims UNVERIFIED. It meets the rule on the train half, so it goes to
-the test half.
+the test half. That run stopped at 8 of 70 and was dropped on 3 Dec, its
+evidence being on another machine; the same question was asked on new
+evidence ("The test half, in one sitting").
 
 ### Quote first (V4)
 

@@ -93,7 +93,9 @@ person: the models learn the AI's judgement and are scored against it.
 - **D4, the source's stance** (supports / contradicts / silent /
   unrelated), the decision that would replace the per-source verifier's
   LLM call per source. Its teacher is the 9B's stances on the train
-  half's evidence, and both run folders are on the Windows desktop.
+  half's evidence, and both run folders are on the Windows desktop. (The
+  9B's stances on the test half's evidence of 3 Dec are on the laptop, and
+  are not for training.)
   If it holds up on a replay of the test half, it is the one that
   matters for the 20-second fact-check.
 - **Not trained at all**: the verdict itself (69 train claims are too

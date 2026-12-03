@@ -296,8 +296,9 @@ write them down than to have each be rediscovered.
   Compare across it by replay only. Its gain on altered claims overstates the
   real world: they were made by changing a detail of a real sentence.
 - **Every custom-set figure predates the benchmark** (2026-11-05), except the train
-  half's of 30 Nov, the only full search since the 3 Nov fix and the 23 Nov engines:
-  no model beat always answering TRUE (`experiments/custom-searched/results.md`).
+  half's of 30 Nov and the test half's of 3 Dec, the only full searches since the 3 Nov
+  fix and the 23 Nov engines: no model beat always answering TRUE by an interval above 0
+  (`experiments/custom-searched/results.md`, `experiments/test-half/results.md`).
   Evaluation is on
   AVeriTeC's dev split now, with no evidence from the claim's day on, and neither its
   figures nor the custom set's compare with the other's. The custom set could read
@@ -388,7 +389,8 @@ Phase 1.
 - **Only the configured domains (65 YAMLs since 2026-11-10; 37 at the audit) have a real reliability rating**; every
   other domain gets the default and is flagged `reliability_known: false`.
 - **The LLM's accuracy is measured only on labels nobody has reviewed.**
-  X-Fact's pilot (29.7%) and the custom set's test half (51-56%) are
+  X-Fact's pilot (29.7%) and the custom set's test half (51-56% in October,
+  58.6% on 3 Dec, 65.7% for always answering TRUE) are
   measured, but 108 of the custom set's 139 labels are the AI pass's
   (`[AI label:` in the note) and none is reviewed yet; read no custom-set
   number as final. The pertinence gate's default threshold is still

@@ -64,7 +64,10 @@ one source at a time, the default since 22~October, cut its
 selective accuracy from 52.2\% to 66.1\% (+13.9 [0.3, 27.3]), but it
 caught 2 of 15 altered claims instead of 9. A 9B model catches them and
 rarely calls a true claim false, at two to three times the time on a
-processor.
+processor. Run again on 3~December with one set of switches, the half gave
+the same order: 34.3\% with no evidence, 58.6\% with the search and 57.1\%
+on the annotator's pages, and 68.6\% [57.1, 78.6] for the 9B on the
+search's sources, where always answering \texttt{TRUE} gets 65.7\%.
 The custom set's figures describe a development set: 35 of the 55
 natural test claims carry a label no person reviewed. What RQ2 cannot
 answer is how accurate the system is on constructive news or in Spanish.
@@ -78,9 +81,7 @@ editor's (0.29 [0.17, 0.41]). There is one editor, and their picks are
 what they sent to analysis. The other two comparisons can no longer be made. The review
 of the AI pass's 108 labels was cut and the labelling tool removed before
 the annotator's blind re-label, so there is no agreement between the AI
-pass and the annotator and no self-agreement as a ceiling. The third,
-the AI's selection against the editor's, can still be made in blind
-rounds. The system's own consistency is measured: 13 of 14 verdicts the same on a second run ($\kappa = 0.84$
+pass and the annotator and no self-agreement as a ceiling. The system's own consistency is measured: 13 of 14 verdicts the same on a second run ($\kappa = 0.84$
 [0.44, 1.00]), the one change coming from different evidence.
 
 \paragraph{RQ4 --- The system.} \emph{Partly, and the person is still

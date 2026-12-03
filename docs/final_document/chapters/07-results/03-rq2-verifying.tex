@@ -191,7 +191,8 @@ over the same claims against the oracle it is 2.9 points lower
 [$-17.1$, $+11.4$]: 14 claims only the oracle got right, 12 only the
 search. Two days and that change to the reader separate the two runs,
 and the closed-book run cannot be paired with it (its per-claim records
-stayed on another machine), but the order is plain: on this half the
+stayed on another machine; Table~\ref{tab:custom-3dec} pairs all three),
+but the order is plain: on this half the
 search recovers most of what the annotator's pages are worth to this
 model, and what is left is the model's reading.
 
@@ -298,7 +299,54 @@ one.}
 \label{tab:custom-30nov}
 \end{table}
 
+\paragraph{The test half, under all three conditions at once.} The
+October runs of the three evidence conditions could not all be paired:
+they were made on different days, with different switches, and some of
+their records stayed on another machine. On 3~December the test half was
+run again in one sitting with the tuning half's switches of 30~November,
+by rules written before the first claim, so that only the evidence differs
+between the first three runs. In a fourth a 9B model read exactly the sources the
+3B's search had found (Table~\ref{tab:custom-3dec}).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Test half, 70 claims & Right & $\kappa$ [95\% CI] & Confidently wrong & Natural (55) / altered (15) & Accuracy, paired with the 3B's search [95\% CI] \\
+\midrule
+Always \texttt{TRUE} & 46 & 0 & 24 & 46 / 0 & --- \\
+3B, no evidence & 24 & 0.039 [$-0.084$, 0.166] & 35 & 15 / 9 & $-24.3$ [$-38.6$, $-10.0$] \\
+3B, its own search & 41 & 0.077 [$-0.080$, 0.249] & 24 & 38 / 3 & --- \\
+3B, the annotator's pages & 40 & 0.256 [0.107, 0.411] & 12 & 37 / 3 & $-1.4$ [$-14.3$, $+11.4$] \\
+9B, the search's sources & 48 & 0.411 [0.221, 0.590] & 15 & 37 / 11 & $+10.0$ [$-1.4$, $+21.4$] \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption[The test half under three evidence conditions]{The custom set's
+test half on 3~December: the 3B with no evidence, with its own search and
+on the annotator's pages, and a 9B model reading the search's sources.
+Labels mostly by the AI pass; every \texttt{FALSE} claim is an altered
+one.}
+\label{tab:custom-3dec}
+\end{table}
+
+The search is worth 24 points to the 3B, and replacing its sources with the
+annotator's adds none. The annotator's pages make it more careful: it is
+confidently wrong on 12 claims and not 24, and right 75.0\% of the times
+it commits against 63.1\% ($+11.9$ [$+0.5$, $+23.7$]). The larger reader
+changes more than the better pages do. On the same sources the 9B is
+confidently wrong on 15 claims ($-12.9$ points [$-22.9$, $-2.9$]), and its
+$\kappa$ is 0.334 higher [0.126, 0.535]. All its gain is on altered
+claims, 11 of 15 against 3, while on natural claims the two are level. Its
+accuracy is above the 3B's by an interval that still includes zero, and
+\textbf{no run beats always answering \texttt{TRUE}} (65.7\%) by more
+than chance allows: the 9B is 2 claims above it. No claim's search failed,
+though 12 of the 210 queries did. This half had been read in October, the
+per-source verifier was adopted partly on it, and no date cutoff applies,
+so the figures describe a development set. Nothing was tuned on them or
+adopted from them.
+
 \pending{the pooled precision, recall and reciprocal rank of the three
-retrieval variants, once a person has judged the 603 pages; and the
-closed-book run made again beside a full run on the test half, for a
-paired difference.}
+retrieval variants, once a person has judged the 603 pages.}
