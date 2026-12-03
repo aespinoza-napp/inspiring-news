@@ -1,3 +1,73 @@
+# Last chat - 3 Dec 2026: the public reader, the test half, blind rounds only
+
+You asked for the next items of `TODO.md`: step 24 with its tests, the third
+source check, the Windows desktop's runs ("if not possible just remove, maybe
+just simply execute it"), the selection rounds all blind with the rest taken out
+of the plan, and `TODO.md` put right. Then to commit, write it here and push.
+
+### Step 24: the public reader shows the Positive edition only
+
+- **Before:** a request that named no edition got both. That day one article
+  nobody had fact-checked, and one story written from it, were on the public
+  reader.
+- **Now** `/reader`, its pages by id, the RSS and the sitemap are the Positive
+  edition's. The Devastating one takes the API key (`reader_edition` in
+  `backend/src/api/routes.py`), and an article of the other edition is a 404.
+- **The key alone would not have closed it:** the frontend's public proxies send it
+  for every visitor. They never forward an edition now; an operator's question goes
+  through `frontend/src/app/api/newsroom/reader/`, behind the site's password.
+- A story records its edition, the lake's map takes the Positive one, and a package
+  of a Devastating story has no public link.
+- `docs/decisions/editions.md`, "The public reader".
+
+### The test half, run on this laptop
+
+The desktop's folders cannot be reached from here, so its two replays are out of
+the plan. The 70 claims were run in one sitting, by rules written first
+(`backend/data/evaluation/experiments/test-half/`):
+
+| Who answers | Right of 70 | Confidently wrong | Altered claims caught (of 15) |
+|---|---|---|---|
+| Always answering TRUE | 46 | 24 | 0 |
+| 3B, no evidence | 24 | 35 | 9 |
+| 3B, its own search (the pipeline) | 41 | 24 | 3 |
+| 3B, the annotator's pages | 40 | 12 | 3 |
+| 9B, the same search results | 48 | 15 | 11 |
+
+- The search is worth 24 points to the 3B. Better pages do not make it more
+  accurate, only more careful.
+- The 9B reads the same pages better, and the gain is all on altered claims.
+- No run beats always answering TRUE by more than chance. Nothing was adopted or
+  tuned on it. Most labels are the AI's, unreviewed.
+
+### The selection: blind only
+
+- The ten assisted rounds are dropped. In the plan, the docs and the thesis there
+  is now a loop instead: improving the AI's choice from what users and journalists
+  decide, judged only on blind rounds decided after each change
+  (`docs/decisions/selection.md`, "Iterating on what people decide"). Not built.
+- RQ3 in the thesis is filled with your 18 blind rounds: about three in ten of the
+  AI's picks were yours, kappa 0.19 [0.04, 0.34].
+- **You sent two more rounds that day** (trending, 3 stories; society, 2). The AI has
+  not been run on them, so they are not in those figures.
+
+### Checks
+
+- `./scripts/check.sh`, twice, with `inference/` running on the host so nothing
+  needing a model was skipped: 3,212 backend tests, 37 of `inference/`, 49 of
+  livecheck, and the frontend and universe typechecks.
+- `./scripts/check.sh e2e`: every check, with new ones for the two editions.
+- **Not checked:** the thesis was not compiled (no LaTeX here), and the Docker stack
+  still runs the image from before step 24.
+
+### Still to do
+
+In `TODO.md`, in order. First: day 4 of discovery and trends, the two rounds above,
+rebuilding the app's images, and reading the thesis. The third source check is due
+on 8 Dec; it could not be run sooner, since the checks are a week apart.
+
+---
+
 # Last chat - 2 Dec 2026: the pipeline's news into the database, a story's words, how it connects
 
 You asked for a preset that takes the news the pipeline proposes, downloads
