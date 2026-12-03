@@ -6,7 +6,7 @@ import { LanguageSwitch } from "@/components/reader/LanguageSwitch";
 import { ReaderCard } from "@/components/reader/ReaderCard";
 import { StoryList } from "@/components/reader/StoryList";
 import { Edition, useEdition } from "@/lib/edition";
-import { ReaderFeed } from "@/lib/reader";
+import { ReaderFeed, readerApi, refused } from "@/lib/reader";
 import { ReaderText, languageNameIn, readerText, topicName, withLang } from "@/lib/readerText";
 import { useReaderLang } from "@/lib/useReaderLang";
 
@@ -66,8 +66,9 @@ export default function ReaderPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // The header's edition: each edition's readers see only its articles
-  // (backend reader index, `edition`). A topic of the other edition's is
+  // The header's edition. Anyone reads the Positive one; with the switch on
+  // Devastating this asks as an operator, through the proxy behind the site
+  // password (lib/reader.ts, readerApi). A topic of the other edition's is
   // dropped when the switch moves - it would match nothing.
   const { edition, ready } = useEdition();
   const lastEdition = useRef<Edition | null>(null);
@@ -79,6 +80,10 @@ export default function ReaderPage() {
   useEffect(() => {
     if (!ready) return;
     if (lastEdition.current && lastEdition.current !== edition) {
+      // Not the other edition's articles while this one's load, or under
+      // its refusal.
+      setFeed(null);
+      setError(null);
       setQuery((current) => {
         if (!current) return current;
         const next = { ...current, topic: null, page: 0 };
@@ -100,13 +105,13 @@ export default function ReaderPage() {
     });
     if (query.topic) search.set("topic", query.topic);
     if (query.language) search.set("language", query.language);
-    search.set("edition", edition);
 
     setLoading(true);
 
     (async () => {
       try {
-        const response = await fetch(`/api/reader/articles?${search}`, { cache: "no-store" });
+        const response = await fetch(readerApi(`articles?${search}`, edition), { cache: "no-store" });
+        if (refused(response, edition)) throw new Error(readerText(lang).editionNotPublic);
         const data = await response.json();
         if (!response.ok) throw new Error(errorMessage(data, response.status, readerText(lang)));
         if (cancelled) return;
@@ -152,8 +157,9 @@ export default function ReaderPage() {
 
       {/* The articles the newsroom wrote from these (docs/decisions/
           writing.md, "Publishing"). Shown only once one is published, and
-          outside the filters below, which are the checked articles'. */}
-      <StoryList lang={lang} />
+          outside the filters below, which are the checked articles'. Keyed
+          by the edition: a moved switch starts the list again. */}
+      {ready && <StoryList key={edition} lang={lang} edition={edition} />}
 
       {error && <div className="error-banner">{error}</div>}
 
@@ -187,7 +193,7 @@ export default function ReaderPage() {
               </p>
 
               {feed.items.map((article) => (
-                <ReaderCard key={article.id} article={article} lang={lang} />
+                <ReaderCard key={article.id} article={article} lang={lang} edition={edition} />
               ))}
 
               {feed.total > feed.limit && (

@@ -11,6 +11,8 @@ import { PackagePanel } from "@/components/drafts/PackagePanel";
 import { PublishPanel } from "@/components/drafts/PublishPanel";
 import { RewritePanel } from "@/components/drafts/RewritePanel";
 import { ArticleDraft, BUSY_LABEL, LANGUAGES, draftsApi } from "@/lib/drafts";
+import { editionOf } from "@/lib/edition";
+import { readerHref } from "@/lib/reader";
 
 const POLL_MS = 2000;
 
@@ -93,8 +95,11 @@ export default function DraftPage({ params }: { params: { id: string } }) {
       {/* Where the draft came from, and where it has gone: the analysed
           article it rests on and the published story, one click each. */}
       <p className="draft-lineage">
-        <Link href={`/reader/${draft.sourceArticleId}`}>The analysed article</Link>
-        {draft.status === "published" && <Link href={`/reader/stories/${draft.id}`}>The published story</Link>}
+        <Link href={readerHref(draft.sourceArticleId, draft.edition)}>The analysed article</Link>
+        {/* A Devastating story has no public page (docs/decisions/editions.md). */}
+        {draft.status === "published" && editionOf(draft) === "positive" && (
+          <Link href={`/reader/stories/${draft.id}`}>The published story</Link>
+        )}
         <TraceLink q={draft.id} label="Trace the article's journey" />
       </p>
 

@@ -7,13 +7,15 @@ import { UntitledNote } from "@/components/reader/ReaderCard";
 import { ReaderClaim } from "@/components/reader/ReaderClaim";
 import { VerdictPanel } from "@/components/reader/ReaderVerdict";
 import { safeHref } from "@/lib/graphStyle";
-import { ReaderArticle } from "@/lib/reader";
+import type { Edition } from "@/lib/edition";
+import { ReaderArticle, readerApi, refused } from "@/lib/reader";
 import { ReaderLang, ReaderText, dateIn, languageNameIn, readerText, topicName, withLang } from "@/lib/readerText";
 import { useReaderLang } from "@/lib/useReaderLang";
 
 type Load =
   | { state: "loading" }
   | { state: "missing" }
+  | { state: "refused" }
   | { state: "error"; message: string | null; status?: number }
   | { state: "ready"; article: ReaderArticle };
 
@@ -26,11 +28,21 @@ export default function ReaderArticlePage({ params }: { params: { id: string } }
   useEffect(() => {
     let cancelled = false;
 
+    // From the link, not the header's switch: an article is of one edition
+    // whatever the switch says, and only an operator's links name the
+    // Devastating one (lib/reader.ts, readerHref).
+    const edition: Edition =
+      new URLSearchParams(window.location.search).get("edition") === "devastating" ? "devastating" : "positive";
+
     (async () => {
       try {
-        const response = await fetch(`/api/reader/articles/${encodeURIComponent(params.id)}`, {
+        const response = await fetch(readerApi(`articles/${encodeURIComponent(params.id)}`, edition), {
           cache: "no-store",
         });
+        if (refused(response, edition)) {
+          if (!cancelled) setLoad({ state: "refused" });
+          return;
+        }
         const data = await response.json();
         if (cancelled) return;
 
@@ -77,6 +89,8 @@ export default function ReaderArticlePage({ params }: { params: { id: string } }
       {load.state === "error" && (
         <div className="error-banner">{load.message ?? t.articleFailed(load.status ?? 0)}</div>
       )}
+
+      {load.state === "refused" && <div className="error-banner">{t.editionNotPublic}</div>}
 
       {load.state === "missing" && (
         <div className="card reader-empty">

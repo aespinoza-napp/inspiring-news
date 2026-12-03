@@ -391,6 +391,25 @@ def test_the_public_list_filters_and_pages(publishers, draft_store):
     assert client.get("/reader/stories/not-an-id").status_code == 422
 
 
+def test_a_devastating_story_is_published_for_the_newsroom_only(publishers, draft_store, monkeypatch):
+
+    good = draft_store.save(create_draft(status="approved"))
+    bad = draft_store.save(create_draft(status="approved", edition="devastating"))
+
+    assert publish(good.id).status_code == 200
+    assert publish(bad.id).status_code == 200
+
+    monkeypatch.setattr(settings, "STORAGE_API_KEY", SecretStr(KEY))
+
+    assert [item["id"] for item in client.get("/reader/stories").json()["items"]] == [good.id]
+    assert client.get(f"/reader/stories/{bad.id}").status_code == 404
+
+    operator = {"params": {"edition": "devastating"}, "headers": {"X-API-Key": KEY}}
+
+    assert [item["id"] for item in client.get("/reader/stories", **operator).json()["items"]] == [bad.id]
+    assert client.get(f"/reader/stories/{bad.id}", **operator).status_code == 200
+
+
 # ----------------------------------------------------------------------
 # The key
 # ----------------------------------------------------------------------

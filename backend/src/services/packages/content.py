@@ -17,6 +17,7 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
+from src.config.editions import DEFAULT_EDITION
 from src.config.lexicons import writing_lexicon_for
 from src.models.writer.draft import ArticleDraft
 from src.services.corrector import grounding
@@ -143,9 +144,13 @@ def content_hash(draft: ArticleDraft) -> str:
 
 
 def public_link(draft: ArticleDraft, site_url: str | None) -> str | None:
-    """The story's public address, when it is published and the site's address is known."""
+    """
+    The story's public address, when it is published and the site's address
+    is known. None for the Devastating edition, which the public reader does
+    not show (src/api/routes.py::reader_edition): the link would be a 404.
+    """
 
-    if draft.status != "published" or not site_url:
+    if draft.status != "published" or not site_url or draft.edition != DEFAULT_EDITION:
         return None
 
     return site_url.rstrip("/") + public_path(draft.id)

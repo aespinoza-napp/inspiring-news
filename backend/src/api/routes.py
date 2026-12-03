@@ -27,7 +27,7 @@ from src.container import (
     get_wordpress_import,
     job_store,
 )
-from src.config.editions import DEFAULT_EDITION, Edition
+from src.config.editions import DEFAULT_EDITION, Edition, known_edition
 from src.config.settings import settings
 from src.config.thresholds import PipelineThresholds, ThresholdOverrides
 from src.models.core.job import JobStatus
@@ -1245,7 +1245,33 @@ def scraped_freshness():
 # lead rather than their body, and the checks behind them; no lineage,
 # no rejected articles, no scraped pages. A key the frontend attaches for
 # every visitor would protect nothing.
+#
+# Open for the Positive edition only (the author's decision, 2026-12-02).
+# The Devastating one is not fact-checked, and its articles were on the
+# public feed, in its RSS and its sitemap, for whoever asked without
+# naming an edition. Naming it takes the key, which the frontend sends for
+# an operator only: its proxy for this is behind the site password
+# (frontend/src/app/api/newsroom/reader/), and the public ones never send
+# an edition.
 # ---------------------------------------------------------------------
+
+
+def reader_edition(
+    edition: Edition | None = Query(default=None),
+    x_api_key: str | None = Header(default=None),
+) -> str:
+    """
+    The edition a reader route answers with: the Positive one, unless an
+    operator asks for another. Without the key that is a 401, as anywhere
+    else, never a quiet Positive answer to a Devastating question.
+    """
+
+    asked = known_edition(edition)
+
+    if asked != DEFAULT_EDITION:
+        require_storage_key(x_api_key)
+
+    return asked
 
 
 @router.get("/reader/articles")
@@ -1254,14 +1280,15 @@ def reader_articles(
     language: str | None = Query(default=None, max_length=8),
     offset: int = Query(default=0, ge=0),
     limit: int = Query(default=20, ge=1, le=50),
-    edition: Edition | None = Query(default=None),
+    edition: str = Depends(reader_edition),
 ):
     """
     The feed: one entry per published article (its newest run), newest
     first - by publication date, or by when it was checked if no date was
     extracted. Filter by `topic` (the article's primary topic) and
     `language`. Carries facet counts and how many articles the lake holds
-    at all, so an empty feed can say why it is empty.
+    at all, so an empty feed can say why it is empty. The Positive
+    edition's, unless `edition=devastating` comes with the key.
     """
 
     return get_reader_index().feed(
@@ -1269,23 +1296,25 @@ def reader_articles(
         language=language,
         offset=offset,
         limit=limit,
-        # Said only when asked, so a reader index that predates the
-        # editions is called exactly as before.
-        **({"edition": edition} if edition else {}),
+        edition=edition,
     )
 
 
 @router.get("/reader/articles/{article_id}")
-def reader_article(article_id: str = Path(pattern=r"^[0-9a-f]{16}$")):
+def reader_article(
+    article_id: str = Path(pattern=r"^[0-9a-f]{16}$"),
+    edition: str = Depends(reader_edition),
+):
     """
     One published article: every checked claim with its verdict and
     confidence, the sources it rests on and why each was trusted
     (reliability and whether it is a real rating, how well it addresses
     the claim, the ranking factors, whether the model cited it), and a
     claim whose search or model failed reported as that, not as a verdict.
+    An article of another edition than the one asked for is a 404.
     """
 
-    view = get_reader_index().article(article_id)
+    view = get_reader_index().article(article_id, edition=edition)
 
     if view is None:
         raise HTTPException(status_code=404, detail="No published article with this id.")

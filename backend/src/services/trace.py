@@ -23,6 +23,7 @@ import re
 from logging import getLogger
 
 from src.models.storage.lineage import DataLayer
+from src.services.reader.index import edition_of_topic_name
 from src.services.reader.views import reader_id
 
 logger = getLogger(__name__)
@@ -340,6 +341,9 @@ def _reader(reader, key: str) -> dict | None:
     return {
         "published": True,
         "id": key,
+        # Which edition's: the public reader shows only the Positive one
+        # (src/api/routes.py::reader_edition), so a link to it depends on this.
+        "edition": edition_of_topic_name(view.get("topic")),
         "title": view.get("headline"),
         "verdict": view.get("verdict"),
         "checkedAt": view.get("checkedAt"),

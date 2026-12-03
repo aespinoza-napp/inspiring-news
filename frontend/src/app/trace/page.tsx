@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { VerdictBadge } from "@/components/VerdictBadge";
 import { safeHref } from "@/lib/links";
+import { readerHref } from "@/lib/reader";
 import { ArticleTrace, LakeIntegrity, TraceDiscovery, TraceDraft, TraceJob, TraceRun, short, traceHref, when } from "@/lib/trace";
 import { AnalysisJob } from "@/lib/types";
 import styles from "./trace.module.css";
@@ -256,8 +257,13 @@ function Journey({ trace, onRefresh }: { trace: ArticleTrace; onRefresh: () => v
         {trace.reader?.published ? (
           <div className={styles.row}>
             {trace.reader.verdict && <VerdictBadge verdict={trace.reader.verdict.display === "NOT_CHECKED" ? null : trace.reader.verdict.display} />}
-            <span>On the public reader{trace.reader.checkedAt ? `, checked ${when(trace.reader.checkedAt)}` : ""}.</span>
-            <Link href={`/reader/${trace.reader.id}`}>Open on Reader →</Link>
+            <span>
+              {trace.reader.edition === "devastating"
+                ? "On the Devastating edition's reader, for the newsroom only"
+                : "On the public reader"}
+              {trace.reader.checkedAt ? `, checked ${when(trace.reader.checkedAt)}` : ""}.
+            </span>
+            <Link href={readerHref(trace.reader.id, trace.reader.edition)}>Open on Reader →</Link>
           </div>
         ) : (
           <p className="trace-muted">
@@ -286,7 +292,7 @@ function Actions({ trace }: { trace: ArticleTrace }) {
       {url && <Link href={`/enrich?url=${encodeURIComponent(url)}`}>Enrichment only</Link>}
       {url && <Link href={`/graph?tab=related&article=${encodeURIComponent(url)}`}>Related in the graph</Link>}
       {published && <Link href={`/drafts?from=${trace.key}`}>Write an article from it</Link>}
-      {published && <Link href={`/reader/${trace.key}`}>Reader page</Link>}
+      {published && <Link href={readerHref(trace.key, trace.reader?.edition)}>Reader page</Link>}
     </nav>
   );
 }
@@ -536,7 +542,9 @@ function DraftRow({ draft }: { draft: TraceDraft }) {
       </div>
       <div className={styles.links}>
         <Link href={`/drafts/${draft.id}`}>Open the draft →</Link>
-        {draft.storyId && <Link href={`/reader/stories/${draft.storyId}`}>The published story →</Link>}
+        {draft.storyId && draft.edition !== "devastating" && (
+          <Link href={`/reader/stories/${draft.storyId}`}>The published story →</Link>
+        )}
         {draft.published
           .filter((record) => record.channel !== "web" && record.url)
           .map((record) => (

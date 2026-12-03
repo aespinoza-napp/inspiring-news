@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from pydantic import Field
 
+from src.config.editions import Edition
 from src.models.writer.draft import ArticleDraft, CamelModel, DraftRevision, Language, SourceOrigin
 
 
@@ -209,6 +210,12 @@ class PublishedStory(CamelModel):
     # A story from a trend: which, and the video a person gave with it.
     trend: StoryTrend | None = None
 
+    # The edition it was written for, which decides who may read it: the
+    # public reader shows only the Positive one (src/api/publish_routes.py).
+    # None in a snapshot published before 2026-12-03: its topic tells
+    # (publishing/web.py).
+    edition: Edition | None = None
+
     @classmethod
     def of(cls, draft: ArticleDraft, published_at: str) -> "PublishedStory":
 
@@ -263,6 +270,7 @@ class PublishedStory(CamelModel):
             ),
             published_at=published_at,
             trend=story_trend(draft),
+            edition=draft.edition,
         )
 
     def card(self) -> StoryCard:

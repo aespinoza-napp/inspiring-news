@@ -4,8 +4,12 @@ import { NextRequest, NextResponse } from "next/server";
 const BACKEND_URL = process.env.BACKEND_URL ?? "http://127.0.0.1:8000";
 
 // Only these are forwarded: the backend validates them, and anything
-// else on the query string has no business reaching it.
-const FORWARDED = ["topic", "language", "offset", "limit", "edition"];
+// else on the query string has no business reaching it. Never `edition`:
+// this route is public and sends the key, and with the key the backend
+// answers with the Devastating edition, which the public reader does not
+// show (docs/decisions/editions.md). An operator asks for it through
+// app/api/newsroom/reader/, behind the site password.
+const FORWARDED = ["topic", "language", "offset", "limit"];
 
 // The backend leaves the /reader routes open on purpose: it is what this page
 // shows anyone. The key is still sent when this server has one, so the

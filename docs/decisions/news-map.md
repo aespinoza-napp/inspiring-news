@@ -727,7 +727,9 @@ publishes.
   reads `NEO4J_URI`'s articles of `MAP_GRAPH_SOURCE_ID` (the import by
   default) in one Cypher read. Everything after the read is the lake
   map's: `place`, `ranked_entities`, the payloads, links, search and For
-  you. `MAP_SOURCE=lake` (the default until 23 Nov) is the map as it was.
+  you. `MAP_SOURCE=lake` (the default until 23 Nov) is the map as it was,
+  the Positive edition's articles only since 3 Dec (`editions.md`, "The
+  public reader").
 - **What the graph does not hold is left out, not made up.**
   - The graph keeps no embedding, so every story sits at its topic's
     anchor with the offset its id gives (`approx: "no_vector"`), and

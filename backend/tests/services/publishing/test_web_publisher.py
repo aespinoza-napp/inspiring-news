@@ -132,6 +132,40 @@ def test_the_list_is_newest_first_filtered_and_paged(web, monkeypatch):
     assert [item["id"] for item in second["items"]] == [middle.id]
 
 
+def test_an_edition_keeps_only_its_stories(web):
+
+    good = create_draft(metadata=DraftMetadata(topic="Climate"))
+    # The draft's edition decides, whatever its topic's name says.
+    bad = create_draft(edition="devastating", metadata=DraftMetadata(topic="Climate"))
+    web.publish(good)
+    web.publish(bad)
+
+    assert [item["id"] for item in web.stories(edition="positive")["items"]] == [good.id]
+    assert web.stories(edition="positive")["published"] == 1
+    assert [item["id"] for item in web.stories(edition="devastating")["items"]] == [bad.id]
+    assert web.stories()["total"] == 2
+
+    assert web.story(bad.id, edition="positive") is None
+    assert web.story(bad.id, edition="devastating")["id"] == bad.id
+    assert web.story(bad.id)["id"] == bad.id
+
+
+def test_a_story_published_before_its_edition_was_recorded_is_told_by_its_topic(web):
+    """The one Devastating story on the reader on 2026-12-03 was such a snapshot."""
+
+    draft = create_draft(edition="devastating", metadata=DraftMetadata(topic="War & Armed Conflict"))
+    web.publish(draft)
+
+    path = web.root / f"{draft.id}.json"
+    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    del snapshot["edition"]
+    path.write_text(json.dumps(snapshot), encoding="utf-8")
+
+    assert web.stories(edition="positive")["total"] == 0
+    assert web.story(draft.id, edition="positive") is None
+    assert web.stories(edition="devastating")["total"] == 1
+
+
 def test_one_unreadable_file_does_not_empty_the_list(web):
 
     draft = create_draft()

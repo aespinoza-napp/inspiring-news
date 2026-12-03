@@ -86,6 +86,8 @@ export interface ReaderText {
   feedSubtitle: string;
   loadingFeed: string;
   feedFailed: (status: number) => string;
+  /** The Devastating edition, asked for without the newsroom's password. */
+  editionNotPublic: string;
   articles: Count;
   match: string;
   shown: (from: number, to: number) => string;
@@ -257,6 +259,7 @@ const en: ReaderText = {
     "misleading. Each says how its claims came out and what the verdict rests on.",
   loadingFeed: "Loading the feed…",
   feedFailed: (status) => `Loading the feed failed (${status}).`,
+  editionNotPublic: "Devastating News is not public: only the newsroom can read it, with its password. Switch to Positive to read Inspiring News.",
   articles: (n) => `${n} ${n === 1 ? "article" : "articles"}`,
   match: " match",
   shown: (from, to) => ` · ${from}–${to} shown`,
@@ -567,6 +570,7 @@ const es: ReaderText = {
     "se han considerado falsos ni engañosos. Cada uno explica cómo han salido sus afirmaciones y en qué se basa el veredicto.",
   loadingFeed: "Cargando los artículos…",
   feedFailed: (status) => `No se han podido cargar los artículos (${status}).`,
+  editionNotPublic: "Devastating News no es pública: solo la redacción puede leerla, con su contraseña. Cambia a Positive para leer Inspiring News.",
   articles: (n) => `${n} ${n === 1 ? "artículo" : "artículos"}`,
   match: " coinciden",
   shown: (from, to) => ` · se muestran ${from}–${to}`,
@@ -890,6 +894,7 @@ const ca: ReaderText = {
     "considerat falsos ni enganyosos. Cadascun explica com han sortit les seves afirmacions i en què es basa el veredicte.",
   loadingFeed: "Carregant els articles…",
   feedFailed: (status) => `No s'han pogut carregar els articles (${status}).`,
+  editionNotPublic: "Devastating News no és pública: només la redacció la pot llegir, amb la seva contrasenya. Canvia a Positive per llegir Inspiring News.",
   articles: (n) => `${n} ${n === 1 ? "article" : "articles"}`,
   match: " coincideixen",
   shown: (from, to) => ` · es mostren ${from}–${to}`,

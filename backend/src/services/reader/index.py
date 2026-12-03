@@ -108,6 +108,12 @@ def edition_of_topic_name(name: str | None) -> str:
     return "devastating" if (name or "").casefold() in _DEVASTATING_NAMES else "positive"
 
 
+def _in_edition(entries: list[_Entry], edition: str | None) -> list[_Entry]:
+    """A copy of `entries`, only `edition`'s when it is named."""
+
+    return [entry for entry in entries if edition is None or edition_of_topic_name(entry.topic) == edition]
+
+
 def _same(left: str | None, right: str) -> bool:
 
     return (left or "").casefold() == right.casefold()
@@ -159,16 +165,14 @@ class ReaderIndex:
         `edition` (src/config/editions.py) keeps only that edition's
         articles - told by their topic label, which is one of the
         edition's own - so neither edition's readers see the other's.
-        None: both, as before the editions.
+        None: both, for the code that is not a page. The public routes
+        always name one (src/api/routes.py::reader_edition).
         """
 
         with self._lock:
             self._refresh()
-            published = list(self._feed)
+            published = _in_edition(self._feed, edition)
             analysed = len(self._latest)
-
-        if edition is not None:
-            published = [entry for entry in published if edition_of_topic_name(entry.topic) == edition]
 
         in_language = [
             entry for entry in published if not language or _same(entry.language, language)
@@ -194,23 +198,25 @@ class ReaderIndex:
             "lake": {"analysed": analysed, "publishable": len(published)},
         }
 
-    def published(self) -> list[_Entry]:
+    def published(self, edition: str | None = None) -> list[_Entry]:
         """
         The current run of every published article, newest first. What
         another view of the same articles builds on (the news map,
         src/services/news_map/), so which run is current and whether it
-        is published are decided here only.
+        is published are decided here only. `edition` as in `feed`.
         """
 
         with self._lock:
             self._refresh()
-            return list(self._feed)
+            return _in_edition(self._feed, edition)
 
-    def article(self, article_id: str) -> dict | None:
+    def article(self, article_id: str, edition: str | None = None) -> dict | None:
         """
         One article's reader payload, or None when there is no published
         article with that id - including one whose latest check withdrew
-        it, whatever an earlier run decided.
+        it, whatever an earlier run decided, and one of the other edition
+        when `edition` names one. None, the default, is either: the writer
+        and the trace start from any published article.
         """
 
         with self._lock:
@@ -218,6 +224,9 @@ class ReaderIndex:
             entry = self._latest.get(article_id)
 
         if entry is None or not entry.publishable:
+            return None
+
+        if edition is not None and edition_of_topic_name(entry.topic) != edition:
             return None
 
         exploitation = self.lake.get(DataLayer.EXPLOITATION, entry.record_id)

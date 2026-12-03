@@ -87,8 +87,11 @@ context, kept in localStorage and on `<html data-edition>` (globals.css
 turns the accent crimson). `/discover` asks for that edition's catalogue
 and makes rounds in it (a round opened by link switches the page to its
 own), `/` sends `thresholds.edition` with the edition at submit time,
-`/drafts` lists and writes that edition's drafts, `/reader` filters its
-feed, and `/graph` shows, queries and syncs that edition's own Neo4j
+`/drafts` lists and writes that edition's drafts, `/reader` shows its
+feed - the Devastating one through `/api/newsroom/reader/`, behind the site
+password, since the public proxies never forward an edition (`readerApi` and
+`readerHref` in `lib/reader.ts`; never fetch or link a reader article without
+them where the edition can be Devastating) - and `/graph` shows, queries and syncs that edition's own Neo4j
 (`?edition=` through the graph proxy, its Browser link on 7475 for the
 Devastating one). Wait for `ready` before reading it: until then it is only
 the default. On `/discover`, "Articles per source" starts at 1

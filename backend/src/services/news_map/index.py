@@ -27,6 +27,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import numpy as np
 
+from src.config.editions import DEFAULT_EDITION
 from src.models.storage.lineage import DataLayer, build_record_id
 from src.services.graph.graph_writer import claim_id, entity_key
 from src.services.news_map.days import publication_day, zone_of
@@ -306,7 +307,10 @@ class MapIndex:
 
     def refresh(self) -> None:
 
-        entries = self.reader.published()
+        # The map is a public page, so it shows what the public reader does:
+        # the Positive edition (docs/decisions/editions.md). Until 2026-12-03
+        # it took both, and a Devastating article was a star on it.
+        entries = self.reader.published(DEFAULT_EDITION)
         version = tuple(entry.record_id for entry in entries)
 
         with self._lock:

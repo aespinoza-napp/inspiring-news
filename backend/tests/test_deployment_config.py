@@ -348,6 +348,29 @@ def test_only_the_reader_view_is_served_without_the_password():
     # reads the backend from the server and has no proxy of its own.
     assert proxies == ["api/reader/articles", "api/reader/articles/[id]", "api/reader/stories"]
 
+    # The public ones never forward an edition: each sends the key, and with
+    # it the backend answers with the Devastating edition (src/api/routes.py,
+    # reader_edition). Nor does what the server renders for anyone: the RSS
+    # feed, the sitemap, an article's metadata and a story's page.
+    public = [
+        *(FRONTEND / "src" / "app" / "api" / "reader").rglob("route.ts"),
+        *(FRONTEND / "src" / "app" / "reader").rglob("route.ts"),
+        FRONTEND / "src" / "app" / "reader" / "stories" / "[id]" / "loadStory.ts",
+        FRONTEND / "src" / "app" / "reader" / "[id]" / "layout.tsx",
+        FRONTEND / "src" / "lib" / "publicSite.ts",
+    ]
+    assert len(public) == 8
+    for path in public:
+        source = re.sub(r"/\*.*?\*/|^\s*//.*$", "", path.read_text(encoding="utf-8"), flags=re.S | re.M)
+        assert "edition" not in source, f"{path} is public and names an edition"
+        assert "nextUrl.search}" not in source, f"{path} is public and forwards its whole query"
+
+    # The operator's proxy does forward it, so it stays behind the password:
+    # no path Caddy serves openly may cover it.
+    newsroom = FRONTEND / "src" / "app" / "api" / "newsroom" / "reader" / "[...path]" / "route.ts"
+    assert '"edition"' in newsroom.read_text(encoding="utf-8")
+    assert not any("/api/newsroom/reader/articles".startswith(path.rstrip("*")) for path in matcher.group(1).split())
+
     # The news map's one proxy, which forwards only /map's four routes
     # (open on the backend: test_api_key.py::OPEN_ENDPOINTS).
     map_proxies = sorted(

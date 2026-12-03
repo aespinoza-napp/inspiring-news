@@ -31,6 +31,7 @@ from pathlib import Path
 
 from src.models.writer.draft import ArticleDraft, PublishRecord
 from src.services.publishing.story import PublishedStory
+from src.services.reader.index import edition_of_topic_name
 from src.services.writer.draft_store import now
 
 logger = logging.getLogger(__name__)
@@ -49,6 +50,16 @@ def public_path(story_id: str) -> str:
     """
 
     return f"/reader/stories/{story_id}"
+
+
+def edition_of_story(story: PublishedStory) -> str:
+    """
+    The edition a story was written for. A snapshot from before it was
+    recorded says it by its topic, which is the analysed article's own
+    (article_writer), as an article does on the feed.
+    """
+
+    return story.edition or edition_of_topic_name(story.metadata.topic)
 
 
 def _same(left: str | None, right: str) -> bool:
@@ -151,8 +162,11 @@ class WebPublisher:
             logger.warning("Skipping unreadable published story %s: %s", path.name, exc)
             return None
 
-    def story(self, story_id: str) -> dict | None:
-        """One published story, as the public page shows it, or None."""
+    def story(self, story_id: str, edition: str | None = None) -> dict | None:
+        """
+        One published story, as the public page shows it, or None - also
+        for a story of the other edition when `edition` names one.
+        """
 
         path = self._path(story_id)
 
@@ -161,7 +175,10 @@ class WebPublisher:
 
         story = self._read(path)
 
-        return story.model_dump(mode="json", by_alias=True) if story else None
+        if story is None or (edition is not None and edition_of_story(story) != edition):
+            return None
+
+        return story.model_dump(mode="json", by_alias=True)
 
     def all(self) -> list[PublishedStory]:
         """Every published story, newest first."""
@@ -182,14 +199,16 @@ class WebPublisher:
         language: str | None = None,
         offset: int = 0,
         limit: int = DEFAULT_PAGE,
+        edition: str | None = None,
     ) -> dict:
         """
         The public list, shaped like /reader/articles: a page of cards,
         the total under the filters, and facet counts - each counted
         under the *other* filter, so a chip says what clicking it shows.
+        `edition` keeps only that edition's; None, both.
         """
 
-        published = self.all()
+        published = [story for story in self.all() if edition is None or edition_of_story(story) == edition]
 
         in_language = [story for story in published if not language or _same(story.language, language)]
 

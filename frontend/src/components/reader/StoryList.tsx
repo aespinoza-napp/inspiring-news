@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import type { Edition } from "@/lib/edition";
+import { readerApi, refused } from "@/lib/reader";
 import { ReaderLang, ReaderText, dateIn, languageNameIn, readerText, topicName, withLang } from "@/lib/readerText";
 import { StoryCard, StoryFeed, storyPath } from "@/lib/stories";
 import styles from "./StoryList.module.css";
@@ -16,8 +18,12 @@ const PAGE_SIZE = 4;
  * Not tied to the feed's topic and language filters, which describe the
  * checked articles: a story's topic is its own, and it may be in Catalan,
  * which no checked article is.
+ *
+ * The Devastating edition's stories are listed for an operator only
+ * (readerApi), and each links to its draft: their public page does not
+ * exist, as it is rendered for anyone.
  */
-export function StoryList({ lang }: { lang: ReaderLang }) {
+export function StoryList({ lang, edition }: { lang: ReaderLang; edition: Edition }) {
   const t = readerText(lang);
   const [items, setItems] = useState<StoryCard[]>([]);
   const [total, setTotal] = useState(0);
@@ -27,7 +33,7 @@ export function StoryList({ lang }: { lang: ReaderLang }) {
   useEffect(() => {
     let cancelled = false;
 
-    load(0, t)
+    load(0, t, edition)
       .then((feed) => {
         if (cancelled) return;
         setItems(feed.items);
@@ -49,7 +55,7 @@ export function StoryList({ lang }: { lang: ReaderLang }) {
   async function more() {
     setLoading(true);
     try {
-      const feed = await load(items.length, t);
+      const feed = await load(items.length, t, edition);
       // By id: a story published meanwhile shifts the pages by one.
       setItems((current) => [...current, ...feed.items.filter((item) => !current.some((seen) => seen.id === item.id))]);
       setTotal(feed.total);
@@ -76,7 +82,7 @@ export function StoryList({ lang }: { lang: ReaderLang }) {
 
       <div className={styles.cards}>
         {items.map((story) => (
-          <StoryListCard key={story.id} story={story} lang={lang} t={t} />
+          <StoryListCard key={story.id} story={story} lang={lang} t={t} edition={edition} />
         ))}
       </div>
 
@@ -91,7 +97,17 @@ export function StoryList({ lang }: { lang: ReaderLang }) {
   );
 }
 
-function StoryListCard({ story, lang, t }: { story: StoryCard; lang: ReaderLang; t: ReaderText }) {
+function StoryListCard({
+  story,
+  lang,
+  t,
+  edition,
+}: {
+  story: StoryCard;
+  lang: ReaderLang;
+  t: ReaderText;
+  edition: Edition;
+}) {
   const published = dateIn(t, story.publishedAt);
   const lead = story.subtitle || story.description;
 
@@ -104,7 +120,7 @@ function StoryListCard({ story, lang, t }: { story: StoryCard; lang: ReaderLang;
       </p>
 
       <h3 className="reader-card-headline" lang={story.language}>
-        <Link href={withLang(storyPath(story.id), lang)}>{story.title}</Link>
+        <Link href={edition === "positive" ? withLang(storyPath(story.id), lang) : `/drafts/${story.id}`}>{story.title}</Link>
       </h3>
 
       {lead && (
@@ -118,9 +134,11 @@ function StoryListCard({ story, lang, t }: { story: StoryCard; lang: ReaderLang;
   );
 }
 
-async function load(offset: number, t: ReaderText): Promise<StoryFeed> {
+async function load(offset: number, t: ReaderText, edition: Edition): Promise<StoryFeed> {
   const search = new URLSearchParams({ offset: String(offset), limit: String(PAGE_SIZE) });
-  const response = await fetch(`/api/reader/stories?${search}`, { cache: "no-store" });
+  const response = await fetch(readerApi(`stories?${search}`, edition), { cache: "no-store" });
+  // The articles below say why; saying it twice is noise.
+  if (refused(response, edition)) return { total: 0, offset, limit: PAGE_SIZE, items: [], topics: [], languages: [], published: 0 };
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {

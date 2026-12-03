@@ -8,8 +8,36 @@
  * for different reasons. Keep it in sync with views.py all the same.
  */
 
+import type { Edition } from "@/lib/edition";
 import type { ReaderText } from "@/lib/readerText";
 import { EvidenceStance, QueryKind, Verdict } from "@/lib/types";
+
+/**
+ * Where a page asks for the reader's lists and articles, by edition
+ * (docs/decisions/editions.md, "The public reader"). The public proxy
+ * answers anyone, with the Positive edition only; the Devastating one is an
+ * operator's question, through the proxy behind the site password.
+ * `path`: "articles", "articles/<id>" or "stories", with its query.
+ */
+export function readerApi(path: string, edition: Edition = "positive"): string {
+  if (edition === "positive") return `/api/reader/${path}`;
+  return `/api/newsroom/reader/${path}${path.includes("?") ? "&" : "?"}edition=${edition}`;
+}
+
+/** An article's page. Its edition goes with the link: the page asks for it by that. */
+export function readerHref(id: string, edition: Edition | null | undefined = "positive"): string {
+  return `/reader/${id}${edition === "devastating" ? "?edition=devastating" : ""}`;
+}
+
+/**
+ * Whether an operator's question was turned away at the door: 401 from
+ * Caddy or the backend, or the 404 in plain text Caddy gives where the
+ * site has no domain and so no password to ask for.
+ */
+export function refused(response: Response, edition: Edition): boolean {
+  if (edition === "positive") return false;
+  return response.status === 401 || !(response.headers.get("content-type") ?? "").includes("json");
+}
 
 /**
  * How a claim's check ended. The backend derives it once so the pages

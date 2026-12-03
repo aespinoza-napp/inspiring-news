@@ -36,7 +36,7 @@ import logging
 from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from pydantic import BaseModel, Field
 
-from src.api.routes import require_storage_key
+from src.api.routes import reader_edition, require_storage_key
 from src.container import get_draft_store, get_publishers
 from src.models.writer.draft import ArticleDraft
 from src.services.publishing.publisher import Publisher
@@ -253,7 +253,8 @@ def unpublish_draft(draft_id: str = Path(pattern=ID_PATTERN)):
 #
 # Open on purpose, like /reader/articles (tests/api/test_api_key.py,
 # OPEN_ENDPOINTS): they return what the public page shows anyone - the
-# published snapshot, never the draft.
+# published snapshot, never the draft. The Positive edition's only, unless
+# the key asks for the other (routes.py::reader_edition).
 # ----------------------------------------------------------------------
 
 
@@ -263,6 +264,7 @@ def reader_stories(
     language: str | None = Query(default=None, max_length=8),
     offset: int = Query(default=0, ge=0),
     limit: int = Query(default=20, ge=1, le=50),
+    edition: str = Depends(reader_edition),
 ):
     """
     The articles this newsroom wrote and published, newest first, as
@@ -270,14 +272,14 @@ def reader_stories(
     `language`; paged like /reader/articles, with facet counts.
     """
 
-    return get_publishers().web.stories(topic=topic, language=language, offset=offset, limit=limit)
+    return get_publishers().web.stories(topic=topic, language=language, offset=offset, limit=limit, edition=edition)
 
 
 @router.get("/reader/stories/{story_id}")
-def reader_story(story_id: str = Path(pattern=ID_PATTERN)):
-    """One published article, as it was when it was published."""
+def reader_story(story_id: str = Path(pattern=ID_PATTERN), edition: str = Depends(reader_edition)):
+    """One published article, as it was when it was published. A story of another edition is a 404."""
 
-    story = get_publishers().web.story(story_id)
+    story = get_publishers().web.story(story_id, edition=edition)
 
     if story is None:
         raise HTTPException(status_code=404, detail="No published story with this id.")

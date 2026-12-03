@@ -46,7 +46,7 @@ process singletons shared by every request.
 | A round (`POST /ingest/rounds`) | `edition`, recorded on the round | Its groups, the sources read, the mission screen, the AI selection's question, the trend signals |
 | Queueing a round | the round's own edition | Every pick is analysed in it, whatever the request's thresholds say |
 | A draft (`POST /drafts`) | `edition`, else the analysed article's (its topic label is one of that edition's) | The writer's and the rewrite stage's voice |
-| The reader (`GET /reader/articles`) | `?edition=` | Only that edition's articles, told by their topic label; omitted, both |
+| The reader (`GET /reader/articles`, `/reader/stories`, and one of either by id) | `?edition=` | Only that edition's, the Positive one when omitted; the Devastating one takes the API key ("The public reader") |
 | The catalogue (`GET /ingest/sources`) | `?edition=` | The edition's groups, topics, sources and signals |
 
 The frontend keeps the choice in `lib/edition.tsx` (localStorage, a
@@ -171,6 +171,38 @@ editions' articles, and "related articles" would cross between them.
   - the positive edition's evaluation - only into the positive one.
 - `/healthz` still asks the positive Neo4j only.
 
+## The public reader
+
+**It shows the Positive edition only, unless an operator asks** (the author,
+2 Dec 2026; built the day after). Until then a request that named no edition got
+both, and that was every request a visitor makes without the page: the RSS feed,
+the sitemap, an article's or a story's page by its link. On 3 Dec that was one
+article nobody had fact-checked and one story written from it.
+
+- **The backend decides** (`src/api/routes.py::reader_edition`), on the four
+  `/reader` routes: no edition is the Positive one, and `edition=devastating`
+  takes the API key, a 401 without it. An article or story of the other edition
+  is a 404 by its id too.
+- **The key alone is not the question.** The frontend's public proxies
+  (`app/api/reader/`) send it for every visitor, so they never forward an
+  edition. An operator's question goes through `app/api/newsroom/reader/`, which
+  Caddy serves behind the site password; `tests/test_deployment_config.py` holds
+  it out of the open paths and the public files free of the word.
+- **For an operator nothing is lost.** With the header's switch on Devastating,
+  `/reader` lists that edition's articles and stories as before; a visitor who
+  moves it is asked for the password and told why. An article's link carries its
+  edition (`lib/reader.ts`, `readerHref`), because an article is of one edition
+  whatever the switch says. A story links to its draft: its page is rendered for
+  anyone, so it has none.
+- **A story records its edition** (`PublishedStory.edition`). One published
+  before 3 Dec is told by its topic, as an article is.
+- **The same rule elsewhere.** The map built from the lake (`MAP_SOURCE=lake`)
+  takes the Positive edition's articles only; the graph's map already did. A
+  package of a Devastating story carries no public link, and says so.
+
+Publishing a Devastating draft on the web still works, and puts it on the
+newsroom's reader. `PublishPanel` says that before the button.
+
 ## Not done, and known
 
 - **Until 2026-10-30 no Devastating run reached the lake.** The lineage's
@@ -196,7 +228,8 @@ editions' articles, and "related articles" would cross between them.
   the article and the edition (the cache already keyed on it).
 - **`POST /ingest`** (no UI since `/discover`) and the labelling batch stay
   positive.
-- **The public reader** filters by edition, but both editions' articles
-  are in one lake, one graph and one RSS feed (`/reader/feed.xml`).
+- **A URL analysed in both editions is on one reader only**, the one of its
+  newest run: the reader keeps one current run per article (`ReaderIndex`),
+  whatever its edition.
 - The reader's topic names are translated only for the positive topics;
   the Devastating ones show in English.

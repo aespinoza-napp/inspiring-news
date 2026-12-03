@@ -26,6 +26,9 @@ PUBLIC_FIELDS = {
     # 2026-10-26: a story from a trend says which, and shows the TikTok
     # video a person gave, behind a click (docs/decisions/trends.md).
     "trend",
+    # 2026-12-03: the edition it was written for, which is what keeps a
+    # Devastating story off the public reader (docs/decisions/editions.md).
+    "edition",
 }
 
 PRIVATE_FIELDS = {"instructions", "revisions", "review", "error", "busy", "status", "published", "excerpt"}

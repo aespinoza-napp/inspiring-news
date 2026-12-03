@@ -131,6 +131,12 @@ STORY = {
 }
 FEED = {"total": 1, "offset": 0, "limit": 20, "items": [CARD], "topics": [{"topic": "Energy", "count": 1}],
         "languages": [{"language": "es", "count": 1}], "lake": {"analysed": 3, "publishable": 1}}
+# The Devastating edition's, which the stub gives as the backend does: only
+# to a question that names the edition (backend routes.py::reader_edition).
+BAD_ID = "ba0ba0ba0ba0ba0b"
+BAD_CARD = {**CARD, "id": BAD_ID, "headline": "Un ataque deja trece muertos en una estación", "topic": "War & Armed Conflict"}
+BAD_ARTICLE = {**ARTICLE, **BAD_CARD}
+BAD_FEED = {**FEED, "items": [BAD_CARD], "topics": [{"topic": "War & Armed Conflict", "count": 1}]}
 STORIES = {"total": 1, "offset": 0, "limit": 4, "published": 1, "topics": [], "languages": [], "items": [{
     "id": STORY_ID, "language": "ca", "title": STORY["content"]["title"], "subtitle": "Un pla", "description": "",
     "topic": "Energy", "publishedAt": "2026-10-15T10:00:00Z", "sourceArticleId": ARTICLE_ID,
@@ -476,6 +482,10 @@ class Stub(BaseHTTPRequestHandler):
         with Stub.lock:
             Stub.paths.append(path)
 
+        if path.startswith("/reader/") and "edition=devastating" in self.path:
+            bad = {"/reader/articles": BAD_FEED, f"/reader/articles/{BAD_ID}": BAD_ARTICLE, "/reader/stories": {**STORIES, "total": 0, "items": []}}
+            return self._json(200, bad[path]) if path in bad else self._json(404, {"detail": "Not found"})
+
         routes = {
             "/reader/articles": FEED, f"/reader/articles/{ARTICLE_ID}": ARTICLE,
             "/reader/stories": STORIES, f"/reader/stories/{STORY_ID}": STORY,
@@ -786,6 +796,35 @@ def for_you_with_interests(chrome: str, base: str) -> tuple[bool, str]:
             browser.send("Page.reload", {}, browser.session)
             shown = browser.until("document.body.innerText.includes('Because you follow Energy')", timeout=30)
             return shown, "" if shown else browser.evaluate("document.body.innerText.slice(0, 300)")
+        finally:
+            browser.close()
+
+
+def operator_reads_the_other_edition(chrome: str, base: str) -> tuple[bool, str]:
+    """The header's switch moved to Devastating on /reader: that edition's feed, and an article of it opened."""
+
+    import tempfile
+
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+        browser = Browser(chrome, profile)
+        try:
+            browser.send("Page.navigate", {"url": f"{base}/reader?lang=en"}, browser.session)
+            if not browser.until(f"document.body.innerText.includes({json.dumps(CARD['headline'])})"):
+                return False, "the Positive feed never loaded"
+            if browser.evaluate(f"document.body.innerText.includes({json.dumps(BAD_CARD['headline'])})"):
+                return False, "the Positive feed shows a Devastating article"
+
+            browser.evaluate("[...document.querySelectorAll('.edition-option')].find((b) => b.innerText.includes('Devastating')).click()")
+            if not browser.until(f"document.body.innerText.includes({json.dumps(BAD_CARD['headline'])})", timeout=15):
+                return False, "the switch did not bring its articles"
+            if browser.evaluate(f"document.body.innerText.includes({json.dumps(CARD['headline'])})"):
+                return False, "the Positive articles stayed"
+
+            browser.evaluate(f"document.querySelector('a[href^=\"/reader/{BAD_ID}\"]').click()")
+            opened = browser.until(
+                f"location.pathname === '/reader/{BAD_ID}' && location.search.includes('edition=devastating')"
+                f" && document.querySelector('h1')?.innerText === {json.dumps(BAD_CARD['headline'])}", timeout=20)
+            return opened, "" if opened else browser.evaluate("location.href + ' ' + document.body.innerText.slice(0, 300)")
         finally:
             browser.close()
 
@@ -1191,6 +1230,23 @@ def run(checks: Checks, chrome: str, base: str, tiktok: Connections) -> None:
         except Exception as exc:  # noqa: BLE001 - any parse failure is the finding
             ok, text = False, str(exc)
         checks.check(f"{path.split('?')[0]} is well-formed with absolute links", ok)
+
+    print("The reader's editions")
+    for path in ("articles?edition=devastating", f"articles/{BAD_ID}?edition=devastating", "stories?edition=devastating"):
+        _, text = get(f"{base}/api/reader/{path}")
+        checks.check(f"the public proxy never asks for the Devastating edition: {path.split('?')[0]}",
+                     BAD_CARD["headline"] not in text and (BAD_ID not in path or "Not found" in text), text[:200])
+    for path in ("/reader/feed.xml", "/reader/sitemap.xml", f"/reader/{BAD_ID}?edition=devastating"):
+        _, text = get(f"{base}{path}")
+        checks.check(f"nothing of it in what the server renders: {path.split('?')[0]}", BAD_CARD["headline"] not in text)
+    status, text = get(f"{base}/api/newsroom/reader/articles?edition=devastating")
+    checks.check("the operator's proxy does ask for it", status == 200 and BAD_CARD["headline"] in text, f"got {status}")
+    before = len(Stub.paths)
+    status, _ = get(f"{base}/api/newsroom/reader/stories/{STORY_ID}/../../storage/raw")
+    other, _ = get(f"{base}/api/newsroom/reader/guide")
+    checks.check("and forwards only the reader's own routes", status == 404 and other == 404 and len(Stub.paths) == before, f"got {status}, {other}")
+    ok, detail = operator_reads_the_other_edition(chrome, base)
+    checks.check("the header's switch on Devastating shows that edition, and its article opens", ok, detail)
 
     page = dom(chrome, f"{base}/claim", lang="ca")
     checks.check("an operator page stays English", 'lang="en"' in page and "Claim Check" in page)

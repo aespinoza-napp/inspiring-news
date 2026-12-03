@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ArticleDraft, DraftStageProps, DraftStatus, PublishRecord, draftsApi } from "@/lib/drafts";
+import { editionOf } from "@/lib/edition";
 import { safeHref } from "@/lib/links";
 import styles from "./PublishPanel.module.css";
 
@@ -115,6 +116,13 @@ export function PublishPanel({ draft, onChange }: DraftStageProps) {
         </p>
       )}
 
+      {editionOf(draft) === "devastating" && (
+        <p className={styles.warning} role="note">
+          The public reader shows only the Positive edition. Published, this story is on Reader for the newsroom, with the
+          switch on Devastating, and has no public page.
+        </p>
+      )}
+
       {status === "draft" && (
         <div className={styles.step}>
           <p className={styles.help}>
@@ -166,7 +174,12 @@ export function PublishPanel({ draft, onChange }: DraftStageProps) {
           <h3 className="section-label">Published</h3>
           <ul>
             {draft.published.map((record, index) => (
-              <Record key={index} record={record} label={shown.find((channel) => channel.name === record.channel)?.label} />
+              <Record
+                key={index}
+                record={record}
+                label={shown.find((channel) => channel.name === record.channel)?.label}
+                open={record.channel !== "web" || editionOf(draft) === "positive"}
+              />
             ))}
           </ul>
         </div>
@@ -194,7 +207,8 @@ export function PublishPanel({ draft, onChange }: DraftStageProps) {
   );
 }
 
-function Record({ record, label }: { record: PublishRecord; label: string | undefined }) {
+/** `open`: whether the address answers anyone. A Devastating story's page here does not. */
+function Record({ record, label, open }: { record: PublishRecord; label: string | undefined; open: boolean }) {
   // The backend gives a path on this site for the web; any other
   // address must be http(s) to become a link.
   const href = record.url && /^\/(?!\/)/.test(record.url) ? record.url : safeHref(record.url);
@@ -203,7 +217,9 @@ function Record({ record, label }: { record: PublishRecord; label: string | unde
     <li className={styles.record}>
       <span className={styles.recordChannel}>{label ?? record.channel}</span>
       <time dateTime={record.at}>{new Date(record.at).toLocaleString()}</time>
-      {href ? (
+      {!open ? (
+        <span>Not on the public reader</span>
+      ) : href ? (
         <a href={href} target="_blank" rel="noopener noreferrer">
           Open the public page
         </a>

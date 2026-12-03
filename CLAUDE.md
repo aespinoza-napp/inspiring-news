@@ -318,7 +318,8 @@ write them down than to have each be rediscovered.
 - **The Devastating edition is not fact-checked, by request.** Since
   2026-10-30 an admitted article of that edition is stored and published
   with no claim selection, search or model (`fact_check_skipped`); its
-  reader page says **Not checked**. Its stories rest on its sources
+  reader page says **Not checked**, and since 2026-12-03 only an operator sees
+  it: the public reader, its RSS and the lake's map are the Positive edition's. Its stories rest on its sources
   (`devastating_groups` in the YAMLs), and the writer still states only
   what those articles say. Its analyses go into a second Neo4j
   (`NEO4J_DEVASTATING_URI`), never the positive graph.

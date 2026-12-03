@@ -1,3 +1,4 @@
+import type { Edition } from "@/lib/edition";
 import { ReaderVerdictSummary } from "@/lib/reader";
 import { Verdict } from "@/lib/types";
 
@@ -109,7 +110,8 @@ export interface ArticleTrace {
   discovery: TraceDiscovery[];
   jobs: TraceJob[];
   runs: TraceRun[];
-  reader: { published: boolean; id: string; title?: string | null; verdict?: ReaderVerdictSummary | null; checkedAt?: string | null } | null;
+  /** `edition` only when published: which edition's reader has it. */
+  reader: { published: boolean; id: string; edition?: Edition; title?: string | null; verdict?: ReaderVerdictSummary | null; checkedAt?: string | null } | null;
   drafts: TraceDraft[];
 }
 

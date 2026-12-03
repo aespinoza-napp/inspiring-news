@@ -37,6 +37,7 @@ from pathlib import Path
 
 from PIL import Image
 
+from src.config.editions import DEFAULT_EDITION
 from src.config.settings import settings
 from src.models.writer.draft import ArticleDraft
 from src.models.writer.package import (
@@ -117,7 +118,10 @@ class PackageBuilder:
 
         if text.link is None:
             manifest.notes.append(
-                "No public link: "
+                "No public link: the public reader does not show the Devastating edition. Captions and the"
+                " story's last frame say one is added on publishing: take that line out before posting."
+                if draft.edition != DEFAULT_EDITION
+                else "No public link: "
                 + ("publish the draft first." if draft.status != "published" else "set PUBLIC_SITE_URL in backend/.env.")
                 + " Captions and the story's last frame say where it will be instead."
             )

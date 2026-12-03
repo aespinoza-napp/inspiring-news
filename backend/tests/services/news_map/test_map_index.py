@@ -52,6 +52,24 @@ def put(lake, slug: str, topic: str = "climate", seed: int = 0, **kwargs):
     )
 
 
+def test_a_devastating_article_is_not_on_the_public_map(lake):
+
+    put(lake, "one")
+    publish(
+        lake,
+        "https://www.bbc.com/news/an-attack-on-a-train-station",
+        topics=[("War & Armed Conflict", 0.6)],
+        topic="War & Armed Conflict",
+        embedding=unit(1),
+    )
+
+    index = make_index(lake)
+    index.refresh()
+
+    assert [article.title for article in index._articles] == ["Volunteers plant 40,000 trees"]
+    assert len(index.reader.published()) == 2
+
+
 def test_every_published_article_is_on_the_map_and_no_other(lake):
 
     put(lake, "one")

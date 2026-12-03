@@ -188,6 +188,18 @@ def test_the_link_is_the_public_page_only_once_published():
     assert content.read(approved(status="published"), SITE).link.startswith(f"{SITE}/reader/stories/")
 
 
+def test_a_devastating_story_has_no_public_link(builder):
+    """The public reader does not show the edition: a caption would send people to a 404."""
+
+    draft = approved(status="published", edition="devastating")
+
+    assert content.read(draft, SITE).link is None
+
+    notes = " ".join(builder.build(draft, ["instagram"]).notes)
+    assert "does not show the Devastating edition" in notes
+    assert "PUBLIC_SITE_URL" not in notes
+
+
 def test_captions_carry_the_disclosure_the_link_and_fit_the_limit(builder):
 
     manifest = builder.build(approved(status="published"), ["instagram", "tiktok"])

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { useEdition } from "@/lib/edition";
 import { ArticleDraft, DraftLanguage, LANGUAGES, draftsApi } from "@/lib/drafts";
-import { ReaderCard, ReaderFeed, readableDate } from "@/lib/reader";
+import { ReaderCard, ReaderFeed, readableDate, readerApi } from "@/lib/reader";
 import styles from "./NewDraftForm.module.css";
 
 // The longest indications the backend accepts (draft_routes.py,
@@ -63,7 +63,7 @@ export function NewDraftForm({
 
     let cancelled = false;
 
-    fetch(`/api/reader/articles?limit=${RECENT}&edition=${edition}`, { cache: "no-store" })
+    fetch(readerApi(`articles?limit=${RECENT}`, edition), { cache: "no-store" })
       .then(async (response) => {
         const data = await response.json().catch(() => ({}));
         if (!response.ok) throw new Error(data?.detail ?? data?.error ?? `Request failed (${response.status}).`);
@@ -102,7 +102,7 @@ export function NewDraftForm({
 
     let cancelled = false;
 
-    fetch(`/api/reader/articles/${initialArticleId}`, { cache: "no-store" })
+    fetch(readerApi(`articles/${initialArticleId}`, edition), { cache: "no-store" })
       .then((response) => (response.ok ? response.json() : null))
       .then((article: ReaderCard | null) => {
         if (!cancelled && article?.headline) setFromHeadline(article.headline);
@@ -112,7 +112,7 @@ export function NewDraftForm({
     return () => {
       cancelled = true;
     };
-  }, [initialArticleId, articles, fromListed]);
+  }, [initialArticleId, articles, fromListed, edition]);
 
   const byUrl = choice === BY_URL;
   const chosen = articles?.find((article) => article.id === choice) ?? null;

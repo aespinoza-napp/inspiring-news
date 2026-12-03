@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { VerdictLine } from "@/components/reader/ReaderVerdict";
-import { ReaderCard as Card } from "@/lib/reader";
+import type { Edition } from "@/lib/edition";
+import { ReaderCard as Card, readerHref } from "@/lib/reader";
 import { ReaderLang, dateIn, languageNameIn, readerText, topicName, withLang } from "@/lib/readerText";
 
 /** One published article in the feed. The whole card is the link. */
-export function ReaderCard({ article, lang }: { article: Card; lang: ReaderLang }) {
+export function ReaderCard({ article, lang, edition }: { article: Card; lang: ReaderLang; edition?: Edition }) {
   const t = readerText(lang);
   const published = dateIn(t, article.publishedAt);
 
@@ -23,7 +24,7 @@ export function ReaderCard({ article, lang }: { article: Card; lang: ReaderLang 
 
       {/* The headline is the publisher's, in the article's own language. */}
       <h2 className="reader-card-headline" lang={article.language ?? undefined}>
-        <Link href={withLang(`/reader/${article.id}`, lang)}>{article.headline}</Link>
+        <Link href={withLang(readerHref(article.id, edition), lang)}>{article.headline}</Link>
       </h2>
 
       {!article.titleExtracted && <UntitledNote lang={lang} />}
