@@ -12,8 +12,8 @@ RQ3 compares a person and a language model taking the same decision on
 the same input, in three places (Section~\ref{sec:rq-metrics}): which
 candidates to publish, which label a claim deserves, and the verdict;
 the annotator's agreement with their own blind re-label was to be the
-ceiling. None of the three has been measured against a person. The
-selection still can be. The other two cannot any more: the set was frozen
+ceiling. Only the first has been measured against a person. The
+other two cannot be any more: the set was frozen
 and the labelling tool removed on 17~November, before the review and the
 re-label they needed. This section says what exists, and what will not.
 
@@ -28,19 +28,57 @@ annotator's own 31 labels cannot stand in for it, because no claim keeps
 both labels. Nothing in this thesis calls the 108 labels a person's
 judgement.
 
-\paragraph{Selection: the AI against the editor.} The only comparison
-so far is indirect: on the 6~October candidates, the AI selection's
-0--10 score separated stories worth offering from the rest with an AUC
-of 0.650 [0.533, 0.759], below the ranking's 0.778, but both were
-measured against labels the AI labelling pass assigned, not against an
-editor (Table~\ref{tab:ranking-auc}). Rounds already sent with the AI's
-help are \emph{assisted}, and their agreement is inflated, because an
-editor anchors on a proposal; the number to report comes from
-\emph{blind} rounds, where the editor sends a choice before the model is
-run.
-\pending{ten blind and ten assisted rounds: precision, recall and
-Jaccard of the AI's picks against the editor's, and the AUC of its score,
-blind against assisted.}
+\paragraph{Selection: the AI against the editor.} The editor is the
+author. An editor who has seen a model's picks anchors on them, so the
+comparison is \emph{blind} on both sides: the editor chose from a round's
+candidates first, and the model was run on the same candidates afterwards
+without being told the choice. Between 20~October and 2~December the
+author sent picks from 18 rounds of the constructive edition, and the
+application's own selection (\texttt{gpt-oss-120b}) was then run on each
+(Table~\ref{tab:selection-blind}). Of the model's picks about three in
+ten were the editor's, and of the editor's about four in ten were the
+model's. The interval of $\kappa$ is above zero, so the two agree more
+than chance would, but not by much, and the model's score separates what
+the editor chose from what they left only a little better than a coin
+(AUC 0.630).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{18 blind rounds, editor against model} & \textbf{Mean [95\% CI]} \\
+\midrule
+Precision: the model's picks the editor also chose & 0.29 [0.17, 0.41] \\
+Recall: the editor's picks the model also chose & 0.42 [0.24, 0.60] \\
+Jaccard & 0.21 [0.11, 0.33] \\
+$\kappa$ over every candidate shown & 0.19 [0.04, 0.34] \\
+AUC of the model's 0--10 score, pooled & 0.630 \\
+\bottomrule
+\end{tabular}
+\caption[The AI selection against the editor, blind]{The AI selection
+against the editor on 18 blind rounds (\texttt{experiments selection},
+2~December 2026).}
+\label{tab:selection-blind}
+\end{table}
+
+Three things weaken the figures. The editor's picks are what they sent to
+be analysed, one to seven a round, and not a fixed number they would
+publish. In a round of a single topic group, ten of the 18, the model may
+propose two stories at most, so one pick moves a round's precision by
+half. And there is one editor, so nothing says how far two editors would
+agree, which is the ceiling a model should be read against. An earlier
+and indirect comparison pointed the same way: on the 6~October candidates
+the model's score reached an AUC of 0.650 [0.533, 0.759], below the
+ranking's 0.778, against labels the AI labelling pass had assigned
+(Table~\ref{tab:ranking-auc}).
+
+Rounds where the editor sees the model's picks first were planned as a
+second condition and dropped on 3~December. They would have measured how
+far a proposal pulls an editor, and not how near the model comes to one.
+Every decision on the selection page is kept with its reason, and using
+those decisions to improve the model's choice is future work
+(Subsection~\ref{subsec:future-further}).
 
 \paragraph{Consistency: each against itself.} The protocol requires a
 fifth of the test half to be evaluated a second time

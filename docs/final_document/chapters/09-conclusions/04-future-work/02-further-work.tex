@@ -22,6 +22,22 @@ would become the evaluator of its own writer --- validated, not assumed.
 Publishing to social networks would first need a stage that turns an
 article into media.
 
+\paragraph{Iterating on what people decide.} On 18 blind rounds the
+model's choice of stories agreed with the editor's only a little more than
+chance (Section~\ref{sec:results-rq3}). The material to improve it is
+already collected: every story the newsroom picks or rejects is logged
+with its reasons and the candidates it was chosen from. The ranking learns
+from it; the model's question does not. The next step is a loop. One thing
+about the model's choice is changed at a time, such as its question, its
+threshold or the examples it is shown, by a rule written first. The change
+is tried on the rounds already decided and judged only on blind rounds
+decided after it, because a model tuned on an editor's past choices and
+scored on the same ones would measure its memory. More than one editor
+would also show how far two people agree, the ceiling the model lacks
+today. What readers save or hide could be a second signal, kept apart from
+the journalists' because it answers another question, and used only with
+the readers' consent.
+
 \paragraph{Asking questions before searching.} AVeriTeC records evidence
 as question--answer pairs, and its strongest systems ask questions before
 they search (Section~\ref{subsec:sota-what-to-search}). The pipeline

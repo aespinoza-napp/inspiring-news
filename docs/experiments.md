@@ -202,8 +202,18 @@ so every one is blind: the AI never ran before the choice.
   recall move a lot with one pick. Six rounds share no story.
 - The sent rounds are not kept whole in `result.json` (only recorded ones
   are); the per-round table is.
-- **Assisted: none yet.** The ten assisted rounds (Let the AI choose, then
-  record your five, three groups a round) are what is left of step 10.
+- **Assisted: none, and none planned** (the author, 3 Dec). Ten rounds where
+  the editor sees the AI's picks first were to stand beside the blind ones. They
+  would measure how far a proposal pulls an editor, not how near the AI comes to
+  one, so the comparison stays blind on both sides. The code still separates a
+  round chosen after the AI's picks, so one never counts as blind by accident.
+
+**What it is for next: iterating on people's decisions.** Every pick, rejection
+and reason given on `/discover` is kept as one labelled dataset
+(`GET /ingest/judgements/dataset`, `docs/decisions/selection.md`, "Every
+judgement, one dataset in the lake"). The AI's choice is to be improved against
+it as the newsroom and its readers decide more; `docs/decisions/selection.md`,
+"Iterating on what people decide", says how without spoiling the measure.
 
 ## feedback: does what a person rejects teach the ranking?
 

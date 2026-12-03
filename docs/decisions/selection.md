@@ -688,6 +688,38 @@ with it every AI selection measured so far). A binary pick of five, with
 reasons, is what was asked; kappa and the AUC of the AI's score against
 the person's picks come from it.
 
+## Iterating on what people decide (2026-12-03)
+
+The author's decision: the person and the AI are compared **blind only**. The ten
+assisted rounds of the plan are dropped, because a person who has seen the AI's
+picks is partly agreeing with themselves. And the comparison is not an end: it is
+what the AI's choice is improved against, as users and journalists decide more.
+
+Where it stands (`docs/experiments.md`, 2 Dec, 18 blind rounds): of the AI's picks
+about three in ten were the author's, precision 0.29 [0.17, 0.41] and kappa 0.19
+[0.04, 0.34]. There is room, and the decisions to learn from are already kept, one
+row each, with who made it and why (`lake/judgements/`, below).
+
+**The loop**, so that the number it ends on still means something:
+
+1. A person chooses blind, as now. Their picks, rejections and reasons are logged.
+2. One thing about the AI's choice is changed at a time, with the rule that will
+   judge it written first: its question, the 6 in 10 it needs to propose, its two
+   per group, or examples of what this newsroom chose and refused.
+3. It is tried on the rounds already decided. Their candidates are on record, so
+   the AI can be asked again without a person choosing again.
+4. It is judged on the **blind rounds decided after the change**, never on the ones
+   it was tried on. Below some twenty rounds the intervals are too wide to tell two
+   versions apart, so this takes weeks of use, not an afternoon.
+
+A reader's decisions (what they save, follow or hide) and a journalist's are
+different questions, what is worth reading and what is worth publishing. They are
+to be kept apart and weighed on purpose. Today only the newsroom's are in the
+dataset: a reader's account data is theirs, and using it needs their consent.
+
+**Not built:** steps 2 to 4. The ranking already learns from the newsroom's
+decisions (next section); the AI's question does not read them.
+
 ## What you reject teaches the ranking (2026-11-24)
 
 Asked by the author: some stories that appear should never be chosen -
