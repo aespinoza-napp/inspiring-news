@@ -13,7 +13,9 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -278,6 +280,23 @@ def test_it_asks_the_site_before_starting_anything():
     # Everything after it waits for its answer, but stopping and the logs.
     for step in steps[check + 1:]:
         assert "steps.changed.outputs.update == 'true'" in step.get("if", "") or step.get("if") == "failure()", step
+
+
+@pytest.mark.parametrize("force", ["false", "true"])
+def test_without_its_secrets_it_stops_and_says_so_rather_than_failing(tmp_path, force):
+
+    # Pushed to main before the site is set up, the daily run would otherwise
+    # fail every morning: the plugin refuses an unsigned --check (10 Dec).
+    step = next(step for step in workflow()["jobs"]["update"]["steps"] if step.get("id") == "changed")
+    output = tmp_path / "output"
+    env = {"PATH": os.environ["PATH"], "GITHUB_OUTPUT": str(output), "FORCE": force,
+           "UNIVERSE_WORDPRESS_USER": "", "UNIVERSE_WORDPRESS_APP_PASSWORD": ""}
+
+    ran = subprocess.run(["bash", "-e", "-c", step["run"]], env=env, cwd=tmp_path, capture_output=True, text=True)
+
+    assert ran.returncode == 0, ran.stderr
+    assert output.read_text() == "update=false\n"
+    assert "::notice::Not set up" in ran.stdout
 
 
 def test_the_secrets_are_the_ones_the_publisher_reads():
