@@ -35,6 +35,24 @@ def test_grouped_and_ranged_citations_become_one_bracket_each():
     assert dropped == [0]
 
 
+def test_lenticular_citations_become_square_ones():
+
+    # gpt-oss-120b, 7 Dec 2026: a whole draft cited 【n】, and its own
+    # check found no cited sentence to check.
+    body, dropped = repair_citations("Lions rose to 180【1】【3】. Rangers walk 40 km【2†L4-L9】; more【5】.", count=3)
+
+    assert body == "Lions rose to 180[1][3]. Rangers walk 40 km[2]; more."
+    assert dropped == [5]
+
+
+def test_a_draft_cited_in_lenticular_brackets_has_no_uncited_sentence():
+
+    checked = check("Lions rose to 180【1】. Rangers walk 40 km a day【2】.", "Lions", source_count=2, original=None, texts=["180", "40 km"])
+
+    assert checked.body == "Lions rose to 180[1]. Rangers walk 40 km a day[2]."
+    assert not any("no citation" in finding for finding in checked.findings)
+
+
 def test_a_bracketed_year_span_is_not_a_citation():
 
     body, dropped = repair_citations("Drained [1960-1990] and replanted [1].", count=2)

@@ -27,6 +27,13 @@ from dataclasses import dataclass, field
 # A citation group: [3], [2, 3], [2-4], [2; 4].
 CITATION = re.compile(r"\[(\s*\d+(?:\s*[-–,;]\s*\d+)*\s*)\]")
 
+# The same group in lenticular brackets, as gpt-oss cites a browsing
+# tool's results: 【1】, 【1】【3】, 【2†L4-L9】. Found on 7 Dec 2026 in one
+# draft of three: none of its 33 citations was read as one, so the
+# draft's own check (draft_fact_check.py) had no cited sentence to check
+# and passed, and every later stage that reads `[n]` saw an uncited text.
+LENTICULAR = re.compile(r"【\s*(\d+(?:\s*[-–,;]\s*\d+)*)\s*(?:†[^】]*)?】")
+
 # A range wider than this is not a citation (a year span, "[1990-2020]").
 MAX_RANGE = 10
 
@@ -184,12 +191,14 @@ def _numbers(group: str) -> list[int] | None:
 
 def repair_citations(body: str, count: int) -> tuple[str, list[int]]:
     """
-    Every citation as `[n]` with 1 <= n <= count. Out-of-range numbers are
-    dropped; a group that is not a citation at all (a year span) is left
-    as written.
+    Every citation as `[n]` with 1 <= n <= count, lenticular ones too.
+    Out-of-range numbers are dropped; a group that is not a citation at
+    all (a year span) is left as written.
     """
 
     dropped: list[int] = []
+
+    body = LENTICULAR.sub(lambda match: f"[{match.group(1)}]", body)
 
     def fix(match: re.Match) -> str:
 
