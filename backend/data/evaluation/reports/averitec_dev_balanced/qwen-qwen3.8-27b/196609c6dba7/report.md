@@ -2,32 +2,30 @@
 
 Run `196609c6dba7` · provider `api.groq.com` · harness v1 · thresholds `d0deef88b2e7` · corpus `none` (0 points)
 
-Dataset sha256 `68a894e2c414`, 140 rows; 40 run, 100 not run. Commits: `d741a7046174`
+Dataset sha256 `68a894e2c414`, 140 rows; 140 run, 0 not run. Commits: `a9b715d0bf4d`, `d741a7046174`
 
 Intervals: percentile 95% bootstrap over claims, 10000 resamples, seed 2026.
 
 ## AVeriTeC (the benchmark's own measure)
 
-**Partial: 40 of 140 claims.** A fixed random sample (the rows are in hash order), so not comparable with a figure over the whole split.
-
 Four classes; every claim counts, a claim with no verdict as wrong. Labels are the fact-checkers', reviewed by the dataset's annotators.
 
 | | Accuracy | Macro-F1 | n |
 |---|---:|---:|---:|
-| **This run** | **40.0%** [25.0%, 55.0%] | **0.367** [0.224, 0.481] | 40 |
-| Over the claims with a working search and model | 40.0% | 0.367 | 40 |
-| Always answering Refuted | 25.0% | 0.100 | 40 |
+| **This run** | **39.3%** [31.4%, 47.1%] | **0.336** [0.267, 0.399] | 140 |
+| Over the claims with a working search and model | 39.3% | 0.336 | 140 |
+| Always answering Refuted | 25.0% | 0.100 | 140 |
 
-F1 by class: Supported 0.533, Refuted 0.378, Not Enough Evidence 0.556, Conflicting Evidence/Cherrypicking 0.000.
+F1 by class: Supported 0.500, Refuted 0.449, Not Enough Evidence 0.394, Conflicting Evidence/Cherrypicking 0.000.
 
 Confusion (gold rows, predicted columns; `None` is no verdict):
 
 | gold \ predicted | Supported | Refuted | Not Enough Evidence | Conflicting Evidence/Cherrypicking | None |
 |---|---:|---:|---:|---:|---:|
-| Supported | 4 | 6 | 0 | 0 | 0 |
-| Refuted | 0 | 7 | 3 | 0 | 0 |
-| Not Enough Evidence | 0 | 5 | 5 | 0 | 0 |
-| Conflicting Evidence/Cherrypicking | 1 | 9 | 0 | 0 | 0 |
+| Supported | 18 | 14 | 3 | 0 | 0 |
+| Refuted | 1 | 24 | 10 | 0 | 0 |
+| Not Enough Evidence | 6 | 16 | 13 | 0 | 0 |
+| Conflicting Evidence/Cherrypicking | 12 | 18 | 5 | 0 | 0 |
 
 ### Nothing from after the claim
 
@@ -35,15 +33,15 @@ Confusion (gold rows, predicted columns; `None` is no verdict):
 
 | | |
 |---|---:|
-| Sources given to the model | 193 |
-| ... with a date before the claim | 70 |
-| ... with no date (kept only under `evidence_undated: keep`) | 123 |
-| ... with no date anywhere, address or text: nothing shows when these were written | 71 |
-| Refused as published on or after the claim | 22 |
-| Refused for a date in their text on or after the claim | 81 |
+| Sources given to the model | 670 |
+| ... with a date before the claim | 221 |
+| ... with no date (kept only under `evidence_undated: keep`) | 449 |
+| ... with no date anywhere, address or text: nothing shows when these were written | 240 |
+| Refused as published on or after the claim | 95 |
+| Refused for a date in their text on or after the claim | 248 |
 | Refused for having no date | 0 |
-| Refused as a reference work rewritten since | 22 |
-| Refused as an undated fact-check | 77 |
+| Refused as a reference work rewritten since | 51 |
+| Refused as an undated fact-check | 291 |
 | Claims left with no evidence at all | 0 |
 
 Not covered by this audit: a page with no date anywhere, one edited later without a trace, and what the model itself remembers from training (see a `--closed-book` run).
@@ -70,12 +68,12 @@ ClaimCheck (Putta et al., 2025), Table 1. Compare with systems using the same ki
 
 | Scored claims | All | Without leak flags |
 |---|---|---|
-| Claims | 40 | 38 |
-| Accuracy | 40.0% [25.0%, 55.0%] | 39.5% [23.7%, 55.3%] |
-| Macro-F1 (gold classes) | 0.367 [0.224, 0.481] | 0.367 [0.224, 0.483] |
-| Coverage (not UNVERIFIED) | 80.0% [67.5%, 92.5%] | 78.9% [65.8%, 92.1%] |
-| Selective accuracy | 34.4% [18.2%, 51.6%] | 33.3% [17.2%, 50.0%] |
-| Cohen's kappa vs gold | 0.200 [0.018, 0.377] | 0.198 [0.009, 0.385] |
+| Claims | 140 | 132 |
+| Accuracy | 39.3% [31.4%, 47.1%] | 38.6% [30.3%, 47.0%] |
+| Macro-F1 (gold classes) | 0.336 [0.267, 0.399] | 0.328 [0.259, 0.393] |
+| Coverage (not UNVERIFIED) | 77.9% [70.7%, 84.3%] | 77.3% [69.7%, 84.1%] |
+| Selective accuracy | 38.5% [29.4%, 47.7%] | 38.2% [28.9%, 47.9%] |
+| Cohen's kappa vs gold | 0.190 [0.094, 0.287] | 0.180 [0.082, 0.279] |
 
 ## What was set apart
 
@@ -86,12 +84,12 @@ Never in the error rate: each would measure an outage, not the pipeline.
 | error | 0 |  |
 | searchUnavailable | 0 |  |
 | llmUnreachable | 0 |  |
-| scored | 40 |  |
+| scored | 140 |  |
 
 | Flag | Flagged | Clear | Undetermined / n.a. | Ids |
 |---|---|---|---|---|
-| temporalLeak (cited source newer than the claim) | 0 | 6 | 34 |  |
-| verdictLeak (a ranked source is the fact-checker's own site) | 2 | 38 | 0 | averitec-dev-0324, averitec-dev-0481 |
+| temporalLeak (cited source newer than the claim) | 0 | 24 | 116 |  |
+| verdictLeak (a ranked source is the fact-checker's own site) | 8 | 132 | 0 | averitec-dev-0076, averitec-dev-0105, averitec-dev-0324, averitec-dev-0450, averitec-dev-0480, averitec-dev-0481, averitec-dev-0482, averitec-dev-0483 |
 
 Ranked but uncited sources newer than the claim: 0 over 0 claims (counted, not flagged). Invalid model output (scored as UNVERIFIED): 0.
 
@@ -99,11 +97,11 @@ Ranked but uncited sources newer than the claim: 0 over 0 claims (counted, not f
 
 | Class | Precision | Recall | F1 | Support | Predicted |
 |---|---|---|---|---|---|
-| TRUE | 80.0% | 40.0% | 0.533 | 10 | 5 |
+| TRUE | 48.6% | 51.4% | 0.500 | 35 | 37 |
 | PARTIALLY_TRUE | n/a | n/a | n/a | 0 | 0 |
-| MISLEADING | n/a | 0.0% | 0.000 | 10 | 0 |
-| FALSE | 25.9% | 70.0% | 0.378 | 10 | 27 |
-| UNVERIFIED | 62.5% | 50.0% | 0.556 | 10 | 8 |
+| MISLEADING | n/a | 0.0% | 0.000 | 35 | 0 |
+| FALSE | 33.3% | 68.6% | 0.449 | 35 | 72 |
+| UNVERIFIED | 41.9% | 37.1% | 0.394 | 35 | 31 |
 
 Macro-F1 averages over the classes with gold support: TRUE, MISLEADING, FALSE, UNVERIFIED.
 
@@ -111,115 +109,180 @@ Macro-F1 averages over the classes with gold support: TRUE, MISLEADING, FALSE, U
 
 | gold \ predicted | TRUE | PARTIALLY_TRUE | MISLEADING | FALSE | UNVERIFIED |
 |---|---|---|---|---|---|
-| TRUE | 4 | 0 | 0 | 6 | 0 |
+| TRUE | 18 | 0 | 0 | 14 | 3 |
 | PARTIALLY_TRUE | 0 | 0 | 0 | 0 | 0 |
-| MISLEADING | 1 | 0 | 0 | 9 | 0 |
-| FALSE | 0 | 0 | 0 | 7 | 3 |
-| UNVERIFIED | 0 | 0 | 0 | 5 | 5 |
+| MISLEADING | 12 | 0 | 0 | 18 | 5 |
+| FALSE | 1 | 0 | 0 | 24 | 10 |
+| UNVERIFIED | 6 | 0 | 0 | 16 | 13 |
 
 ## By language
 
 | Value | n | Accuracy | Macro-F1 | Coverage | Selective acc. |
 |---|---|---|---|---|---|
-| en | 40 | 40.0% [25.0%, 55.0%] | 0.367 | 80.0% | 34.4% |
+| en | 140 | 39.3% [31.4%, 47.1%] | 0.336 | 77.9% | 38.5% |
 
 ## Retrieval
 
-40 claims searched (39 with reference links), 0 with search unavailable and 0 errors left out; 0 reference link(s) on the fact-checker's own site removed from the reference set; 1 searched claim(s) have only placeholder references ("<LINK NOT AVAILABLE>" in the set). Means with 95% bootstrap intervals over claims.
+140 claims searched (134 with reference links), 0 with search unavailable and 0 errors left out; 0 reference link(s) on the fact-checker's own site removed from the reference set; 6 searched claim(s) have only placeholder references ("<LINK NOT AVAILABLE>" in the set). Means with 95% bootstrap intervals over claims.
 
 | Metric | Value |
 |---|---|
-| Reference link among candidates | 10.3% [2.6%, 20.5%] (n=39) |
-| Reference link among ranked evidence | 5.1% [0.0%, 12.8%] (n=39) |
-| Reference link among cited evidence | 5.1% [0.0%, 12.8%] (n=39) |
-| Reference domain among candidates | 28.2% [15.4%, 43.6%] (n=39) |
-| Reference domain among ranked evidence | 10.3% [2.6%, 20.5%] (n=39) |
-| Reference domain among cited evidence | 10.3% [2.6%, 20.5%] (n=39) |
-| Link MRR (ranked) | 2.6% [0.0%, 6.4%] (n=39) |
-| Domain MRR (ranked) | 7.7% [1.3%, 16.7%] (n=39) |
-| Claims with any ranked evidence | 100.0% [100.0%, 100.0%] (n=40) |
-| Candidates per claim | 20.50 [19.57, 21.38] (n=40) |
-| Ranked sources per claim | 4.83 [4.67, 4.95] (n=40) |
-| Share cut at ranking (gate, cap) | 2.5% [0.5%, 5.5%] (n=40) |
-| Distinct domains among ranked | 4.83 [4.67, 4.95] (n=40) |
-| Ranked from rated domains | 5.0% [1.5%, 9.0%] (n=40) |
-| Ranked from the internal corpus | 0.0% [0.0%, 0.0%] (n=40) |
+| Reference link among candidates | 13.4% [8.2%, 19.4%] (n=134) |
+| Reference link among ranked evidence | 5.2% [2.2%, 9.0%] (n=134) |
+| Reference link among cited evidence | 3.7% [0.8%, 7.5%] (n=134) |
+| Reference domain among candidates | 23.9% [17.2%, 31.3%] (n=134) |
+| Reference domain among ranked evidence | 9.7% [5.2%, 14.9%] (n=134) |
+| Reference domain among cited evidence | 7.5% [3.7%, 11.9%] (n=134) |
+| Link MRR (ranked) | 4.5% [1.5%, 7.8%] (n=134) |
+| Domain MRR (ranked) | 6.9% [3.4%, 11.0%] (n=134) |
+| Claims with any ranked evidence | 100.0% [100.0%, 100.0%] (n=140) |
+| Candidates per claim | 20.76 [20.26, 21.26] (n=140) |
+| Ranked sources per claim | 4.79 [4.69, 4.88] (n=140) |
+| Share cut at ranking (gate, cap) | 2.9% [1.4%, 4.4%] (n=140) |
+| Distinct domains among ranked | 4.79 [4.69, 4.88] (n=140) |
+| Ranked from rated domains | 3.6% [2.1%, 5.4%] (n=140) |
+| Ranked from the internal corpus | 0.0% [0.0%, 0.0%] (n=140) |
 | Fact-checker's own page ranked (x-fact) | n/a (n=0) |
-| Retrieval seconds per claim | 0.00 [0.00, 0.00] (n=40) |
-| Ranking seconds per claim | 18.98 [16.90, 21.17] (n=40) |
+| Retrieval seconds per claim | 0.00 [0.00, 0.00] (n=140) |
+| Ranking seconds per claim | 28.65 [26.07, 31.22] (n=140) |
 
-Medians: 22.00 candidates, 5.00 ranked, 0.00 s retrieval, 17.61 s ranking; 2.98 queries per claim.
+Medians: 22.00 candidates, 5.00 ranked, 0.00 s retrieval, 23.94 s ranking; 2.98 queries per claim.
 
-Ranked sources found by: proposition 127, anchor 76, refutation 30 (a source two queries found counts for both).
+Ranked sources found by: proposition 439, anchor 272, refutation 93 (a source two queries found counts for both).
 
 References found, then cut:
 
+- evidence_retrieval: its text states a date on or after the claim's (temporal cutoff): 3
+- evidence_retrieval: published on or after the claim's date (temporal cutoff): 3
+- evidence_retrieval: same domain as a higher-ranked source (foxnews.com): 1
+- evidence_retrieval: cut by pre-rank funnel (rank 6 of 16, top 5 kept): 1
 - evidence_retrieval: a fact-check with no date to show it predates the claim (temporal cutoff): 1
-- evidence_retrieval: published on or after the claim's date (temporal cutoff): 1
+- evidence_retrieval: cut by pre-rank funnel (rank 9 of 16, top 5 kept): 1
+- evidence_retrieval: cut by pre-rank funnel (rank 7 of 17, top 5 kept): 1
 
 | By dataset | Claims | With refs | Link @ranked | Domain @ranked | Any evidence |
 |---|---|---|---|---|---|
-| averitec | 40 | 39 | 5.1% | 10.3% | 100.0% |
+| averitec | 140 | 134 | 5.2% | 9.7% | 100.0% |
 
 | By language | Claims | With refs | Link @ranked | Domain @ranked | Any evidence |
 |---|---|---|---|---|---|
-| en | 40 | 39 | 5.1% | 10.3% | 100.0% |
+| en | 140 | 134 | 5.2% | 9.7% | 100.0% |
 
 ## Stage attribution
 
-24 wrong verdict(s) among the scored claims, each given the stage that made it (docs/decisions/evaluation.md §Stage attribution): aggregation when the model's own verdict was gold, else the first of retrieval, ranking, reasoning. Claims set apart above are never attributed.
+85 wrong verdict(s) among the scored claims, each given the stage that made it (docs/decisions/evaluation.md §Stage attribution): aggregation when the model's own verdict was gold, else the first of retrieval, ranking, reasoning. Claims set apart above are never attributed.
 
-| Stage | Trace only (n=24) | By reference (n=24) |
+| Stage | Trace only (n=85) | By reference (n=82) |
 |---|---|---|
-| retrieval | 0 (0.0%) | 18 (75.0%) |
-| ranking | 0 (0.0%) | 3 (12.5%) |
-| reasoning | 24 (100.0%) | 3 (12.5%) |
+| retrieval | 0 (0.0%) | 66 (80.5%) |
+| ranking | 0 (0.0%) | 9 (11.0%) |
+| reasoning | 85 (100.0%) | 7 (8.5%) |
 | aggregation | 0 (0.0%) | 0 (0.0%) |
 
-Trace only: reasoning (averitec-dev-0026, averitec-dev-0047, averitec-dev-0060, averitec-dev-0068, averitec-dev-0115, averitec-dev-0148, averitec-dev-0156, averitec-dev-0166, averitec-dev-0175, averitec-dev-0235, averitec-dev-0259, averitec-dev-0280, averitec-dev-0281, averitec-dev-0282, averitec-dev-0283, averitec-dev-0288, averitec-dev-0306, averitec-dev-0324, averitec-dev-0366, averitec-dev-0394, averitec-dev-0404, averitec-dev-0406, averitec-dev-0463, averitec-dev-0498).
+Trace only: reasoning (averitec-dev-0009, averitec-dev-0010, averitec-dev-0011, averitec-dev-0018, averitec-dev-0026, averitec-dev-0033, averitec-dev-0043, averitec-dev-0047, averitec-dev-0050, averitec-dev-0058, averitec-dev-0059, averitec-dev-0060, averitec-dev-0066, averitec-dev-0068, averitec-dev-0073, averitec-dev-0082, averitec-dev-0101, averitec-dev-0115, averitec-dev-0143, averitec-dev-0147, averitec-dev-0148, averitec-dev-0150, averitec-dev-0156, averitec-dev-0159, averitec-dev-0166, averitec-dev-0175, averitec-dev-0182, averitec-dev-0183, averitec-dev-0206, averitec-dev-0209, averitec-dev-0210, averitec-dev-0215, averitec-dev-0219, averitec-dev-0220, averitec-dev-0221, averitec-dev-0223, averitec-dev-0231, averitec-dev-0233, averitec-dev-0235, averitec-dev-0237, averitec-dev-0241, averitec-dev-0256, averitec-dev-0259, averitec-dev-0267, averitec-dev-0269, averitec-dev-0270, averitec-dev-0280, averitec-dev-0281, averitec-dev-0282, averitec-dev-0283, averitec-dev-0288, averitec-dev-0303, averitec-dev-0306, averitec-dev-0324, averitec-dev-0327, averitec-dev-0336, averitec-dev-0350, averitec-dev-0360, averitec-dev-0361, averitec-dev-0366, averitec-dev-0369, averitec-dev-0370, averitec-dev-0375, averitec-dev-0381, averitec-dev-0389, averitec-dev-0394, averitec-dev-0404, averitec-dev-0406, averitec-dev-0413, averitec-dev-0423, averitec-dev-0427, averitec-dev-0435, averitec-dev-0448, averitec-dev-0454, averitec-dev-0457, averitec-dev-0458, averitec-dev-0460, averitec-dev-0463, averitec-dev-0479, averitec-dev-0480, averitec-dev-0482, averitec-dev-0483, averitec-dev-0488, averitec-dev-0496, averitec-dev-0498).
 
-By reference: retrieval (averitec-dev-0026, averitec-dev-0047, averitec-dev-0068, averitec-dev-0115, averitec-dev-0156, averitec-dev-0166, averitec-dev-0175, averitec-dev-0235, averitec-dev-0280, averitec-dev-0282, averitec-dev-0283, averitec-dev-0288, averitec-dev-0306, averitec-dev-0366, averitec-dev-0394, averitec-dev-0404, averitec-dev-0463, averitec-dev-0498); ranking (averitec-dev-0259, averitec-dev-0281, averitec-dev-0406); reasoning (averitec-dev-0060, averitec-dev-0148, averitec-dev-0324).
+By reference: retrieval (averitec-dev-0009, averitec-dev-0011, averitec-dev-0018, averitec-dev-0026, averitec-dev-0033, averitec-dev-0043, averitec-dev-0047, averitec-dev-0050, averitec-dev-0058, averitec-dev-0059, averitec-dev-0066, averitec-dev-0068, averitec-dev-0073, averitec-dev-0101, averitec-dev-0115, averitec-dev-0147, averitec-dev-0150, averitec-dev-0156, averitec-dev-0159, averitec-dev-0166, averitec-dev-0175, averitec-dev-0182, averitec-dev-0183, averitec-dev-0206, averitec-dev-0209, averitec-dev-0210, averitec-dev-0215, averitec-dev-0219, averitec-dev-0220, averitec-dev-0231, averitec-dev-0233, averitec-dev-0235, averitec-dev-0237, averitec-dev-0241, averitec-dev-0267, averitec-dev-0269, averitec-dev-0270, averitec-dev-0280, averitec-dev-0282, averitec-dev-0283, averitec-dev-0288, averitec-dev-0303, averitec-dev-0306, averitec-dev-0327, averitec-dev-0336, averitec-dev-0350, averitec-dev-0366, averitec-dev-0370, averitec-dev-0375, averitec-dev-0389, averitec-dev-0394, averitec-dev-0404, averitec-dev-0413, averitec-dev-0423, averitec-dev-0427, averitec-dev-0435, averitec-dev-0448, averitec-dev-0457, averitec-dev-0458, averitec-dev-0460, averitec-dev-0463, averitec-dev-0479, averitec-dev-0482, averitec-dev-0483, averitec-dev-0488, averitec-dev-0498); ranking (averitec-dev-0010, averitec-dev-0082, averitec-dev-0221, averitec-dev-0259, averitec-dev-0281, averitec-dev-0369, averitec-dev-0406, averitec-dev-0454, averitec-dev-0480); reasoning (averitec-dev-0060, averitec-dev-0143, averitec-dev-0148, averitec-dev-0324, averitec-dev-0360, averitec-dev-0361, averitec-dev-0496).
 
 By reference, why sources were cut on the claims attributed to ranking:
 
-- evidence_retrieval: a fact-check with no date to show it predates the claim (temporal cutoff): 1
-- evidence_retrieval: published on or after the claim's date (temporal cutoff): 1
+- evidence_retrieval: published on or after the claim's date (temporal cutoff): 3
+- evidence_retrieval: a fact-check with no date to show it predates the claim (temporal cutoff): 2
+- evidence_retrieval: its text states a date on or after the claim's (temporal cutoff): 2
+- evidence_retrieval: cut by pre-rank funnel (rank 15 of 18, top 5 kept): 1
+- evidence_retrieval: cut by pre-rank funnel (rank 6 of 16, top 5 kept): 1
 - evidence_retrieval: cut by pre-rank funnel (rank 9 of 11, top 5 kept): 1
+- evidence_retrieval: cut by pre-rank funnel (rank 6 of 10, top 5 kept): 1
 
-The two columns disagree on 21 of the 24 claim(s) both can judge:
+Without a reference link to judge by (3): averitec-dev-0223, averitec-dev-0256, averitec-dev-0381.
+
+The two columns disagree on 75 of the 82 claim(s) both can judge:
 
 | Claim | Trace only | By reference |
 |---|---|---|
+| averitec-dev-0009 | reasoning | retrieval |
+| averitec-dev-0010 | reasoning | ranking |
+| averitec-dev-0011 | reasoning | retrieval |
+| averitec-dev-0018 | reasoning | retrieval |
 | averitec-dev-0026 | reasoning | retrieval |
+| averitec-dev-0033 | reasoning | retrieval |
+| averitec-dev-0043 | reasoning | retrieval |
 | averitec-dev-0047 | reasoning | retrieval |
+| averitec-dev-0050 | reasoning | retrieval |
+| averitec-dev-0058 | reasoning | retrieval |
+| averitec-dev-0059 | reasoning | retrieval |
+| averitec-dev-0066 | reasoning | retrieval |
 | averitec-dev-0068 | reasoning | retrieval |
+| averitec-dev-0073 | reasoning | retrieval |
+| averitec-dev-0082 | reasoning | ranking |
+| averitec-dev-0101 | reasoning | retrieval |
 | averitec-dev-0115 | reasoning | retrieval |
+| averitec-dev-0147 | reasoning | retrieval |
+| averitec-dev-0150 | reasoning | retrieval |
 | averitec-dev-0156 | reasoning | retrieval |
+| averitec-dev-0159 | reasoning | retrieval |
 | averitec-dev-0166 | reasoning | retrieval |
 | averitec-dev-0175 | reasoning | retrieval |
+| averitec-dev-0182 | reasoning | retrieval |
+| averitec-dev-0183 | reasoning | retrieval |
+| averitec-dev-0206 | reasoning | retrieval |
+| averitec-dev-0209 | reasoning | retrieval |
+| averitec-dev-0210 | reasoning | retrieval |
+| averitec-dev-0215 | reasoning | retrieval |
+| averitec-dev-0219 | reasoning | retrieval |
+| averitec-dev-0220 | reasoning | retrieval |
+| averitec-dev-0221 | reasoning | ranking |
+| averitec-dev-0231 | reasoning | retrieval |
+| averitec-dev-0233 | reasoning | retrieval |
 | averitec-dev-0235 | reasoning | retrieval |
+| averitec-dev-0237 | reasoning | retrieval |
+| averitec-dev-0241 | reasoning | retrieval |
 | averitec-dev-0259 | reasoning | ranking |
+| averitec-dev-0267 | reasoning | retrieval |
+| averitec-dev-0269 | reasoning | retrieval |
+| averitec-dev-0270 | reasoning | retrieval |
 | averitec-dev-0280 | reasoning | retrieval |
 | averitec-dev-0281 | reasoning | ranking |
 | averitec-dev-0282 | reasoning | retrieval |
 | averitec-dev-0283 | reasoning | retrieval |
 | averitec-dev-0288 | reasoning | retrieval |
+| averitec-dev-0303 | reasoning | retrieval |
 | averitec-dev-0306 | reasoning | retrieval |
+| averitec-dev-0327 | reasoning | retrieval |
+| averitec-dev-0336 | reasoning | retrieval |
+| averitec-dev-0350 | reasoning | retrieval |
 | averitec-dev-0366 | reasoning | retrieval |
+| averitec-dev-0369 | reasoning | ranking |
+| averitec-dev-0370 | reasoning | retrieval |
+| averitec-dev-0375 | reasoning | retrieval |
+| averitec-dev-0389 | reasoning | retrieval |
 | averitec-dev-0394 | reasoning | retrieval |
 | averitec-dev-0404 | reasoning | retrieval |
 | averitec-dev-0406 | reasoning | ranking |
+| averitec-dev-0413 | reasoning | retrieval |
+| averitec-dev-0423 | reasoning | retrieval |
+| averitec-dev-0427 | reasoning | retrieval |
+| averitec-dev-0435 | reasoning | retrieval |
+| averitec-dev-0448 | reasoning | retrieval |
+| averitec-dev-0454 | reasoning | ranking |
+| averitec-dev-0457 | reasoning | retrieval |
+| averitec-dev-0458 | reasoning | retrieval |
+| averitec-dev-0460 | reasoning | retrieval |
 | averitec-dev-0463 | reasoning | retrieval |
+| averitec-dev-0479 | reasoning | retrieval |
+| averitec-dev-0480 | reasoning | ranking |
+| averitec-dev-0482 | reasoning | retrieval |
+| averitec-dev-0483 | reasoning | retrieval |
+| averitec-dev-0488 | reasoning | retrieval |
 | averitec-dev-0498 | reasoning | retrieval |
 
 ## Journalist effort
 
-Over 40 scored claims (docs/decisions/evaluation.md §Journalist effort).
+Over 140 scored claims (docs/decisions/evaluation.md §Journalist effort).
 
 | | Claims | Share [95% CI] |
 |---|---|---|
-| Usable without re-checking (gold, definitive, a cited source with a stance, no leak flag) | 10 | 25.0% [12.5, 40.0] |
-| Confidently wrong (definitive, not gold) | 21 | 52.5% [37.5, 67.5] |
+| Usable without re-checking (gold, definitive, a cited source with a stance, no leak flag) | 39 | 27.9% [20.7, 35.7] |
+| Confidently wrong (definitive, not gold) | 67 | 47.9% [39.3, 56.4] |
 
 Right and definitive but citing no source with a stance: 0 (not usable: a person must still look).
 
@@ -227,69 +290,69 @@ No effort estimate: pass `--minutes-per-fact`, a person's median minutes per fac
 
 ## Response time
 
-Seconds per stage over the 40 scored claims, from the pipeline's own events. The model's span includes waiting for the LLM permit; the call latency under Cost is the answer time alone. A response time compares only between runs made alone on the machine. **A replay**: retrieval was not run (0 s), and the web search and page rows are the replayed run's, said again with its events.
+Seconds per stage over the 140 scored claims, from the pipeline's own events. The model's span includes waiting for the LLM permit; the call latency under Cost is the answer time alone. A response time compares only between runs made alone on the machine. **A replay**: retrieval was not run (0 s), and the web search and page rows are the replayed run's, said again with its events.
 
 | Stage | Claims | Median | p90 | Max | Share of the time |
 |---|---|---|---|---|---|
-| Entities of the claim | 40 | 0.7 | 1.5 | 2.6 | 3.9% |
-| Evidence retrieval | 40 | 0.0 | 0.0 | 0.0 | 0.0% |
-| of which: the web search, every query | 40 | 1.2 | 2.1 | 3.4 | 6.5% |
-| of which: the page fetches | 40 | 0.0 | 0.0 | 0.0 | 0.0% |
-| Ranking | 40 | 17.6 | 28.2 | 39.2 | 86.8% |
-| The model's verdict (with its wait for a permit) | 40 | 1.9 | 2.9 | 4.1 | 9.3% |
-| of which: waiting for the model (another claim's call) | 40 | 0.0 | 0.0 | 0.0 | 0.0% |
-| of which: the model's call itself | 40 | 1.9 | 2.9 | 4.1 | 9.0% |
+| Entities of the claim | 140 | 0.3 | 1.0 | 2.6 | 1.6% |
+| Evidence retrieval | 140 | 0.0 | 0.0 | 0.0 | 0.0% |
+| of which: the web search, every query | 140 | 1.5 | 3.1 | 7.2 | 5.7% |
+| of which: the page fetches | 140 | 0.0 | 0.0 | 0.0 | 0.0% |
+| Ranking | 140 | 23.9 | 52.1 | 71.3 | 90.6% |
+| The model's verdict (with its wait for a permit) | 138 | 2.0 | 3.8 | 22.1 | 7.9% |
+| of which: waiting for the model (another claim's call) | 138 | 0.0 | 0.0 | 13.0 | 0.3% |
+| of which: the model's call itself | 138 | 1.9 | 3.7 | 21.5 | 7.4% |
 | Second look, where taken | 0 | n/a | n/a | n/a | 0.0% |
-| Whole claim | 40 | 21.0 | 31.2 | 41.7 |  |
+| Whole claim | 140 | 26.7 | 55.4 | 81.3 |  |
 
 ## Cost, latency and tokens
 
 |  | Value |
 |---|---|
-| LLM calls (failed) | 194 (2) |
-| Claims the model was not asked about | 0 |
-| Prompt / completion tokens | 84481 / 6568 |
-| Tokens per claim asked (prompt / completion) | 2112.0 / 164.2 |
+| LLM calls (failed) | 668 (14) |
+| Claims the model was not asked about | 2 |
+| Prompt / completion tokens | 288569 / 21236 |
+| Tokens per claim asked (prompt / completion) | 2091.1 / 153.9 |
 | Calls with no usage reported | 0 |
-| LLM call latency, median / p90 / max (s) | 0.311 / 0.688 / 2.398 |
-| Claim latency, median / p90 (s) | 20.978 / 31.180 |
-| Completion tokens per second | 84.1 |
-| Cost | 0.0939 USD (0.2346 per 100 claims; price as of 2026-10-29) |
+| LLM call latency, median / p90 / max (s) | 0.326 / 0.715 / 16.511 |
+| Claim latency, median / p90 (s) | 26.721 / 55.367 |
+| Completion tokens per second | 66.0 |
+| Cost | n/a (no price given, or tokens unknown) |
 
 ## Paired comparison
 
-Baseline A: `llama3.2:3b-bench` (`1ee9810b5fa1`, localhost:11434); candidate B: this run. Paired over the 40 claims both scored; 0 set apart on either side, 0 only in A, 0 only in B.
+Baseline A: `llama3.2:3b-bench` (`1ee9810b5fa1`, localhost:11434); candidate B: this run. Paired over the 140 claims both scored; 0 set apart on either side, 0 only in A, 0 only in B.
 
 | Statistic | A | B | B − A | 95% CI of B − A |
 |---|---|---|---|---|
-| accuracy | 25.0% | 40.0% | +15.0 pts | [+0.0 pts, +32.5 pts] |
-| macroF1 | 0.228 | 0.367 | +0.139 | [-0.013, +0.282] |
-| coverage | 82.5% | 80.0% | -2.5 pts | [-17.5 pts, +12.5 pts] |
-| selectiveAccuracy | 18.2% | 34.4% | +16.2 pts | [-0.9 pts, +33.3 pts] |
-| kappa | 0.000 | 0.200 | +0.200 | [-0.022, +0.423] |
+| accuracy | 30.7% | 39.3% | +8.6 pts | [+0.7 pts, +16.4 pts] |
+| macroF1 | 0.251 | 0.336 | +0.085 | [+0.010, +0.156] |
+| coverage | 82.1% | 77.9% | -4.3 pts | [-12.9 pts, +4.3 pts] |
+| selectiveAccuracy | 30.4% | 38.5% | +8.1 pts | [+0.6 pts, +15.7 pts] |
+| kappa | 0.076 | 0.190 | +0.114 | [+0.005, +0.219] |
 
-Only A right: 3; only B right: 9. An interval that excludes 0 is a difference the resampling cannot explain away.
+Only A right: 11; only B right: 23. An interval that excludes 0 is a difference the resampling cannot explain away.
 
 ### Retrieval: B − A
 
-Paired over 40 claims both searched (0 only in the baseline, 0 only in the candidate).
+Paired over 140 claims both searched (0 only in the baseline, 0 only in the candidate).
 
 | Metric | Pairs | Baseline | Candidate | Difference [95% CI] | Only A / only B |
 |---|---|---|---|---|---|
-| Reference link among candidates | 39 | 10.3% | 10.3% | +0.0 pts [+0.0 pts, +0.0 pts] | 0 / 0 |
-| Reference link among ranked evidence | 39 | 5.1% | 5.1% | +0.0 pts [+0.0 pts, +0.0 pts] | 0 / 0 |
-| Reference link among cited evidence | 39 | 5.1% | 5.1% | +0.0 pts [+0.0 pts, +0.0 pts] | 0 / 0 |
-| Reference domain among candidates | 39 | 28.2% | 28.2% | +0.0 pts [+0.0 pts, +0.0 pts] | 0 / 0 |
-| Reference domain among ranked evidence | 39 | 10.3% | 10.3% | +0.0 pts [+0.0 pts, +0.0 pts] | 0 / 0 |
-| Reference domain among cited evidence | 39 | 7.7% | 10.3% | +2.6 pts [+0.0 pts, +7.7 pts] | 0 / 1 |
-| Link MRR (ranked) | 39 | 2.6% | 2.6% | +0.0 pts [+0.0 pts, +0.0 pts] | 0 / 0 |
-| Domain MRR (ranked) | 39 | 7.7% | 7.7% | +0.0 pts [+0.0 pts, +0.0 pts] | 0 / 0 |
-| Claims with any ranked evidence | 40 | 100.0% | 100.0% | +0.0 pts [+0.0 pts, +0.0 pts] |  |
-| Candidates per claim | 40 | 20.50 | 20.50 | +0.00 [+0.00, +0.00] |  |
-| Ranked sources per claim | 40 | 4.83 | 4.83 | +0.00 [+0.00, +0.00] |  |
-| Share cut at ranking (gate, cap) | 40 | 2.5% | 2.5% | +0.0 pts [+0.0 pts, +0.0 pts] |  |
-| Distinct domains among ranked | 40 | 4.83 | 4.83 | +0.00 [+0.00, +0.00] |  |
-| Ranked from rated domains | 40 | 5.0% | 5.0% | +0.0 pts [+0.0 pts, +0.0 pts] |  |
-| Ranked from the internal corpus | 40 | 0.0% | 0.0% | +0.0 pts [+0.0 pts, +0.0 pts] |  |
-| Retrieval seconds per claim | 40 | 11.16 | 0.00 | -11.16 [-12.53, -9.89] |  |
-| Ranking seconds per claim | 40 | 8.51 | 18.98 | +10.46 [+8.21, +12.84] |  |
+| Reference link among candidates | 134 | 13.4% | 13.4% | +0.0 pts [+0.0 pts, +0.0 pts] | 0 / 0 |
+| Reference link among ranked evidence | 134 | 5.2% | 5.2% | +0.0 pts [+0.0 pts, +0.0 pts] | 0 / 0 |
+| Reference link among cited evidence | 134 | 4.5% | 3.7% | -0.8 pts [-2.2 pts, +0.0 pts] | 1 / 0 |
+| Reference domain among candidates | 134 | 23.9% | 23.9% | +0.0 pts [+0.0 pts, +0.0 pts] | 0 / 0 |
+| Reference domain among ranked evidence | 134 | 9.7% | 9.7% | +0.0 pts [+0.0 pts, +0.0 pts] | 0 / 0 |
+| Reference domain among cited evidence | 134 | 6.7% | 7.5% | +0.8 pts [-1.5 pts, +3.0 pts] | 1 / 2 |
+| Link MRR (ranked) | 134 | 4.5% | 4.5% | +0.0 pts [+0.0 pts, +0.0 pts] | 0 / 0 |
+| Domain MRR (ranked) | 134 | 6.9% | 6.9% | +0.0 pts [+0.0 pts, +0.0 pts] | 0 / 0 |
+| Claims with any ranked evidence | 140 | 100.0% | 100.0% | +0.0 pts [+0.0 pts, +0.0 pts] |  |
+| Candidates per claim | 140 | 20.76 | 20.76 | +0.00 [+0.00, +0.00] |  |
+| Ranked sources per claim | 140 | 4.79 | 4.79 | +0.00 [+0.00, +0.00] |  |
+| Share cut at ranking (gate, cap) | 140 | 2.9% | 2.9% | +0.0 pts [+0.0 pts, +0.0 pts] |  |
+| Distinct domains among ranked | 140 | 4.79 | 4.79 | +0.00 [+0.00, +0.00] |  |
+| Ranked from rated domains | 140 | 3.6% | 3.6% | +0.0 pts [+0.0 pts, +0.0 pts] |  |
+| Ranked from the internal corpus | 140 | 0.0% | 0.0% | +0.0 pts [+0.0 pts, +0.0 pts] |  |
+| Retrieval seconds per claim | 140 | 16.26 | 0.00 | -16.26 [-17.94, -14.69] |  |
+| Ranking seconds per claim | 140 | 9.88 | 28.65 | +18.77 [+16.02, +21.55] |  |

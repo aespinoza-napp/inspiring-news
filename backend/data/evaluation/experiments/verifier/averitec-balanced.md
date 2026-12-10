@@ -262,6 +262,53 @@ answered it.
 Reports: `cli report --compare` against the 3B, in
 `reports/averitec_dev_balanced/`.
 
+## All 140 claims (7 Dec)
+
+The thesis puts its method before its figures (7 Dec), and asked for every
+reader that runs on a free plan, and MiniCheck, on the whole balanced sample:
+claims 41-140, 25 a label, ten at a time
+(`scripts/bench_averitec_verifiers.sh N`, local loop, then `GROQ_ONLY=1` per
+model as each batch's evidence landed). The 9B (four times the 3B's model time)
+and gpt-oss-safeguard-20b (2,000 tokens a minute) stay at 40. Evidence: the
+3B's store run `1ee9810b5fa1`, extended, 670 sources over 140 claims. Every
+temporal audit **Held**; no error. `qwen3.8-27b` met Groq's daily cap (200,000
+tokens) on its last two claims (`llmUnreachable`, 20:29); both were run again
+at 21:18 with `--retry-unavailable` once it had refilled, and both answered
+(wrong). The 40-claim reports this replaces are in git at `a9b715d`.
+
+Always answering Refuted: 35 of 140 (25.0%, macro-F1 0.100). Reports:
+`cli report --compare` against the 3B, in `reports/averitec_dev_balanced/`;
+the thesis table from them by a script that reproduced the 40-claim table.
+
+| Verifier | Right of 140 (first 40 / next 100) | Accuracy [95% CI] | Macro-F1 | kappa [95% CI] | vs the 3B [95% CI] | Only it / only the 3B | Wrong and definite | UNVERIFIED | Model s (median) | Tokens a claim (prompt / completion) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `llama3.2:3b` | 43 (10 / 33) | 30.7% [22.9, 38.6] | 0.251 | 0.076 [-0.012, 0.165] | | | 80 | 25 | 26.9 | |
+| MiniCheck-FT5 | 35 (11 / 24) | 25.0% [17.9, 32.1] | 0.163 | 0.000 [-0.071, 0.072] | -5.7 pts [-15.7, +4.3] | 21 / 29 | 33 | 96 | 3.8 | |
+| `openai/gpt-oss-120b` | 51 (18 / 33) | 36.4% [28.6, 44.3] | 0.312 | 0.152 [0.054, 0.249] | +5.7 pts [-3.6, +15.0] | 26 / 18 | 60 | 43 | 3.2 | 2,444 / 482 |
+| `openai/gpt-oss-20b` | 51 (18 / 33) | 36.4% [28.6, 44.3] | 0.312 | 0.152 [0.054, 0.249] | +5.7 pts [-4.3, +15.0] | 28 / 20 | 60 | 44 | 2.0 | 2,440 / 456 |
+| `qwen/qwen3.8-27b` | **55 (16 / 39)** | **39.3% [31.4, 47.1]** | **0.336** | **0.190 [0.094, 0.287]** | **+8.6 pts [+0.7, +16.4]** | 23 / 11 | 67 | 31 | 1.9 | 2,091 / 154 |
+| `allam-2-7b` | 42 (12 / 30) | 30.0% [22.1, 37.9] | 0.223 | 0.067 [-0.005, 0.141] | -0.7 pts [-10.0, +8.6] | 22 / 23 | 82 | 21 | 1.4 | 2,252 / 195 |
+
+**What it says.**
+
+- **The 40-claim lead was mostly the sample's.** On the 100 new claims the 3B,
+  gpt-oss-120b and gpt-oss-20b were right on 33 each; the gpt-oss lead of 20
+  points on the first 40 is 5.7 on 140, its interval across 0. The two gpt-oss
+  models' totals and macro-F1 coincide (0.31168 and 0.31169) by different
+  claims: the same verdict on 114 of 140, 9 right that the other missed each
+  way.
+- **qwen3.8-27b is the one reader ahead of the 3B on 140**, +8.6 points
+  [+0.7, +16.4] (my own paired bootstrap, seed 2026, gives the same), after
+  being the one hosted model that did not pass on 40. Against gpt-oss-120b it
+  is +2.9 points [-3.6, +9.3]: not told apart. With five comparisons against
+  the 3B, one interval clearing 0 by 0.7 points is weak on its own; the order
+  (larger hosted readers above the 3B) is what both readings share.
+- **The protocol's test (accuracy interval wholly above always-Refuted)** is
+  passed by qwen3.8-27b and both gpt-oss models, by none of the others.
+- **No self-hosted reader beats the 3B**: MiniCheck equals always-Refuted
+  (96 of 140 UNVERIFIED; its 2 FALSE are the independence rule's), allam-2-7b
+  the 3B (it answers TRUE to 104 of 140).
+
 ## Left
 
 The whole pipeline in AVeriTeC's web condition on the same 40 claims:

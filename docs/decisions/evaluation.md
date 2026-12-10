@@ -1227,7 +1227,10 @@ from the writer). Without a key, everything is as before.
 
 - **Why gpt-oss-120b:** on AVeriTeC's 40 balanced claims it got 18 right against the 3B's 10, the
   one verifier distinguishable from it (+20 points [+5, +35], "The balanced sample"). Writing
-  and reviewing were never measured on Groq.
+  and reviewing were never measured on Groq. **On all 140 balanced claims (7 Dec) that lead is
+  +5.7 points [-3.6, +15.0]**, and `qwen/qwen3.8-27b` is the one reader ahead of the 3B (+8.6
+  [+0.7, +16.4]), not told apart from gpt-oss-120b (+2.9 [-3.6, +9.3]). The choice was made on 40
+  claims and is the author's to revisit; nothing was changed.
 - **When Groq can't answer, the local model does, and Groq is left alone for a while:**
   - unreachable: every model, 5 minutes;
   - the key refused: every model, an hour;
@@ -1930,6 +1933,22 @@ balanced one says how well each class is told apart, the full one what a run wou
   split's first 100 (54% against 58%).
 - **No verifier here can answer Conflicting**, so the ceiling is 75%, and 50% for
   MiniCheck.
+
+**All 140, on fixed evidence (7 Dec; same write-up, "All 140 claims"):** the 40-claim
+lead was mostly that sample's. On the 100 new claims the 3B and both gpt-oss models were
+right on 33 each.
+
+| Verifier | Right of 140 | Accuracy | vs the 3B, paired | Self-hosted |
+|---|---|---|---|---|
+| `qwen/qwen3.8-27b`, on Groq | 55 | 39.3% [31.4, 47.1] | +8.6 pts [+0.7, +16.4] | no |
+| `openai/gpt-oss-120b`, on Groq | 51 | 36.4% [28.6, 44.3] | +5.7 pts [-3.6, +15.0] | no |
+| `openai/gpt-oss-20b`, on Groq | 51 | 36.4% [28.6, 44.3] | +5.7 pts [-4.3, +15.0] | no |
+| `llama3.2:3b` | 43 | 30.7% [22.9, 38.6] | | yes |
+| `allam-2-7b`, on Groq | 42 | 30.0% [22.1, 37.9] | -0.7 pts [-10.0, +8.6] | no |
+| MiniCheck | 35 | 25.0% [17.9, 32.1] | -5.7 pts [-15.7, +4.3] | yes |
+
+Always-Refuted gets 35. The 9B and gpt-oss-safeguard-20b stay at 40. Read on 40 claims
+alone, the comparison would have named the wrong leader.
 
 **The whole pipeline in the web condition, on the same 40 claims (24 Nov;
 `backend/data/evaluation/experiments/averitec/web-balanced.md`):** the 3B with each

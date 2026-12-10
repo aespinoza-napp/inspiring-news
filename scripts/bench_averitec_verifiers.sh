@@ -27,6 +27,11 @@
 # already there, and the store run is what every contender reads. Needs
 # only inference/ (the replay ranks again) and the key.
 #
+# SKIP_9B=1 and SKIP_GROQ=1 (7 Dec: the balanced sample taken from 40 to its
+# 140 claims, ten at a time) leave out the 9B (110 s a claim on this CPU, not
+# asked for) and the Groq models, which then run as GROQ_ONLY processes of
+# their own, one per model, each behind the store run's last finished batch.
+#
 # Needs inference/ on the host (cd inference && uv run uvicorn src.main:app
 # --port 8001; it serves MiniCheck's /grounding), Ollama with the -bench
 # copies, and GROQ_API_KEY in .env_global. Seconds are only comparable on a
@@ -80,13 +85,20 @@ echo "evidence: $BASE"
   --thresholds "$TH/averitec_store_minicheck.json" --model minicheck-ft5 --label replay-store --limit "$N" \
   2>&1 | tee -a "$LOGS/minicheck.log"
 
+if [[ -z "${SKIP_9B:-}" ]]; then
 # Thinking off, as scripts/bench_models.sh runs it. Without it the 9B spent
 # all 160 tokens of every per-source answer reasoning and answered nothing:
 # 35 of 35 calls cut, every verdict invalid (23 Nov, the first try).
 "${local_llm[@]}" LLM_REASONING_EFFORT='{"qwen3.5:9b-bench":"none"}' "${cli[@]}" run --dataset "$DATA" --replay "$BASE" \
   --thresholds "$TH/averitec_store.json" --model qwen3.5:9b-bench --label replay-store --limit "$N" \
   2>&1 | tee -a "$LOGS/9b.log"
+fi
 
+fi
+
+if [[ -n "${SKIP_GROQ:-}" ]]; then
+  echo "end $(date -Is): load $(cut -d' ' -f1-3 /proc/loadavg)"
+  exit 0
 fi
 
 # Groq: the settings scripts/bench_groq.sh uses (gpt-oss reasons at "low",

@@ -26,10 +26,11 @@
     "label": "replay-store",
     "gitCommits": [
       "0163ff2bf81ac36743271116e146a75350e399ed",
+      "a9b715d0bf4dc85a080a931166de0a32d67af26f-dirty",
       "d8842946744cc4bafb00aecfc18ed4719ddc6195-dirty"
     ],
-    "records": 40,
-    "notRun": 100
+    "records": 140,
+    "notRun": 0
   },
   "bootstrap": {
     "seed": 2026,
@@ -50,22 +51,28 @@
       "ids": []
     },
     "scored": {
-      "count": 40,
+      "count": 140,
       "ids": null
     }
   },
   "flags": {
     "temporalLeak": {
       "flagged": [],
-      "clear": 27,
-      "undetermined": 13
+      "clear": 96,
+      "undetermined": 44
     },
     "verdictLeak": {
       "flagged": [
+        "averitec-dev-0076",
+        "averitec-dev-0105",
         "averitec-dev-0324",
-        "averitec-dev-0481"
+        "averitec-dev-0450",
+        "averitec-dev-0480",
+        "averitec-dev-0481",
+        "averitec-dev-0482",
+        "averitec-dev-0483"
       ],
-      "clear": 38,
+      "clear": 132,
       "notApplicable": 0
     },
     "newerUncitedSources": {
@@ -76,12 +83,12 @@
   },
   "metrics": {
     "scored": {
-      "accuracy": 0.275,
-      "macroF1": 0.18155111633372503,
-      "coverage": 0.325,
-      "selectiveAccuracy": 0.3076923076923077,
-      "kappa": 0.03333333333333336,
-      "n": 40,
+      "accuracy": 0.25,
+      "macroF1": 0.16303162486368594,
+      "coverage": 0.3142857142857143,
+      "selectiveAccuracy": 0.25,
+      "kappa": 0.0,
+      "n": 140,
       "goldClasses": [
         "TRUE",
         "MISLEADING",
@@ -90,11 +97,11 @@
       ],
       "perClass": {
         "TRUE": {
-          "precision": 0.3076923076923077,
-          "recall": 0.4,
-          "f1": 0.34782608695652173,
-          "support": 10,
-          "predicted": 13
+          "precision": 0.2619047619047619,
+          "recall": 0.3142857142857143,
+          "f1": 0.28571428571428575,
+          "support": 35,
+          "predicted": 42
         },
         "PARTIALLY_TRUE": {
           "precision": null,
@@ -107,31 +114,31 @@
           "precision": null,
           "recall": 0.0,
           "f1": 0.0,
-          "support": 10,
+          "support": 35,
           "predicted": 0
         },
         "FALSE": {
-          "precision": null,
+          "precision": 0.0,
           "recall": 0.0,
           "f1": 0.0,
-          "support": 10,
-          "predicted": 0
+          "support": 35,
+          "predicted": 2
         },
         "UNVERIFIED": {
-          "precision": 0.25925925925925924,
-          "recall": 0.7,
-          "f1": 0.37837837837837834,
-          "support": 10,
-          "predicted": 27
+          "precision": 0.25,
+          "recall": 0.6857142857142857,
+          "f1": 0.366412213740458,
+          "support": 35,
+          "predicted": 96
         }
       },
       "confusion": {
         "TRUE": {
-          "TRUE": 4,
+          "TRUE": 11,
           "PARTIALLY_TRUE": 0,
           "MISLEADING": 0,
-          "FALSE": 0,
-          "UNVERIFIED": 6
+          "FALSE": 2,
+          "UNVERIFIED": 22
         },
         "PARTIALLY_TRUE": {
           "TRUE": 0,
@@ -141,62 +148,62 @@
           "UNVERIFIED": 0
         },
         "MISLEADING": {
-          "TRUE": 5,
+          "TRUE": 12,
           "PARTIALLY_TRUE": 0,
           "MISLEADING": 0,
           "FALSE": 0,
-          "UNVERIFIED": 5
+          "UNVERIFIED": 23
         },
         "FALSE": {
-          "TRUE": 1,
+          "TRUE": 8,
           "PARTIALLY_TRUE": 0,
           "MISLEADING": 0,
           "FALSE": 0,
-          "UNVERIFIED": 9
+          "UNVERIFIED": 27
         },
         "UNVERIFIED": {
-          "TRUE": 3,
+          "TRUE": 11,
           "PARTIALLY_TRUE": 0,
           "MISLEADING": 0,
           "FALSE": 0,
-          "UNVERIFIED": 7
+          "UNVERIFIED": 24
         }
       },
       "ci": {
         "accuracy": {
-          "low": 0.15,
-          "high": 0.425,
+          "low": 0.17857142857142858,
+          "high": 0.32142857142857145,
           "undefinedResamples": 0
         },
         "macroF1": {
-          "low": 0.09523809523809523,
-          "high": 0.2616216216216216,
+          "low": 0.11787343762962985,
+          "high": 0.20551793709441424,
           "undefinedResamples": 0
         },
         "coverage": {
-          "low": 0.175,
-          "high": 0.475,
+          "low": 0.24285714285714285,
+          "high": 0.39285714285714285,
           "undefinedResamples": 0
         },
         "selectiveAccuracy": {
-          "low": 0.07142857142857142,
-          "high": 0.5834558823529394,
+          "low": 0.1276595744680851,
+          "high": 0.38095238095238093,
           "undefinedResamples": 0
         },
         "kappa": {
-          "low": -0.10714594661393965,
-          "high": 0.17404394591760533,
+          "low": -0.07072999612428775,
+          "high": 0.07213636514036478,
           "undefinedResamples": 0
         }
       }
     },
     "scoredUnflagged": {
-      "accuracy": 0.2894736842105263,
-      "macroF1": 0.18813131313131315,
-      "coverage": 0.3157894736842105,
-      "selectiveAccuracy": 0.3333333333333333,
-      "kappa": 0.03571428571428575,
-      "n": 38,
+      "accuracy": 0.24242424242424243,
+      "macroF1": 0.15720282810428635,
+      "coverage": 0.3106060606060606,
+      "selectiveAccuracy": 0.24390243902439024,
+      "kappa": -0.013124568270780542,
+      "n": 132,
       "goldClasses": [
         "TRUE",
         "MISLEADING",
@@ -205,11 +212,11 @@
       ],
       "perClass": {
         "TRUE": {
-          "precision": 0.3333333333333333,
-          "recall": 0.4,
-          "f1": 0.3636363636363636,
-          "support": 10,
-          "predicted": 12
+          "precision": 0.2564102564102564,
+          "recall": 0.29411764705882354,
+          "f1": 0.273972602739726,
+          "support": 34,
+          "predicted": 39
         },
         "PARTIALLY_TRUE": {
           "precision": null,
@@ -222,31 +229,31 @@
           "precision": null,
           "recall": 0.0,
           "f1": 0.0,
-          "support": 9,
+          "support": 32,
           "predicted": 0
         },
         "FALSE": {
-          "precision": null,
+          "precision": 0.0,
           "recall": 0.0,
           "f1": 0.0,
-          "support": 9,
-          "predicted": 0
+          "support": 33,
+          "predicted": 2
         },
         "UNVERIFIED": {
-          "precision": 0.2692307692307692,
-          "recall": 0.7,
-          "f1": 0.3888888888888889,
-          "support": 10,
-          "predicted": 26
+          "precision": 0.24175824175824176,
+          "recall": 0.6666666666666666,
+          "f1": 0.3548387096774193,
+          "support": 33,
+          "predicted": 91
         }
       },
       "confusion": {
         "TRUE": {
-          "TRUE": 4,
+          "TRUE": 10,
           "PARTIALLY_TRUE": 0,
           "MISLEADING": 0,
-          "FALSE": 0,
-          "UNVERIFIED": 6
+          "FALSE": 2,
+          "UNVERIFIED": 22
         },
         "PARTIALLY_TRUE": {
           "TRUE": 0,
@@ -256,51 +263,51 @@
           "UNVERIFIED": 0
         },
         "MISLEADING": {
-          "TRUE": 4,
+          "TRUE": 11,
           "PARTIALLY_TRUE": 0,
           "MISLEADING": 0,
           "FALSE": 0,
-          "UNVERIFIED": 5
+          "UNVERIFIED": 21
         },
         "FALSE": {
-          "TRUE": 1,
+          "TRUE": 7,
           "PARTIALLY_TRUE": 0,
           "MISLEADING": 0,
           "FALSE": 0,
-          "UNVERIFIED": 8
+          "UNVERIFIED": 26
         },
         "UNVERIFIED": {
-          "TRUE": 3,
+          "TRUE": 11,
           "PARTIALLY_TRUE": 0,
           "MISLEADING": 0,
           "FALSE": 0,
-          "UNVERIFIED": 7
+          "UNVERIFIED": 22
         }
       },
       "ci": {
         "accuracy": {
-          "low": 0.15789473684210525,
-          "high": 0.4473684210526316,
+          "low": 0.17424242424242425,
+          "high": 0.3181818181818182,
           "undefinedResamples": 0
         },
         "macroF1": {
-          "low": 0.0980775803144225,
-          "high": 0.270655521953405,
+          "low": 0.11049408181597258,
+          "high": 0.20245894286197602,
           "undefinedResamples": 0
         },
         "coverage": {
-          "low": 0.18421052631578946,
-          "high": 0.47368421052631576,
+          "low": 0.23484848484848486,
+          "high": 0.3939393939393939,
           "undefinedResamples": 0
         },
         "selectiveAccuracy": {
-          "low": 0.08333333333333333,
-          "high": 0.625,
+          "low": 0.11904761904761904,
+          "high": 0.38095238095238093,
           "undefinedResamples": 0
         },
         "kappa": {
-          "low": -0.1126996226685667,
-          "high": 0.1891393247185127,
+          "low": -0.08749791950243112,
+          "high": 0.06383171716356496,
           "undefinedResamples": 0
         }
       }
@@ -309,12 +316,12 @@
   "breakdowns": {
     "language": {
       "en": {
-        "n": 40,
-        "accuracy": 0.275,
-        "macroF1": 0.18155111633372503,
-        "coverage": 0.325,
-        "selectiveAccuracy": 0.3076923076923077,
-        "kappa": 0.03333333333333336,
+        "n": 140,
+        "accuracy": 0.25,
+        "macroF1": 0.16303162486368594,
+        "coverage": 0.3142857142857143,
+        "selectiveAccuracy": 0.25,
+        "kappa": 0.0,
         "goldClasses": [
           "TRUE",
           "MISLEADING",
@@ -323,28 +330,28 @@
         ],
         "ci": {
           "accuracy": {
-            "low": 0.15,
-            "high": 0.425,
+            "low": 0.17857142857142858,
+            "high": 0.32142857142857145,
             "undefinedResamples": 0
           },
           "macroF1": {
-            "low": 0.09523809523809523,
-            "high": 0.2616216216216216,
+            "low": 0.11787343762962985,
+            "high": 0.20551793709441424,
             "undefinedResamples": 0
           },
           "coverage": {
-            "low": 0.175,
-            "high": 0.475,
+            "low": 0.24285714285714285,
+            "high": 0.39285714285714285,
             "undefinedResamples": 0
           },
           "selectiveAccuracy": {
-            "low": 0.07142857142857142,
-            "high": 0.5834558823529394,
+            "low": 0.1276595744680851,
+            "high": 0.38095238095238093,
             "undefinedResamples": 0
           },
           "kappa": {
-            "low": -0.10714594661393965,
-            "high": 0.17404394591760533,
+            "low": -0.07072999612428775,
+            "high": 0.07213636514036478,
             "undefinedResamples": 0
           }
         }
@@ -353,103 +360,103 @@
   },
   "retrieval": {
     "claims": {
-      "total": 40,
-      "searched": 40,
-      "withReferences": 39,
+      "total": 140,
+      "searched": 140,
+      "withReferences": 134,
       "searchUnavailable": 0,
       "errors": 0,
       "selfLinksRemoved": 0,
-      "referencesUnavailable": 1
+      "referencesUnavailable": 6
     },
     "gold": {
       "linkRecall@candidates": {
-        "n": 39,
-        "value": 0.1026,
-        "low": 0.0256,
-        "high": 0.2051
+        "n": 134,
+        "value": 0.1343,
+        "low": 0.0821,
+        "high": 0.194
       },
       "linkRecall@ranked": {
-        "n": 39,
-        "value": 0.0513,
-        "low": 0.0,
-        "high": 0.1282
+        "n": 134,
+        "value": 0.0522,
+        "low": 0.0224,
+        "high": 0.0896
       },
       "linkRecall@cited": {
-        "n": 39,
-        "value": 0.0256,
+        "n": 134,
+        "value": 0.0224,
         "low": 0.0,
-        "high": 0.0769
+        "high": 0.0522
       },
       "domainRecall@candidates": {
-        "n": 39,
-        "value": 0.2821,
-        "low": 0.1538,
-        "high": 0.4359
+        "n": 134,
+        "value": 0.2388,
+        "low": 0.1716,
+        "high": 0.3134
       },
       "domainRecall@ranked": {
-        "n": 39,
-        "value": 0.1026,
-        "low": 0.0256,
-        "high": 0.2051
+        "n": 134,
+        "value": 0.097,
+        "low": 0.0522,
+        "high": 0.1493
       },
       "domainRecall@cited": {
-        "n": 39,
-        "value": 0.0256,
+        "n": 134,
+        "value": 0.0224,
         "low": 0.0,
-        "high": 0.0769
+        "high": 0.0522
       },
       "linkMRR": {
-        "n": 39,
-        "value": 0.0256,
-        "low": 0.0,
-        "high": 0.0641
+        "n": 134,
+        "value": 0.0448,
+        "low": 0.0149,
+        "high": 0.0784
       },
       "domainMRR": {
-        "n": 39,
-        "value": 0.0769,
-        "low": 0.0128,
-        "high": 0.1667
+        "n": 134,
+        "value": 0.0687,
+        "low": 0.0336,
+        "high": 0.1097
       }
     },
     "goldFree": {
       "hasEvidence": {
-        "n": 40,
+        "n": 140,
         "value": 1.0,
         "low": 1.0,
         "high": 1.0
       },
       "candidates": {
-        "n": 40,
-        "value": 20.5,
-        "low": 19.575,
-        "high": 21.375
+        "n": 140,
+        "value": 20.7643,
+        "low": 20.2643,
+        "high": 21.2571
       },
       "ranked": {
-        "n": 40,
-        "value": 4.825,
-        "low": 4.675,
-        "high": 4.95
+        "n": 140,
+        "value": 4.7857,
+        "low": 4.6857,
+        "high": 4.8786
       },
       "gateCut": {
-        "n": 40,
-        "value": 0.025,
-        "low": 0.005,
-        "high": 0.055
+        "n": 140,
+        "value": 0.0286,
+        "low": 0.0143,
+        "high": 0.0443
       },
       "uniqueDomains": {
-        "n": 40,
-        "value": 4.825,
-        "low": 4.675,
-        "high": 4.95
+        "n": 140,
+        "value": 4.7857,
+        "low": 4.6857,
+        "high": 4.8786
       },
       "ratedShare": {
-        "n": 40,
-        "value": 0.05,
-        "low": 0.015,
-        "high": 0.09
+        "n": 140,
+        "value": 0.0364,
+        "low": 0.0214,
+        "high": 0.0543
       },
       "corpusShare": {
-        "n": 40,
+        "n": 140,
         "value": 0.0,
         "low": 0.0,
         "high": 0.0
@@ -461,50 +468,55 @@
         "high": null
       },
       "retrievalSeconds": {
-        "n": 40,
-        "value": 0.0005,
-        "low": 0.0005,
-        "high": 0.0006
+        "n": 140,
+        "value": 0.0004,
+        "low": 0.0004,
+        "high": 0.0005
       },
       "rankingSeconds": {
-        "n": 40,
-        "value": 8.8111,
-        "low": 8.0753,
-        "high": 9.6194
+        "n": 140,
+        "value": 7.3664,
+        "low": 7.041,
+        "high": 7.7114
       }
     },
     "medians": {
       "candidates": 22.0,
       "ranked": 5.0,
-      "retrievalSeconds": 0.001,
-      "rankingSeconds": 8.017
+      "retrievalSeconds": 0.0,
+      "rankingSeconds": 6.652
     },
     "queriesPerClaim": 2.98,
     "foundBy": {
-      "proposition": 127,
-      "anchor": 76,
-      "refutation": 30
+      "proposition": 439,
+      "anchor": 272,
+      "refutation": 93
     },
     "referencesCut": {
+      "evidence_retrieval: its text states a date on or after the claim's (temporal cutoff)": 3,
+      "evidence_retrieval: published on or after the claim's date (temporal cutoff)": 3,
+      "evidence_retrieval: same domain as a higher-ranked source (foxnews.com)": 1,
+      "evidence_retrieval: cut by pre-rank funnel (rank 6 of 16, top 5 kept)": 1,
       "evidence_retrieval: a fact-check with no date to show it predates the claim (temporal cutoff)": 1,
-      "evidence_retrieval: published on or after the claim's date (temporal cutoff)": 1
+      "evidence_retrieval: cut by pre-rank funnel (rank 9 of 16, top 5 kept)": 1,
+      "evidence_retrieval: cut by pre-rank funnel (rank 7 of 17, top 5 kept)": 1
     },
     "groups": {
       "dataset": {
         "averitec": {
-          "claims": 40,
-          "withReferences": 39,
-          "linkRecall@ranked": 0.0513,
-          "domainRecall@ranked": 0.1026,
+          "claims": 140,
+          "withReferences": 134,
+          "linkRecall@ranked": 0.0522,
+          "domainRecall@ranked": 0.097,
           "hasEvidence": 1.0
         }
       },
       "language": {
         "en": {
-          "claims": 40,
-          "withReferences": 39,
-          "linkRecall@ranked": 0.0513,
-          "domainRecall@ranked": 0.1026,
+          "claims": 140,
+          "withReferences": 134,
+          "linkRecall@ranked": 0.0522,
+          "domainRecall@ranked": 0.097,
           "hasEvidence": 1.0
         }
       }
@@ -515,10 +527,10 @@
     }
   },
   "attribution": {
-    "wrong": 29,
+    "wrong": 105,
     "oracle": false,
     "trace": {
-      "judged": 29,
+      "judged": 105,
       "stages": {
         "retrieval": {
           "count": 0,
@@ -531,37 +543,113 @@
           "ids": []
         },
         "reasoning": {
-          "count": 29,
+          "count": 105,
           "share": 1.0,
           "ids": [
+            "averitec-dev-0010",
+            "averitec-dev-0011",
             "averitec-dev-0012",
+            "averitec-dev-0015",
+            "averitec-dev-0018",
+            "averitec-dev-0023",
             "averitec-dev-0026",
+            "averitec-dev-0033",
+            "averitec-dev-0043",
             "averitec-dev-0047",
+            "averitec-dev-0050",
+            "averitec-dev-0058",
+            "averitec-dev-0059",
             "averitec-dev-0060",
+            "averitec-dev-0066",
             "averitec-dev-0068",
             "averitec-dev-0072",
+            "averitec-dev-0073",
             "averitec-dev-0096",
+            "averitec-dev-0101",
+            "averitec-dev-0105",
             "averitec-dev-0115",
+            "averitec-dev-0143",
+            "averitec-dev-0147",
             "averitec-dev-0148",
+            "averitec-dev-0150",
+            "averitec-dev-0153",
             "averitec-dev-0156",
+            "averitec-dev-0159",
+            "averitec-dev-0161",
             "averitec-dev-0164",
             "averitec-dev-0166",
+            "averitec-dev-0174",
             "averitec-dev-0175",
+            "averitec-dev-0179",
+            "averitec-dev-0182",
+            "averitec-dev-0191",
+            "averitec-dev-0206",
+            "averitec-dev-0210",
+            "averitec-dev-0215",
+            "averitec-dev-0219",
+            "averitec-dev-0221",
+            "averitec-dev-0223",
+            "averitec-dev-0231",
             "averitec-dev-0235",
+            "averitec-dev-0241",
             "averitec-dev-0243",
+            "averitec-dev-0251",
+            "averitec-dev-0256",
+            "averitec-dev-0258",
             "averitec-dev-0259",
+            "averitec-dev-0262",
+            "averitec-dev-0265",
+            "averitec-dev-0267",
+            "averitec-dev-0269",
+            "averitec-dev-0270",
             "averitec-dev-0280",
             "averitec-dev-0281",
             "averitec-dev-0283",
             "averitec-dev-0288",
+            "averitec-dev-0303",
             "averitec-dev-0306",
+            "averitec-dev-0311",
             "averitec-dev-0324",
+            "averitec-dev-0327",
+            "averitec-dev-0336",
+            "averitec-dev-0339",
+            "averitec-dev-0342",
+            "averitec-dev-0344",
+            "averitec-dev-0347",
+            "averitec-dev-0350",
+            "averitec-dev-0360",
+            "averitec-dev-0361",
             "averitec-dev-0366",
             "averitec-dev-0368",
+            "averitec-dev-0369",
+            "averitec-dev-0370",
+            "averitec-dev-0374",
+            "averitec-dev-0379",
+            "averitec-dev-0381",
+            "averitec-dev-0389",
             "averitec-dev-0404",
             "averitec-dev-0406",
+            "averitec-dev-0411",
+            "averitec-dev-0420",
+            "averitec-dev-0421",
+            "averitec-dev-0423",
+            "averitec-dev-0427",
+            "averitec-dev-0445",
+            "averitec-dev-0448",
+            "averitec-dev-0454",
+            "averitec-dev-0457",
+            "averitec-dev-0458",
+            "averitec-dev-0460",
             "averitec-dev-0463",
+            "averitec-dev-0468",
+            "averitec-dev-0476",
+            "averitec-dev-0479",
+            "averitec-dev-0480",
             "averitec-dev-0481",
+            "averitec-dev-0482",
+            "averitec-dev-0485",
+            "averitec-dev-0488",
+            "averitec-dev-0496",
             "averitec-dev-0498"
           ]
         },
@@ -574,52 +662,123 @@
       "rankingCuts": {}
     },
     "reference": {
-      "judged": 28,
+      "judged": 99,
       "stages": {
         "retrieval": {
-          "count": 18,
-          "share": 0.6428571428571429,
+          "count": 73,
+          "share": 0.7373737373737373,
           "ids": [
+            "averitec-dev-0011",
+            "averitec-dev-0018",
+            "averitec-dev-0023",
             "averitec-dev-0026",
+            "averitec-dev-0033",
+            "averitec-dev-0043",
             "averitec-dev-0047",
+            "averitec-dev-0050",
+            "averitec-dev-0058",
+            "averitec-dev-0059",
+            "averitec-dev-0066",
             "averitec-dev-0068",
+            "averitec-dev-0073",
+            "averitec-dev-0101",
             "averitec-dev-0115",
+            "averitec-dev-0147",
+            "averitec-dev-0150",
             "averitec-dev-0156",
+            "averitec-dev-0159",
             "averitec-dev-0166",
+            "averitec-dev-0174",
             "averitec-dev-0175",
+            "averitec-dev-0179",
+            "averitec-dev-0182",
+            "averitec-dev-0191",
+            "averitec-dev-0206",
+            "averitec-dev-0210",
+            "averitec-dev-0215",
+            "averitec-dev-0219",
+            "averitec-dev-0231",
             "averitec-dev-0235",
+            "averitec-dev-0241",
+            "averitec-dev-0251",
+            "averitec-dev-0258",
+            "averitec-dev-0265",
+            "averitec-dev-0267",
+            "averitec-dev-0269",
+            "averitec-dev-0270",
             "averitec-dev-0280",
             "averitec-dev-0283",
             "averitec-dev-0288",
+            "averitec-dev-0303",
             "averitec-dev-0306",
+            "averitec-dev-0327",
+            "averitec-dev-0336",
+            "averitec-dev-0339",
+            "averitec-dev-0344",
+            "averitec-dev-0347",
+            "averitec-dev-0350",
             "averitec-dev-0366",
             "averitec-dev-0368",
+            "averitec-dev-0370",
+            "averitec-dev-0374",
+            "averitec-dev-0379",
+            "averitec-dev-0389",
             "averitec-dev-0404",
+            "averitec-dev-0411",
+            "averitec-dev-0420",
+            "averitec-dev-0423",
+            "averitec-dev-0427",
+            "averitec-dev-0445",
+            "averitec-dev-0448",
+            "averitec-dev-0457",
+            "averitec-dev-0458",
+            "averitec-dev-0460",
             "averitec-dev-0463",
+            "averitec-dev-0476",
+            "averitec-dev-0479",
             "averitec-dev-0481",
+            "averitec-dev-0482",
+            "averitec-dev-0485",
+            "averitec-dev-0488",
             "averitec-dev-0498"
           ]
         },
         "ranking": {
-          "count": 6,
-          "share": 0.21428571428571427,
+          "count": 15,
+          "share": 0.15151515151515152,
           "ids": [
+            "averitec-dev-0010",
+            "averitec-dev-0015",
             "averitec-dev-0072",
             "averitec-dev-0164",
+            "averitec-dev-0221",
             "averitec-dev-0243",
             "averitec-dev-0259",
+            "averitec-dev-0262",
             "averitec-dev-0281",
-            "averitec-dev-0406"
+            "averitec-dev-0311",
+            "averitec-dev-0369",
+            "averitec-dev-0406",
+            "averitec-dev-0421",
+            "averitec-dev-0454",
+            "averitec-dev-0480"
           ]
         },
         "reasoning": {
-          "count": 4,
-          "share": 0.14285714285714285,
+          "count": 11,
+          "share": 0.1111111111111111,
           "ids": [
             "averitec-dev-0012",
             "averitec-dev-0060",
+            "averitec-dev-0105",
+            "averitec-dev-0143",
             "averitec-dev-0148",
-            "averitec-dev-0324"
+            "averitec-dev-0161",
+            "averitec-dev-0324",
+            "averitec-dev-0342",
+            "averitec-dev-0360",
+            "averitec-dev-0361",
+            "averitec-dev-0496"
           ]
         },
         "aggregation": {
@@ -629,25 +788,93 @@
         }
       },
       "rankingCuts": {
+        "evidence_retrieval: a fact-check with no date to show it predates the claim (temporal cutoff)": 3,
+        "evidence_retrieval: published on or after the claim's date (temporal cutoff)": 3,
         "evidence_retrieval: rewritten continually: its date is not its text's (temporal cutoff)": 2,
-        "evidence_retrieval: a fact-check with no date to show it predates the claim (temporal cutoff)": 2,
+        "evidence_retrieval: its text states a date on or after the claim's (temporal cutoff)": 2,
+        "evidence_retrieval: same domain as a higher-ranked source (cdc.gov)": 2,
+        "evidence_retrieval: cut by pre-rank funnel (rank 15 of 18, top 5 kept)": 1,
+        "evidence_retrieval: cut by pre-rank funnel (rank 17 of 18, top 5 kept)": 1,
+        "evidence_retrieval: cut by pre-rank funnel (rank 6 of 16, top 5 kept)": 1,
         "evidence_retrieval: cut by pre-rank funnel (rank 13 of 13, top 5 kept)": 1,
-        "evidence_retrieval: published on or after the claim's date (temporal cutoff)": 1,
-        "evidence_retrieval: cut by pre-rank funnel (rank 9 of 11, top 5 kept)": 1
+        "evidence_retrieval: cut by pre-rank funnel (rank 9 of 16, top 5 kept)": 1,
+        "evidence_retrieval: cut by pre-rank funnel (rank 10 of 16, top 5 kept)": 1,
+        "evidence_retrieval: cut by pre-rank funnel (rank 9 of 11, top 5 kept)": 1,
+        "evidence_retrieval: cut by pre-rank funnel (rank 6 of 10, top 5 kept)": 1
       }
     },
     "noReference": [
-      "averitec-dev-0096"
+      "averitec-dev-0096",
+      "averitec-dev-0153",
+      "averitec-dev-0223",
+      "averitec-dev-0256",
+      "averitec-dev-0381",
+      "averitec-dev-0468"
     ],
-    "bothJudged": 28,
+    "bothJudged": 99,
     "disagreements": [
+      {
+        "id": "averitec-dev-0010",
+        "trace": "reasoning",
+        "reference": "ranking"
+      },
+      {
+        "id": "averitec-dev-0011",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0015",
+        "trace": "reasoning",
+        "reference": "ranking"
+      },
+      {
+        "id": "averitec-dev-0018",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0023",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
       {
         "id": "averitec-dev-0026",
         "trace": "reasoning",
         "reference": "retrieval"
       },
       {
+        "id": "averitec-dev-0033",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0043",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
         "id": "averitec-dev-0047",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0050",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0058",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0059",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0066",
         "trace": "reasoning",
         "reference": "retrieval"
       },
@@ -662,12 +889,37 @@
         "reference": "ranking"
       },
       {
+        "id": "averitec-dev-0073",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0101",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
         "id": "averitec-dev-0115",
         "trace": "reasoning",
         "reference": "retrieval"
       },
       {
+        "id": "averitec-dev-0147",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0150",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
         "id": "averitec-dev-0156",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0159",
         "trace": "reasoning",
         "reference": "retrieval"
       },
@@ -682,7 +934,57 @@
         "reference": "retrieval"
       },
       {
+        "id": "averitec-dev-0174",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
         "id": "averitec-dev-0175",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0179",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0182",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0191",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0206",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0210",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0215",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0219",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0221",
+        "trace": "reasoning",
+        "reference": "ranking"
+      },
+      {
+        "id": "averitec-dev-0231",
         "trace": "reasoning",
         "reference": "retrieval"
       },
@@ -692,14 +994,54 @@
         "reference": "retrieval"
       },
       {
+        "id": "averitec-dev-0241",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
         "id": "averitec-dev-0243",
         "trace": "reasoning",
         "reference": "ranking"
       },
       {
+        "id": "averitec-dev-0251",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0258",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
         "id": "averitec-dev-0259",
         "trace": "reasoning",
         "reference": "ranking"
+      },
+      {
+        "id": "averitec-dev-0262",
+        "trace": "reasoning",
+        "reference": "ranking"
+      },
+      {
+        "id": "averitec-dev-0265",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0267",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0269",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0270",
+        "trace": "reasoning",
+        "reference": "retrieval"
       },
       {
         "id": "averitec-dev-0280",
@@ -722,7 +1064,47 @@
         "reference": "retrieval"
       },
       {
+        "id": "averitec-dev-0303",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
         "id": "averitec-dev-0306",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0311",
+        "trace": "reasoning",
+        "reference": "ranking"
+      },
+      {
+        "id": "averitec-dev-0327",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0336",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0339",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0344",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0347",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0350",
         "trace": "reasoning",
         "reference": "retrieval"
       },
@@ -737,6 +1119,31 @@
         "reference": "retrieval"
       },
       {
+        "id": "averitec-dev-0369",
+        "trace": "reasoning",
+        "reference": "ranking"
+      },
+      {
+        "id": "averitec-dev-0370",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0374",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0379",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0389",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
         "id": "averitec-dev-0404",
         "trace": "reasoning",
         "reference": "retrieval"
@@ -747,12 +1154,97 @@
         "reference": "ranking"
       },
       {
+        "id": "averitec-dev-0411",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0420",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0421",
+        "trace": "reasoning",
+        "reference": "ranking"
+      },
+      {
+        "id": "averitec-dev-0423",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0427",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0445",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0448",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0454",
+        "trace": "reasoning",
+        "reference": "ranking"
+      },
+      {
+        "id": "averitec-dev-0457",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0458",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0460",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
         "id": "averitec-dev-0463",
         "trace": "reasoning",
         "reference": "retrieval"
       },
       {
+        "id": "averitec-dev-0476",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0479",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0480",
+        "trace": "reasoning",
+        "reference": "ranking"
+      },
+      {
         "id": "averitec-dev-0481",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0482",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0485",
+        "trace": "reasoning",
+        "reference": "retrieval"
+      },
+      {
+        "id": "averitec-dev-0488",
         "trace": "reasoning",
         "reference": "retrieval"
       },
@@ -764,38 +1256,68 @@
     ],
     "byLanguage": {
       "en": {
-        "reasoning": 29
+        "reasoning": 105
       }
     }
   },
   "effort": {
-    "scored": 40,
+    "scored": 140,
     "usable": {
-      "count": 4,
-      "share": 0.1,
-      "low": 0.025,
-      "high": 0.2,
+      "count": 10,
+      "share": 0.0714,
+      "low": 0.0286,
+      "high": 0.1143,
       "ids": [
         "averitec-dev-0025",
+        "averitec-dev-0110",
         "averitec-dev-0155",
+        "averitec-dev-0181",
+        "averitec-dev-0184",
         "averitec-dev-0255",
-        "averitec-dev-0290"
+        "averitec-dev-0289",
+        "averitec-dev-0290",
+        "averitec-dev-0305",
+        "averitec-dev-0469"
       ]
     },
     "confidentlyWrong": {
-      "count": 9,
-      "share": 0.225,
-      "low": 0.1,
-      "high": 0.35,
+      "count": 33,
+      "share": 0.2357,
+      "low": 0.1714,
+      "high": 0.3071,
       "ids": [
+        "averitec-dev-0015",
+        "averitec-dev-0023",
         "averitec-dev-0026",
         "averitec-dev-0047",
+        "averitec-dev-0058",
+        "averitec-dev-0059",
         "averitec-dev-0068",
+        "averitec-dev-0073",
+        "averitec-dev-0101",
+        "averitec-dev-0105",
         "averitec-dev-0148",
+        "averitec-dev-0153",
         "averitec-dev-0166",
+        "averitec-dev-0179",
+        "averitec-dev-0182",
+        "averitec-dev-0206",
+        "averitec-dev-0210",
+        "averitec-dev-0223",
+        "averitec-dev-0241",
+        "averitec-dev-0258",
+        "averitec-dev-0269",
         "averitec-dev-0288",
+        "averitec-dev-0303",
         "averitec-dev-0324",
+        "averitec-dev-0344",
+        "averitec-dev-0361",
         "averitec-dev-0366",
+        "averitec-dev-0389",
+        "averitec-dev-0421",
+        "averitec-dev-0458",
+        "averitec-dev-0488",
+        "averitec-dev-0496",
         "averitec-dev-0498"
       ]
     },
@@ -805,43 +1327,43 @@
   },
   "averitec": {
     "rows": 140,
-    "records": 40,
-    "complete": false,
+    "records": 140,
+    "complete": true,
     "all": {
-      "n": 40,
-      "accuracy": 0.275,
+      "n": 140,
+      "accuracy": 0.25,
       "accuracyCi": {
-        "low": 0.15,
-        "high": 0.425
+        "low": 0.1786,
+        "high": 0.3214
       },
-      "macroF1": 0.18155111633372503,
+      "macroF1": 0.16303162486368594,
       "macroF1Ci": {
-        "low": 0.0952,
-        "high": 0.2616
+        "low": 0.1179,
+        "high": 0.2055
       },
       "f1": {
-        "Supported": 0.34782608695652173,
+        "Supported": 0.2857142857142857,
         "Refuted": 0.0,
-        "Not Enough Evidence": 0.3783783783783784,
+        "Not Enough Evidence": 0.366412213740458,
         "Conflicting Evidence/Cherrypicking": 0.0
       }
     },
     "scored": {
-      "n": 40,
-      "accuracy": 0.275,
+      "n": 140,
+      "accuracy": 0.25,
       "accuracyCi": {
-        "low": 0.15,
-        "high": 0.425
+        "low": 0.1786,
+        "high": 0.3214
       },
-      "macroF1": 0.18155111633372503,
+      "macroF1": 0.16303162486368594,
       "macroF1Ci": {
-        "low": 0.0952,
-        "high": 0.2616
+        "low": 0.1179,
+        "high": 0.2055
       },
       "f1": {
-        "Supported": 0.34782608695652173,
+        "Supported": 0.2857142857142857,
         "Refuted": 0.0,
-        "Not Enough Evidence": 0.3783783783783784,
+        "Not Enough Evidence": 0.366412213740458,
         "Conflicting Evidence/Cherrypicking": 0.0
       }
     },
@@ -850,58 +1372,58 @@
       "macroF1": 0.1
     },
     "predicted": {
-      "Supported": 13,
-      "Refuted": 0,
-      "Not Enough Evidence": 27,
+      "Supported": 42,
+      "Refuted": 2,
+      "Not Enough Evidence": 96,
       "Conflicting Evidence/Cherrypicking": 0,
       "None": 0
     },
     "confusion": {
       "Supported": {
-        "Supported": 4,
-        "Refuted": 0,
-        "Not Enough Evidence": 6,
+        "Supported": 11,
+        "Refuted": 2,
+        "Not Enough Evidence": 22,
         "Conflicting Evidence/Cherrypicking": 0,
         "None": 0
       },
       "Refuted": {
-        "Supported": 1,
+        "Supported": 8,
         "Refuted": 0,
-        "Not Enough Evidence": 9,
+        "Not Enough Evidence": 27,
         "Conflicting Evidence/Cherrypicking": 0,
         "None": 0
       },
       "Not Enough Evidence": {
-        "Supported": 3,
+        "Supported": 11,
         "Refuted": 0,
-        "Not Enough Evidence": 7,
+        "Not Enough Evidence": 24,
         "Conflicting Evidence/Cherrypicking": 0,
         "None": 0
       },
       "Conflicting Evidence/Cherrypicking": {
-        "Supported": 5,
+        "Supported": 12,
         "Refuted": 0,
-        "Not Enough Evidence": 5,
+        "Not Enough Evidence": 23,
         "Conflicting Evidence/Cherrypicking": 0,
         "None": 0
       }
     },
     "temporal": {
-      "claims": 40,
-      "sources": 193,
-      "datedBeforeTheClaim": 70,
-      "undated": 123,
-      "undatedAnywhere": 71,
+      "claims": 140,
+      "sources": 670,
+      "datedBeforeTheClaim": 221,
+      "undated": 449,
+      "undatedAnywhere": 240,
       "late": [],
       "lateInText": [],
       "factCheckInEvidence": [],
       "livingInEvidence": [],
       "claimsWithoutEvidence": 0,
-      "refusedAsLate": 22,
+      "refusedAsLate": 95,
       "refusedAsUndated": 0,
-      "refusedAsLiving": 22,
-      "refusedAsFactCheck": 77,
-      "refusedForTheirText": 81,
+      "refusedAsLiving": 51,
+      "refusedAsFactCheck": 291,
+      "refusedForTheirText": 248,
       "held": true
     },
     "published": [
@@ -974,63 +1496,63 @@
     ]
   },
   "responseTime": {
-    "claims": 40,
+    "claims": 140,
     "stages": {
       "entities": {
-        "claims": 40,
-        "median": 0.1013,
-        "p90": 0.1842,
+        "claims": 140,
+        "median": 0.0899,
+        "p90": 0.1388,
         "max": 0.4169,
-        "share": 0.0089
+        "share": 0.0087
       },
       "retrieval": {
-        "claims": 40,
-        "median": 0.0005,
-        "p90": 0.0009,
+        "claims": 140,
+        "median": 0.0004,
+        "p90": 0.0007,
         "max": 0.0015,
         "share": 0.0
       },
       "search": {
-        "claims": 40,
-        "median": 1.2425,
-        "p90": 2.0881,
-        "max": 3.389,
-        "share": 0.1036
+        "claims": 140,
+        "median": 1.4815,
+        "p90": 3.0976,
+        "max": 7.239,
+        "share": 0.1559
       },
       "pages": {
-        "claims": 40,
+        "claims": 140,
         "median": 0.0,
         "p90": 0.0,
         "max": 0.0,
         "share": 0.0
       },
       "ranking": {
-        "claims": 40,
-        "median": 8.0173,
-        "p90": 12.1541,
+        "claims": 140,
+        "median": 6.6519,
+        "p90": 9.7886,
         "max": 14.668,
-        "share": 0.6393
+        "share": 0.64
       },
       "llm": {
-        "claims": 40,
-        "median": 4.7217,
-        "p90": 6.9011,
+        "claims": 138,
+        "median": 3.7847,
+        "p90": 5.6833,
         "max": 7.9513,
-        "share": 0.3517
+        "share": 0.3512
       },
       "llmWait": {
-        "claims": 40,
+        "claims": 138,
         "median": 0.0,
         "p90": 0.0,
         "max": 0.0,
         "share": 0.0
       },
       "llmCall": {
-        "claims": 40,
-        "median": 4.721,
-        "p90": 6.9003,
+        "claims": 138,
+        "median": 3.784,
+        "p90": 5.6825,
         "max": 7.95,
-        "share": 0.3516
+        "share": 0.3511
       },
       "secondLook": {
         "claims": 0,
@@ -1040,19 +1562,19 @@
         "share": 0.0
       },
       "total": {
-        "claims": 40,
-        "median": 12.9767,
-        "p90": 19.2515,
+        "claims": 140,
+        "median": 10.4553,
+        "p90": 16.4117,
         "max": 21.9508,
         "share": null
       }
     }
   },
   "usage": {
-    "units": 40,
+    "units": 140,
     "llmCalls": 0,
     "failedCalls": 0,
-    "unitsWithoutCalls": 40,
+    "unitsWithoutCalls": 140,
     "promptTokens": null,
     "completionTokens": null,
     "usageMissing": 0,
@@ -1065,9 +1587,9 @@
       "max": null
     },
     "unitLatency": {
-      "median": 12.977,
-      "p90": 19.252,
-      "total": 551.28
+      "median": 10.455,
+      "p90": 16.412,
+      "total": 1611.29
     },
     "completionTokensPerSecond": null,
     "cost": null
@@ -1086,67 +1608,67 @@
     },
     "sameDataset": true,
     "claims": {
-      "paired": 40,
+      "paired": 140,
       "onlyInBaseline": 0,
       "onlyInCandidate": 0,
       "setApartOnEitherSide": 0,
       "goldDiffers": []
     },
     "discordant": {
-      "onlyA": 5,
-      "onlyB": 6
+      "onlyA": 29,
+      "onlyB": 21
     },
     "difference": {
       "accuracy": {
-        "a": 0.25,
-        "b": 0.275,
-        "difference": 0.025000000000000022,
-        "low": -0.12500000000000003,
-        "high": 0.17500000000000002,
+        "a": 0.30714285714285716,
+        "b": 0.25,
+        "difference": -0.05714285714285716,
+        "low": -0.15714285714285714,
+        "high": 0.04285714285714287,
         "undefinedResamples": 0
       },
       "macroF1": {
-        "a": 0.22776610644257703,
-        "b": 0.18155111633372503,
-        "difference": -0.046214990108851994,
-        "low": -0.1682418699936115,
-        "high": 0.07523157325131007,
+        "a": 0.2511186222436826,
+        "b": 0.16303162486368594,
+        "difference": -0.08808699737999665,
+        "low": -0.15436315982280638,
+        "high": -0.01964159317531119,
         "undefinedResamples": 0
       },
       "coverage": {
-        "a": 0.825,
-        "b": 0.325,
-        "difference": -0.49999999999999994,
-        "low": -0.65,
-        "high": -0.35,
+        "a": 0.8214285714285714,
+        "b": 0.3142857142857143,
+        "difference": -0.5071428571428571,
+        "low": -0.5928571428571429,
+        "high": -0.42142857142857143,
         "undefinedResamples": 0
       },
       "selectiveAccuracy": {
-        "a": 0.18181818181818182,
-        "b": 0.3076923076923077,
-        "difference": 0.1258741258741259,
-        "low": -0.14171122994652408,
-        "high": 0.4030351906158357,
+        "a": 0.30434782608695654,
+        "b": 0.25,
+        "difference": -0.05434782608695654,
+        "low": -0.18919498409878366,
+        "high": 0.08381526929547477,
         "undefinedResamples": 0
       },
       "kappa": {
-        "a": 0.0,
-        "b": 0.03333333333333336,
-        "difference": 0.03333333333333336,
-        "low": -0.16653512545989085,
-        "high": 0.2300285333473429,
+        "a": 0.07619047619047621,
+        "b": 0.0,
+        "difference": -0.07619047619047621,
+        "low": -0.17552917818456695,
+        "high": 0.023052722165851792,
         "undefinedResamples": 0
       }
     },
     "retrieval": {
-      "pairedClaims": 40,
+      "pairedClaims": 140,
       "onlyInBaseline": 0,
       "onlyInCandidate": 0,
       "differences": {
         "linkRecall@candidates": {
-          "pairs": 39,
-          "baseline": 0.1026,
-          "candidate": 0.1026,
+          "pairs": 134,
+          "baseline": 0.1343,
+          "candidate": 0.1343,
           "difference": 0.0,
           "low": 0.0,
           "high": 0.0,
@@ -1154,9 +1676,9 @@
           "onlyCandidate": 0
         },
         "linkRecall@ranked": {
-          "pairs": 39,
-          "baseline": 0.0513,
-          "candidate": 0.0513,
+          "pairs": 134,
+          "baseline": 0.0522,
+          "candidate": 0.0522,
           "difference": 0.0,
           "low": 0.0,
           "high": 0.0,
@@ -1164,19 +1686,19 @@
           "onlyCandidate": 0
         },
         "linkRecall@cited": {
-          "pairs": 39,
-          "baseline": 0.0513,
-          "candidate": 0.0256,
-          "difference": -0.0256,
-          "low": -0.0769,
+          "pairs": 134,
+          "baseline": 0.0448,
+          "candidate": 0.0224,
+          "difference": -0.0224,
+          "low": -0.0522,
           "high": 0.0,
-          "onlyBaseline": 1,
+          "onlyBaseline": 3,
           "onlyCandidate": 0
         },
         "domainRecall@candidates": {
-          "pairs": 39,
-          "baseline": 0.2821,
-          "candidate": 0.2821,
+          "pairs": 134,
+          "baseline": 0.2388,
+          "candidate": 0.2388,
           "difference": 0.0,
           "low": 0.0,
           "high": 0.0,
@@ -1184,9 +1706,9 @@
           "onlyCandidate": 0
         },
         "domainRecall@ranked": {
-          "pairs": 39,
-          "baseline": 0.1026,
-          "candidate": 0.1026,
+          "pairs": 134,
+          "baseline": 0.097,
+          "candidate": 0.097,
           "difference": 0.0,
           "low": 0.0,
           "high": 0.0,
@@ -1194,19 +1716,19 @@
           "onlyCandidate": 0
         },
         "domainRecall@cited": {
-          "pairs": 39,
-          "baseline": 0.0769,
-          "candidate": 0.0256,
-          "difference": -0.0513,
-          "low": -0.1282,
-          "high": 0.0,
-          "onlyBaseline": 2,
+          "pairs": 134,
+          "baseline": 0.0672,
+          "candidate": 0.0224,
+          "difference": -0.0448,
+          "low": -0.0821,
+          "high": -0.0149,
+          "onlyBaseline": 6,
           "onlyCandidate": 0
         },
         "linkMRR": {
-          "pairs": 39,
-          "baseline": 0.0256,
-          "candidate": 0.0256,
+          "pairs": 134,
+          "baseline": 0.0448,
+          "candidate": 0.0448,
           "difference": 0.0,
           "low": 0.0,
           "high": 0.0,
@@ -1214,9 +1736,9 @@
           "onlyCandidate": 0
         },
         "domainMRR": {
-          "pairs": 39,
-          "baseline": 0.0769,
-          "candidate": 0.0769,
+          "pairs": 134,
+          "baseline": 0.0687,
+          "candidate": 0.0687,
           "difference": 0.0,
           "low": 0.0,
           "high": 0.0,
@@ -1224,7 +1746,7 @@
           "onlyCandidate": 0
         },
         "hasEvidence": {
-          "pairs": 40,
+          "pairs": 140,
           "baseline": 1.0,
           "candidate": 1.0,
           "difference": 0.0,
@@ -1232,47 +1754,47 @@
           "high": 0.0
         },
         "candidates": {
-          "pairs": 40,
-          "baseline": 20.5,
-          "candidate": 20.5,
+          "pairs": 140,
+          "baseline": 20.7643,
+          "candidate": 20.7643,
           "difference": 0.0,
           "low": 0.0,
           "high": 0.0
         },
         "ranked": {
-          "pairs": 40,
-          "baseline": 4.825,
-          "candidate": 4.825,
+          "pairs": 140,
+          "baseline": 4.7857,
+          "candidate": 4.7857,
           "difference": 0.0,
           "low": 0.0,
           "high": 0.0
         },
         "gateCut": {
-          "pairs": 40,
-          "baseline": 0.025,
-          "candidate": 0.025,
+          "pairs": 140,
+          "baseline": 0.0286,
+          "candidate": 0.0286,
           "difference": 0.0,
           "low": 0.0,
           "high": 0.0
         },
         "uniqueDomains": {
-          "pairs": 40,
-          "baseline": 4.825,
-          "candidate": 4.825,
+          "pairs": 140,
+          "baseline": 4.7857,
+          "candidate": 4.7857,
           "difference": 0.0,
           "low": 0.0,
           "high": 0.0
         },
         "ratedShare": {
-          "pairs": 40,
-          "baseline": 0.05,
-          "candidate": 0.05,
+          "pairs": 140,
+          "baseline": 0.0364,
+          "candidate": 0.0364,
           "difference": 0.0,
           "low": 0.0,
           "high": 0.0
         },
         "corpusShare": {
-          "pairs": 40,
+          "pairs": 140,
           "baseline": 0.0,
           "candidate": 0.0,
           "difference": 0.0,
@@ -1288,20 +1810,20 @@
           "high": null
         },
         "retrievalSeconds": {
-          "pairs": 40,
-          "baseline": 11.1583,
-          "candidate": 0.0005,
-          "difference": -11.1577,
-          "low": -12.5257,
-          "high": -9.8891
+          "pairs": 140,
+          "baseline": 16.2641,
+          "candidate": 0.0004,
+          "difference": -16.2636,
+          "low": -17.9404,
+          "high": -14.6944
         },
         "rankingSeconds": {
-          "pairs": 40,
-          "baseline": 8.5109,
-          "candidate": 8.8111,
-          "difference": 0.3002,
-          "low": -0.0912,
-          "high": 0.68
+          "pairs": 140,
+          "baseline": 9.8796,
+          "candidate": 7.3664,
+          "difference": -2.5132,
+          "low": -3.5236,
+          "high": -1.5629
         }
       }
     }
