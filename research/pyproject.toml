@@ -13,6 +13,7 @@ dependencies = [
     "plotly>=5.24",
     "networkx>=3.3",
     "neo4j>=5.20",
+    "scikit-learn>=1.5",
 ]
 
 [tool.uv]
