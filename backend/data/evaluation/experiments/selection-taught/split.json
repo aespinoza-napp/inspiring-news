@@ -1,0 +1,317 @@
+{
+ "frozen": "2026-12-07, before any run on the test rounds",
+ "rule": "Positive-edition rounds the author judged blind. train: started before 2026-12-01 (the AI learns from these only). test: started 2026-12-01 to 2026-12-07. Any blind round judged after 2026-12-07 joins 'later', never train. Devastating rounds are reported apart, with the AI as it is only.",
+ "label": "chosen = sent to analysis by the author; every other shown candidate is not chosen; not_for_us (marked by the author) is a subset of not chosen",
+ "source": "GET /ingest/judgements/dataset and GET /ingest/rounds/{id} on the Docker backend, 2026-12-07 ~12:40 UTC",
+ "splits": {
+  "train": [
+   {
+    "id": "e873e9fd842d4957",
+    "startedAt": "2026-10-20T10:42:05+00:00",
+    "edition": "positive",
+    "lens": null,
+    "groups": [
+     "culture"
+    ],
+    "shown": 9,
+    "chosen": 2,
+    "notForUs": 0
+   },
+   {
+    "id": "ccc73211e34f4f5d",
+    "startedAt": "2026-10-28T14:27:59+00:00",
+    "edition": "positive",
+    "lens": "trending",
+    "groups": [],
+    "shown": 20,
+    "chosen": 1,
+    "notForUs": 0
+   },
+   {
+    "id": "4a5e1dbaa4e64e8f",
+    "startedAt": "2026-10-29T11:11:52+00:00",
+    "edition": "positive",
+    "lens": null,
+    "groups": [
+     "society"
+    ],
+    "shown": 16,
+    "chosen": 1,
+    "notForUs": 0
+   },
+   {
+    "id": "ff68c10ec23d4db1",
+    "startedAt": "2026-11-02T14:53:04+00:00",
+    "edition": "positive",
+    "lens": null,
+    "groups": [
+     "health"
+    ],
+    "shown": 17,
+    "chosen": 1,
+    "notForUs": 0
+   },
+   {
+    "id": "a49864dd2c754f40",
+    "startedAt": "2026-11-03T08:16:16+00:00",
+    "edition": "positive",
+    "lens": "trending",
+    "groups": [],
+    "shown": 20,
+    "chosen": 2,
+    "notForUs": 0
+   },
+   {
+    "id": "d59802050c2a4180",
+    "startedAt": "2026-11-03T09:02:06+00:00",
+    "edition": "positive",
+    "lens": "trending",
+    "groups": [],
+    "shown": 20,
+    "chosen": 1,
+    "notForUs": 0
+   },
+   {
+    "id": "17d915ffbad54fc3",
+    "startedAt": "2026-11-10T10:46:43+00:00",
+    "edition": "positive",
+    "lens": "trending",
+    "groups": [],
+    "shown": 20,
+    "chosen": 1,
+    "notForUs": 0
+   },
+   {
+    "id": "ea1cdd39ee594a38",
+    "startedAt": "2026-11-17T15:51:46+00:00",
+    "edition": "positive",
+    "lens": "trending",
+    "groups": [],
+    "shown": 20,
+    "chosen": 2,
+    "notForUs": 0
+   },
+   {
+    "id": "c084ef3c22bc4118",
+    "startedAt": "2026-11-24T11:40:28+00:00",
+    "edition": "positive",
+    "lens": "trending",
+    "groups": [],
+    "shown": 20,
+    "chosen": 4,
+    "notForUs": 0
+   },
+   {
+    "id": "c7cc274436744b3b",
+    "startedAt": "2026-11-25T10:32:45+00:00",
+    "edition": "positive",
+    "lens": null,
+    "groups": [
+     "society"
+    ],
+    "shown": 16,
+    "chosen": 2,
+    "notForUs": 2
+   },
+   {
+    "id": "8933fd189e504d7d",
+    "startedAt": "2026-11-26T11:37:18+00:00",
+    "edition": "positive",
+    "lens": null,
+    "groups": [
+     "science"
+    ],
+    "shown": 20,
+    "chosen": 4,
+    "notForUs": 1
+   },
+   {
+    "id": "4c680be815dd48b6",
+    "startedAt": "2026-11-26T11:56:20+00:00",
+    "edition": "positive",
+    "lens": null,
+    "groups": [
+     "environment"
+    ],
+    "shown": 17,
+    "chosen": 4,
+    "notForUs": 2
+   },
+   {
+    "id": "65ab0a6085f1494e",
+    "startedAt": "2026-11-27T10:03:06+00:00",
+    "edition": "positive",
+    "lens": "trending",
+    "groups": [],
+    "shown": 20,
+    "chosen": 1,
+    "notForUs": 0
+   }
+  ],
+  "test": [
+   {
+    "id": "9a60f27c596e4789",
+    "startedAt": "2026-12-02T07:28:06+00:00",
+    "edition": "positive",
+    "lens": null,
+    "groups": [
+     "health"
+    ],
+    "shown": 17,
+    "chosen": 7,
+    "notForUs": 4
+   },
+   {
+    "id": "7609e4597d714dff",
+    "startedAt": "2026-12-02T07:54:57+00:00",
+    "edition": "positive",
+    "lens": null,
+    "groups": [
+     "society"
+    ],
+    "shown": 16,
+    "chosen": 3,
+    "notForUs": 2
+   },
+   {
+    "id": "10394ad365484a6a",
+    "startedAt": "2026-12-02T08:37:37+00:00",
+    "edition": "positive",
+    "lens": null,
+    "groups": [
+     "science"
+    ],
+    "shown": 22,
+    "chosen": 3,
+    "notForUs": 7
+   },
+   {
+    "id": "76fe3c7de9ed4a06",
+    "startedAt": "2026-12-02T09:25:15+00:00",
+    "edition": "positive",
+    "lens": null,
+    "groups": [
+     "environment"
+    ],
+    "shown": 14,
+    "chosen": 2,
+    "notForUs": 1
+   },
+   {
+    "id": "d8a9f5d1ab8f4064",
+    "startedAt": "2026-12-02T15:12:37+00:00",
+    "edition": "positive",
+    "lens": "trending",
+    "groups": [],
+    "shown": 20,
+    "chosen": 3,
+    "notForUs": 2
+   },
+   {
+    "id": "63f23f22b8ef415a",
+    "startedAt": "2026-12-03T08:27:14+00:00",
+    "edition": "positive",
+    "lens": "trending",
+    "groups": [],
+    "shown": 20,
+    "chosen": 0,
+    "notForUs": 4
+   },
+   {
+    "id": "4b641d4f89864071",
+    "startedAt": "2026-12-03T10:08:46+00:00",
+    "edition": "positive",
+    "lens": "trending",
+    "groups": [],
+    "shown": 20,
+    "chosen": 3,
+    "notForUs": 0
+   },
+   {
+    "id": "ccdcfed770e341e6",
+    "startedAt": "2026-12-03T10:48:15+00:00",
+    "edition": "positive",
+    "lens": null,
+    "groups": [
+     "society"
+    ],
+    "shown": 18,
+    "chosen": 2,
+    "notForUs": 3
+   },
+   {
+    "id": "fbdbc859bb5c43b6",
+    "startedAt": "2026-12-07T08:07:18+00:00",
+    "edition": "positive",
+    "lens": "trending",
+    "groups": [],
+    "shown": 20,
+    "chosen": 3,
+    "notForUs": 2
+   },
+   {
+    "id": "66017719aa57450e",
+    "startedAt": "2026-12-07T09:54:39+00:00",
+    "edition": "positive",
+    "lens": null,
+    "groups": [
+     "society"
+    ],
+    "shown": 17,
+    "chosen": 3,
+    "notForUs": 3
+   }
+  ],
+  "devastating": [
+   {
+    "id": "fb8d689ae25342df",
+    "startedAt": "2026-10-30T10:04:38+00:00",
+    "edition": "devastating",
+    "lens": null,
+    "groups": [
+     "hate"
+    ],
+    "shown": 15,
+    "chosen": 1,
+    "notForUs": 0
+   },
+   {
+    "id": "06fb519fa98e44c1",
+    "startedAt": "2026-10-30T10:22:31+00:00",
+    "edition": "devastating",
+    "lens": null,
+    "groups": [
+     "abuse_of_power"
+    ],
+    "shown": 15,
+    "chosen": 2,
+    "notForUs": 0
+   },
+   {
+    "id": "537d6505beac406a",
+    "startedAt": "2026-10-30T10:39:01+00:00",
+    "edition": "devastating",
+    "lens": null,
+    "groups": [
+     "hate"
+    ],
+    "shown": 15,
+    "chosen": 1,
+    "notForUs": 0
+   },
+   {
+    "id": "29e70e3ffc074f9e",
+    "startedAt": "2026-10-30T10:48:46+00:00",
+    "edition": "devastating",
+    "lens": null,
+    "groups": [
+     "violence"
+    ],
+    "shown": 18,
+    "chosen": 1,
+    "notForUs": 0
+   }
+  ],
+  "later": []
+ }
+}
