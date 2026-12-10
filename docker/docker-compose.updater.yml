@@ -1,0 +1,52 @@
+# The universe's updater (2026-12-10; deploy/universe/, docs/decisions/
+# deployment.md, "The universe on Google Cloud, not used"): a Spot VM that boots, brings the
+# site's new posts into the graph, writes what the universe shows, and
+# powers off. Layered last, on the production file, by
+# deploy/universe/updater/run.sh:
+#
+#   docker compose -p inspiring-news -f docker-compose.yml \
+#     -f docker-compose.prod.yml -f docker-compose.updater.yml \
+#     --env-file ../backend/.env up -d --build neo4j inference backend
+#
+# Only what an update needs: the graph, the models that read a post
+# (entities, topics - the topic classifier's embeddings - and the
+# admission's sentiment, recorded and deciding nothing), and the backend
+# that runs the import. No language model, no web search, no newsroom
+# site, no Devastating graph: the site's posts are brought in unchecked
+# (scripts/update_app.py --no-news), which asks for none of them.
+
+services:
+  # Not started by `up`: a service with a profile runs only when that
+  # profile is asked for, and nothing here asks.
+  ollama:
+    profiles: ["local-llm"]
+
+  ollama-pull:
+    profiles: ["local-llm"]
+
+  neo4j-devastating:
+    profiles: ["devastating"]
+
+  searxng:
+    profiles: ["search"]
+
+  frontend:
+    profiles: ["newsroom"]
+
+  backend:
+    # The production file makes it wait for the model pull and the dev file
+    # for SearXNG; neither runs here. The graph and the models do.
+    depends_on: !override
+      neo4j:
+        condition: service_healthy
+      inference:
+        condition: service_healthy
+    environment:
+      # /healthz asks no local language model: there is none.
+      - LLM_LOCAL=false
+
+  inference:
+    # As the lite stack (docker-compose.lite.yml): the working set is
+    # 1.4-2.1 GiB, the rest file cache; 4g leaves the 8 GB machine room for
+    # Neo4j and the backend.
+    mem_limit: 4g

@@ -1,0 +1,10 @@
+# What of backend/ docker/universe-api.Dockerfile is built from: the code,
+# the lock and the source list, nothing else. BuildKit reads this file in
+# place of backend/.dockerignore because it is named after the Dockerfile.
+*
+!pyproject.toml
+!uv.lock
+!src/
+!data/sources/
+**/__pycache__/
+**/*.pyc

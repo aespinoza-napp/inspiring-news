@@ -1,0 +1,34 @@
+#!/bin/bash
+# The updater VM's startup script, rendered by Terraform (updater.tf). Runs
+# as root on every boot. Kept to cloning: what an update does is in the
+# repository (deploy/universe/updater/run.sh), reviewed and versioned with
+# the code it runs.
+set -euo pipefail
+
+# Whatever happens below, the machine powers off: a VM left running is
+# the one cost this deployment cannot have.
+shutdown -P "+${max_minutes}" "universe-updater: ${max_minutes} minutes, powering off" || true
+
+REPO_DIR=/opt/inspiring-news
+
+if ! command -v git >/dev/null; then
+  apt-get update -q && apt-get install -y -q git
+fi
+
+if [ ! -d "$REPO_DIR/.git" ]; then
+  git clone --quiet "${repo_url}" "$REPO_DIR"
+fi
+
+# Every boot follows the ref: a change is "push, then the next update".
+git -C "$REPO_DIR" fetch --quiet --depth 1 origin "${repo_ref}"
+git -C "$REPO_DIR" checkout --quiet --force FETCH_HEAD
+
+export PROJECT_ID="${project_id}"
+export REGION="${region}"
+export SEED_BUCKET="${seed_bucket}"
+export SNAPSHOT_BUCKET="${snapshot_bucket}"
+export IMAGE_REPO="${image_repo}"
+export API_SERVICE="${api_service}"
+export HOSTING_SITE="${hosting_site}"
+
+exec bash "$REPO_DIR/deploy/universe/updater/run.sh"

@@ -623,6 +623,34 @@ def get_map_index():
 
                     return _map_index
 
+                if settings.MAP_SOURCE == "snapshot":
+                    # The graph's articles as one file, no Neo4j: the
+                    # deployed universe's search and For you (2026-12-10,
+                    # news_map/snapshot.py). The site's list and the labels
+                    # come in the file and are kept beside the process's
+                    # data, the photos are the hosting's.
+                    import tempfile
+
+                    from src.services.news_map.graph_source import GraphMapIndex
+                    from src.services.news_map.snapshot import SnapshotGraph
+
+                    if not settings.MAP_SNAPSHOT:
+                        raise RuntimeError("MAP_SOURCE=snapshot needs MAP_SNAPSHOT, the snapshot file.")
+
+                    snapshot = SnapshotGraph(settings.MAP_SNAPSHOT, tempfile.mkdtemp(prefix="universe-snapshot-"))
+
+                    _map_index = GraphMapIndex(
+                        snapshot,
+                        settings.MAP_GRAPH_SOURCE_ID,
+                        {source.id: source.country for source in sources},
+                        labels_path=str(snapshot.labels_path),
+                        images_dir=settings.MAP_IMAGES_DIR,
+                        site_path=snapshot.site_path,
+                        site_only=settings.MAP_SITE_ONLY,
+                    )
+
+                    return _map_index
+
                 _map_index = MapIndex(
                     get_datalake_repository(),
                     get_reader_index(),

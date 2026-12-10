@@ -1,0 +1,18 @@
+{
+  "hosting": {
+    "site": "__SITE__",
+    "public": "public",
+    "ignore": ["**/.*"],
+    "rewrites": [
+      {"source": "/api/map/search", "run": {"serviceId": "__SERVICE__", "region": "__REGION__"}},
+      {"source": "/api/map/for-you", "run": {"serviceId": "__SERVICE__", "region": "__REGION__"}}
+    ],
+    "headers": [
+      {"source": "/_astro/**", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
+      {"source": "/images/**", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]},
+      {"source": "/data/**", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
+      {"source": "**/*.html", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
+      {"source": "/", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}
+    ]
+  }
+}

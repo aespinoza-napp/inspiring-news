@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars (git ignores it) and fill in.
+
+project_id      = "your-project-id"
+hosting_site_id = "inspiring-news-universe" # https://<this>.web.app; unique in all of Firebase
+
+# Optional: a budget e-mail at 50/90/100% of 5 a month (Billing > the account's id).
+# billing_account = "XXXXXX-XXXXXX-XXXXXX"
+# monthly_budget  = 5
+
+# Optional: when the updater runs by itself; "" for only by hand.
+# schedule = "0 7 * * 1"   # Mondays 07:00, Madrid
+
+# Optional: the branch every update runs.
+# repo_ref = "main"

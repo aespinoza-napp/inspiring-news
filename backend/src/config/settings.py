@@ -139,7 +139,14 @@ class Settings(BaseSettings):
     # stores but never publishes; the default since 2026-11-23, by the
     # author's request, with every article the graph holds. Deployment, not
     # a run: listed in NON_THRESHOLD_SETTINGS.
-    MAP_SOURCE: Literal["lake", "graph"] = "graph"
+    #
+    # "snapshot" (2026-12-10) is the graph's articles as one file
+    # (MAP_SNAPSHOT, written by python -m src.services.news_map.snapshot):
+    # the deployed universe's search and For you read it with no Neo4j
+    # (docs/decisions/deployment.md, "The universe on Google Cloud, not used").
+    MAP_SOURCE: Literal["lake", "graph", "snapshot"] = "graph"
+    # With MAP_SOURCE=snapshot: the snapshot file. Read again when it changes.
+    MAP_SNAPSHOT: str = ""
     # Empty: every article of the graph. A source_id (the import's is
     # "wordpress:inspiringnews.ai") narrows the map to that set, as it was
     # from 17 to 23 Nov.

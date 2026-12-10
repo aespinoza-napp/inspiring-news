@@ -474,6 +474,103 @@ analysis without one.
 **Left:** the same on a VM, with the Ollama container, and sustained load
 on `/analyze/jobs`.
 
+## The universe on Google Cloud, not used (2026-12-10)
+
+**Superseded the same day by "The universe on the site"**, above: this
+design costs about $2 a month, that one nothing. Its files are kept, unused,
+until the author decides whether to delete them (`deploy/universe/`,
+`src/services/news_map/snapshot.py`, `src/map_app.py`,
+`docker/universe-api.Dockerfile`, `docker/docker-compose.updater.yml`, their
+tests). What follows is how it was meant to work.
+
+Asked for by the author: deploy **only the universe**, always reachable; its
+data brought up to date when the site publishes, or once a week; the
+extraction of entities **on demand** on a Spot machine; "just the metadata
+used", no embeddings in the deployed app, and "the minimum things needed".
+Built and checked on the laptop; **never applied**. The runbook is
+`deploy/universe/README.md`.
+
+```
+reader -> Firebase Hosting (free quota): the universe built static, and files
+          exported from the backend's own answers:
+            data/articles.json, data/links/<id>.json, data/text/<id>.json, images/<file>
+          /api/map/search, /api/map/for-you -> Cloud Run, scaled to zero:
+            src/map_app.py over the graph's snapshot (a JSON file in a bucket)
+
+Cloud Scheduler, Mondays 07:00 Madrid (or a person) -> starts the updater:
+  a Spot e2-standard-2, stopped between updates, 50 GB pd-standard
+  Neo4j + inference/ + backend (docker/docker-compose.updater.yml)
+  scripts/update_app.py --no-start --no-prototype --no-news
+  snapshot + scripts/export_universe.py + the universe built static
+  deploys the search's image (if the code changed), the snapshot, the site
+  -> a report in the seed bucket, and it powers off
+```
+
+**Why no database in the cloud.** The universe reads the graph through one
+Cypher query (`GraphMapIndex.ARTICLES`) every 30 s at most and computes
+everything else in memory: the map, each story's links and web, the search,
+For you. Between two publications that query always returns the same rows.
+So the cloud keeps the rows, not the database: `src/services/news_map/
+snapshot.py` writes them once per update (only the shown stories' rows, posts
+without their text and sources: 206 rows, 0.92 MB on 10 Dec), and
+`SnapshotGraph` answers that one query from the file, so `GraphMapIndex`
+runs unchanged over it (`MAP_SOURCE=snapshot`). Neo4j, Qdrant and the
+lake stay on the updater's disk. A managed graph or Cloud SQL would cost
+more each month than everything here does in a year, to answer a query whose
+answer changes once a week.
+
+**Why files, and Cloud Run only for two routes.** Everything a reader reads
+without typing is the same for every reader until the next update: it is
+exported as files (`scripts/export_universe.py`, the backend's exact
+bytes) and served by Hosting's CDN. Only search and For you take a reader's
+input; they are rewritten to Cloud Run, which runs `src/map_app.py` (the map
+routes and `/healthz`, nothing else: no accounts, no `/docs`, no
+`/metrics`) and costs nothing while nobody types. The universe knows which it
+is by `PUBLIC_UNIVERSE_STATIC=1` at build time (`universe/src/scripts/data.ts`).
+
+**What the deployed universe does not have.** Accounts: there is no database
+to keep them, and Cloud Run's disk is gone with each instance. The account
+button is hidden; For you keeps what a reader follows in their browser, as it
+does signed out. No language model, no embeddings, no SearXNG. Topics are
+still placed by the embedding model, on the updater, as on the laptop; the
+vectors never leave it.
+
+**Measured on 10 Dec, against the dev stack's graph (206 site posts).**
+
+- The universe built from the snapshot against the running backend: the map
+  document identical, each of the 206 stories' links identical, 9 of 9
+  searches, For you identical. The search's image run on that snapshot: 8 of
+  8 searches identical to the backend's, 175 MiB in memory (Cloud Run gets
+  512 MiB), 679 MB on disk.
+- The export: 3.5 s, 3.9 MB of data and 1,512 photos (67 MB, only the sizes
+  the map names).
+- `backend/tests/services/news_map/test_snapshot.py` holds the snapshot to the
+  graph (the same documents, links, search and For you, a new snapshot picked
+  up, a broken one refused), `backend/tests/test_universe_deployment.py` the
+  deployment's files, `./scripts/check.sh universe-e2e` the static universe in
+  headless Chrome (the map from `/data/articles.json`, never `/api`).
+- `terraform validate` passes (providers 7.x).
+
+**What it costs, estimated, `europe-west1`.** The stopped VM's 50 GB
+standard disk, about **$2 a month**, is nearly all of it. A Spot e2-standard-2
+is a few cents an hour, an update minutes after the first. The seed (~1 GB:
+the graph 0.5, the photos 0.4) and the snapshots are cents. Hosting's free
+quota (10 GB stored, about 360 MB a day sent) holds a few hundred visits a
+day before anything is billed; Cloud Run's (2 million requests) and
+Scheduler's (3 jobs) are not approached. A billing budget alert is in the
+Terraform (`billing_account`). Check the Pricing Calculator before relying on
+any of it.
+
+**Not proven until the first apply:** firebase-tools signing in as the VM's
+account through the metadata server; Cloud Run mounting the bucket; the Spot
+VM's first boot (Docker, the models, the seed); an organisation policy that
+could refuse `allUsers` on Cloud Run. `deploy/universe/README.md`, "What can
+go wrong first".
+
+**The embeddings, locally.** The clusters the author asked to see are in
+`research/universe-clusters/universe_clusters.ipynb`: the 206 posts embedded
+by `inference/`'s model and clustered; nothing of it is deployed.
+
 ## The first deploy: the universe and /discover (2026-11-26)
 
 Asked for by the author: "as first deploy I would like only to deploy the

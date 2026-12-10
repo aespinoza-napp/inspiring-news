@@ -53,6 +53,12 @@ def graph_reachable():
     except SiteNotRead as exc:
         raise HTTPException(status_code=503, detail=f"{exc} Run ./scripts/update_app.sh (MAP_SITE_ONLY).")
     except GraphUnavailable as exc:
+        from src.config.settings import settings
+
+        # MAP_SOURCE=snapshot (news_map/snapshot.py) reads a file, not Neo4j.
+        if settings.MAP_SOURCE == "snapshot":
+            raise HTTPException(status_code=503, detail=f"The news map reads its snapshot (MAP_SOURCE=snapshot): {exc}")
+
         raise HTTPException(
             status_code=503,
             detail=f"The news map reads the graph (MAP_SOURCE=graph), and Neo4j is not reachable: {exc}",

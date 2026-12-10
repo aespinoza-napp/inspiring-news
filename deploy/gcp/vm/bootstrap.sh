@@ -7,6 +7,9 @@
 #   bootstrap.sh              install, render backend/.env, start the stack
 #   bootstrap.sh render-env F write the .env alone, to F (what
 #                             ./scripts/check.sh gcp tests against Floci)
+#   bootstrap.sh seed         restore the seed alone, into what does not
+#                             exist yet (the universe's updater VM,
+#                             deploy/universe/updater/run.sh, 2026-12-10)
 #
 # Configuration comes from the environment the startup script sets:
 #   PROJECT_ID       the Google Cloud project holding the secrets
@@ -257,6 +260,9 @@ case "${1:-}" in
   render-env)
     render_env "${2:?usage: bootstrap.sh render-env <file>}"
     ;;
+  seed)
+    seed
+    ;;
   "")
     install_docker
     install_ops_agent
@@ -269,7 +275,7 @@ case "${1:-}" in
     log "done"
     ;;
   *)
-    echo "usage: bootstrap.sh [render-env <file>]" >&2
+    echo "usage: bootstrap.sh [render-env <file> | seed]" >&2
     exit 2
     ;;
 esac

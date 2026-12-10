@@ -1,0 +1,9 @@
+# Terraform's working files. Nothing here generates a secret (the updater
+# makes its own on its disk), but the state names every resource: keep it
+# out of git, as deploy/gcp/ does.
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.tfstate.lock.info
+terraform.tfvars
+crash.log
