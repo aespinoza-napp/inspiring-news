@@ -20,7 +20,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-22",
   "articleUrl": "https://www.positive.news/environment/winners-of-bird-photographer-of-the-year-announced/",
-  "annotatorNote": "[AI label: Claude, 2026-10-05 - not yet checked by the human annotator] Bird Photographer of the Year announced its 2026 winners by 21 Sep 2026 (Popular Science, 21 Sep; DPReview, 22 Sep; the competition's own winners page). 'Prestigious' is the article's characterisation and is not checked.",
+  "annotatorNote": "Bird Photographer of the Year announced its 2026 winners by 21 Sep 2026 (Popular Science, 21 Sep; DPReview, 22 Sep; the competition's own winners page). 'Prestigious' is the article's characterisation and is not checked.",
   "createdAt": "2026-10-05T14:42:57",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-05",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

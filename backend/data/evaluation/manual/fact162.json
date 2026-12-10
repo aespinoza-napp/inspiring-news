@@ -18,9 +18,21 @@
   "onlyOwnSource": false,
   "evidenceDate": "2010-04-27",
   "articleUrl": "https://theconversation.com/why-do-some-chimpanzee-mothers-carry-their-dead-infants-for-months-292509",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] Synthetic FALSE: number substitution in fact020's claim ('for some 68 days' -> 'for some 168 days'). The source's evidence refutes it: Biro et al. 2010: 68 days. Same article, date and evidence links as fact020.",
+  "annotatorNote": "Synthetic FALSE: number substitution in fact020's claim ('for some 68 days' -> 'for some 168 days'). The source's evidence refutes it: Biro et al. 2010: 68 days. Same article, date and evidence links as fact020.",
   "mutatedFrom": "fact020",
   "mutation": "number",
   "createdAt": "2026-10-14T17:59:12",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

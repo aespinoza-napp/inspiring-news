@@ -20,7 +20,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2017-07-20",
   "articleUrl": "https://www.positive.news/environment/meet-the-14-year-old-uncovering-londons-lost-history/",
-  "annotatorNote": "[AI label: Claude, 2026-10-06 - not yet checked by the human annotator] The Great Stink: in the heatwave of summer 1858 the untreated sewage London emptied into the Thames fermented; the smell drove MPs from the Commons and got Bazalgette's sewers approved within weeks. 'Health hazard' as the Victorians saw it (miasma); the real danger was cholera in the water.",
+  "annotatorNote": "The Great Stink: in the heatwave of summer 1858 the untreated sewage London emptied into the Thames fermented; the smell drove MPs from the Commons and got Bazalgette's sewers approved within weeks. 'Health hazard' as the Victorians saw it (miasma); the real danger was cholera in the water.",
   "createdAt": "2026-10-06T09:53:49",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-06",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

@@ -20,7 +20,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-29",
   "articleUrl": "https://www.esa.int/Science_Exploration/Space_Science/Juice/Successful_Earth_flyby_improves_Juice_s_course_to_Jupiter",
-  "annotatorNote": "[AI label: Claude, 2026-10-13 - not yet checked by the human annotator] DLR (Aug 2024), on the 19-20 Aug 2024 lunar-Earth flyby: the science experiments would be 'switched on in order to be tested and calibrated'. BBC Sky at Night Magazine (4 Mar 2026): 'During November 2025, scientists say Juice used five of its science instruments to observe 3I/ATLAS'. Universe Magazine (29 Sep 2026): the 28 Sep Earth flyby was the third chance to test the instruments 'after the Moon-Earth gravity assist in 2024 and observations of comet 3I/ATLAS in 2025'. All of it traces back to ESA and its partners' releases.",
+  "annotatorNote": "DLR (Aug 2024), on the 19-20 Aug 2024 lunar-Earth flyby: the science experiments would be 'switched on in order to be tested and calibrated'. BBC Sky at Night Magazine (4 Mar 2026): 'During November 2025, scientists say Juice used five of its science instruments to observe 3I/ATLAS'. Universe Magazine (29 Sep 2026): the 28 Sep Earth flyby was the third chance to test the instruments 'after the Moon-Earth gravity assist in 2024 and observations of comet 3I/ATLAS in 2025'. All of it traces back to ESA and its partners' releases.",
   "createdAt": "2026-10-13T07:53:32",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-13",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

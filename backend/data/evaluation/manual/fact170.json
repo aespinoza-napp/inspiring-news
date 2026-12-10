@@ -19,9 +19,21 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-10-09",
   "articleUrl": "https://www.smithsonianmag.com/smart-news/raised-in-apartheid-south-africa-2026-nobel-peace-prize-winner-navi-pillay-is-one-of-the-worlds-leading-human-rights-jurists-180989667/",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] Synthetic FALSE: date substitution in fact112's claim ('the 2026 Nobel Peace Prize' -> 'the 2025 Nobel Peace Prize'). The source's evidence refutes it: Pillay won the 2026 prize (AP, 9 Oct 2026); the 2025 prize went to someone else. Same article, date and evidence links as fact112.",
+  "annotatorNote": "Synthetic FALSE: date substitution in fact112's claim ('the 2026 Nobel Peace Prize' -> 'the 2025 Nobel Peace Prize'). The source's evidence refutes it: Pillay won the 2026 prize (AP, 9 Oct 2026); the 2025 prize went to someone else. Same article, date and evidence links as fact112.",
   "mutatedFrom": "fact112",
   "mutation": "date",
   "createdAt": "2026-10-14T17:59:12",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

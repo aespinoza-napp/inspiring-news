@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-10-12",
   "articleUrl": "https://www.who.int/news/item/12-10-2026-who-pandemic-hub-sets-ambitious-goal-to-detect-new-outbreaks-within-24-hours",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] WHO publication B09930, 'Public health intelligence for a safer world: WHO Hub for Pandemic and Epidemic Intelligence strategy 2026-2030': five years, every country able to detect and understand new threats within 24 hours by 2030; launched in Berlin. Rule 1 does not bite: the claim is that a strategy was launched, and the published document is the evidence of that, not a self-reported achievement.",
+  "annotatorNote": "WHO publication B09930, 'Public health intelligence for a safer world: WHO Hub for Pandemic and Epidemic Intelligence strategy 2026-2030': five years, every country able to detect and understand new threats within 24 hours by 2030; launched in Berlin. Rule 1 does not bite: the claim is that a strategy was launched, and the published document is the evidence of that, not a self-reported achievement.",
   "createdAt": "2026-10-14T16:12:24",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

@@ -20,7 +20,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-10-02",
   "articleUrl": "https://www.goodnewsnetwork.org/inches-below-the-forest-floor-archeologists-in-germany-unearthed-a-roman-temple-to-the-war-god/",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] Announced by the Landesamt fuer Denkmalpflege Hessen (hessenARCHAEOLOGIE, with Goethe University Frankfurt), late Sep 2026: fragments of a dedicatory inscription naming Mars inside the temple, and a broken statuette of Victoria with wings, palm branch and laurel wreath (Finestre sull'Arte 29 Sep, Live Science, Greek Reporter 2 Oct). Rule 1 call: the only first-hand source is the excavators' announcement, relayed by the media; TRUE follows fact030's precedent. Read strictly, Rule 1 makes it UNVERIFIED - decide once.",
+  "annotatorNote": "Announced by the Landesamt fuer Denkmalpflege Hessen (hessenARCHAEOLOGIE, with Goethe University Frankfurt), late Sep 2026: fragments of a dedicatory inscription naming Mars inside the temple, and a broken statuette of Victoria with wings, palm branch and laurel wreath (Finestre sull'Arte 29 Sep, Live Science, Greek Reporter 2 Oct). Rule 1 call: the only first-hand source is the excavators' announcement, relayed by the media; TRUE follows fact030's precedent. Read strictly, Rule 1 would make it UNVERIFIED; kept TRUE on review, as fact030.",
   "createdAt": "2026-10-14T16:12:24",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

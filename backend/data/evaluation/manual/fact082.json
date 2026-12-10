@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-22",
   "articleUrl": "https://www.newscientist.com/article/2591415-ai-finds-bafflingly-complex-but-beautiful-symmetrical-venn-diagram/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
-  "annotatorNote": "[AI label: Claude, 2026-10-06 - not yet checked by the human annotator] Dzoba, 'Simple symmetric Venn diagrams with 17 and 19 curves' (arXiv 2609.26546, 22 Sep 2026): the work was 'carried out by two AI systems working under the author's direction over five days'; certificates and a Lean 4 proof on GitHub. 17 is the next size after 13 (rotational symmetry needs a prime number of curves). 'Software developer' is not in the paper; a CreativeLive profile of a software engineer of the same name fits but was not confirmed to be him.",
+  "annotatorNote": "Dzoba, 'Simple symmetric Venn diagrams with 17 and 19 curves' (arXiv 2609.26546, 22 Sep 2026): the work was 'carried out by two AI systems working under the author's direction over five days'; certificates and a Lean 4 proof on GitHub. 17 is the next size after 13 (rotational symmetry needs a prime number of curves). 'Software developer' is not in the paper; a CreativeLive profile of a software engineer of the same name fits but was not confirmed to be him.",
   "createdAt": "2026-10-06T09:53:49",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-06",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

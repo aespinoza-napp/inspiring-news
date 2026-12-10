@@ -19,9 +19,21 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-08-30",
   "articleUrl": "https://www.esa.int/ESA_Multimedia/Images/2026/08/Roman_lifts_off_on_a_mission_to_survey_the_infrared_sky",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] Synthetic FALSE: entity substitution in fact084's claim ('the second Sun-Earth Lagrange point (L2)' -> 'the first Sun-Earth Lagrange point (L1)'). The source's evidence refutes it: NASA: Roman orbits L2; L1 is also ~1.5 million km away, so the distance gives nothing away. Same article, date and evidence links as fact084.",
+  "annotatorNote": "Synthetic FALSE: entity substitution in fact084's claim ('the second Sun-Earth Lagrange point (L2)' -> 'the first Sun-Earth Lagrange point (L1)'). The source's evidence refutes it: NASA: Roman orbits L2; L1 is also ~1.5 million km away, so the distance gives nothing away. Same article, date and evidence links as fact084.",
   "mutatedFrom": "fact084",
   "mutation": "entity",
   "createdAt": "2026-10-14T17:59:12",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-22",
   "articleUrl": "https://www.positive.news/environment/winners-of-bird-photographer-of-the-year-announced/",
-  "annotatorNote": "[AI label: Claude, 2026-10-05 - not yet checked by the human annotator] Labelled as an attribution, as the sentence makes it: Popular Science (21 Sep) and DPReview (22 Sep) report the competition giving more than £5,000 to Birds on the Brink, a charity funding grassroots bird conservation worldwide. The figure itself comes only from the organisers - read as a bare statement of fact, rule 1 would make it UNVERIFIED. The opening clause ('conservation is at the heart of this competition') is the organisers' opinion and is not labelled.",
+  "annotatorNote": "Labelled as an attribution, as the sentence makes it: Popular Science (21 Sep) and DPReview (22 Sep) report the competition giving more than £5,000 to Birds on the Brink, a charity funding grassroots bird conservation worldwide. The figure itself comes only from the organisers - read as a bare statement of fact, rule 1 would make it UNVERIFIED. The opening clause ('conservation is at the heart of this competition') is the organisers' opinion and is not labelled.",
   "createdAt": "2026-10-05T14:42:57",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-05",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

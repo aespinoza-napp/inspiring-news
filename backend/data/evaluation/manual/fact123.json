@@ -18,7 +18,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-29",
   "articleUrl": "https://www.esa.int/Science_Exploration/Space_Science/Juice/Successful_Earth_flyby_improves_Juice_s_course_to_Jupiter",
-  "annotatorNote": "[AI label: Claude, 2026-10-13 - not yet checked by the human annotator] Universe Magazine (29 Sep 2026): on 28 Sep Juice 'passed at an altitude of 8,640 km above the Indian Ocean' and took images with its onboard cameras, its two Juice Monitoring Cameras (JMC). Borderline on independence: an altitude can only come from ESA, and the outlet relays ESA's release.",
+  "annotatorNote": "Universe Magazine (29 Sep 2026): on 28 Sep Juice 'passed at an altitude of 8,640 km above the Indian Ocean' and took images with its onboard cameras, its two Juice Monitoring Cameras (JMC). Borderline on independence: an altitude can only come from ESA, and the outlet relays ESA's release.",
   "createdAt": "2026-10-13T07:53:32",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-13",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

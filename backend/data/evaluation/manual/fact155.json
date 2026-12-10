@@ -19,9 +19,21 @@
   "onlyOwnSource": false,
   "evidenceDate": "2011-03-09",
   "articleUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Happy_New_Year_on_Mars",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] Synthetic FALSE: date substitution in fact046's claim ('30 September 2026 marks' -> '30 March 2026 marks'). The source's evidence refutes it: Mars Year 39 starts at Ls 0 on 30 Sep 2026; 30 Mar 2026 falls inside Mars Year 38. Same article, date and evidence links as fact046.",
+  "annotatorNote": "Synthetic FALSE: date substitution in fact046's claim ('30 September 2026 marks' -> '30 March 2026 marks'). The source's evidence refutes it: Mars Year 39 starts at Ls 0 on 30 Sep 2026; 30 Mar 2026 falls inside Mars Year 38. Same article, date and evidence links as fact046.",
   "mutatedFrom": "fact046",
   "mutation": "date",
   "createdAt": "2026-10-14T17:59:12",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

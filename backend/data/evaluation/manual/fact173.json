@@ -19,9 +19,21 @@
   "onlyOwnSource": false,
   "evidenceDate": "2025-10-02",
   "articleUrl": "https://www.france24.com/es/salud/20261001-octubre-rosa-equidad-y-detecci%C3%B3n-temprana-los-grandes-desaf%C3%ADos-ante-el-c%C3%A1ncer-de-mama-en-latinoam%C3%A9rica",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] Synthetic FALSE: number substitution in fact029's claim ('más de 200.000 nuevos casos' -> 'más de 2 millones de nuevos casos'). The source's evidence refutes it: OPS: >220,000 a year in Latin America and the Caribbean (2 million is roughly the world's figure). Same article, date and evidence links as fact029.",
+  "annotatorNote": "Synthetic FALSE: number substitution in fact029's claim ('más de 200.000 nuevos casos' -> 'más de 2 millones de nuevos casos'). The source's evidence refutes it: OPS: >220,000 a year in Latin America and the Caribbean (2 million is roughly the world's figure). Same article, date and evidence links as fact029.",
   "mutatedFrom": "fact029",
   "mutation": "number",
   "createdAt": "2026-10-14T17:59:12",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

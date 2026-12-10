@@ -8,7 +8,8 @@ Not checked on purpose: whether `custom_en_es.jsonl` has the current labels.
 It was derived by `labeller/app.py join`, and a test would have failed on
 every save during a review (audit 2026-10-28, N8). The labeller was removed
 on 2026-11-17 (last at 0f31dc6) and the set is frozen as it stood; its ids
-are held to the set.
+are held to the set. On 2026-12-08 the review of its 108 AI-proposed labels
+went into the files (`labelReview`), the joined file rewritten with them.
 """
 
 import json
@@ -127,14 +128,37 @@ def test_a_fact_the_ai_made_says_so():
     """
     Altered facts are made by the AI pass, so each must carry the marker
     until a person has checked it - what the evaluation page counts as
-    human depends on it.
+    human depends on it. Once checked, its `labelReview` says so instead
+    (all 108 AI-proposed labels since 2026-12-08: label-review.md).
     """
 
     def marked(_, fact):
         note = fact.get("annotatorNote") or ""
-        return not fact.get("mutatedFrom") or AI_MARKER in note or fact.get("review")
+        return not fact.get("mutatedFrom") or AI_MARKER in note or fact.get("review") or fact.get("labelReview")
 
     assert bad(marked) == []
+
+
+def test_a_reviewed_proposal_says_who_proposed_it_and_who_kept_it():
+    """
+    The marker left the notes on 2026-12-08 because the annotator had
+    reviewed every proposal; the thesis says the labels were proposed by an
+    AI pass and reviewed, not blind, so the files must still say it.
+    """
+
+    def complete(_, fact):
+        review = fact.get("labelReview")
+        if review is None:
+            return True
+        return (
+            review.get("proposedBy") and review.get("proposedAt")
+            and review.get("reviewedBy") and review.get("reviewedAt")
+            and review.get("outcome") in {"kept", "changed"}
+            and review.get("blind") in {True, False}
+            and AI_MARKER not in (fact.get("annotatorNote") or "")
+        )
+
+    assert bad(complete) == []
 
 
 def test_the_joined_file_holds_the_same_facts():

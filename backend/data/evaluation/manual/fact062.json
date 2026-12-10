@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-08",
   "articleUrl": "https://e360.yale.edu/digest/china-industry-peak-fossil-fuels",
-  "annotatorNote": "[AI label: Claude, 2026-10-05 - not yet checked by the human annotator] Ember's China Energy Transition Review 2026 (8 Sep 2026): fossil-fuel use has fallen 26-71% from its peak in eight industrial sectors; electricity supplies about three-quarters of final energy in light manufacturing; even metals smelting shows early signs of plateauing. 'By several measures' matches.",
+  "annotatorNote": "Ember's China Energy Transition Review 2026 (8 Sep 2026): fossil-fuel use has fallen 26-71% from its peak in eight industrial sectors; electricity supplies about three-quarters of final energy in light manufacturing; even metals smelting shows early signs of plateauing. 'By several measures' matches.",
   "createdAt": "2026-10-05T14:42:58",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-05",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

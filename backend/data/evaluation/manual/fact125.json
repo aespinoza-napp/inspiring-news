@@ -18,7 +18,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-03",
   "articleUrl": "https://www.lavanguardia.com/launi/20260925/11643637/nuevas-evidencias-sobre-como-hormonas-alteran-animo-mujeres.html",
-  "annotatorNote": "[AI label: Claude, 2026-10-13 - not yet checked by the human annotator] The paper (Psychological Medicine, online 3 Sep 2026), abstract: 'A total of 116 naturally cycling women performed an approach-avoidance task with emotional facial expressions during functional magnetic resonance imaging'; its Methods exclude current hormonal treatments, oral contraceptives included.",
+  "annotatorNote": "The paper (Psychological Medicine, online 3 Sep 2026), abstract: 'A total of 116 naturally cycling women performed an approach-avoidance task with emotional facial expressions during functional magnetic resonance imaging'; its Methods exclude current hormonal treatments, oral contraceptives included.",
   "createdAt": "2026-10-13T07:53:32",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-13",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

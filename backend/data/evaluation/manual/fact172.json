@@ -20,9 +20,21 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-02-23",
   "articleUrl": "https://www.eldiario.es/cultura/musica/judeline-ciudades-son-adquisitivo-no_128_13569652.html",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] Synthetic FALSE: date substitution in fact117's claim ('a inicios de 2026' -> 'a finales de 2023'). The source's evidence refutes it: her first Movistar Arena (the Palacio de Deportes) was 22 Feb 2026. Same article, date and evidence links as fact117.",
+  "annotatorNote": "Synthetic FALSE: date substitution in fact117's claim ('a inicios de 2026' -> 'a finales de 2023'). The source's evidence refutes it: her first Movistar Arena (the Palacio de Deportes) was 22 Feb 2026. Same article, date and evidence links as fact117.",
   "mutatedFrom": "fact117",
   "mutation": "date",
   "createdAt": "2026-10-14T17:59:12",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

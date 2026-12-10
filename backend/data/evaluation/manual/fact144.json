@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2021-03-05",
   "articleUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_s_oddest_cloud_may_be_even_odder_than_we_thought",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] Hernandez-Bernal et al. 2021 (JGR Planets; arXiv 5 Mar 2021) report the AMEC as a 'previously unnoticed annually repeating phenomenon', first seen in Mars Express VMC images in 2018 and followed every year since. Viking 2 images show it in hindsight, but nobody had noticed it: 'first revealed' holds.",
+  "annotatorNote": "Hernandez-Bernal et al. 2021 (JGR Planets; arXiv 5 Mar 2021) report the AMEC as a 'previously unnoticed annually repeating phenomenon', first seen in Mars Express VMC images in 2018 and followed every year since. Viking 2 images show it in hindsight, but nobody had noticed it: 'first revealed' holds.",
   "createdAt": "2026-10-14T16:12:24",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

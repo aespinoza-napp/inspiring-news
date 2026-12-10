@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2011-03-09",
   "articleUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Happy_New_Year_on_Mars",
-  "annotatorNote": "[AI label: Claude, 2026-10-02 - not yet checked by the human annotator] NASA Mars fact sheet: sidereal orbit period 686.98 days, 1.88 Earth years; a Mars year is ~668.6 sols (Planetary Society). The leading '- Years:' list marker of the proposed text is dropped.",
+  "annotatorNote": "NASA Mars fact sheet: sidereal orbit period 686.98 days, 1.88 Earth years; a Mars year is ~668.6 sols (Planetary Society). The leading '- Years:' list marker of the proposed text is dropped.",
   "createdAt": "2026-10-02T10:41:50",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-02",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

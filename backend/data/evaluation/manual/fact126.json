@@ -18,7 +18,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-06-17",
   "articleUrl": "https://theconversation.com/chatbots-as-oracles-how-ai-is-giving-new-life-to-the-ancient-practice-of-seeking-answers-from-inscrutable-sources-289279",
-  "annotatorNote": "[AI label: Claude, 2026-10-13 - not yet checked by the human annotator] Pew Research Center, 'Americans and AI 2026' (17 Jun 2026; 5,119 U.S. adults surveyed 17-23 Feb 2026): of all U.S. adults, 10% say they ever use AI chatbots 'for emotional support or advice' and 4% 'for companionship'; 'one-in-ten report using chatbots for emotional support'. The claim joins the two; the share using either is at least 10%.",
+  "annotatorNote": "Pew Research Center, 'Americans and AI 2026' (17 Jun 2026; 5,119 U.S. adults surveyed 17-23 Feb 2026): of all U.S. adults, 10% say they ever use AI chatbots 'for emotional support or advice' and 4% 'for companionship'; 'one-in-ten report using chatbots for emotional support'. The claim joins the two; the share using either is at least 10%.",
   "createdAt": "2026-10-13T07:53:32",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-13",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

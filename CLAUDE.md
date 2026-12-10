@@ -388,13 +388,17 @@ Phase 1.
   source names its articles by query string.
 - **Only the configured domains (65 YAMLs since 2026-11-10; 37 at the audit) have a real reliability rating**; every
   other domain gets the default and is flagged `reliability_known: false`.
-- **The LLM's accuracy is measured only on labels nobody has reviewed.**
+- **The custom set's AI labels were reviewed, but not blind.**
   X-Fact's pilot (29.7%) and the custom set's test half (51-56% in October,
   58.6% on 3 Dec, 65.7% for always answering TRUE) are
-  measured, but 108 of the custom set's 139 labels are the AI pass's
-  (`[AI label:` in the note) and none is reviewed yet; read no custom-set
-  number as final. The pertinence gate's default threshold is still
-  reasoned, not fitted (`docs/decisions/retrieval.md`).
+  measured. 108 of the custom set's 139 labels were proposed by the AI pass and
+  the author reviewed and kept every one by 2026-12-07, with the proposal in
+  view (`backend/data/evaluation/label-review.md`); so are the candidates' and
+  topics' AI labels. Since 2026-12-08 the files say so in `labelReview` (the
+  `[AI label: ...]` marker left the notes; no label changed; the set's sha256 did)
+  and Claude found all 108 consistent with their evidence, which is not an
+  independent check. A person's labels, then, but no blind agreement measure.
+  The pertinence gate's default threshold is still reasoned, not fitted (`docs/decisions/retrieval.md`).
 - **Nothing measures whether a source is on-point about the *right*
   subject.** The pertinence gate is embedding and term arithmetic: it
   catches a page about something else, not a page about the same subject

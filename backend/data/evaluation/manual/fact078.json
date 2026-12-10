@@ -20,7 +20,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-10-05",
   "articleUrl": "https://www.europapress.es/portaltic/sector/noticia-openai-anadira-marca-agua-invisible-texto-chatgpt-codex-ue-cumplir-ley-ia-20261006103525.html",
-  "annotatorNote": "[AI label: Claude, 2026-10-06 - not yet checked by the human annotator] OpenAI, 'Our approach to EU text provenance rules' (5 Oct 2026, mirrored on its developer forum): 'Over the coming weeks, OpenAI will also add an invisible watermark to eligible ChatGPT and Codex text generated in the EU', to meet text provenance under the EU AI Act. Business Today (6 Oct, 10:14 IST, before this article) reports the same. openai.com refused automated access; read through the forum copy.",
+  "annotatorNote": "OpenAI, 'Our approach to EU text provenance rules' (5 Oct 2026, mirrored on its developer forum): 'Over the coming weeks, OpenAI will also add an invisible watermark to eligible ChatGPT and Codex text generated in the EU', to meet text provenance under the EU AI Act. Business Today (6 Oct, 10:14 IST, before this article) reports the same. openai.com refused automated access; read through the forum copy.",
   "createdAt": "2026-10-06T09:53:49",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-06",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

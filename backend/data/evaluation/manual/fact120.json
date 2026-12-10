@@ -20,7 +20,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2025-11-20",
   "articleUrl": "https://e360.yale.edu/features/germany-us-climate-data",
-  "annotatorNote": "[AI label: Claude, 2026-10-13 - not yet checked by the human annotator] Eos (31 Mar 2025): 'The Trump administration barred U.S. delegates from attending the February meeting' of the IPCC in Hangzhou; the U.S. Academic Alliance for the IPCC 'is hosted by AGU'. MIT Technology Review (25 Jul 2025): '10 universities came together in March to form the US Academic Alliance for the IPCC', with the AGU, and 'together nominated nearly 300 scientists'. Yale Planetary Solutions (20 Nov 2025): in April 2025 its members 'submitted 292 author nominations' to AR7. Borderline: ten universities formed it, in partnership with AGU, which hosts it; 'the AGU formed' is a loose reading of that.",
+  "annotatorNote": "Eos (31 Mar 2025): 'The Trump administration barred U.S. delegates from attending the February meeting' of the IPCC in Hangzhou; the U.S. Academic Alliance for the IPCC 'is hosted by AGU'. MIT Technology Review (25 Jul 2025): '10 universities came together in March to form the US Academic Alliance for the IPCC', with the AGU, and 'together nominated nearly 300 scientists'. Yale Planetary Solutions (20 Nov 2025): in April 2025 its members 'submitted 292 author nominations' to AR7. Borderline: ten universities formed it, in partnership with AGU, which hosts it; 'the AGU formed' is a loose reading of that.",
   "createdAt": "2026-10-13T07:53:32",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-13",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

@@ -18,7 +18,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-08-05",
   "articleUrl": "https://e360.yale.edu/features/germany-us-climate-data",
-  "annotatorNote": "[AI label: Claude, 2026-10-13 - not yet checked by the human annotator] DFG, 'Funding Initiative to Secure Endangered Data Repositories and Promote Data Resilience 2025 to 2027' (page last updated 5 Aug 2026), projects funded in 2026: 'CMIP7-ark', at the German Climate Computing Centre (DKRZ), will mirror United States climate data as soon as it is released and curate it for cloud use. CMIP7 is the model comparison feeding the seventh IPCC assessment; 'lifeboat' is the article's image. The DFG is the funder, not DKRZ itself. Next.ink (29 Sep 2026) repeats the name, after the article (rule 3).",
+  "annotatorNote": "DFG, 'Funding Initiative to Secure Endangered Data Repositories and Promote Data Resilience 2025 to 2027' (page last updated 5 Aug 2026), projects funded in 2026: 'CMIP7-ark', at the German Climate Computing Centre (DKRZ), will mirror United States climate data as soon as it is released and curate it for cloud use. CMIP7 is the model comparison feeding the seventh IPCC assessment; 'lifeboat' is the article's image. The DFG is the funder, not DKRZ itself. Next.ink (29 Sep 2026) repeats the name, after the article (rule 3).",
   "createdAt": "2026-10-13T07:53:32",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-13",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

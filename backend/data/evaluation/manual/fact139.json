@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2005-07-15",
   "articleUrl": "https://www.goodnewsnetwork.org/inches-below-the-forest-floor-archeologists-in-germany-unearthed-a-roman-temple-to-the-war-god/",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] The World Heritage Committee (29th session, Durban) inscribed the Upper German-Raetian Limes on 15 July 2005, as part of the serial site Frontiers of the Roman Empire (Deutsche Limeskommission; UNESCO list 430). 'Dozens of important archeological discoveries' is too vague to check; the date carries the claim.",
+  "annotatorNote": "The World Heritage Committee (29th session, Durban) inscribed the Upper German-Raetian Limes on 15 July 2005, as part of the serial site Frontiers of the Roman Empire (Deutsche Limeskommission; UNESCO list 430). 'Dozens of important archeological discoveries' is too vague to check; the date carries the claim.",
   "createdAt": "2026-10-14T16:12:24",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

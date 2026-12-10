@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-08-25",
   "articleUrl": "https://news.mit.edu/2026/3-questions-best-path-forward-for-ai-academia-1008",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] The final report of MIT's Ad Hoc Committee on AI Use in Teaching, Learning, and Research Training is dated 13 Aug 2026 and was shared with the community on 25 Aug (President Kornbluth's letter): summer. Covered independently (GovTech, Design News).",
+  "annotatorNote": "The final report of MIT's Ad Hoc Committee on AI Use in Teaching, Learning, and Research Training is dated 13 Aug 2026 and was shared with the community on 25 Aug (President Kornbluth's letter): summer. Covered independently (GovTech, Design News).",
   "createdAt": "2026-10-14T16:12:24",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

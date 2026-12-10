@@ -21,7 +21,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-04-30",
   "articleUrl": "https://www.20minutos.es/andalucia/sevilla/andalucia-reduce-cerca-seis-puntos-abandono-escolar-temprano-con-proyectos-voluntariado-como-las-hadas-madrinas_7047054_0.html",
-  "annotatorNote": "[AI label: Claude, 2026-10-13 - not yet checked by the human annotator] Q1 2026: El Confidencial Digital and Andalucía Información (30 Apr 2026), from the INE's EPA: 'Andalucía del 15,69%'. 2019: Magisnet (12 Feb 2026), from the Junta's report on the Ministry's data, 'desde 2019, cuando la tasa de abandono se situaba en el 21,63%'; El Diario de la Educación (Jul 2020, via Educando en Igualdad) had 21,6% as the latest official figure. A drop of 5.94 points, 'cerca de seis puntos'. It sets an annual rate against one quarter, and Q1 2026 was a rise ('sube al 15,69%') from 2025's annual 14,49%. That the Junta 'ha conseguido' it is interpretation, not labelled.",
+  "annotatorNote": "Q1 2026: El Confidencial Digital and Andalucía Información (30 Apr 2026), from the INE's EPA: 'Andalucía del 15,69%'. 2019: Magisnet (12 Feb 2026), from the Junta's report on the Ministry's data, 'desde 2019, cuando la tasa de abandono se situaba en el 21,63%'; El Diario de la Educación (Jul 2020, via Educando en Igualdad) had 21,6% as the latest official figure. A drop of 5.94 points, 'cerca de seis puntos'. It sets an annual rate against one quarter, and Q1 2026 was a rise ('sube al 15,69%') from 2025's annual 14,49%. That the Junta 'ha conseguido' it is interpretation, not labelled.",
   "createdAt": "2026-10-13T07:53:32",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-13",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

@@ -19,9 +19,21 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-22",
   "articleUrl": "https://www.smithsonianmag.com/smart-news/in-a-first-sea-turtles-were-spotted-nesting-on-the-us-west-coast-scientists-say-the-super-el-nino-could-have-brought-them-there-180989574/",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] Synthetic FALSE: entity substitution in fact007's claim ('near Seal Beach in Orange County' -> 'near Santa Monica in Los Angeles County'). The source's evidence refutes it: the nest was at Seal Beach, Orange County. Same article, date and evidence links as fact007.",
+  "annotatorNote": "Synthetic FALSE: entity substitution in fact007's claim ('near Seal Beach in Orange County' -> 'near Santa Monica in Los Angeles County'). The source's evidence refutes it: the nest was at Seal Beach, Orange County. Same article, date and evidence links as fact007.",
   "mutatedFrom": "fact007",
   "mutation": "entity",
   "createdAt": "2026-10-14T17:59:12",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

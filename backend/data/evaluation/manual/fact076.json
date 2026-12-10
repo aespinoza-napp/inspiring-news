@@ -20,7 +20,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-28",
   "articleUrl": "https://www.goodnewsnetwork.org/flourishing-sycamore-gap-tree-has-ring-of-new-shoots-already-3-feet-tall/",
-  "annotatorNote": "[AI label: Claude, 2026-10-05 - not yet checked by the human annotator] The National Trust's 'Trees of Hope': 49 saplings, one per foot of the tree's height, grown from seeds of the original sycamore at its Plant Conservation Centre and given to community groups across the UK, chosen from almost 500 applicants. The Trust's 28 Sep 2026 update (Northumberland National Park) lists its continuing legacy work with partners: an exhibition at The Sill and commissioned artworks.",
+  "annotatorNote": "The National Trust's 'Trees of Hope': 49 saplings, one per foot of the tree's height, grown from seeds of the original sycamore at its Plant Conservation Centre and given to community groups across the UK, chosen from almost 500 applicants. The Trust's 28 Sep 2026 update (Northumberland National Park) lists its continuing legacy work with partners: an exhibition at The Sill and commissioned artworks.",
   "createdAt": "2026-10-05T14:42:58",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-05",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

@@ -16,7 +16,19 @@
   "onlyOwnSource": true,
   "evidenceDate": null,
   "articleUrl": "https://www.carbonbrief.org/analysis-wind-and-solar-save-uk-from-gas-imports-worth-5-9bn-during-hormuz-crisis",
-  "annotatorNote": "[AI label: Claude, 2026-10-09 - not yet checked by the human annotator] Rule 1: the £5.9bn is Carbon Brief's own analysis ('reveals Carbon Brief analysis'); no independent estimate of the gas imports avoided since the start of the Hormuz crisis was found.",
+  "annotatorNote": "Rule 1: the £5.9bn is Carbon Brief's own analysis ('reveals Carbon Brief analysis'); no independent estimate of the gas imports avoided since the start of the Hormuz crisis was found.",
   "createdAt": "2026-10-09T13:30:59",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-09",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

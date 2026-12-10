@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-28",
   "articleUrl": "https://www.agenciasinc.es/Noticias/Los-espanoles-tendran-mas-vinculos-sociales-para-2050-pero-la-tecnologia-podria-acentuar-la-soledad",
-  "annotatorNote": "[AI label: Claude, 2026-10-13 - not yet checked by the human annotator] Público (María Martínez Collado, 28 Sep 2026 13:00): the report 'Vidas Futuras: un día en 2050', 'que ha presentado Pedro Sánchez este lunes en Barcelona', is 'elaborado por la Oficina Nacional de Prospectiva y Estrategia' and analyses 'cómo podrían evolucionar las formas de vida en España durante los próximos 25 años'. Atlas (28 Sep 13:40): Sánchez closed the presentation at DHub Barcelona. 2026 to 2050 is 24 years; Público's 25 is a rounding (rule 2). La Moncloa's pages say the same but are the Government's own, not relied on.",
+  "annotatorNote": "Público (María Martínez Collado, 28 Sep 2026 13:00): the report 'Vidas Futuras: un día en 2050', 'que ha presentado Pedro Sánchez este lunes en Barcelona', is 'elaborado por la Oficina Nacional de Prospectiva y Estrategia' and analyses 'cómo podrían evolucionar las formas de vida en España durante los próximos 25 años'. Atlas (28 Sep 13:40): Sánchez closed the presentation at DHub Barcelona. 2026 to 2050 is 24 years; Público's 25 is a rounding (rule 2). La Moncloa's pages say the same but are the Government's own, not relied on.",
   "createdAt": "2026-10-13T07:53:32",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-13",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

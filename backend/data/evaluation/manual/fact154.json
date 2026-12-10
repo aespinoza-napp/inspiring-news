@@ -18,9 +18,21 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-10-03",
   "articleUrl": "https://www.goodnewsnetwork.org/strangers-showed-up-to-mans-destroyed-house-to-put-up-a-tarp-having-seen-his-televised-plea/",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] Synthetic FALSE: entity substitution in fact106's claim ('a stranger arrived' -> 'a county emergency official arrived'). The source's evidence refutes it: KCTV5: a stranger walked into his yard. Same article, date and evidence links as fact106.",
+  "annotatorNote": "Synthetic FALSE: entity substitution in fact106's claim ('a stranger arrived' -> 'a county emergency official arrived'). The source's evidence refutes it: KCTV5: a stranger walked into his yard. Same article, date and evidence links as fact106.",
   "mutatedFrom": "fact106",
   "mutation": "entity",
   "createdAt": "2026-10-14T17:59:12",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

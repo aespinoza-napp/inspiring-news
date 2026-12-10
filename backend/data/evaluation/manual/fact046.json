@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2011-03-09",
   "articleUrl": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Happy_New_Year_on_Mars",
-  "annotatorNote": "[AI label: Claude, 2026-10-02 - not yet checked by the human annotator] Mars Year 39 (Clancy et al. numbering, year 1 = 11 Apr 1955) starts at Ls 0 on 30 Sep 2026, per the Planetary Society's table of Mars year start dates. Independent of ESA (Rule 1).",
+  "annotatorNote": "Mars Year 39 (Clancy et al. numbering, year 1 = 11 Apr 1955) starts at Ls 0 on 30 Sep 2026, per the Planetary Society's table of Mars year start dates. Independent of ESA (Rule 1).",
   "createdAt": "2026-10-02T10:41:50",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-02",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

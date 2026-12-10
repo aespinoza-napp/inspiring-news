@@ -18,7 +18,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-25",
   "articleUrl": "https://www.smithsonianmag.com/smart-news/in-a-first-sea-turtles-were-spotted-nesting-on-the-us-west-coast-scientists-say-the-super-el-nino-could-have-brought-them-there-180989574/",
-  "annotatorNote": "[AI label: Claude, 2026-10-13 - not yet checked by the human annotator] NOAA Fisheries, olive ridley species page: 'an arribada nesting beach in La Escobilla, Mexico hosts an estimated 450,000 nesting female turtles', and 'the Pacific coast of Costa Rica supports an estimated 600,000 nesting olive ridleys' between 'its two major arribada beaches, Nancite and Ostional'. The page says it was last updated 25 Sep 2026, the article's own date; no older dated copy was read.",
+  "annotatorNote": "NOAA Fisheries, olive ridley species page: 'an arribada nesting beach in La Escobilla, Mexico hosts an estimated 450,000 nesting female turtles', and 'the Pacific coast of Costa Rica supports an estimated 600,000 nesting olive ridleys' between 'its two major arribada beaches, Nancite and Ostional'. The page says it was last updated 25 Sep 2026, the article's own date; no older dated copy was read.",
   "createdAt": "2026-10-13T07:53:32",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-13",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

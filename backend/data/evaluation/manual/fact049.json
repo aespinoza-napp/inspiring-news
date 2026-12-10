@@ -16,7 +16,19 @@
   "onlyOwnSource": false,
   "evidenceDate": null,
   "articleUrl": "https://www.newscientist.com/article/2591599-brain-area-discovered-that-may-be-critical-for-viable-pregnancies/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
-  "annotatorNote": "[AI label: Claude, 2026-10-02 - not yet checked by the human annotator] The paper the claim reports could not be found from this session: New Scientist refuses automated access and searches did not surface the study. No evidence either way, so UNVERIFIED - RE-CHECK against the paper before this fact counts. If the paper states <0.001% of brain cells and a complete loss of viable pregnancies after ablating them, relabel TRUE.",
+  "annotatorNote": "The paper the claim reports could not be found when labelled: New Scientist refuses automated access and searches did not surface the study. No evidence either way, so UNVERIFIED. Found on 8 Dec 2026: Tanaka et al. (last author Nirao M. Shah), 'A brain locus for viable gestation', bioRxiv, 22 Sep 2026. Its abstract: ablating POA Npy2r cells 'precludes implantation and abrogates viable pregnancy'. The share of brain cells (<0.001%) is not in the abstract and bioRxiv refuses automated access to the full text: half the claim confirmed, so UNVERIFIED stands.",
   "createdAt": "2026-10-02T10:41:50",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-02",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "re-checked against the sources: the study found, half the claim confirmed; UNVERIFIED stands"
+    }
+  }
 }

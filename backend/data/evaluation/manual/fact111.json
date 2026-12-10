@@ -18,7 +18,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2023-02-15",
   "articleUrl": "https://www.smithsonianmag.com/smart-news/raised-in-apartheid-south-africa-2026-nobel-peace-prize-winner-navi-pillay-is-one-of-the-worlds-leading-human-rights-jurists-180989667/",
-  "annotatorNote": "[AI label: Claude, 2026-10-13 - not yet checked by the human annotator] AFP via France 24, 15 Feb 2023 ('At 81, South Africa's fearless rights defender Navi Pillay fights on'): 'We put up with the worst,' she said of the apartheid era, when people like her were 'abused and treated like dirt'. A quotation checked for its words, speaker, agency and year.",
+  "annotatorNote": "AFP via France 24, 15 Feb 2023 ('At 81, South Africa's fearless rights defender Navi Pillay fights on'): 'We put up with the worst,' she said of the apartheid era, when people like her were 'abused and treated like dirt'. A quotation checked for its words, speaker, agency and year.",
   "createdAt": "2026-10-13T07:53:31",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-13",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-08",
   "articleUrl": "https://e360.yale.edu/digest/china-industry-peak-fossil-fuels",
-  "annotatorNote": "[AI label: Claude, 2026-10-05 - not yet checked by the human annotator] Ember: absolute fossil-fuel use has fallen 26-71% from its peak across eight industrial sectors, naming textiles, machinery, food and beverages; Climate Home News (8 Sep) gives 'eight of 11 tracked'. Pharmaceuticals is the one detail not confirmed: Ember's text names it only as a sector where electricity is approaching parity with fossil fuels, and Climate Home's list (extraction, textiles, machinery, food and beverages, transport equipment, chemical materials) omits it. RE-CHECK the sector chart on p. 23 of Ember's PDF: if pharmaceuticals is not among the eight, relabel PARTIALLY_TRUE.",
+  "annotatorNote": "Ember: absolute fossil-fuel use has fallen 26-71% from its peak across eight industrial sectors, naming textiles, machinery, food and beverages; Climate Home News (8 Sep) gives 'eight of 11 tracked'. Pharmaceuticals is settled by the sector chart on p. 23 of Ember's PDF, 'Fossil use falling': fossil fuel extraction, textiles, machinery, transport equipment, chemical materials, pharmaceuticals (-29% from its peak), wood, paper and furniture, and food and beverages; 'still rising': electrical and electronic, metals smelting, non-metallic minerals. Eight of 11, pharmaceuticals among them.",
   "createdAt": "2026-10-05T14:42:58",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-05",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "re-checked against the sources: Ember's p. 23 chart lists pharmaceuticals among the eight; TRUE holds"
+    }
+  }
 }

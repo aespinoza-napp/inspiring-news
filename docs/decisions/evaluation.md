@@ -1160,7 +1160,8 @@ over the same 70 claims, 46 of them labelled TRUE:
   answers V5's question on new evidence. No default changes: on this CPU a claim's
   model time doubles.
 - **Nothing beats always answering TRUE** by an interval above 0.
-- The half had been read before (19, 20 and 22 Oct), its labels are unreviewed, every
+- The half had been read before (19, 20 and 22 Oct), its AI-proposed labels were reviewed
+  only afterwards and not blind (by 7 Dec, all kept: `data/evaluation/label-review.md`), every
   FALSE claim is an altered one and no date cutoff applies. Nothing was tuned on it or
   adopted from it, and it does not compare with October's runs.
 

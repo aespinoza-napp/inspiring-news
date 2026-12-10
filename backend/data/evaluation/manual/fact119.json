@@ -20,7 +20,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-01-22",
   "articleUrl": "https://e360.yale.edu/features/germany-us-climate-data",
-  "annotatorNote": "[AI label: Claude, 2026-10-13 - not yet checked by the human annotator] The DFG called its 'Förderinitiative ... Datenresilienz 2025 bis 2027' at the end of October 2025 (the call date read only as a search excerpt; WinFuture, 2 Nov 2025: funding 'für den Zeitraum von 2025 bis voraussichtlich 2027' to bring data back from foreign repositories and clouds). The money: 'Die Bundesregierung stellt rund 30 Millionen Euro für die Sicherung wichtiger Forschungsdatenbestände zur Verfügung', awarded through the DFG (Bundestag hib 49/2026, 21 Jan 2026; heise, 22 Jan 2026). EUR 30M is within rule 2 of $35M at any rate from 1.06 to 1.29 $/EUR. Borderline: the call names repositories abroad in general, not only U.S. data (its funded projects are mostly U.S.), and the budget is the federal government's, stated in January 2026.",
+  "annotatorNote": "The DFG called its 'Förderinitiative ... Datenresilienz 2025 bis 2027' at the end of October 2025 (the call date read only as a search excerpt; WinFuture, 2 Nov 2025: funding 'für den Zeitraum von 2025 bis voraussichtlich 2027' to bring data back from foreign repositories and clouds). The money: 'Die Bundesregierung stellt rund 30 Millionen Euro für die Sicherung wichtiger Forschungsdatenbestände zur Verfügung', awarded through the DFG (Bundestag hib 49/2026, 21 Jan 2026; heise, 22 Jan 2026). EUR 30M is within rule 2 of $35M at any rate from 1.06 to 1.29 $/EUR. Borderline: the call names repositories abroad in general, not only U.S. data (its funded projects are mostly U.S.), and the budget is the federal government's, stated in January 2026.",
   "createdAt": "2026-10-13T07:53:32",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-13",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

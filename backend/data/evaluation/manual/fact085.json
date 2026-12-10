@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-30",
   "articleUrl": "https://www.agenciasinc.es/Noticias/La-obesidad-activa-un-mecanismo-que-altera-la-relajacion-del-corazon",
-  "annotatorNote": "[AI label: Claude, 2026-10-06 - not yet checked by the human annotator] Ausiello ... Lara-Pezzi, 'Comorbidity-specific molecular programmes of early diastolic dysfunction identify glucocorticoid receptor activation as a causal driver in obesity', Cardiovascular Research, online 30 Sep 2026: obesity-induced GR activation 'emerges as a causal and actionable driver of diastolic dysfunction'; GR inhibition restored relaxation. Led by the CNIC (its release).",
+  "annotatorNote": "Ausiello ... Lara-Pezzi, 'Comorbidity-specific molecular programmes of early diastolic dysfunction identify glucocorticoid receptor activation as a causal driver in obesity', Cardiovascular Research, online 30 Sep 2026: obesity-induced GR activation 'emerges as a causal and actionable driver of diastolic dysfunction'; GR inhibition restored relaxation. Led by the CNIC (its release).",
   "createdAt": "2026-10-06T09:53:49",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-06",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

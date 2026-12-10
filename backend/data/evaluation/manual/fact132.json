@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-08-26",
   "articleUrl": "https://e360.yale.edu/digest/data-centers-battery-storage",
-  "annotatorNote": "[AI label: Claude, 2026-10-13 - not yet checked by the human annotator] The article's 'estimate' links to Bloomberg Law (9 Mar 2026): BNEF counts 'about 114 gigawatts are planned for the coming years across 115 projects' of on-site gas at data centers, 'Almost 90% of those projects are located in the US'. Global Energy Monitor, via Axios ('US data centers are driving a surge in gas-fired power projects', 26 Aug 2026, republished by Human Progress): 'A whopping 189 gigawatts is planned for on-site data centers through the first half of 2026'. More than 100 GW either way; 100 large plants is the article's own equivalence.",
+  "annotatorNote": "The article's 'estimate' links to Bloomberg Law (9 Mar 2026): BNEF counts 'about 114 gigawatts are planned for the coming years across 115 projects' of on-site gas at data centers, 'Almost 90% of those projects are located in the US'. Global Energy Monitor, via Axios ('US data centers are driving a surge in gas-fired power projects', 26 Aug 2026, republished by Human Progress): 'A whopping 189 gigawatts is planned for on-site data centers through the first half of 2026'. More than 100 GW either way; 100 large plants is the article's own equivalence.",
   "createdAt": "2026-10-13T07:53:32",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-13",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

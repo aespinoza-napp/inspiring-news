@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2024-12-23",
   "articleUrl": "https://www.eldiario.es/cultura/musica/judeline-ciudades-son-adquisitivo-no_128_13569652.html",
-  "annotatorNote": "[AI label: Claude, 2026-10-13 - not yet checked by the human annotator] Split from a compound sentence; its other part is the next fact. Bodhiria (Interscope, 25 Oct 2024) is no. 7 on Mondo Sonoro's 'Los mejores discos nacionales de 2024' (23 Dec 2024) and no. 09 on Rockdelux's '2024/ Discos nacionales' (TOP 2024, undated). 'Most acclaimed' is a reading of critics' lists, hence interpretive.",
+  "annotatorNote": "Split from a compound sentence; its other part is the next fact. Bodhiria (Interscope, 25 Oct 2024) is no. 7 on Mondo Sonoro's 'Los mejores discos nacionales de 2024' (23 Dec 2024) and no. 09 on Rockdelux's '2024/ Discos nacionales' (TOP 2024, undated). 'Most acclaimed' is a reading of critics' lists, hence interpretive.",
   "createdAt": "2026-10-13T07:53:32",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-13",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

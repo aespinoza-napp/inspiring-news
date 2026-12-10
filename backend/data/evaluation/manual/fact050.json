@@ -20,7 +20,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-10-01",
   "articleUrl": "https://elpais.com/tecnologia/2026-10-01/google-lanza-su-primer-satelite-para-llevarse-los-centros-de-datos-al-espacio.html",
-  "annotatorNote": "[AI label: Claude, 2026-10-02 - not yet checked by the human annotator] Falcon 9 (Transporter-18) lifted off from Vandenberg, California, on Thursday 1 Oct 2026 at 11:32 PDT, carrying a pathfinder satellite for Google's Project Suncatcher - the project's first flight hardware. Same-day reports, so Rule 3 holds.",
+  "annotatorNote": "Falcon 9 (Transporter-18) lifted off from Vandenberg, California, on Thursday 1 Oct 2026 at 11:32 PDT, carrying a pathfinder satellite for Google's Project Suncatcher - the project's first flight hardware. Same-day reports, so Rule 3 holds.",
   "createdAt": "2026-10-02T10:41:50",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-02",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-10-07",
   "articleUrl": "https://www.esa.int/Science_Exploration/Space_Science/Mars_Express/Mars_s_oddest_cloud_may_be_even_odder_than_we_thought",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] Compound, both parts hold. Hernandez-Bernal et al., 'Homogeneous ice nucleation from water vapour suggested by elongated clouds on Mars', Nature Geoscience, 7 Oct 2026 (same day as the article: Rule 3 allows it): Mars Express data with a regional atmospheric model; 'may be' matches the paper's 'suggested'. Reference taken from ESA's page; the paper itself was not opened.",
+  "annotatorNote": "Compound, both parts hold. Hernandez-Bernal et al., 'Homogeneous ice nucleation from water vapour suggested by elongated clouds on Mars', Nature Geoscience, 7 Oct 2026 (same day as the article: Rule 3 allows it): Mars Express data with a regional atmospheric model; 'may be' matches the paper's 'suggested'. Reference taken from ESA's page; the paper itself was not opened.",
   "createdAt": "2026-10-14T16:12:24",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

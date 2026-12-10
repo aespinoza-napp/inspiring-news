@@ -18,9 +18,21 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-19",
   "articleUrl": "https://www.theguardian.com/us-news/2026/sep/28/dengue-fever-cases-florida-counties",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] Synthetic FALSE: number substitution in fact037's claim ('a total of 212 known travel-related cases' -> 'a total of 512 known travel-related cases'). The source's evidence refutes it: Florida arbovirus report, week 37: 212. Same article, date and evidence links as fact037.",
+  "annotatorNote": "Synthetic FALSE: number substitution in fact037's claim ('a total of 212 known travel-related cases' -> 'a total of 512 known travel-related cases'). The source's evidence refutes it: Florida arbovirus report, week 37: 212. Same article, date and evidence links as fact037.",
   "mutatedFrom": "fact037",
   "mutation": "number",
   "createdAt": "2026-10-14T17:59:12",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

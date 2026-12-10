@@ -20,7 +20,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2024-11-11",
   "articleUrl": "https://www.eldiario.es/cultura/musica/judeline-ciudades-son-adquisitivo-no_128_13569652.html",
-  "annotatorNote": "[AI label: Claude, 2026-10-13 - not yet checked by the human annotator] Split from a compound sentence: its checkable part; 'ha logrado la fama de manera pausada' is interpretation, not labelled. Wikipedia and La Higuera's biography: Lara Fernández Castrelo, born 18 Jan 2003, 'Nació en Jerez de la Frontera', raised in Los Caños de Meca (Barbate). Remezcla (11 Nov 2024): 'Lara Fernández, aka Judeline'. Borderline on sourcing: birthplace and year come from undated reference pages (Wikipedia, a biography site); Remezcla only calls her a 'Cadiz native' with a mother from Jerez.",
+  "annotatorNote": "Split from a compound sentence: its checkable part; 'ha logrado la fama de manera pausada' is interpretation, not labelled. Wikipedia and La Higuera's biography: Lara Fernández Castrelo, born 18 Jan 2003, 'Nació en Jerez de la Frontera', raised in Los Caños de Meca (Barbate). Remezcla (11 Nov 2024): 'Lara Fernández, aka Judeline'. Borderline on sourcing: birthplace and year come from undated reference pages (Wikipedia, a biography site); Remezcla only calls her a 'Cadiz native' with a mother from Jerez.",
   "createdAt": "2026-10-13T07:53:32",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-13",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

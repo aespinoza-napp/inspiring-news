@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2023-11-22",
   "articleUrl": "https://news.mit.edu/2026/unmasking-zombie-cells-aging-tissue-ai-powered-barcode-0921",
-  "annotatorNote": "[AI label: Claude, 2026-10-02 - not yet checked by the human annotator] A hedged claim ('may contribute'), and that is what the literature says: senescent cells are implicated in osteoarthritis, metabolic dysfunction and type 2 diabetes, and physical dysfunction (Chaib, Tchkonia & Kirkland, Nat Med 2022), and in skin ageing incl. loss of elasticity and wrinkles (Chin et al., Front Physiol 2023).",
+  "annotatorNote": "A hedged claim ('may contribute'), and that is what the literature says: senescent cells are implicated in osteoarthritis, metabolic dysfunction and type 2 diabetes, and physical dysfunction (Chaib, Tchkonia & Kirkland, Nat Med 2022), and in skin ageing incl. loss of elasticity and wrinkles (Chin et al., Front Physiol 2023).",
   "createdAt": "2026-10-02T10:41:50",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-02",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

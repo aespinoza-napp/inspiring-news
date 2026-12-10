@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-08-30",
   "articleUrl": "https://www.esa.int/ESA_Multimedia/Images/2026/08/Roman_lifts_off_on_a_mission_to_survey_the_infrared_sky",
-  "annotatorNote": "[AI label: Claude, 2026-10-06 - not yet checked by the human annotator] NASA's launch-day updates: 'Roman will travel about 1 million miles from Earth to orbit around the second Sun-Earth Lagrange point, or L2'; the spacecraft separated from the rocket after launch. 1 million miles is 1.6 million km and L2 is about 1.5 million km away, so 'nearly 1.5 million km' is within rule 2. 'On a steady course' is only as specific as the launch-day reports.",
+  "annotatorNote": "NASA's launch-day updates: 'Roman will travel about 1 million miles from Earth to orbit around the second Sun-Earth Lagrange point, or L2'; the spacecraft separated from the rocket after launch. 1 million miles is 1.6 million km and L2 is about 1.5 million km away, so 'nearly 1.5 million km' is within rule 2. 'On a steady course' is only as specific as the launch-day reports.",
   "createdAt": "2026-10-06T09:53:49",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-06",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

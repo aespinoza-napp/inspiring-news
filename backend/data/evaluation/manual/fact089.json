@@ -20,7 +20,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-07-23",
   "articleUrl": "https://www.positive.news/environment/meet-the-14-year-old-uncovering-londons-lost-history/",
-  "annotatorNote": "[AI label: Claude, 2026-10-06 - not yet checked by the human annotator] Pen & Sword's Fonthill imprint publishes 'A Guide to Mudlarking on the River Thames' by Emmylou Vaxby (23 Jul 2026, ISBN 9781036147013); her site, Emmylou The Mudlark, records her finds on the Thames foreshore. Borderline: her age (14) and that she is a schoolgirl come only from this article - the publisher's page has no biography and her site refused the connection from this session.",
+  "annotatorNote": "Pen & Sword's Fonthill imprint publishes 'A Guide to Mudlarking on the River Thames' by Emmylou Vaxby (23 Jul 2026, ISBN 9781036147013); her site, Emmylou The Mudlark, records her finds on the Thames foreshore. Borderline: her age (14) and that she is a schoolgirl come only from this article - the publisher's page has no biography and her site refused automated access.",
   "createdAt": "2026-10-06T09:53:49",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-06",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

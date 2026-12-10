@@ -20,7 +20,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-09-22",
   "articleUrl": "https://www.newscientist.com/article/2591415-ai-finds-bafflingly-complex-but-beautiful-symmetrical-venn-diagram/?utm_campaign=RSS|NSNS&utm_content=home&utm_medium=RSS&utm_source=NSNS",
-  "annotatorNote": "[AI label: Claude, 2026-10-06 - not yet checked by the human annotator] Mamakani and Ruskey, 'A New Rose: The First Simple Symmetric 11-Venn Diagram' (arXiv, 27 Jul 2012); the 13-curve diagrams are in their 'New Roses: Simple Symmetric Venn Diagrams with 11 and 13 Curves' (Discrete & Computational Geometry, 2014). Dzoba's preprint (22 Sep 2026): simple symmetric ones 'were known only up to 13 curves (Mamakani and Ruskey, 2014)'. 2014 is the publication year; whether the 13-curve diagrams were found earlier was not established.",
+  "annotatorNote": "Mamakani and Ruskey, 'A New Rose: The First Simple Symmetric 11-Venn Diagram' (arXiv, 27 Jul 2012); the 13-curve diagrams are in their 'New Roses: Simple Symmetric Venn Diagrams with 11 and 13 Curves' (Discrete & Computational Geometry, 2014). Dzoba's preprint (22 Sep 2026): simple symmetric ones 'were known only up to 13 curves (Mamakani and Ruskey, 2014)'. 2014 is the publication year; whether the 13-curve diagrams were found earlier was not established.",
   "createdAt": "2026-10-06T09:53:49",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-06",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

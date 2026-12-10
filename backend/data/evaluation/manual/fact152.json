@@ -21,9 +21,21 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-04-30",
   "articleUrl": "https://www.20minutos.es/andalucia/sevilla/andalucia-reduce-cerca-seis-puntos-abandono-escolar-temprano-con-proyectos-voluntariado-como-las-hadas-madrinas_7047054_0.html",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] Synthetic FALSE: number substitution in fact130's claim ('cerca de seis puntos' -> 'cerca de doce puntos'; 'del 21,63% de 2019' -> 'del 27,63% de 2019'). The source's evidence refutes it: the 2019 rate was 21.63% and the fall about six points; the figures were changed together so the sentence stays consistent. Same article, date and evidence links as fact130.",
+  "annotatorNote": "Synthetic FALSE: number substitution in fact130's claim ('cerca de seis puntos' -> 'cerca de doce puntos'; 'del 21,63% de 2019' -> 'del 27,63% de 2019'). The source's evidence refutes it: the 2019 rate was 21.63% and the fall about six points; the figures were changed together so the sentence stays consistent. Same article, date and evidence links as fact130.",
   "mutatedFrom": "fact130",
   "mutation": "number",
   "createdAt": "2026-10-14T17:59:12",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

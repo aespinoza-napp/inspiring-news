@@ -19,7 +19,19 @@
   "onlyOwnSource": false,
   "evidenceDate": "2023-09-04",
   "articleUrl": "https://elpais.com/economia/negocios/entrevistas-afterwork/2026-10-05/ignacio-calvo-de-mora-bodegas-benjamin-de-rothschild-vega-sicilia-mi-querida-suegra-dice-que-tengo-gusto-de-champan-y-bolsillo-de-cerveza.html",
-  "annotatorNote": "[AI label: Claude, 2026-10-05 - not yet checked by the human annotator] Split (part 2 of 2). The joint venture holds: Macán was founded in 2004 by Benjamin de Rothschild and Pablo Álvarez, president of Vega Sicilia (Macán's own site). The location detail does not: Samaniego is in Álava (Basque Country) - the winery's address is 01307 Samaniego, Álava - in the Rioja Alavesa part of the Rioja appellation, not in La Rioja. Borderline: '(La Rioja)' for the wine region is common usage (OKDiario does the same).",
+  "annotatorNote": "Split (part 2 of 2). The joint venture holds: Macán was founded in 2004 by Benjamin de Rothschild and Pablo Álvarez, president of Vega Sicilia (Macán's own site). The location detail does not: Samaniego is in Álava (Basque Country) - the winery's address is 01307 Samaniego, Álava - in the Rioja Alavesa part of the Rioja appellation, not in La Rioja. Borderline: '(La Rioja)' for the wine region is common usage (OKDiario does the same).",
   "createdAt": "2026-10-05T14:42:58",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-05",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }

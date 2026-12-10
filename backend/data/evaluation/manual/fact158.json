@@ -18,9 +18,21 @@
   "onlyOwnSource": false,
   "evidenceDate": "2026-06-17",
   "articleUrl": "https://theconversation.com/chatbots-as-oracles-how-ai-is-giving-new-life-to-the-ancient-practice-of-seeking-answers-from-inscrutable-sources-289279",
-  "annotatorNote": "[AI label: Claude, 2026-10-14 - not yet checked by the human annotator] Synthetic FALSE: number substitution in fact126's claim ('10% of Americans' -> '40% of Americans'). The source's evidence refutes it: Pew 2026: 10% for emotional support or advice, 4% for companionship. Same article, date and evidence links as fact126.",
+  "annotatorNote": "Synthetic FALSE: number substitution in fact126's claim ('10% of Americans' -> '40% of Americans'). The source's evidence refutes it: Pew 2026: 10% for emotional support or advice, 4% for companionship. Same article, date and evidence links as fact126.",
   "mutatedFrom": "fact126",
   "mutation": "number",
   "createdAt": "2026-10-14T17:59:12",
-  "review": null
+  "review": null,
+  "labelReview": {
+    "proposedBy": "AI labelling pass (Claude)",
+    "proposedAt": "2026-10-14",
+    "reviewedBy": "annotator",
+    "reviewedAt": "2026-12-07",
+    "outcome": "kept",
+    "blind": false,
+    "claudeCheck": {
+      "at": "2026-12-08",
+      "outcome": "consistent with the evidence its note records; label holds"
+    }
+  }
 }
