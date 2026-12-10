@@ -102,11 +102,15 @@ source is later relabelled is listed for review.
 
 \section*{C.6\quad AI-assisted labels}
 
-A label proposed by the AI labelling pass starts its note with
+A label proposed by the AI labelling pass started its note with
 ``[AI label: Claude, \textit{date} --- not yet checked by the human
 annotator]''. It follows this guide and cites the evidence it relied on.
 It does not count as gold until the annotator has reviewed it and kept
-or changed it; the agreement between the two is reported.
+or changed it. The annotator reviewed all 108 by 7~December 2026 and kept
+every one. On 8~December the marker left the notes and each record gained
+a \texttt{labelReview}: who proposed the label and when, who reviewed it,
+the outcome, and that the review was not blind
+(\path{backend/data/evaluation/label-review.md}).
 
 \section*{C.7\quad The blind review}
 

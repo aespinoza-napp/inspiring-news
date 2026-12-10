@@ -1,0 +1,55 @@
+% ============================================================
+% Chapter 2: State of the Art / Evaluating a Pipeline as a Whole
+% Added 7 December 2026: the cohesion of the pipeline and the method
+% of evaluation, which the thesis puts before its figures.
+% ============================================================
+
+\section{Evaluating a Pipeline as a Whole}
+\label{sec:sota-pipelines}
+
+\paragraph{A proof of concept as an artefact.} Design science research
+treats a built system as a contribution when it addresses a relevant
+problem and is evaluated rigorously against it: the artefact and its
+evaluation together are the result, and the evaluation has to show
+utility, quality and efficacy with methods chosen for the artefact
+\cite{hevner2004design}. Peffers and colleagues turn that into a process
+--- identify the problem, define the objectives of a solution, design
+and develop, demonstrate, evaluate, communicate --- in which a
+demonstration on real cases is distinct from an evaluation against the
+objectives \cite{peffers2007dsrm}. This thesis follows that shape:
+Chapter~\ref{ch:introduction} states the problem and the objectives,
+Chapters~\ref{ch:methodology} and~\ref{ch:development} design and build
+the pipeline, and Chapters~\ref{ch:evaluation} and~\ref{ch:results}
+evaluate it, keeping apart what is evaluated from what is only shown
+(Subsection~\ref{subsec:evaluated-and-shown}).
+
+\paragraph{Where pipelines fail.} Machine-learning systems accumulate
+failures that no single model's accuracy reveals. Sculley and
+colleagues name them: entanglement, where changing one input changes
+everything after it; glue code and pipeline jungles between stages;
+undeclared consumers of a stage's output; and configuration that nobody
+checks \cite{sculley2015hidden}. A case study of software engineering at
+Microsoft adds that data management and model evolution, not model
+building, are where most of the effort goes \cite{amershi2019se4ml}, and
+the ML Test Score turns the lessons into tests of the data, the model,
+the infrastructure and the monitoring of a system in production
+\cite{breck2017mltestscore}. For an automated newsroom the consequence is
+direct: the cohesion of the pipeline --- every record traceable to the
+input, code and models that produced it, and every hand-off between two
+stages checked --- has to be verified as such. Datasheets make the same
+point for the data a system is evaluated on: its origin, its labelling
+and its limits belong with it \cite{gebru2021datasheets}.
+
+\paragraph{Comparing at small sizes.} Most comparisons in this work are
+between two configurations on the same items: two verifiers on the same
+evidence, two search plans on the same claims. Dror and colleagues review
+which tests suit which metrics in NLP and argue for reporting them
+\cite{dror2018hitchhiker}; the bootstrap gives an interval for any
+statistic without assuming its distribution \cite{efron1993bootstrap}.
+Card and colleagues show that many NLP comparisons are underpowered:
+with a few hundred test items only large differences can be detected,
+and a difference that is not significant is not evidence of no
+difference \cite{card2020littlepower}. Their advice --- estimate the
+power before running, prefer paired designs, report intervals rather
+than verdicts of significance --- is the method this work applies to
+samples of 40 to 140 claims.

@@ -1,0 +1,59 @@
+% ============================================================
+% Chapter 2: State of the Art / Evaluating Text Against Its Sources
+% Added 7 December 2026, with the writing evaluation (RQ4).
+% ============================================================
+
+\section{Evaluating Generated Text Against Its Sources}
+\label{sec:sota-generated-text}
+
+The last stage of the pipeline writes an article from its sources, and
+the question of whether a generated text says only what its sources say
+has its own literature, close to fact-checking but distinct from it: the
+claims to check are the model's, and the evidence is given.
+
+\paragraph{Attribution.} Rashkin and colleagues define a sentence as
+\emph{attributable to identified sources} when a reader would agree that
+the sources support it, and propose human evaluation of attribution as
+the reference for every automatic measure \cite{rashkin2023attribution}.
+Liu, Zhang and Liang applied that idea to generative search engines and
+found, by human judgement, that only about half of their sentences were
+fully supported by their citations, and that about three in four
+citations supported the sentence they were attached to
+\cite{liu2023verifiability}. Fluent text was no guide: the answers that
+read best were often the least verifiable.
+
+\paragraph{Supported facts.} FActScore splits a long text into atomic
+facts with a language model, retrieves the passages of a knowledge
+source nearest each fact, and reports the share of facts the passages
+support \cite{min2023factscore}. SAFE replaces the fixed knowledge
+source with web search and a language model as the judge
+\cite{wei2024longform}, and FacTool chains claim extraction, query
+generation, search and verification as tools of one framework
+\cite{chern2023factool}. All three measure \emph{precision}: how much of
+what the text says is supported, not how much of what it could have
+said.
+
+\paragraph{Citations.} ALCE asks models to answer with citations and
+scores the citations separately from the answer: \emph{citation recall},
+whether a sentence's citations together entail it, and \emph{citation
+precision}, whether each citation is needed, with an NLI model as the
+judge \cite{gao2023alce}. A sentence with no citation counts as
+unsupported, so a model cannot raise its score by citing less.
+
+\paragraph{Who judges.} Each of these measures rests on an automatic
+judge, and each validates it against people on a sample. Language models
+used as judges agree with people about as often as people agree with
+each other on some tasks, and carry biases of position, length and self-
+preference on others \cite{zheng2023judging}. MiniCheck reaches
+GPT-4's accuracy on grounding at a fraction of its cost
+\cite{tang2024minicheck}, and is the judge this work uses, measured
+against the author on twenty sentences. Its known weakness matters here:
+a sentence that combines two supported figures into an unsupported one
+can pass it.
+
+\paragraph{For this work.} The writer of this pipeline is held to a
+closed world --- its numbered sources and the verdicts of the first
+check --- so the evaluation of Section~\ref{sec:results-rq4} measures
+faithfulness to that world as FActScore and ALCE measure it, with the
+deviations their cost on a processor imposes, and leaves the truth of
+the sources to the fact-check that came before.

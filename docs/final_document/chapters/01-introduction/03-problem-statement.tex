@@ -10,8 +10,8 @@
 Given a set of topics chosen by an editor, the system has to do what a
 journalist of a constructive publication does: find the recent
 articles on those topics that are worth offering, decide which of them
-to analyse, and verify the claims each one makes before it is
-published. Four properties of the domain make this harder than the
+to analyse, verify the claims each one makes, and write a new article
+from what checked out, saying no more than its sources say. Five properties of the domain make this harder than the
 problem automated fact-checking usually studies.
 
 \begin{enumerate}
@@ -36,6 +36,13 @@ problem automated fact-checking usually studies.
     a detail than in the substance. A system can look accurate by
     answering ``true'' to everything, and a benchmark from this domain
     has almost no refuted class to test it against.
+    \item \textbf{The stages depend on each other.} Discovery decides
+    what is read, admission what is checked, the claim selector what is
+    searched, the search what the verifier sees, and the verdict what
+    the writer may say. A stage that silently drops, duplicates or
+    mislabels what it hands on corrupts every later one, and an
+    accuracy measured on one stage alone does not show it. The joined
+    pipeline has to be verified as a whole, not only stage by stage.
 \end{enumerate}
 
 Formally, for each claim $c$ selected from an article published at time

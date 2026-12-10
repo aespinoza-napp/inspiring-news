@@ -15,8 +15,9 @@ that hold few stories not worth offering, with signals that cost no
 model call (Section~\ref{sec:results-rq1}). That is consistent with the
 literature's view that automation is most useful where it assists a
 step of the work rather than replaces the person
-\cite{nakov2021assisting}. It also rests on AI labels, and the first
-measurement against a person may lower it.
+\cite{nakov2021assisting}. Its labels were proposed by a model and kept
+by the author on review, not made blind, so a blind labelling could
+lower it.
 
 \paragraph{A small local verifier is not yet a fact-checker.} On
 X-Fact the 3B model is barely above chance and leans to \texttt{FALSE}
@@ -26,8 +27,8 @@ is the label mapping and the stratified sample; and part is the model.
 The pilot cannot separate those parts. AVeriTeC removes most of them:
 its labels are people's and evidence from the claim's day on is refused
 wherever a date shows it. On it the 3B model's accuracy still cannot be
-told apart from a constant answer's, while stronger models reading the
-same pages gain up to 20 points
+told apart from a constant answer's, while larger models reading the
+same pages gain 6 to 9 points on 140 claims
 (Section~\ref{sec:results-averitec}). The design choices of the verifier --- a
 closed label set, forced citation, verbatim quotes, and a confidence
 recomputed from the evidence --- make its failures visible and its
@@ -86,12 +87,45 @@ the differences measured, and only fixed evidence attributes a
 difference to the verifier.
 
 
-\paragraph{What was not measured against a person.} The review of the
-custom set's AI labels was cut, so the custom set supports no claim of
-agreement with a person, and no time per fact was recorded. For RQ1 the
-ranking's figures rest on AI labels, and discovery and the trending lens
-still need their remaining days. For RQ3 only the selection was
-compared with a person, blind, and that person is one editor: their
-agreement with the model is low, and nothing says how far a second editor
-would agree with the first. RQ4 is answered by extent and
-not by time saved.
+\paragraph{The joints hold, and that is the proof of concept.} The
+result the project was framed to give is the one RQ4's checks found:
+the stages hand each other what they should. Every article sent from a
+round is traceable to its verdict, its reader page and its drafts; every
+one that stopped is a reported failure or a decision; every verdict the
+reader serves matches the record it came from. Pipelines of models fail
+most often at their joints, not in their models
+\cite{sculley2015hidden,amershi2019se4ml}, and a check that follows every
+article through every stage is what turned ``the pipeline works'' from
+an impression into a finding. It also found the next problem rather than
+hiding it: sixteen of 43 admitted articles from reputable outlets came
+back \texttt{FALSE}, which the joints handled correctly (none was
+published) and which the verifier, on RQ3's evidence, most likely got
+wrong. A newsroom built on this pipeline would publish less than it
+could, not something false; the cost of the weak reader is lost stories.
+
+\paragraph{Small samples, read for their method.} The samples behind
+every figure are small: 140 claims at most on AVeriTeC, 70 on the custom
+set's test half, 18 blind rounds, twenty drafts. Read with intervals and
+paired, they support differences of fifteen points or more and nothing
+finer \cite{card2020littlepower}. The thesis therefore answers its
+questions by which differences survive --- a hosted reader against the
+local one, the search against no evidence, a 9B against a 3B on altered
+claims --- and reports the rest as not found. The 140 claims showed why:
+the gpt-oss models' 20-point lead on the first 40 shrank to under six on
+the next 100, and the reader that leads on 140 was not separated on 40.
+A comparison read on 40 claims alone would have named the wrong model. The method is what
+transfers: replaying fixed evidence to compare readers, a temporal gate
+on the evidence, a rule written before each run, and every article
+followed through the joined pipeline.
+
+\paragraph{What was not measured against a person.} The custom set's
+labels and the candidates' labels were proposed by a model and reviewed
+by the author with the proposals in view, so they are a person's labels
+but not a blind measure of agreement between a person and a model; no
+time per fact was recorded. For RQ1 discovery and the trending lens still
+need their remaining days, and the selection was compared with one
+editor, blind: their agreement with the model is low, and nothing says
+how far a second editor would agree with the first. For RQ4 the writing's
+judge was checked against the author on twenty sentences, and readers
+never judged the drafts. RQ4 is answered by cohesion and extent, not by
+time saved.

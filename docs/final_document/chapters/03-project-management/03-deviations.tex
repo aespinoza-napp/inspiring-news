@@ -96,8 +96,9 @@ directions.
     kept (Section~\ref{sec:design-selection}).
     \item \textbf{Work behind its dates.} The labelling: by
     14~October the set held 109 natural facts, of which 31 were
-    labelled by the annotator and 78 by an AI labelling pass not yet
-    reviewed (Subsection~\ref{subsec:custom-procedure}); 39 facts from
+    labelled by the annotator and 78 by an AI labelling pass, then not
+    yet reviewed (Subsection~\ref{subsec:custom-procedure}; the author
+    reviewed them by 7~December); 39 facts from
     17 off-mission articles had been moved out of the set; and no
     natural claim was \texttt{FALSE}.
 \end{itemize}
@@ -118,8 +119,8 @@ reader with the AI disclosed (Section~\ref{sec:dev-writing}). It was
 built and merged in one day, with its own tests, and it is the largest
 single deviation from the priorities of the day before. It does not
 change what the research questions need --- the P0 items stand --- but
-it took a day of the calendar they were written for, and its own
-evaluation is left as future work.
+it took a day of the calendar they were written for. Its evaluation
+entered the plan on 7~December (below).
 
 \paragraph{20 October: the cut list reopened.} At the author's request
 work resumed on items the freeze had cut, beside the P0 and P1 items it
@@ -133,9 +134,27 @@ spellings of its address, and an article verdict that hid how much was
 checked. On the cut list itself: the reader in Catalan and Spanish, its
 guide, feed and sitemap, a contrast pass, and the first end-to-end
 check of the frontend. None of it changes what the research questions
-need; the human items --- reviewing the AI-proposed labels, judging the
-pooled pages, the native reading and the five readers --- remain the
+need. Of the human items, reviewing the AI-proposed labels left the plan
+on 17~November, when the labelling tool was removed (the evaluation had
+moved to AVeriTeC on 5~November), and the author did it all the same by
+7~December; the reader studies --- a native reading of the Spanish and
+Catalan, five readers trying the reader, and a screen reader --- left the
+plan on 7~December, by the author's decision
+(Section~\ref{sec:limitations}); judging the pooled pages remains the
 author's.
+
+\paragraph{7 December: a proof of concept, judged by its method.} Ten
+days before the delivery, set for 17~December, the author framed the
+thesis as a proof of concept of an automated newsroom and put its method
+and the cohesion of its pipeline before its figures. The research
+questions were reformulated (Section~\ref{sec:research-questions}): the
+AI's choice of stories against the editor's moved to RQ1, RQ3 became the
+verdict on fixed evidence, and RQ4 the joined pipeline, verified article
+by article, with the writing at its end. The writing flow is evaluated
+on twenty drafts, as FActScore and ALCE evaluate generated text; the
+balanced AVeriTeC sample was taken from 40 to its 140 claims for every
+verifier that runs on a provider's free plan and for MiniCheck; and the
+author reported having reviewed every label the AI pass had proposed.
 
 \begin{table}[ht]
 \centering
@@ -158,13 +177,14 @@ everything else \\
 \addlinespace
 P1 --- what makes it a good thesis & Retrieval as an ablation on frozen
 claims; evidence against the age of the claim; two more verifier
-models; ten blind and ten assisted selection rounds (RQ3; the assisted
-ones dropped on 3~December, Section~\ref{sec:results-rq3}); the
+models; ten blind and ten assisted selection rounds (then RQ3, now RQ1; the assisted
+ones dropped on 3~December, Section~\ref{sec:results-rq1}); the
 discovery numbers on five days (RQ1) \\
 \addlinespace
 P2 --- only if time is left & Tuning the ranking and confidence weights
 and the pertinence gate; the remaining experiments before the verdict;
-the writing-model benchmark; writing news from verified sources \\
+the writing-model benchmark; writing news from verified sources (its
+evaluation in the plan since 7~December) \\
 \bottomrule
 \end{tabularx}
 \end{table}

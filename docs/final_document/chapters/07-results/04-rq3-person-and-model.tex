@@ -1,84 +1,79 @@
 % ============================================================
 % Chapter 7: Results
-%   Section: RQ3 --- Person and Model
+%   Section: RQ3 --- The verdict, person and model
 % Included from chapters/07-results/results.tex
-% Sources: docs/roadmap.md (P0.2, P1.5); docs/experiments.md.
+% Reformulated on 7 December 2026: the reader alone, on fixed evidence,
+% against people's verdicts. The selection comparison moved to RQ1.
 % ============================================================
 
-\section{RQ3 --- How Close a Model Comes to a Person}
+\section{RQ3 --- The Verdict, Person and Model}
 \label{sec:results-rq3}
 
-RQ3 compares a person and a language model taking the same decision on
-the same input, in three places (Section~\ref{sec:rq-metrics}): which
-candidates to publish, which label a claim deserves, and the verdict;
-the annotator's agreement with their own blind re-label was to be the
-ceiling. Only the first has been measured against a person. The
-other two cannot be any more: the set was frozen
-and the labelling tool removed on 17~November, before the review and the
-re-label they needed. This section says what exists, and what will not.
+RQ3 holds the evidence fixed and asks about the last step of
+fact-checking alone: given a claim and its sources, how close does a
+model's verdict come to the one people reached, and how much of the
+distance lies in the evidence rather than in the reader. People's
+verdicts come from two places: AVeriTeC's labels, written by
+fact-checkers and annotators, and the custom set's, written or reviewed
+by the author. The numbers of claims and of sources are small --- 140
+balanced claims of AVeriTeC with a few hundred sources, 70 claims of the
+custom set's test half --- so the answers below are the differences that
+survive intervals ten to fifteen points wide, compared on the same
+claims and the same sources, and not a ranking of models
+(Section~\ref{sec:research-questions}, ``Method before figures'').
 
-\paragraph{Labelling: the AI pass against the annotator.} 108 of the
-139 facts in the custom set --- 78 natural claims and the 30 synthetic
-ones --- carry a label proposed by the AI labelling pass, each marked as
-such in its note. The annotator's review, keeping or changing each,
-would have given the agreement between a language model applying the
-annotation guide and the person who wrote it. It was cut on
-17~November, so \textbf{that agreement was not measured}. The
-annotator's own 31 labels cannot stand in for it, because no claim keeps
-both labels. Nothing in this thesis calls the 108 labels a person's
-judgement.
+\paragraph{Readers on the same evidence, against people's labels.} On
+AVeriTeC every verifier read the same sources, retrieved once by the
+pipeline's own store run and replayed for each model, so they differ by
+their reading alone (Tables~\ref{tab:averitec-verifiers}
+and~\ref{tab:averitec-140}, Section~\ref{sec:results-averitec}). On all
+140 balanced claims and their 670 sources, the pipeline's local reader,
+\texttt{llama3.2:3b}, agreed with the people's verdict on 43 (30.7\%
+[22.9, 38.6]), where always answering \emph{Refuted} gets 35, and its
+$\kappa$ against them, 0.076 [$-0.012$, $+0.165$], does not exclude
+chance. The hosted readers came closer: \texttt{qwen3.8-27b} on 55
+(39.3\% [31.4, 47.1], $\kappa$ 0.190), the two gpt-oss models on 51
+each. Only \texttt{qwen3.8-27b}'s lead over the 3B has an interval
+above zero, $+8.6$ points [$+0.7$, $+16.4$], and it cannot be told
+apart from \texttt{gpt-oss-120b} ($+2.9$ [$-3.6$, $+9.3$]). The first
+40 claims had told a different story --- the gpt-oss models 20 points
+ahead, \texttt{qwen3.8-27b} not separated --- and the next 100 undid it:
+there the 3B and both gpt-oss models were right on 33 each. The method
+is what held: the same 140 claims, the same sources, one reader changed
+at a time, every difference paired and with its interval. What it shows
+at this size is an order --- the larger hosted readers above the 3B,
+the 3B level with a constant answer, MiniCheck and \texttt{allam-2-7b}
+not above it --- and not the size of any gap. No reader can answer
+\emph{Conflicting}, a quarter of the labels, so none can come closer
+than 75\%.
 
-\paragraph{Selection: the AI against the editor.} The editor is the
-author. An editor who has seen a model's picks anchors on them, so the
-comparison is \emph{blind} on both sides: the editor chose from a round's
-candidates first, and the model was run on the same candidates afterwards
-without being told the choice. Between 20~October and 2~December the
-author sent picks from 18 rounds of the constructive edition, and the
-application's own selection (\texttt{gpt-oss-120b}) was then run on each
-(Table~\ref{tab:selection-blind}). Of the model's picks about three in
-ten were the editor's, and of the editor's about four in ten were the
-model's. The interval of $\kappa$ is above zero, so the two agree more
-than chance would, but not by much, and the model's score separates what
-the editor chose from what they left only a little better than a coin
-(AUC 0.630).
+\paragraph{How much of the distance is the evidence.} The custom set's
+test half was read by the same 3B model under three evidence conditions
+in one sitting on 3~December (Table~\ref{tab:custom-3dec}). With no
+evidence it was right on 24 of 70; with its own search on 41; on the
+annotator's own pages on 40. The search recovers all of what the
+annotator's evidence is worth to this reader ($-1.4$ points [$-14.3$,
+$+11.4$]), so the distance from the labels that remains is the
+reader's: a 9B model reading exactly the 3B's sources was right on 48 and
+confidently wrong on 15 claims against 24, and caught 11 of the 15
+altered claims against 3. On AVeriTeC the same pattern holds: the plain
+search on the live web scored as the benchmark's own store did (11 and 10
+of 40), while stronger readers of the store's pages gained 6 to 9
+points on 140 claims. On both sets the reader, not the evidence, is the first limit
+shown.
 
-\begin{table}[ht]
-\centering
-\small
-\begin{tabular}{@{}lr@{}}
-\toprule
-\textbf{18 blind rounds, editor against model} & \textbf{Mean [95\% CI]} \\
-\midrule
-Precision: the model's picks the editor also chose & 0.29 [0.17, 0.41] \\
-Recall: the editor's picks the model also chose & 0.42 [0.24, 0.60] \\
-Jaccard & 0.21 [0.11, 0.33] \\
-$\kappa$ over every candidate shown & 0.19 [0.04, 0.34] \\
-AUC of the model's 0--10 score, pooled & 0.630 \\
-\bottomrule
-\end{tabular}
-\caption[The AI selection against the editor, blind]{The AI selection
-against the editor on 18 blind rounds (\texttt{experiments selection},
-2~December 2026).}
-\label{tab:selection-blind}
-\end{table}
-
-Three things weaken the figures. The editor's picks are what they sent to
-be analysed, one to seven a round, and not a fixed number they would
-publish. In a round of a single topic group, ten of the 18, the model may
-propose two stories at most, so one pick moves a round's precision by
-half. And there is one editor, so nothing says how far two editors would
-agree, which is the ceiling a model should be read against. An earlier
-and indirect comparison pointed the same way: on the 6~October candidates
-the model's score reached an AUC of 0.650 [0.533, 0.759], below the
-ranking's 0.778, against labels the AI labelling pass had assigned
-(Table~\ref{tab:ranking-auc}).
-
-Rounds where the editor sees the model's picks first were planned as a
-second condition and dropped on 3~December. They would have measured how
-far a proposal pulls an editor, and not how near the model comes to one.
-Every decision on the selection page is kept with its reason, and using
-those decisions to improve the model's choice is future work
-(Subsection~\ref{subsec:future-further}).
+\paragraph{The custom set's labels.} 108 of the custom set's 139 labels
+were proposed by the AI labelling pass and reviewed by the author, who
+kept every one (Subsection~\ref{subsec:custom-procedure}). That review
+makes the labels a person's, but it was made with the proposals in view,
+so its 108 in 108 is not a blind measure of how often a model applying
+the annotation guide agrees with the person who wrote it; the blind
+re-label planned for that purpose was not made before the labelling tool
+was removed. On the natural claims of the test half the pipeline's
+first run agreed with the 20 labels the annotator wrote from the start
+on 6, and with the 35 the annotator reviewed on 19: the direction a
+label first proposed by a model invites, on samples too small to
+separate.
 
 \paragraph{Consistency: each against itself.} The protocol requires a
 fifth of the test half to be evaluated a second time
@@ -117,13 +112,15 @@ First pass, before any second look & 14 & 92.9\% [78.6, 100] & 0.811 [0.000, 1.0
 \end{table}
 
 
-\paragraph{Verdicts: the pipeline against the annotator.} The custom set cannot give this comparison. On the natural claims of
-its test half the first run's verifier agreed with the 20 labels the
-annotator set on 6, and with the 35 the AI pass set on 19. Twenty claims
-are too few for a $\kappa$ worth reading, and the larger group measures
-one model against another. How far the verdicts agree with labels
-written by people is measured on AVeriTeC
-(Section~\ref{sec:results-averitec}): $\kappa$ was 0.224 [0.081, 0.369]
-on the first 100 claims and 0.000 [$-0.176$, $+0.176$] on the balanced
-40. Those people are the benchmark's annotators and not this project's
-editor, and their claims are not constructive news.
+
+\paragraph{What RQ3 can and cannot say.} On these samples a person and a
+model reading the same pages differ mostly in the model: the pipeline's
+local 3B reader is level with a constant answer on people's labels,
+larger hosted models with open weights read the same pages better, by
+6 to 9 points on 140 claims and with only one interval clear of zero,
+and the evidence the pipeline finds is, on constructive news, as good to
+its reader as the annotator's own. The samples cannot rank models whose
+intervals overlap, cannot say how far the hosted models' gain is memory
+of public fact-checks rather than reading, and say nothing about a
+Spanish claim judged by a person, since no Spanish set with people's
+labels was available.

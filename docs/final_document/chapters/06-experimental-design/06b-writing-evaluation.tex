@@ -1,0 +1,76 @@
+% ============================================================
+% Chapter 6: Experimental Design / The Writing Evaluation
+% From backend/data/evaluation/experiments/writing/protocol.md,
+% written on 7 December 2026 before any draft of the sample existed.
+% ============================================================
+
+\section{The Writing Evaluation}
+\label{sec:design-writing-eval}
+
+The last stage of the pipeline writes a new article from an analysed one
+(Section~\ref{sec:dev-writing}). Its writer is told to state only what
+its numbered sources state and to cite them; this evaluation measures
+whether it does, as the literature measures generated text with
+citations (Section~\ref{sec:sota-generated-text}). Its protocol was
+written before any draft of the sample existed, and is committed with
+the code (\path{backend/data/evaluation/experiments/writing/}).
+
+\paragraph{Sample.} The drafts are written from the articles the reader
+publishes, the only ones a draft can start from: the 28 of the Positive
+edition on 7~December (7 \texttt{TRUE}, 21 \texttt{UNVERIFIED}; 21 in
+English, 7 in Spanish), ordered by the SHA-256 of their identifier, the
+first twenty with at least one claim checked. Each is written once,
+through the application itself, in its article's language, with no
+editor instructions and the default settings, by
+\texttt{openai/gpt-oss-120b} on a free plan, the model the application
+writes with. A draft written by another model --- the local fallback,
+when the free plan is spent --- is not counted, and a failure is reported
+rather than replaced. Each draft is scored on its first text, before
+any review, rewrite or person's edit.
+
+\paragraph{Metrics.} The knowledge source is closed: the excerpts of the
+draft's own sources, the text the writer was given.
+\begin{itemize}
+    \item \textbf{Supported facts}, as FActScore
+    \cite{min2023factscore}: the draft's checkable sentences, as the
+    pipeline's own claim extractor finds them, each scored against the
+    three sources nearest it by embedding; supported when the best of
+    them supports it. Per draft, the share supported; overall, the mean
+    over drafts.
+    \item \textbf{Citation recall}, as ALCE \cite{gao2023alce}: a
+    sentence is supported when its citations support it; a sentence with
+    no citation counts as unsupported. Also reported over cited
+    sentences alone.
+    \item \textbf{Citation precision}, as ALCE: a citation counts when its
+    sentence is supported and the citation supports it alone or is needed
+    for the support.
+\end{itemize}
+The judge is MiniCheck \cite{tang2024minicheck} at its authors'
+threshold of 0.5, untuned, with Spanish read in English translation as
+the application's own draft check reads it. Every figure has a 95\%
+bootstrap interval over drafts, since a draft's sentences are not
+independent of each other.
+
+\paragraph{Deviations from the papers.} Three, decided before the run
+and each making the figures lower bounds. Facts are the claim
+extractor's sentences, not a language model's atomic facts, so a
+sentence holding two facts is supported only if one source supports all
+of it. A fact is checked against the three nearest sources rather than
+all of them, as FActScore checks against retrieved passages; a fact
+supported only by a fourth source counts as unsupported. And since
+MiniCheck scores a long document by its best chunk, the joint support of
+several citations is that of the best one, so a sentence that needs two
+sources at once counts as unsupported.
+
+\paragraph{The judge, measured.} MiniCheck is not assumed right. Twenty
+cited sentences are drawn from the drafts (at most two from each, with a
+fixed seed), and the author judges each against the excerpts of the
+sources it cites without seeing MiniCheck's score; the agreement and
+Cohen's $\kappa$ between them are reported. The judge's known blind spot
+is shown by the application's first live draft: a wrong figure built
+from two right ones passed it at 0.956.
+
+\paragraph{What it does not measure.} Whether readers find the drafts
+good, whether they read well, or whether their facts are true in the
+world: only whether each sentence says what its sources say. The truth
+of the sources is the first fact-check's question.

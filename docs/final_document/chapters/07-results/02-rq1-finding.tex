@@ -4,22 +4,23 @@
 % Included from chapters/07-results/results.tex
 % Sources: docs/experiments.md; docs/decisions/selection.md;
 % backend/data/evaluation/experiments/{discovery,ranking,alignment,
-% emphasis}/. Every candidate label below is the AI labelling pass's
-% (Claude), not yet checked by a person.
+% emphasis}/. Every candidate label below was proposed by the AI
+% labelling pass (Claude) and reviewed by the author by 7 December.
+% The blind selection rounds moved here from RQ3 on 7 December.
 % ============================================================
 
 \section{RQ1 --- Finding Constructive News on Chosen Topics}
 \label{sec:results-rq1}
 
 RQ1 asks whether a retriever of the open web, scoped to chosen topics,
-simplifies a journalist's task of finding constructive news on them. It
-is answered by two kinds of measurement: the work the scoping saves,
-and how well the ranked round orders what it finds
-(Section~\ref{sec:rq-metrics}). The candidate labels used below were
-assigned from title, summary and link by the AI labelling pass and have
-not been checked by a person; the P1 items of
-Table~\ref{tab:priorities} replace them with the author's own labels on
-at least two rounds, and repeat the discovery measurement on five days.
+simplifies a journalist's task of finding constructive news on them, and
+how close a model's choice of what to analyse comes to an editor's. It
+is answered by three kinds of measurement: the work the scoping saves,
+how well the ranked round orders what it finds, and the AI's choice
+against the editor's on the same rounds (Section~\ref{sec:rq-metrics}).
+The candidate labels used below were proposed from title, summary and
+link by the AI labelling pass and reviewed by the author, who kept them;
+the review was made with the proposals in view.
 
 \paragraph{The work saved.} On the first run of the discovery
 experiment (5~October, two candidates per source), a round scoped to
@@ -48,7 +49,7 @@ of 6; a Society round's first twenty went from 15 not worth offering to
 \small
 \caption{How well each signal separates the candidates of 6~October
 (AUC, 95\% bootstrap interval, 86 candidates the screen keeps). Labels
-by the AI labelling pass.}
+by the AI labelling pass, reviewed by the author.}
 \label{tab:ranking-auc}
 \begin{tabularx}{\linewidth}{@{}Xcc@{}}
 \toprule
@@ -98,7 +99,7 @@ rises from 0.706 [0.608, 0.797] to 0.825 [0.751, 0.891].
 \small
 \caption{Ten one-group rounds re-scored at each topic emphasis: counts
 over their first twenty places (200), and over their first ten (100)
-in the last column. Labels by the AI labelling pass.}
+in the last column. Labels by the AI labelling pass, reviewed by the author.}
 \label{tab:emphasis}
 \begin{tabularx}{\linewidth}{@{}lXXXXr@{}}
 \toprule
@@ -123,7 +124,8 @@ far, the scoped, screened and ranked round does what RQ1 asks of it: a
 person reads a fraction of the sources and links, and the first twenty
 places hold markedly fewer stories not worth offering and stories of
 other groups than the sources' own order. Three limits keep this from
-being a final answer. The labels are an AI's, not a person's; the
+being a final answer. The labels were proposed by a model and reviewed
+by the author with the proposals in view, not labelled blind; the
 rounds come from one or two days, so the 25 rounds of 9~October are
 closer to five independent samples than to 25; and order is not supply
 --- a round of thirty with fourteen stories worth offering still shows
@@ -146,8 +148,7 @@ links): one group alone read 12--33\% of the links, a pair 37--66\%, and
 every setting's share of the links was within four points of the day
 before except Science's, from 20\% to 24\%. Days~2 and~3 measure one list.
 \pending{discovery on days~4 and~5, on the list of days~2 and~3, for
-intervals; precision of the first twenty and the ranking's AUC on at
-least two rounds labelled by the author.}
+intervals.}
 
 \paragraph{A second way in: what is trending.} The trending lens
 (Section~\ref{sec:design-selection}) asks RQ1 again from another side:
@@ -174,7 +175,7 @@ stories exist for.
 \centering
 \small
 \caption{The trending round of 26~October~2026, first twenty places, by
-signal. Labels by the AI labelling pass, blind to the scores.}
+signal. Labels by the AI labelling pass, blind to the scores, reviewed by the author.}
 \label{tab:trends-day1}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
@@ -208,4 +209,56 @@ United States); whether either is disabled is decided on the fifth day.
 \pending{days 4 and 5 of the trending rounds, one a day; the precision of
 the first twenty with an interval over the days; the new stories over
 five days against the rule's bound of ten; whether a signal is disabled
-by default; the funnel from chosen to published.}
+by default.}
+
+\paragraph{Choosing: the AI against the editor.} The editor is the
+author. An editor who has seen a model's picks anchors on them, so the
+comparison is \emph{blind} on both sides: the editor chose from a round's
+candidates first, and the model was run on the same candidates afterwards
+without being told the choice. Between 20~October and 2~December the
+author sent picks from 18 rounds of the constructive edition, and the
+application's own selection (\texttt{gpt-oss-120b}) was then run on each
+(Table~\ref{tab:selection-blind}). Of the model's picks about three in
+ten were the editor's, and of the editor's about four in ten were the
+model's. The interval of $\kappa$ is above zero, so the two agree more
+than chance would, but not by much, and the model's score separates what
+the editor chose from what they left only a little better than a coin
+(AUC 0.630).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{18 blind rounds, editor against model} & \textbf{Mean [95\% CI]} \\
+\midrule
+Precision: the model's picks the editor also chose & 0.29 [0.17, 0.41] \\
+Recall: the editor's picks the model also chose & 0.42 [0.24, 0.60] \\
+Jaccard & 0.21 [0.11, 0.33] \\
+$\kappa$ over every candidate shown & 0.19 [0.04, 0.34] \\
+AUC of the model's 0--10 score, pooled & 0.630 \\
+\bottomrule
+\end{tabular}
+\caption[The AI selection against the editor, blind]{The AI selection
+against the editor on 18 blind rounds (\texttt{experiments selection},
+2~December 2026).}
+\label{tab:selection-blind}
+\end{table}
+
+Three things weaken the figures. The editor's picks are what they sent to
+be analysed, one to seven a round, and not a fixed number they would
+publish. In a round of a single topic group, ten of the 18, the model may
+propose two stories at most, so one pick moves a round's precision by
+half. And there is one editor, so nothing says how far two editors would
+agree, which is the ceiling a model should be read against. An earlier
+and indirect comparison pointed the same way: on the 6~October candidates
+the model's score reached an AUC of 0.650 [0.533, 0.759], below the
+ranking's 0.778, against labels the AI labelling pass had assigned
+(Table~\ref{tab:ranking-auc}).
+
+Rounds where the editor sees the model's picks first were planned as a
+second condition and dropped on 3~December. They would have measured how
+far a proposal pulls an editor, and not how near the model comes to one.
+Every decision on the selection page is kept with its reason, and using
+those decisions to improve the model's choice is future work
+(Subsection~\ref{subsec:future-further}).

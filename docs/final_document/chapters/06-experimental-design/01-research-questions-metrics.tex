@@ -25,33 +25,43 @@ this section explains the choices that are not standard.
 \toprule
 & \textbf{What is measured} & \textbf{Metric} & \textbf{Data} \\
 \midrule
-RQ1 & The work discovery saves, and how well it orders what it
-finds & Sources and links read against the every-topic baseline;
-precision of the first $k$ candidates shown; AUC of the ranking
-score; share of the first $k$ on the topics asked for & Live
-candidate rounds, each candidate labelled worth offering or not \\
+RQ1 & The work discovery saves, how well it orders what it finds, and
+how close the AI's choice comes to the editor's & Sources and links read
+against the every-topic baseline; precision of the first $k$ candidates
+shown; AUC of the ranking score; for the choice, precision, recall,
+Jaccard and Cohen's $\kappa$ of the model's picks against the editor's &
+Live candidate rounds, each candidate labelled worth offering or not
+(proposed by a model, reviewed by the author); 18 blind rounds of the
+editor's choices \\
 \addlinespace
-RQ2 & Verdict quality, and what retrieval contributes to it &
-Accuracy, macro-$F_1$, per-class precision and recall, Cohen's
-$\kappa$ against gold, with bootstrap intervals; the same with no
-evidence and with the annotator's own evidence; evidence recall and
-MRR; the stage each error comes from & The custom set
-(Section~\ref{sec:custom-dataset}), natural and synthetic claims
-apart; X-Fact as an external benchmark \\
+RQ2 & Verdict quality, what retrieval contributes to it, and where a
+wrong verdict comes from & Accuracy, macro-$F_1$, per-class precision
+and recall, Cohen's $\kappa$ against gold, with bootstrap intervals; the
+same with no evidence and with the annotator's own evidence; four search
+plans on the live web; evidence recall and MRR; the stage each error
+comes from & AVeriTeC (labels by people); the custom set
+(Section~\ref{sec:custom-dataset}), natural and synthetic claims apart;
+X-Fact as an earlier benchmark \\
 \addlinespace
-RQ3 & Agreement between a person and a model making the same
-decision & Cohen's $\kappa$ and the confusion matrix; for selection,
-precision, recall and Jaccard of the model's picks against the
-editor's & Annotator against the AI labelling pass; editor against
-the AI selection (blind rounds); annotator against the pipeline \\
+RQ3 & How close models come to people's verdicts on the same evidence,
+and how much of the distance is the evidence & Accuracy and $\kappa$
+against people's labels; the paired difference of each model with the
+pipeline's own on the same claims; the gap between no evidence, the
+pipeline's evidence and the annotator's; run-to-run consistency &
+AVeriTeC's balanced 140 claims, every model reading the same sources;
+the custom set's test half under three evidence conditions \\
 \addlinespace
-RQ4 & The share of the journalist's work done at a stated quality &
-Claim-selector precision; coverage and selective accuracy of the
-verdicts; time per article, system against person & All of the
-above, joined per article \\
+RQ4 & Whether the joined pipeline holds together, how faithful its drafts
+are, and where a person is needed & Every article sent to analysis
+followed through every later stage; lineage errors in the lake; the
+drafts' supported facts (FActScore) and citation recall and precision
+(ALCE), the judge checked against the author; claim-selector precision;
+coverage and selective accuracy of the verdicts & Every round's articles
+since 20~October; the lake; twenty drafts by the app's own writer \\
 \bottomrule
 \end{tabularx}
-\caption{Research questions and the measurements that answer them.}
+\caption{Research questions and the measurements that answer them
+(reformulated on 7~December 2026).}
 \label{tab:rq-metrics}
 \end{table}
 
@@ -64,7 +74,14 @@ score orders relevant above non-relevant items
 offering}: constructive, on one of the topics asked for, and an
 article rather than a page of another kind. The work saved is
 counted directly, as the sources and links a scoped round reads
-against a round that asks for every topic.
+against a round that asks for every topic. The last decision of
+finding the news, which of the candidates to analyse, is compared
+between the editor and the AI selection on the same rounds, blind: the
+editor chose first, and the model was run on the same candidates
+afterwards without being told the choice, so that the editor could not
+be anchored by the model's picks. Agreement is measured with Cohen's
+$\kappa$ \cite{cohen1960coefficient}, read with the usual caution about
+fixed thresholds \cite{artstein2008intercoder,landis1977measurement}.
 
 \paragraph{RQ2 --- three conditions, so that retrieval has a number.}
 The verifier is run three times over the same claims: with no
@@ -84,28 +101,43 @@ trace shows it went wrong. Natural and synthetic claims
 evidence published after a claim is flagged rather than counted
 \cite{glockner2022missing}.
 
-\paragraph{RQ3 --- agreement, with the annotator as the ceiling.}
-Where a person and a model take the same decision on the same input,
-their agreement is measured with Cohen's $\kappa$
-\cite{cohen1960coefficient}, read with the usual caution about fixed
-thresholds \cite{artstein2008intercoder,landis1977measurement}. Three
-such decisions exist in the system: which candidates to publish
-(editor against the AI selection, with blind rounds so that the
-editor cannot be anchored by the model's picks), which label a claim
-deserves (the annotator against the AI labelling pass), and the
-verdict (the annotator against the pipeline). The annotator's
-agreement with their own blind re-label is the ceiling against which
-the model's agreement is read; recent work reporting that language
-models can match or exceed crowd annotators on some labelling tasks
+\paragraph{RQ3 --- the reader alone, on fixed evidence.}
+RQ3 asks about the one decision of fact-checking a person and a model
+can take on exactly the same input: given a claim and a set of sources,
+which verdict does it deserve. The sources are fixed by replay --- one
+run's retrieved evidence, read again by every model --- so that two
+models differ by their reading alone; comparing two searched runs would
+mix the reading with a search that never returns the same pages twice.
+People's verdicts come from AVeriTeC, whose labels were written by
+fact-checkers and annotators, and from the custom set, whose labels the
+author wrote or reviewed. Each model is compared with the pipeline's own
+on the same claims, with a paired bootstrap interval, and with the
+constant answer; how much of the distance lies in the evidence is read
+from the three evidence conditions of RQ2 applied to the same model. The
+samples are small --- 40 to 140 claims, 193 to some 700 sources --- so a
+95\% interval on an accuracy is ten to fifteen points wide, and RQ3 is
+answered by which differences survive that width, not by a precise
+ranking of models \cite{card2020littlepower}. Recent work reporting that
+language models can match crowd annotators on some labelling tasks
 \cite{gilardi2023chatgpt} is the hypothesis being tested, not an
 assumption.
 
-\paragraph{RQ4 --- extent, not replacement.}
-The system's answer to RQ4 is a profile, not a verdict: for each step
-of the journalist's work, the share the system performs without a
-person and the quality at which it does so. The verifier's coverage
-(the share of claims it answers with a definitive verdict) is
-reported with its selective accuracy (the accuracy on those claims),
-because a system that abstains often and is right when it answers
-takes over a different share of the work than one that always
-answers.
+\paragraph{RQ4 --- cohesion and extent, not replacement.}
+The joined pipeline is verified in two ways. Its records are checked by
+the lake's integrity check, which opens every record and confirms its
+identity, its parent, the hash of its body and each served verdict
+against its report; and every article ever sent from a round to
+analysis is followed through every later stage with the application's
+own trace --- the job, each layer of the lake, admission, the verdict,
+the reader's decision and the drafts --- so that each article that does
+not reach the next stage is accounted for, and a break between two
+stages is found rather than assumed away \cite{sculley2015hidden}. The
+last stage, the writing, is measured as the literature measures text
+with citations (Section~\ref{sec:design-writing-eval}). What remains is
+a profile, not a verdict: for each step of the journalist's work, the
+share the system performs without a person and the quality at which it
+does so. The verifier's coverage (the share of claims it answers with a
+definitive verdict) is reported with its selective accuracy (the
+accuracy on those claims), because a system that abstains often and is
+right when it answers takes over a different share of the work than one
+that always answers.

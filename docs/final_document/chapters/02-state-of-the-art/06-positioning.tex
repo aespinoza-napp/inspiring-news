@@ -14,18 +14,21 @@ benchmarks and tools on the properties the problem statement
 \begin{table}[ht]
 \centering
 \small
-\begin{tabularx}{\linewidth}{@{}Xcccccc@{}}
+\begin{tabularx}{\linewidth}{@{}Xccccccc@{}}
 \toprule
 & \rotatebox{70}{Open-web evidence} & \rotatebox{70}{English and Spanish}
 & \rotatebox{70}{Constructive news} & \rotatebox{70}{Local, no paid API}
-& \rotatebox{70}{Cited, checkable verdict} & \rotatebox{70}{Finds the news} \\
+& \rotatebox{70}{Cited, checkable verdict} & \rotatebox{70}{Finds the news}
+& \rotatebox{70}{Writes the article} \\
 \midrule
-FEVER, SciFact & -- & -- & -- & n/a & -- & -- \\
-MultiFC, X-Fact & snippets & X-Fact & -- & n/a & -- & -- \\
-AVeriTeC & yes & -- & -- & n/a & yes & -- \\
-ClaimBuster & -- & -- & -- & yes & -- & -- \\
-Web-search LLM assistants & yes & yes & -- & -- & partly & -- \\
-\textbf{This work} & yes & yes & yes & yes & yes & yes \\
+FEVER, SciFact & -- & -- & -- & n/a & -- & -- & -- \\
+MultiFC, X-Fact & snippets & X-Fact & -- & n/a & -- & -- & -- \\
+AVeriTeC & yes & -- & -- & n/a & yes & -- & -- \\
+ClaimBuster & -- & -- & -- & yes & -- & -- & -- \\
+Template-based automated journalism & -- & some & -- & yes & -- & -- & yes \\
+LLM fact-checking agents (DEFAME, SAFE) & yes & partly & -- & -- & yes & -- & -- \\
+Web-search LLM assistants & yes & yes & -- & -- & partly & -- & partly \\
+\textbf{This work} & yes & yes & yes & yes & yes & yes & yes \\
 \bottomrule
 \end{tabularx}
 \caption{The work against the closest benchmarks and tools. ``n/a'':
@@ -33,14 +36,23 @@ a dataset, not a system.}
 \label{tab:positioning}
 \end{table}
 
-The contribution is therefore not a new model or a new benchmark
-result. It is an end-to-end pipeline that reads constructive news in
-two languages, finds and ranks what is worth publishing on the topics
-asked for, and verifies its claims on the open web with local models
-and verdicts that can be audited --- \emph{evaluated stage by stage,
-against a person wherever a person takes the same decision}. The
-pipeline is the artefact; the evaluation is the contribution. Its
-custom validation set is, to the author's knowledge, the first labelled
-set of claims drawn from constructive news, and its X-Fact pilot
-documents what years between a claim and the search for its evidence
-do to an open-retrieval score.
+The contribution is therefore not a new model or a new benchmark result.
+It is a proof of concept of an automated newsroom: an end-to-end
+pipeline that reads constructive news in two languages, finds and ranks
+what is worth publishing on the topics asked for, verifies its claims on
+the open web with models that can run locally and verdicts that can be
+audited, and writes a new article held to its sources. Two things are
+put forward with it. The first is a \emph{method}: every stage measured
+against a person wherever a person takes the same decision, each
+measurement's rule written before it runs, conditions compared on the
+same items with the evidence fixed when the reader is compared, and
+every figure reported with its interval and its provenance --- the
+design science view of an artefact and its evaluation
+\cite{hevner2004design}, at the sample sizes a single researcher can
+reach \cite{card2020littlepower}. The second is the pipeline's
+\emph{cohesion}, verified rather than assumed: every article sent to
+analysis followed through every later stage, and the lineage of every
+record checked. Its custom set is, to the author's knowledge, the first
+set of claims drawn from constructive news with labels reviewed by a
+person, and its X-Fact pilot documents what years between a claim and
+the search for its evidence do to an open-retrieval score.

@@ -51,6 +51,40 @@ not exercised by the harness, which checks claims, so it did not affect
 these runs; it is recorded because the manifest records it. A run's
 thresholds are hashed into its key.
 
+\paragraph{Rigour, criteria and traceability.} Every result in
+Chapter~\ref{ch:results} was obtained under the same four rules.
+\emph{Criteria before data}: each measurement has its question, metric,
+sample and adoption rule written down before its first run ---
+AVeriTeC's protocol on 5~November
+(Subsection~\ref{subsec:averitec-design}), the test half's on
+3~December, the writing evaluation's on 7~December
+(Section~\ref{sec:design-writing-eval}), and the experiments on the
+stages before the verdict
+(Section~\ref{sec:experiments-pre-verdict}) --- and a change is adopted only
+when its rule says so, never because a figure looks better.
+\emph{Held-out data}: the custom set's halves were frozen before any run
+(below), only the tuning half is used to choose anything, and the test
+half was run once, in one sitting; AVeriTeC's development split is never
+tuned on, and no evidence dated from a claim's day on can be read: a run
+whose temporal audit does not hold is not counted.
+\emph{Blindness}: where a person and a model take the same decision, the
+person decides first and the model never sees that choice
+(Section~\ref{sec:results-rq1}), and the hand check of the writing's
+judge is made without the judge's scores in view; a label a model
+proposed is marked as such in its record, and every one was reviewed by
+the author. \emph{Uncertainty}: every figure is
+given with a 95\% bootstrap interval and beside a trivial baseline, the
+same answer every time, and two systems are compared on the same claims,
+paired. Traceability follows from the records: every harness record
+carries its model, provider, thresholds, harness version and commit
+(Subsection~\ref{subsec:harness-records}); every article keeps its
+lineage from the fetched page to its verdict across the three storage
+layers (Section~\ref{sec:data-architecture}), which a command of its own
+checks, and can be followed stage by stage; every selection judgement is
+kept with its reasons; every change to fact-checking is logged by date
+with its reason; and the reports this document quotes are committed
+with the code that produced them.
+
 \paragraph{Provenance.} Each report states the commits its sessions
 ran on, the dataset's hash, the thresholds' hash, the harness version,
 the corpus mode and point count, and the bootstrap seed. Before every

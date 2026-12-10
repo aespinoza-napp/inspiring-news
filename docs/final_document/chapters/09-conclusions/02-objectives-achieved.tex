@@ -2,17 +2,18 @@
 % Chapter 9: Conclusions
 %   Section: Achievement of the Objectives
 % Included from chapters/09-conclusions/conclusions.tex
-% Status as of 16 October 2026, from docs/roadmap.md.
+% Status on 7 December 2026, after the objectives were extended with O7
+% and O8 the same day.
 % ============================================================
 
 \section{Achievement of the Objectives}
 \label{sec:objectives-achieved}
 
-\begin{table}[ht]
+\begin{table}[p]
 \centering
-\small
-\caption{The specific objectives of Section~\ref{sec:objectives} as of
-16~October~2026.}
+\footnotesize
+\caption{The specific objectives of Section~\ref{sec:objectives} on
+7~December~2026.}
 \label{tab:objectives-achieved}
 \begin{tabularx}{\linewidth}{@{}llX@{}}
 \toprule
@@ -20,9 +21,10 @@
 \midrule
 O1 Discovery and selection & Achieved & Discovery by topic group, the
 mission screen, the ranked round, the AI selection and the editor's
-choice of up to twenty, all recorded and measured on live rounds; the AI
-selection compared with the editor on 18 blind rounds (RQ3). Left:
-the ranking against a person's labels (RQ1). \\
+choice of up to twenty, all recorded and measured on live rounds; the
+ranking against labels the author reviewed, and the AI selection against
+the editor on 18 blind rounds (RQ1). Left: discovery and the trending
+lens on their last two days. \\
 \addlinespace
 O2 Extraction and enrichment & Achieved & A three-step extraction
 cascade, the enrichment stack in a separate model service, and a
@@ -31,26 +33,40 @@ three-layer lake with lineage. \\
 O3 Open-web fact-checking & Achieved & Seven stages with cited,
 quoted, recalibrated verdicts, failures reported apart, and a trace per
 claim; tested end to end and against a bluffing model. Its accuracy is
-the open question of RQ2. \\
+measured on AVeriTeC and the custom set (RQ2, RQ3), and is the system's
+weakest point with the local reader. \\
 \addlinespace
-O4 Validation set and harness & Partly & The harness, its metrics,
-retrieval evaluation and the X-Fact pilot are done. The custom set
-holds 139 facts (109 natural, 30 synthetic), but 108 labels await the
-annotator's review, the blind re-label has not been done, and stage
-attribution and the effort metrics are not yet part of the harness. \\
+O4 Validation set and harness & Achieved & The custom set of 139 facts
+(109 natural, 30 synthetic), every label written or reviewed by the
+annotator, split and frozen; the harness with intervals, provenance,
+replay, evidence conditions, stage attribution and a temporal gate; the
+X-Fact pilot and AVeriTeC. Not done: the blind re-label, so the set has
+no self-agreement ceiling. \\
 \addlinespace
-O5 Model benchmarks & Not yet & Both benchmarks are built and tested;
-neither has been run beyond the baseline on X-Fact. The writing
-benchmark was moved to ``only if time is left''. \\
+O5 Model benchmarks & Achieved & Verifiers local and hosted on the
+same AVeriTeC evidence (eight on 40 claims, six on 140),
+MiniCheck among them, with time, cost and whether each can be
+self-hosted; writer and reviewer models chosen by measured runs. The
+corrector's editor was not compared. \\
 \addlinespace
 O6 Reader view & Achieved & A public feed and article view with each
 claim's verdict, evidence and the reason each source was trusted. \\
 \addlinespace
-Beyond the objectives & Built, not evaluated & Writing, reviewing,
-rewriting and publishing a new article from an analysed one
-(Section~\ref{sec:dev-writing}); the only model measured as writer,
-\texttt{llama3.2:3b}, is unfit for it. \\
+O7 Writing, and its evaluation & Achieved & Writing, the draft's own
+check against its sources, review, rewriting and publication with a
+person's approval (Section~\ref{sec:dev-writing}); twenty drafts
+measured as FActScore and ALCE measure generated text, the judge checked
+against the author (Section~\ref{sec:results-rq4}). Not done: readers'
+judgement of the drafts. \\
+\addlinespace
+O8 The pipeline verified as a whole & Achieved & Every one of the 59
+articles sent to analysis followed to the reader and its drafts, each
+stop accounted for, no broken hand-off; the lake's 1{,}564 records with
+no lineage error (Section~\ref{sec:results-rq4}). \\
+\addlinespace
+Beyond the objectives & Built, not evaluated & The news map and the
+universe, the two editions, the site sync, the mobile prototype and the
+deployment files (Subsection~\ref{subsec:evaluated-and-shown}). \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\pending{update each status at the end of the project.}

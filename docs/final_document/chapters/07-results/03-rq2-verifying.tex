@@ -24,8 +24,11 @@ with retrieval recall and the stage each error comes from.
 \paragraph{Where the answer is.} The main answer to RQ2 is on
 AVeriTeC (Section~\ref{sec:results-averitec}), against people's labels.
 This section adds what the earlier measurements show about the
-pipeline's parts. Its custom-set figures rest mostly on labels that no
-person reviewed, and describe a development set.
+pipeline's parts. Its custom-set figures rest on labels the author wrote
+(31) or reviewed (108); the set is small and was read in October, when
+the verifier was chosen partly on it, so they describe the pipeline's
+parts rather than its accuracy on constructive news. The comparison of
+readers on fixed evidence is RQ3's (Section~\ref{sec:results-rq3}).
 
 \paragraph{What the X-Fact pilot shows.} The first verification runs
 were on X-Fact (Section~\ref{sec:results-pilot}), on political
@@ -97,14 +100,14 @@ the labels no better than chance} ($\kappa = -0.01$): it answered
 \texttt{FALSE} to 18 of the 46 \texttt{TRUE} claims, the lean towards
 \texttt{FALSE} that the X-Fact pilot showed. \textbf{It catches the
 synthetic refuted claims} --- 12 of 15 --- whose evidence plainly
-contradicts a substituted figure or date. And \textbf{the labels' source
-matters}: on the 20 natural claims the annotator labelled the pipeline
-agrees with gold on 6 (30\%), on the 35 the AI pass labelled on 19
-(54\%). The samples are small and the intervals overlap, but the
-direction is the one a gold set labelled by a language model invites
---- a second model agreeing with the first --- and is why none of these numbers is read as the system's accuracy: the
-annotator's review of those labels was cut
-(Section~\ref{sec:results-rq3}).
+contradicts a substituted figure or date. And \textbf{the labels' origin
+may matter}: on the 20 natural claims the annotator labelled from the
+start the pipeline agrees with gold on 6 (30\%), on the 35 the AI pass
+proposed and the annotator kept on 19 (54\%). The samples are small and
+the intervals overlap, but the direction is the one a label first
+proposed by a language model invites --- a second model agreeing with
+the first --- and a review made with the proposal in view would not
+remove it (Subsection~\ref{subsec:custom-procedure}).
 
 \textbf{Retrieval} found evidence for every claim (4.9 ranked sources
 from 21 candidates), but rarely the annotator's: the annotator's link
@@ -294,8 +297,8 @@ Always \texttt{TRUE} & 45 & 0 & 24 & 45 / 0 & --- \\
 \end{adjustbox}
 \caption[The tuning half, searched again]{The custom set's tuning half,
 searched on 30~November, and the same evidence read by four models.
-Labels mostly by the AI pass; every \texttt{FALSE} claim is an altered
-one.}
+Labels by the annotator, most of them proposed by the AI pass and
+reviewed; every \texttt{FALSE} claim is an altered one.}
 \label{tab:custom-30nov}
 \end{table}
 
@@ -327,8 +330,8 @@ Always \texttt{TRUE} & 46 & 0 & 24 & 46 / 0 & --- \\
 \caption[The test half under three evidence conditions]{The custom set's
 test half on 3~December: the 3B with no evidence, with its own search and
 on the annotator's pages, and a 9B model reading the search's sources.
-Labels mostly by the AI pass; every \texttt{FALSE} claim is an altered
-one.}
+Labels by the annotator, most of them proposed by the AI pass and
+reviewed; every \texttt{FALSE} claim is an altered one.}
 \label{tab:custom-3dec}
 \end{table}
 

@@ -1,0 +1,67 @@
+% ============================================================
+% Chapter 2: State of the Art / Automation in the Newsroom
+% Added 7 December 2026, when the thesis was framed as a proof of
+% concept of an automated newsroom.
+% ============================================================
+
+\section{Automation in the Newsroom}
+\label{sec:sota-newsroom}
+
+\paragraph{From templates to language models.} The first wave of
+automation in news wrote stories from structured data: sports results,
+company earnings, weather, election counts. Carlson describes it as a
+``robotic reporter'' that redefines journalistic labour, the forms a
+story takes and who holds authority over it \cite{carlson2015robotic};
+Dörr maps the field of \emph{algorithmic journalism} as the automated
+production of text from data, through the stages of input, throughput
+and output \cite{dorr2016mapping}; and Graefe's guide sets out what it
+needs to work: a clean and structured source of data, a domain whose
+stories follow predictable patterns, and a volume high enough to repay
+the templates \cite{graefe2016guide}. Constructive news meets none of
+the three. Its input is other people's prose, its stories are not
+templated, and its volume is a few dozen stories a week. Template
+systems therefore do not apply to it, and the automation it needs only
+became possible when language models could read.
+
+\paragraph{What automation does in a newsroom.} Diakopoulos frames
+automation as a hybrid of people and algorithms across the whole chain
+of news work --- information gathering, sense-making, storytelling and
+distribution --- and argues that its value lies in what it lets
+journalists do, not in removing them \cite{diakopoulos2019automating}.
+Surveys of newsrooms agree. In a global survey of 71 news organisations,
+Beckett found automation used mostly for newsgathering, production and
+distribution, with the main obstacles in resources, skills and the
+editorial responsibility for what the systems produce
+\cite{beckett2019newpowers}. Simon's study of news organisations in the
+United States, the United Kingdom and Germany describes AI as a
+\emph{retooling} of journalism that rationalises its work, and warns
+that dependence on the tools of a few technology companies moves
+control away from the newsroom \cite{simon2024ainews}. The journalists
+Thurman and colleagues asked to work with automated writing saw speed
+and scale, and also its dependence on its data, its lack of human angles
+and the risk of errors no one would see \cite{thurman2017robowriting}.
+
+\paragraph{Fact-checking inside the newsroom.} Automated fact-checking
+grew from the same idea of assistance. Graves's review of the field for
+the Reuters Institute found the most useful tools in monitoring and
+claim spotting, the hardest problem in verification itself, and full
+automation of a verdict far from a reality for anything beyond simple
+statistical claims \cite{graves2018promise}. Nakov and colleagues
+survey what such tools can do for a human fact-checker
+\cite{nakov2021assisting}, and Das and colleagues review the field from
+the side of the people who would use it, calling for systems that
+explain themselves, keep a person in the loop and are evaluated with
+their users \cite{das2023humancentered}.
+
+\paragraph{What this means for this work.} Three lessons carry over.
+First, an automated newsroom is a pipeline of stages --- finding,
+choosing, checking, writing --- and each has to be judged by what it
+hands to the next and to the person at the end of the chain. Second,
+the cost and the control of the tools matter as much as their accuracy:
+a small newsroom cannot depend on a paid provider's undisclosed model,
+which is why this work runs on open weights and measures what a hosted
+model would add. Third, the person stays: every stage of this pipeline
+records its decision and its reasons so that an editor can check it,
+and the questions of Section~\ref{sec:research-questions} ask how far
+each stage comes to a person's decision, not whether it removes the
+person.

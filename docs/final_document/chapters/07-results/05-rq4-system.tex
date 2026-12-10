@@ -2,6 +2,9 @@
 % Chapter 7: Results
 %   Section: RQ4 --- The System
 % Included from chapters/07-results/results.tex
+% Reformulated on 7 December 2026: the cohesion of the joined pipeline
+% (backend/data/evaluation/experiments/cohesion/) and the writing
+% evaluation (experiments/writing/) first.
 % Sources: backend/data/evaluation/queue/ (claim selector precision,
 % recomputed 2026-10-16: 136 labelled, 78 skipped; bootstrap 10,000,
 % seed 2026); the X-Fact reports; docs/decisions/deployment.md and
@@ -10,13 +13,83 @@
 % e7231c962477}/; docs/decisions/performance.md (2026-10-22).
 % ============================================================
 
-\section{RQ4 --- How Much of the Work the System Takes On}
+\section{RQ4 --- The Joined Pipeline}
 \label{sec:results-rq4}
 
-RQ4 asks, of the three steps joined, what share of a journalist's work
-the system takes on and at what quality. Its answer is a profile, built
-step by step from the other questions' measurements and from three of
-its own.
+RQ4 asks whether the stages, joined, make one pipeline from a source to
+a written article: whether each hands the next what it should, how
+faithful the article at the end is to its sources, and at which steps a
+person is still needed. It is the question this proof of concept is
+mainly about (Section~\ref{sec:research-questions}), answered by two
+checks of the joints, a measurement of the last stage, and the profile
+the other questions' figures give.
+
+\paragraph{The records hold together.} The lake's integrity check
+(Section~\ref{sec:rq-metrics}) opened every record on 7~December: 522
+analyses, 520 complete, 1{,}564 records across the three layers and
+2{,}084 entries of the manifest. It found \textbf{no error}: no record
+without its parent in the layer before, no body whose hash had moved,
+no verdict served by the reader that disagrees with the report it came
+from. It raised 418 warnings, all of one kind: records that cannot say
+which revision of the code wrote them, because the images that wrote
+them were built before the revision was passed in (the first integrity
+check, on 3~November, found it in 37 of 37). The two incomplete analyses
+are the failed writes of Table~\ref{tab:cohesion-funnel}.
+
+\paragraph{Every article, followed.} Every article ever sent from a
+discovery round to analysis was followed through every later stage with
+the application's own trace: 59 articles from the 25 rounds, of 58, that
+sent any between 20~October and 7~December
+(Table~\ref{tab:cohesion-funnel}).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Stage} & \textbf{Positive} & \textbf{Devastating} \\
+\midrule
+Sent from a round & 55 & 4 \\
+Became a job & 55 & 4 \\
+Job finished & 53 & 4 \\
+Reached the last layer of the lake & 53 & 1 \\
+Admitted & 43 & 1 \\
+\quad \texttt{TRUE} / \texttt{UNVERIFIED} / \texttt{FALSE} & 7 / 20 / 16 & not checked \\
+Publishable & 27 & 1 \\
+Served by the reader & 27 & 1 \\
+Drafted & 4 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{The articles sent to analysis from discovery rounds, 20~October
+to 7~December 2026, followed stage by stage. The Devastating edition is
+not fact-checked (Subsection~\ref{subsec:ethics-devastating}).}
+\label{tab:cohesion-funnel}
+\end{table}
+
+Each article that did not reach the next stage is accounted for. Two
+jobs failed at extraction, the page's text could not be read, and
+reported it; nothing was written, as it should be. Three Devastating
+jobs finished with nothing in the lake, all on 30~October, the edition's
+first day: two were failed writes, fixed that day, and one was answered
+from the analysis cache, which by design writes no new analysis. Ten
+articles were rejected at admission, eight as not of positive impact and
+two as off topic: recorded decisions, not breaks. And the reader serves
+exactly the publishable articles, 27 of 27, and nothing else; its 28th
+Positive article was analysed directly, not from a round. \textbf{No
+hand-off between two stages was found broken} that is not a reported
+failure or one already fixed. The one break found, at the last joint
+between the writer and the draft's check, is invisible to this table and
+came out of the writing evaluation (below). Two facts about the stages themselves come
+out of the same table. Sixteen of the 43 admitted Positive articles came
+back \texttt{FALSE}, from outlets such as the Guardian, Nature and the
+Smithsonian; an article's verdict is its worst claim's, and none of the
+sixteen was checked by hand, so they are more likely the verifier
+over-flagging than false articles --- the pipeline kept every one of
+them unpublished, as its rule says, which is cohesion but not accuracy.
+And only five of the 28 publishable articles have a draft: the writing
+stage runs when a person asks for it.
+
+\paragraph{The articles at the end.} \pending{the writing evaluation's results on the 20 drafts: FActScore's supported facts, ALCE's citation recall and precision, each with its interval; the judge's hand check on 20 sentences; the drafts that failed and why; from \texttt{backend/data/evaluation/experiments/writing/result.json} and \texttt{scores.jsonl} beside it.}
 
 \paragraph{Choosing the claims.} Over the nine daily labelling batches
 from 29~September to 14~October, the claim selector proposed 214
@@ -26,8 +99,10 @@ English (98 of 141, 0.70) than in Spanish (38 of 73, 0.52). The
 rejection reasons were opinion or interpretation (22), a fragment of a
 sentence (21), a trivial statement (15), a prediction (8), a duplicate
 (6) and others (6). Two cautions apply. The batches from early October
-onwards were worked by the AI labelling pass, so the figure mixes the annotator's decisions with the AI's, and the
-review that would have told them apart was cut; and the claim splitter was changed on 9~October,
+onwards were worked by the AI labelling pass and reviewed by the author,
+who kept its decisions, so the figure is a person's judgement of a
+model's proposals rather than a blind one; and the claim splitter was
+changed on 9~October,
 after fragments cut at abbreviations were found, so the later batches
 measure a slightly different selector. About two in three proposed
 claims are worth checking; the system takes on the choice of claims,
@@ -41,7 +116,8 @@ cannot take over verification on political claims, and on AVeriTeC,
 whose labels were written by people, its accuracy cannot be told apart
 from a constant answer's (Section~\ref{sec:results-averitec}). For
 constructive news there is only an indication, from the custom set's
-test half, whose labels were mostly written by a model. There the answer
+test half, whose labels were mostly proposed by a model and reviewed by
+the author. There the answer
 depends on how the verifier is asked
 (Table~\ref{tab:per-source}). Shown every source at once, it commits to
 98.6\% of the claims and is right on 52.2\% of those; 30.0\% [20.0,
@@ -53,9 +129,9 @@ and is right on 66.1\%: 44.3\% [32.9, 55.7] usable, 28.6\% [18.6, 38.6]
 confidently wrong. Even the better form leaves more than one verdict in
 four confidently wrong: the system can propose a verdict and the source
 to read, not replace the reading.
-Of that half's 55 natural claims, 35 carry the AI pass's unreviewed
-label, so these figures describe a development set and are not the
-system's accuracy.
+That half was read in October, when the verifier was chosen partly on
+it, so these figures describe the pipeline on its own domain rather
+than measure its accuracy there.
 
 \paragraph{Time.} A claim took 36.5~s at the median on the development
 laptop in the pilot (90th percentile 59.9~s), of which 14.8~s
@@ -72,14 +148,19 @@ has been removed. RQ4 is therefore answered by extent: which steps run
 unattended, at what quality, and where a person is still needed. How
 much of a journalist's time the system saves is not claimed.
 
-\paragraph{The profile so far.} Finding: the system reads a tenth to
-two fifths of the links and orders them so that the first twenty
-places hold few stories not worth offering, on AI labels
-(Section~\ref{sec:results-rq1}). Choosing claims: about two in three of
-its proposals are checkable. Verifying: not yet at a quality a
-journalist could rely on with the 3B model --- at best 44\% of its verdicts on the custom test half usable
-without re-checking, on labels mostly unreviewed, and no better than a
-constant answer by accuracy on AVeriTeC.
-At every step a person is still needed for the judgement the system is
-weakest at --- hard news against constructive news on the same topic,
-opinion against fact in Spanish, and whether a verdict can be trusted.
+\paragraph{The profile.} Finding: the system reads a tenth to two
+fifths of the links and orders them so that the first twenty places hold
+few stories not worth offering, and its choice of what to analyse
+overlaps the editor's by about a third (Section~\ref{sec:results-rq1}).
+Choosing claims: about two in three of its proposals are checkable.
+Verifying: on people's labels the local 3B reader is level with a
+constant answer, and larger hosted readers of the same evidence are
+better by 6 to 9 points on 140 claims, one of them by an interval above
+zero (Section~\ref{sec:results-rq3}); on the custom set at best 44\% of
+the 3B's verdicts are usable without re-checking. \pending{the profile's writing sentence, starting ``Writing:'': how much of a draft its sources support and how well it cites them, in a phrase; from \texttt{backend/data/evaluation/experiments/writing/result.json}.}
+The joints hold: every article is traceable from the round that chose it
+to the draft written from it, and every one that stopped is accounted
+for. At every step a person is still needed for the judgement the system
+is weakest at --- hard news against constructive news on the same topic,
+opinion against fact in Spanish, whether a verdict can be trusted, and
+whether a draft's combined figures are right.

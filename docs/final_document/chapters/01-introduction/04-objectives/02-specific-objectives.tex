@@ -14,7 +14,7 @@
     configured English and Spanish sources for up to three topic
     groups, keeps what fits the publication's mission, ranks the
     candidates, and lets a person or a language model choose at most
-    twenty to analyse (RQ1, RQ3).
+    twenty to analyse (RQ1).
     \item[O2] \textbf{Extraction and enrichment.} A pipeline that turns
     any article URL into clean text with its metadata, and annotates it
     with topics, entities, keywords, sentiment, quality scores,
@@ -26,14 +26,25 @@
     verdict that cites its sources and can be traced stage by stage
     (RQ2).
     \item[O4] \textbf{A validation set and an evaluation harness.} A
-    hand-labelled set of claims from the system's own domain, and a
-    harness that runs the pipeline over it and over X-Fact and reports
-    every metric with its uncertainty (RQ2, RQ3, RQ4).
+    set of claims from the system's own domain with labels reviewed by a
+    person, and a harness that runs the pipeline over it, over AVeriTeC
+    and over X-Fact, compares conditions on the same claims and reports
+    every metric with its uncertainty and its provenance (RQ2, RQ3).
     \item[O5] \textbf{Model benchmarks.} A comparison of language
-    models as verifiers on the labelled sets, and of a local and a
-    hosted model as the editor behind the text corrector, with their
-    cost and latency (RQ2).
+    models, local and hosted, as verifiers reading the same evidence, and
+    as the editor behind the text corrector, with their cost, latency and
+    whether they can be self-hosted (RQ3).
     \item[O6] \textbf{A reader view.} A public view of the published
     articles that shows each claim's verdict, its evidence and why each
     source was trusted.
+    \item[O7] \textbf{Writing, and its evaluation.} A flow that writes
+    a new article from an analysed one and its sources, checks the draft
+    against them and leads it to publication with a person's approval;
+    and a measurement of how faithful the drafts are to their sources,
+    as the literature measures generated text with citations (RQ4).
+    \item[O8] \textbf{The pipeline verified as a whole.} Every article
+    sent to analysis followed through every later stage, from the round
+    that found it to the reader and the drafts, with the lineage of every
+    record checked, so that a break between two stages is found rather
+    than assumed away (RQ4).
 \end{description}

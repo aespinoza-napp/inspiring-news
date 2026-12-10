@@ -59,6 +59,17 @@ subsection argues real misinformation imposes anyway. Absent support is
 This work compares it with its own verifier on the same evidence
 (Subsection~\ref{subsec:benchmark-frameworks}).
 
+Language models with search have since been tried as complete
+fact-checkers. Quelle and Bovet built agents that rephrase a claim,
+retrieve context, decide and cite their sources, and found that
+retrieved context helped, that GPT-4 beat GPT-3, and that accuracy
+varied with the language of the claim and with whether it was true,
+which led them to recommend caution \cite{quelle2024perils}. DEFAME
+plans and executes searches with multimodal tools, writes a structured
+report, and outperforms earlier methods on AVeriTeC and on claims made
+after its model's knowledge cutoff \cite{braun2025defame}. Both rest on
+large hosted models; neither runs on a laptop.
+
 The verifier of this work takes the first and the third of these into
 its design rather than its evaluation. It reduces the model's task to
 a closed classification over five verdicts, requires it to cite the

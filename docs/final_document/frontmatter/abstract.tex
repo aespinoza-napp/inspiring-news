@@ -1,8 +1,9 @@
 % ============================================================
 % Abstract
 % Included from main.tex
-% Draft of 1 December 2026, from the results measured so far; its
-% figures are those of Chapter 7, and the author rewrites it last.
+% Rewritten on 7 December 2026 for the proof-of-concept framing: the
+% method and the cohesion of the pipeline first, then the figures of
+% Chapter 7 (AVeriTeC on 140 claims, the writing evaluation).
 % ============================================================
 
 \chapter*{Abstract}
@@ -11,69 +12,54 @@
 % the trilingual abstract of Arts. 22, 28, 34 and 39 is for other
 % degrees.
 
-A publication of constructive news has to find, among many sources,
-the few stories worth offering on the topics it covers, and check their
-claims before it publishes them. This thesis builds and evaluates a
-low-cost, end-to-end system that does both, in English and Spanish,
-with open-weight models, run locally or on a free hosted plan, and no paid service. It reads
-the 33 enabled sources of a 37-source catalogue for up to three topic
-groups, screens out
-what the publication never covers, ranks the candidates and lets an
-editor, a language model or both choose at most twenty to analyse. For
-each chosen article it extracts and enriches the text, admits or
-rejects it, selects two to four checkable claims, searches the open web
-for evidence through a self-hosted metasearch engine, ranks the
-evidence with a gate that cuts off-target sources, and asks a local
-language model for one of five verdicts that must cite and quote its
-sources; the verdict's confidence is then recomputed from the evidence,
-ungrounded verdicts are downgraded, and failed searches and unreachable
-models are reported apart from verdicts.
+A newsroom of constructive news has to find, among many sources, the
+few stories worth offering on the topics it covers, check their claims,
+and write them up. This thesis builds a proof of concept of an automated
+newsroom that does the three as one pipeline, in English and Spanish,
+with open-weight models run locally or on a free hosted plan and no paid
+service. Discovery reads up to three topic groups from a catalogue of 65
+sources, screens out what the publication never covers and ranks the
+candidates; an editor or a language model chooses at most twenty. Each
+chosen article is extracted, enriched and admitted or rejected; two to
+four checkable claims are searched on the open web through a
+self-hosted metasearch engine, the evidence is ranked behind a gate
+that cuts off-target sources, and a language model gives a verdict that
+must cite and quote them. An article that checks out can be written up
+as a new draft from its sources, and the draft is checked again,
+sentence by sentence, against the sources it cites. Every record is kept
+in a data lake with its lineage.
 
-The evaluation is the contribution. It is organised around four
-research questions --- finding the news, verifying it, how close a
-model comes to a person, and how much of a journalist's work the joined
-system takes on --- and measures each stage against a person wherever a
-person takes the same decision. It uses an evaluation harness that
-reports every metric with a bootstrap interval and its provenance;
-AVeriTeC as the main benchmark, with labels written by people and a
-gate against evidence dated from the claim's day on; X-Fact as an
-earlier one; and a custom set of 139 claims from constructive news (109
-natural, 30 synthetic refuted claims built by substitution), the first
-of its kind to the author's knowledge. 108 of its labels were written by
-a model and never reviewed, so it serves as a development set.
+The contribution is the method of evaluating such a pipeline at the
+sizes one researcher can label, and the evidence that its stages hold
+together. Four research questions follow a newsroom's sequence ---
+finding and choosing, verifying, the verdict itself compared with
+people's, and the joined pipeline --- and each measurement's question,
+metric, sample and rule were written before it was run; conditions are
+compared on the same items, readers on the same fixed evidence, and
+every figure carries a bootstrap interval, a baseline and its
+provenance. AVeriTeC, with people's labels and a gate against evidence
+from the claim's day on, is the main benchmark; a custom set of 139
+claims from constructive news, with labels reviewed by the author, is
+the domain's development set.
 
-On the first 100 claims of AVeriTeC's development split, the local
-3-billion-parameter verifier was right on 54.0\% [44.0, 64.0]: its
-accuracy could not be told apart from always answering \emph{Refuted}
-(58.0\%), although its agreement with the labels was above chance
-($\kappa$ 0.224 [0.081, 0.369]). On 40 claims balanced over the four
-labels it tied with that answer, at 10. On the same pages three hosted
-models with open weights did better, the best of them by 20.0 points
-[5.0, 35.0] and at the price of sending every claim and source off the
-machine. No self-hosted alternative could be told apart from it. Of the
-four ways of searching the live web, the best gained 10.0 points [0.0,
-22.5], not enough to adopt. The clearest limit in these measurements is
-the model that reads the evidence. They are in English, on small
-samples, and say nothing about constructive news or Spanish.
+The joined pipeline holds: a check of every record in the lake found no
+error, and every article sent from a discovery round was followed
+through every stage, each one that stopped accounted for; the one joint
+found broken, a draft whose citations no later stage could read, was
+found by the writing evaluation and fixed. The local 3-billion-parameter
+verifier cannot be told apart from always answering \emph{Refuted} on
+AVeriTeC (30.7\% [22.9, 38.6] against 25.0\% on 140 balanced claims);
+larger hosted models reading the same sources do better, the best by
+8.6 points [0.7, 16.4], at the price of sending every claim off the
+machine. The first 40 of those claims had shown a different leader and a
+lead more than twice as large, which is why the method, not any one figure, is
+what the thesis offers. On constructive news the search found evidence
+as useful to the verifier as an annotator's own, so the reader, not the
+evidence, is the first limit. An editor and the model chose the same
+stories only a little more often than chance ($\kappa = 0.19$ [0.04,
+0.34]). \pending{one sentence on the writing evaluation: the share of a draft's facts its own sources support (FActScore) and its citation recall and precision (ALCE) on the 20 drafts, with their intervals; from \texttt{backend/data/evaluation/experiments/writing/result.json}.} The time a journalist would save was not
+measured.
 
-On a 64-claim X-Fact pilot the zero-shot 3-billion-parameter verifier
-reached 29.7\% accuracy [18.8, 40.6] with a Cohen's $\kappa$ against
-gold indistinguishable from zero, and 19.4\% [13.3, 25.5] on the 165
-Spanish claims of X-Fact's in-domain test set; retrieved evidence added
-10.9 points [3.1, 20.3] over the model alone on the pilot. The pilot
-also showed how much of an open-retrieval score on an old benchmark
-measures time rather than verification: most decidable claims cited
-evidence newer than the claim, and the fact-checker's own verdict was
-retrieved for over a third of the English ones. Before the verdict, the
-ranked rounds separated stories worth offering from the rest with an
-AUC of 0.78 [0.67, 0.87], and the claim selector's proposals were
-checkable in 64\% of cases.
-In 18 blind rounds the model's choice of stories agreed with the editor's
-only a little more than chance ($\kappa = 0.19$ [0.04, 0.34]).
-The agreement between the model's labels and a person's, and the time
-a journalist would save, were not measured.
-\pending{the author's own rewrite of this abstract.}
-
-\textbf{Keywords:} automated fact-checking, open-domain retrieval,
-large language models, constructive journalism, multilingual NLP,
-evaluation.
+\textbf{Keywords:} automated newsroom, automated fact-checking,
+open-domain retrieval, large language models, constructive journalism,
+evaluation methodology, pipeline cohesion.

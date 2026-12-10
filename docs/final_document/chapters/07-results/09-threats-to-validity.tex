@@ -9,16 +9,15 @@
 
 \paragraph{Internal validity.}
 \begin{itemize}
-    \item \textbf{Labels by a model.} 108 of the custom set's 139 labels
-    and most candidate labels of the selection experiments were
-    assigned by an AI labelling pass; the admission replay uses the
-    editor's own choices instead. The review planned for the custom
-    set's labels was cut on 17~November, when the set was frozen and the
-    labelling tool removed, so they will stay unreviewed. A result
-    measured against them compares the system with another model. The
-    set is therefore read as a development set, and the main
-    verification results are on AVeriTeC, whose labels were written by
-    people.
+    \item \textbf{Labels a model proposed.} 108 of the custom set's 139
+    labels and most candidate labels of the selection experiments were
+    proposed by an AI labelling pass and reviewed by the author, who
+    kept them all, by 7~December; the admission replay uses the editor's
+    own choices instead. The review was made with each proposal in view,
+    so an error the model made and the reviewer accepted survives it, and
+    a system that agrees with the model that proposed a label is
+    favoured. The main verification results are therefore on AVeriTeC,
+    whose labels were written by people independently of any model.
     \item \textbf{One annotator.} Self-agreement measures whether the
     guide is applied consistently, not whether it is right; a
     systematic misreading applied twice agrees with itself.
@@ -45,19 +44,36 @@
     and on X-Fact it dominated (Section~\ref{subsec:pilot-time}).
     \item \textbf{Label mapping.} X-Fact's seven labels are mapped onto
     the system's five, which changes what macro-$F_1$ averages over.
+    \item \textbf{Faithful is not good.} The writing evaluation measures
+    whether a draft's sentences say what its sources say, by one
+    automatic judge checked on twenty sentences; it does not measure
+    whether the draft reads well, whether readers trust it, or whether
+    its sources are true, and its facts are whole sentences, so a
+    sentence half supported counts as unsupported.
+    \item \textbf{Cohesion is not correctness.} The funnel shows that
+    every article is handed from stage to stage and accounted for; it
+    does not show that each stage decided rightly. Sixteen
+    \texttt{FALSE} articles passed through the joints correctly and were
+    most likely misjudged.
 \end{itemize}
 
 \paragraph{External validity.}
 \begin{itemize}
-    \item \textbf{Size.} On AVeriTeC's balanced 40 claims a 95\% interval
-    on accuracy is about $\pm15$ points, and on 70 to 100 claims $\pm10$ to $\pm12$: only large differences between models or conditions show.
+    \item \textbf{Size.} A 95\% interval on accuracy is about $\pm15$
+    points on 40 claims, $\pm10$ to $\pm12$ on 70 to 100, and $\pm8$ on
+    AVeriTeC's balanced 140: only large differences between models or
+    conditions show, and a difference seen on a small sample can be the
+    sample's. It was, once: the gpt-oss models' lead of 20 points over
+    the 3B on the first 40 balanced claims did not recur on the next 100,
+    where all three were right on 33, so at 140 it is under 6 points and
+    its interval includes zero (Section~\ref{sec:results-averitec}).
     \item \textbf{The benchmark's domain.} AVeriTeC is in English, mostly
     on politics and health. Its results are not evidence about Spanish
     or about constructive news.
     \item \textbf{Hosted models.} The best verifiers ran on a
     provider's servers. A model can be changed under the same name, and
     it may have seen public fact-checks in training.
-    \item \textbf{Two languages, 37 sources, one period.} Outside AVeriTeC and X-Fact, the results hold for these sources in October and November 2026, in English and Spanish; the
+    \item \textbf{Two languages, one catalogue, one period.} Outside AVeriTeC and X-Fact, the results hold for this catalogue's sources (Appendix~\ref{app:sources}) from October to early December 2026, in English and Spanish; the
     selection experiments come from one or two days of feeds.
     \item \textbf{Search availability.} Results depend on which engines
     answered SearXNG on the day; on 13~October Google and Brave refused

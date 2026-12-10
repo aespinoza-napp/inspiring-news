@@ -2,99 +2,99 @@
 % Chapter 9: Conclusions
 %   Section: Answers to the Research Questions
 % Included from chapters/09-conclusions/conclusions.tex
-% Provisional answers as of 28 October 2026, from what was measured;
-% each pending block names the measurement that will settle it.
+% Rewritten on 7 December 2026 for the reformulated questions
+% (Section 1.5): RQ1 finding and choosing, RQ2 verifying, RQ3 the
+% verdict on fixed evidence, RQ4 the joined pipeline. Every figure is
+% Chapter 7's.
 % ============================================================
 
 \section{Answers to the Research Questions}
 \label{sec:answers}
 
-The answers below state what the measurements support. Where one is
-still needed, it is named; where one can no longer be made, the answer
-says so.
+The answers below state what the measurements support, at the sizes a
+single researcher could label: differences that survive paired
+intervals on the same items are reported as found, the rest as not
+found (Section~\ref{sec:research-questions}, ``Method before figures'').
 
-\paragraph{RQ1 --- Finding.} \emph{Yes, on the evidence so far.} A round
-scoped to one topic group read 0.41 times the sources and 0.10 times the
-links of an every-topic reading; its ranking separated stories worth
-offering from the rest with an AUC of 0.78 [0.67, 0.87]; and after the
-alignment of 9~October the first twenty places of five one-group rounds
-held no non-articles and 17 stories not worth offering out of 100,
-against 13 and 29 before. All of it rests on labels assigned by the AI
-labelling pass and on one or two days of feeds.
-\pending{settle with the author's own labels on at least two rounds and
-discovery on five days.}
+\paragraph{RQ1 --- Finding and choosing.} \emph{Finding, yes; choosing
+like the editor, not yet.} A round scoped to one topic group read 0.41
+times the sources and 0.10 times the links of an every-topic reading on
+its first run, and one group read 12--34\% of the links on each of the
+three discovery days since; its ranking separated stories worth offering from the rest with
+an AUC of 0.78 [0.67, 0.87], and after the alignment of 9~October the
+first twenty places of five one-group rounds held 17 stories not worth
+offering out of 100, against 29 before. The labels behind these figures
+were proposed by the AI pass and reviewed by the author with the
+proposals in view. Choosing what to analyse was compared blind on 18
+rounds: the model and the editor agree a little more than chance
+($\kappa = 0.19$ [0.04, 0.34]), and about three in ten of the model's
+picks were the editor's (0.29 [0.17, 0.41]). There is one editor, so
+how far two editors would agree, the ceiling to read this against, is
+not known. Discovery ran on three of its five planned days.
 
-\paragraph{RQ2 --- Verifying.} \emph{Not with the local 3B model; the
-limit shown most clearly is the reader.} On AVeriTeC, against people's
-labels and with evidence dated from the claim's day on refused, the 3B
-model's accuracy cannot be told apart from always answering
-\emph{Refuted}: 54.0\% [44.0, 64.0] against 58.0\% on the first 100
-claims, and 10 of 40 each on a balanced sample. On the 100 its verdicts
-do carry information ($\kappa = 0.224$ [0.081, 0.369]); on the 40 they
-show none ($\kappa = 0.000$ [$-0.176$, $+0.176$]). On the same 40 claims and the same
-pages \texttt{gpt-oss-120b} was right on 18, $+20.0$ points [$+5.0$,
-$+35.0$]. It is one of three hosted models to beat the 3B by an interval
-above zero, and every claim and source it read left the machine. No
-self-hosted model tried could be told apart from the 3B. Searching the
-live web for a claim's checkable point gave $+10.0$ points [$0.0$,
-$+22.5$] over the plain plan, which is not enough to adopt. The earlier
-measurements say where the errors come from. On X-Fact the pipeline
-reached 29.7\% accuracy
-[18.8, 40.6] on the stratified pilot and 19.4\% [13.3, 25.5] on the
-Spanish test split, with a $\kappa$ against gold indistinguishable from
-zero; retrieved evidence added 10.9 points [3.1, 20.3] over the model
-alone on the pilot and nothing measurable on the Spanish test split.
-How it can be quantified is the other half of the question, and that
-half is answered: by the harness's metrics with intervals, the evidence
-conditions, retrieval recall and the stage attribution. On the custom set's test half, on labels mostly written by a model, the default pipeline reached 52.9\% [41.4,
-64.3]: it caught 12 of 15 synthetic refuted claims, but on the natural
-claims agreed with the labels no better than chance ($\kappa = -0.01$),
-calling 18 of 46 supported claims false. A second, wider search for
-verdicts in doubt, tuned on the other half, changed nothing on the
-test half; the tuning loop placed most errors in the 3B model's
-reasoning rather than in the search. The same claims run twice gave the
-same verdict 13 times in 14. The three evidence conditions place the
-gap: on the test half the model alone scored 34.3\%, on the annotator's
-pages 54.3\% (+20.0 points [5.7, 34.3]), and with its own search, two
-days later, 51.4\% --- indistinguishable from the annotator's pages
-($-2.9$ [$-17.1$, $+11.4$]). The search recovers most of what evidence
-is worth to this model; the reading is the limit. Asking the model about
-one source at a time, the default since 22~October, cut its
-\texttt{FALSE} answers to true claims from 17 of 46 to 2 and raised
-selective accuracy from 52.2\% to 66.1\% (+13.9 [0.3, 27.3]), but it
-caught 2 of 15 altered claims instead of 9. A 9B model catches them and
-rarely calls a true claim false, at two to three times the time on a
-processor. Run again on 3~December with one set of switches, the half gave
-the same order: 34.3\% with no evidence, 58.6\% with the search and 57.1\%
-on the annotator's pages, and 68.6\% [57.1, 78.6] for the 9B on the
-search's sources, where always answering \texttt{TRUE} gets 65.7\%.
-The custom set's figures describe a development set: 35 of the 55
-natural test claims carry a label no person reviewed. What RQ2 cannot
-answer is how accurate the system is on constructive news or in Spanish.
-No set with people's labels covers either.
+\paragraph{RQ2 --- Verifying.} \emph{The claims can be verified
+automatically and the verification quantified; the verdicts of the local
+model are not yet good enough to use unchecked.} The pipeline selects
+claims, searches the open web and returns a verdict that cites and
+quotes its sources, and on AVeriTeC evidence dated from the claim's day
+on is refused wherever a date shows it; the harness measures it with intervals, under three
+evidence conditions, with retrieval recall and the attribution of each
+error to a stage. On AVeriTeC's first 100 development claims the 3B
+verifier was right on 54.0\% [44.0, 64.0] against 58.0\% for always
+answering \emph{Refuted}, and on the 140 balanced claims on 30.7\%
+[22.9, 38.6] against 25.0\%: on people's labels it is not told apart
+from a constant answer. On the live web, of four search plans on 40
+claims, searching for a claim's checkable point gained $+10.0$ points
+[$0.0$, $+22.5$] over the plain one, not enough to adopt. On the custom
+set's test half, read in one sitting on 3~December, the 3B was right on
+34.3\% with no evidence, 58.6\% with its own search and 57.1\% on the
+annotator's pages, where always answering \texttt{TRUE} gets 65.7\%; a
+9B model on the same sources reached 68.6\% [57.1, 78.6]. Asking the
+model about one source at a time, the default since 22~October, cut its
+\texttt{FALSE} answers to true claims from 17 of 46 to 2, and caught 2
+of 15 altered claims instead of 9. The attribution places most errors in
+the reading rather than in the search. What RQ2 cannot answer is how
+accurate the system is on constructive news or in Spanish against
+people's labels collected blind: no such set exists, and the custom
+set's labels, though reviewed, describe a development set.
 
-\paragraph{RQ3 --- Person and model.} \emph{In one decision of three, and
-not close.} Choosing what to publish was compared blind on 18 rounds:
-the model and the editor agree a little more than chance ($\kappa = 0.19$
-[0.04, 0.34]), and about three in ten of the model's picks were the
-editor's (0.29 [0.17, 0.41]). There is one editor, and their picks are
-what they sent to analysis. The other two comparisons can no longer be made. The review
-of the AI pass's 108 labels was cut and the labelling tool removed before
-the annotator's blind re-label, so there is no agreement between the AI
-pass and the annotator and no self-agreement as a ceiling. The system's own consistency is measured: 13 of 14 verdicts the same on a second run ($\kappa = 0.84$
-[0.44, 1.00]), the one change coming from different evidence.
+\paragraph{RQ3 --- The verdict, person and model.} \emph{Larger hosted
+models come closer to people's verdicts than the local one, by an amount
+these samples cannot pin down; the distance that remains is mostly the
+reader's, not the evidence's.} On AVeriTeC's 140 balanced claims, every
+model reading the same 670 sources, the local 3B agreed with the
+people's verdict on 43 ($\kappa$ 0.076 [$-0.012$, $+0.165$]),
+\texttt{qwen3.8-27b} on 55, the two gpt-oss models on 51 each. Only
+\texttt{qwen3.8-27b}'s lead has an interval above zero, $+8.6$ points
+[$+0.7$, $+16.4$], and it cannot be told apart from
+\texttt{gpt-oss-120b}'s; no self-hosted alternative came closer than
+the 3B. The first 40 of those claims had put the gpt-oss models 20
+points ahead; the next 100 did not, which is the clearest lesson of this
+work about samples of this size. On the custom set the search found
+evidence as good to the 3B as the annotator's own pages ($-1.4$ points
+[$-14.3$, $+11.4$]), and a 9B reading the 3B's sources was right on 48
+of 70 against 41, so the remaining distance lies in the reader. A model
+read again on the same claims gave the same verdict 13 times in 14
+($\kappa = 0.84$ [0.44, 1.00]). The author reviewed and kept all 108
+labels the AI pass had proposed, with each proposal in view, so a blind
+agreement between a model and a person applying the same guide was not
+measured.
 
-\paragraph{RQ4 --- The system.} \emph{Partly, and the person is still
-needed at every step.} The system takes on the reading of the sources
-and a first ordering of what it finds; about two in three of the claims
-it proposes are checkable (precision 0.64 [0.57, 0.70], lower in
-Spanish); and its verdicts are not yet reliable enough to be used
-without checking. On the custom test half, asked one source at a time,
-it commits to 84.3\% of the claims and is right on 66.1\% of those:
-44.3\% [32.9, 55.7] of its verdicts would be usable without re-checking,
-and 28.6\% [18.6, 38.6] are confidently wrong. A claim takes about 45
-to 60~s on a desktop processor, or 14--18~s at some 17 points less
-accuracy.
-These four figures are on labels mostly unreviewed, and describe a
-development set. No time per fact was recorded, so the share of a
+\paragraph{RQ4 --- The pipeline.} \emph{The stages hold together, the
+written article is partly faithful to its sources, and a person is still
+needed at every step that judges.} The lake's integrity check found no
+error in 1{,}564 records; every one of the 59 articles sent from a
+discovery round was followed through every stage, each that stopped was
+a reported failure or a recorded decision, and the reader serves exactly
+the 27 publishable Positive articles. One joint did not hold, the last:
+one draft cited its sources in a bracket no later stage reads, so its
+own check checked nothing and it stayed approvable; it was found by the
+writing evaluation and fixed in the code the same day. \pending{RQ4's answer on the writing: the share of a draft's facts its sources support and its citation recall and precision, with intervals, in one or two sentences; from \texttt{backend/data/evaluation/experiments/writing/result.json}.}
+Where the person is needed: about one claim in three the selector
+proposes is not worth checking (precision 0.64 [0.57, 0.70]); on the
+custom half 44.3\% [32.9, 55.7] of the 3B's verdicts would be usable
+without re-checking and 28.6\% [18.6, 38.6] are confidently wrong; and
+16 of 43 admitted articles from reputable outlets came back
+\texttt{FALSE}, most likely misjudged, and were kept unpublished, as the
+rule says. No time per fact was recorded, so the share of a
 journalist's time the system saves was not measured and is not claimed.

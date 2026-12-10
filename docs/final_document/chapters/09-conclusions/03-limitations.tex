@@ -10,11 +10,14 @@
 \label{sec:limitations}
 
 \paragraph{What the evaluation cannot show.} The threats of
-Section~\ref{sec:threats} bound every result. In short: the custom set
-is small, labelled by one person with an AI pass still to be reviewed,
-drawn from the claims the system's own selector proposes, and its
-refuted class is synthetic; the external benchmark is political and
-years old; and no search can be repeated.
+Section~\ref{sec:threats} bound every result. In short: every sample is
+small, so only differences of fifteen points or more show; the custom
+set was labelled by one person, most of it by reviewing a model's
+proposals with them in view, is drawn from the claims the system's own
+selector proposes, and its refuted class is synthetic; AVeriTeC is in
+English and not about constructive news; the writing was judged by one
+automatic judge, checked on twenty sentences; and no search can be
+repeated.
 
 \paragraph{Known limitations of the system.}
 \begin{itemize}
@@ -32,17 +35,26 @@ years old; and no search can be repeated.
     catches a page about something else; it does not catch a page about
     the same subject making a different claim. That judgement is the
     model's, enforced but unmeasured.
-    \item \textbf{Ratings for 37 domains only.} Every other domain gets a
+    \item \textbf{Ratings for 65 domains only.} Every other domain gets a
     neutral default, flagged as unrated.
     \item \textbf{Thresholds reasoned, not fitted.} The pertinence gate,
     the ranking and confidence weights and the claim selector's
     thresholds were set by reasoning, because no labelled set existed;
     tuning them on the tuning split is left for the end if time allows.
-    \item \textbf{Housekeeping.} Jobs are kept in memory without
-    eviction; the analysis cache never expires and also caches
-    rejections, although verdicts depend on today's web; and URLs are
-    compared as plain strings, so tracking parameters make the same
-    article look new.
+    \item \textbf{Housekeeping.} Since 20~October finished jobs are
+    evicted past a limit (200, each still answering from its journal),
+    a cached analysis expires after a week, rejections included, and an
+    article is recognised by its host and path rather than by its
+    address as typed. That assumes no source names its articles by a
+    query string, and within its week a cached verdict does not see
+    what the web has said since.
+    \item \textbf{No reader has tried it.} The reader's Spanish and
+    Catalan were written by the AI and not read by a native speaker; no
+    reader was observed using it, and no screen reader was tried. Only
+    automated checks were made: the contrast of every verdict colour,
+    and on 1~December an axe run (WCAG~2.1 A and AA) on the feed, an
+    article, the guide and a story, in three languages and both themes,
+    with no violation. These studies left the plan on 7~December.
     \item \textbf{Never deployed.} The cloud infrastructure has only been
     applied to an emulator, and the scraper does not read
     \texttt{robots.txt}.

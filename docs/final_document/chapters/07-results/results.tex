@@ -1,25 +1,28 @@
 % ============================================================
 % Chapter 7: Results
 % Included from main.tex
-% Sections follow the research questions as the author fixed them on
-% 14 October 2026 (Section~\ref{sec:research-questions}); the files
-% were renumbered on 16 October from the earlier three-question plan.
+% Sections follow the research questions as reformulated on 7 December
+% 2026 (Section~\ref{sec:research-questions}): RQ1 finding and choosing,
+% RQ2 checking, RQ3 the verdict on fixed evidence, RQ4 the joined pipeline.
 % ============================================================
 
 \chapter{Results}
 \label{ch:results}
 
-This chapter reports what has been measured as of 1~December~2026 and
-says plainly where a measurement has not been made. It opens with the
-main verification results, on AVeriTeC, whose labels were written by
-people, and then goes question by question. Two kinds of result are
-distinguished throughout: those measured against a person's judgement,
-and those measured against labels assigned by the AI labelling pass.
-That pass labelled 108 of the custom set's 139 claims, and the review
-planned for them (Section~\ref{subsec:custom-procedure}) was cut on
-17~November, when the set was frozen. Those labels will therefore stay
-unreviewed. The custom set is read as a development set, for what it
-shows about the pipeline's parts, and not as its accuracy.
+This chapter reports what had been measured by 7~December~2026 and says
+plainly where a measurement was not made. It opens with the main
+verification results, on AVeriTeC, whose labels were written by people,
+and then goes question by question. Every figure is read as the method
+of Chapter~\ref{ch:evaluation} prescribes: with its interval, beside a
+trivial baseline, and on samples that are small --- tens to a hundred
+and forty claims, a few hundred sources, twenty drafts --- so that a
+difference of a few points is reported as not found rather than as
+absent. The custom set's labels are the annotator's: 31 written by the
+annotator and 108 proposed by the AI labelling pass and reviewed by the
+annotator, who kept them all (Subsection~\ref{subsec:custom-procedure}).
+The custom set is still read for what it shows about the pipeline's
+parts rather than as its accuracy on constructive news: it is small, it
+was read when the verifier was chosen, and its review was not blind.
 
 \input{chapters/07-results/00-averitec}
 

@@ -8,9 +8,10 @@
 \subsection{In Scope}
 
 \begin{itemize}
-    \item \textbf{Discovery and selection} of articles from 33 enabled
-    news sources (20 in English, 13 in Spanish) grouped into five topic
-    groups --- society, science, environment, culture and health ---
+    \item \textbf{Discovery and selection} of articles from a catalogue
+    of 65 news sources (42 in English, 23 in Spanish; 57 enabled,
+    Appendix~\ref{app:sources}) grouped into five topic groups ---
+    society, science, environment, culture and health ---
     with a screen for the publication's mission, a ranking of the
     candidates and a choice by a person or a language model.
     \item \textbf{Extraction} of article text and metadata through a
@@ -26,17 +27,17 @@
     \item \textbf{Storage}: a three-layer data lake with lineage, a
     vector store and a graph database written by every analysis.
     \item \textbf{Evaluation}: AVeriTeC as the main benchmark, a pilot
-    on X-Fact, a development set from the system's domain (31 of its 139
-    labels by the annotator, 108 by a model and unreviewed), an
-    evaluation harness, and experiments on the stages before the
-    verdict.
+    on X-Fact, a custom set of 139 claims from the system's domain (31
+    labelled by the annotator, 108 proposed by a model and reviewed by
+    the annotator), an evaluation harness, experiments on the stages
+    before the verdict, a trace of every article through the joined
+    pipeline, and the faithfulness of the drafts it writes.
     \item \textbf{A reader view} of the published articles, and a
     deployment to Google Cloud designed and checked against a local
     emulator.
     \item \textbf{Writing a new article} from an analysed one, its
     related news and its fact-checks; reviewing, rewriting and
     publishing it to the reader with the AI disclosed
-    (Section~\ref{sec:dev-writing}). Built on 15~October~2026; it
-    answers none of the research questions and is described, not
-    evaluated.
+    (Section~\ref{sec:dev-writing}). Built on 15~October~2026, and
+    evaluated on twenty drafts as the last stage of the pipeline (RQ4).
 \end{itemize}

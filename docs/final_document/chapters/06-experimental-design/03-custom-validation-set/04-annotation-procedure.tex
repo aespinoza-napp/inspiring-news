@@ -71,14 +71,36 @@ the merged file is derived from them.
 daily batches, a share of the claims was first labelled by a large
 language model (Claude, by Anthropic) working through the same form,
 under the same guide and rules, with the evidence it relied on cited
-in the note. Every such record says so at the start of its note
-(``AI label \ldots{} not yet checked by the human annotator''), so it
+in the note. Every such record said so at the start of its note
+(``AI label \ldots{} not yet checked by the human annotator'') until it
+was reviewed, and says so since in a review record of its own, so it
 can be told from the annotator's own at any time. None of these labels
 counts as gold until the annotator has reviewed it and kept or changed
 it; the agreement between the AI pass and the annotator's review is
-not discarded but reported, since it measures exactly what RQ3 asks
-(Section~\ref{sec:rq-metrics}). The language model used for this pass
+not discarded but reported. The language model used for this pass
 is not the one the system uses to produce verdicts, so the gold set is
 not labelled by the model it evaluates; it is, nonetheless, labelled
 in part by a model, which is why the review is a condition of the set
 and not an option.
+
+\paragraph{The review.} The labelling tool was removed when the set was
+frozen on 17~November, before the review had been made through it. The
+annotator reviewed the 108 labels the AI pass had proposed --- 78 natural
+claims and the 30 synthetic ones --- by 7~December 2026, against each
+claim and the evidence cited in its note, and kept every one, so every
+label of the set is now the annotator's own or one the annotator
+reviewed. Two things follow. The review was made with the proposed label
+in view, and an annotator who sees a proposal is anchored by it, as an
+editor is by a model's picks (Section~\ref{sec:results-rq1}): the review
+validates the labels, but its agreement of 108 in 108 is not a blind
+measure of how often a model and a person applying the same guide
+agree. On 8~December the marker left the 108 notes, and each record
+gained a review record (\texttt{labelReview}) naming the pass that
+proposed the label and when, the annotator who kept it, and that the
+review was not blind; no label changed, and the review is described in
+\path{backend/data/evaluation/label-review.md}. The same day Claude checked
+every label against the evidence its note records and found each
+consistent; the four notes that had asked for a second look were settled
+against their sources (two TRUE labels held, two UNVERIFIED stood). That
+check comes from the model family that proposed the labels, so it guards
+against slips, not against the model's own way of reading a claim.

@@ -3,29 +3,138 @@
 %   Section: Planning
 %     Subsection: Milestones
 % Included from chapters/03-project-management/02-planning/planning.tex
+% Checked on 7 December 2026 against the FIB regulations (Normativa
+% del treball de fi d'estudis de la FIB, June 2025): Arts. 8-12, and
+% Section 8 (Arts. 61-65) for the MDS.
 % ============================================================
 
 \subsection{Milestones}
 \label{subsec:milestones}
 
-Besides the project's own milestones (labels settled on 30 October,
-harness ready on 9 November), the FIB regulations fix three:
+\paragraph{What the regulations ask of an MDS thesis.} The FIB
+regulations fix two milestones for a master's thesis of the MDS: the
+initial milestone exists only for the bachelor's degrees that include it
+(Art.~8), so the MDS has the follow-up and the final one.
 
 \begin{itemize}
-    \item \textbf{Follow-up milestone} (Art.~9): a report on the state
-    of the work, presented to the director at about half of it, and
-    evaluated positively at least one month before the defence. After
-    it, the project's data can no longer be changed, and
-    confidentiality can no longer be requested (Art.~15).
-    \item \textbf{Final report accepted} by the director at least
-    seven days before the defence (Art.~10).
-    \item \textbf{Defence} in public before a panel of three members
-    of the FIB teaching staff (Art.~11).
+    \item \textbf{Follow-up milestone} (Arts.~8 and~9), mandatory for
+    every degree: a report on the state of the work, presented to the
+    director at about half of it, and evaluated positively at least one
+    month before the defence. After it, the project's data can no longer
+    be changed, and confidentiality can no longer be requested
+    (Art.~15).
+    \item \textbf{Final milestone} (Art.~10): the final report, accepted
+    by the director at least seven days before the defence, and its
+    public defence before a panel of three members of the FIB teaching
+    staff (Art.~11). For the MDS the whole report is in English
+    (Art.~61), and the sustainability and ethics analysis is assessed
+    through the gender competence (Art.~65;
+    Chapter~\ref{ch:sustainability}): inclusive language, references and
+    examples in the report and the defence, recommended to weigh up to
+    20\% of the grade; and the ethics of managing and analysing the data
+    and the biases found in the data and the processes, assessed with
+    the other technical competences and able to weigh up to the whole
+    grade.
 \end{itemize}
-The project's working targets, set on 14~October, are a full draft to
-the director by about 10~December~2026 and the remaining weeks for the
-corrections the review asks for, with the end of the plan on
-31~December.
-\pending{the official dates of the follow-up milestone, the delivery
-and the defence, once the defence period is chosen; check FIB's deposit
-date and the director's reading time against the 10~December draft.}
+
+The regulations do not ask an MDS report for a planning section, a
+Gantt chart or a budget: Art.~12 leaves the report's format free and
+recommends a list of chapters without them, and Section~8 adds none. A
+section of project management and planning is mandatory for the MEI
+(Art.~39), not for the MDS. This chapter keeps them anyway, because the
+plan and how it changed explain the order in which the pipeline was
+built and why some of its stages were evaluated and others only shown.
+
+\paragraph{The project's own milestones.} The plan of 30~September set
+its own: labels settled on 30~October and the harness ready on
+9~November, with a full draft to the director by about 10~December and
+the end of the plan on 31~December. The labels were frozen on
+17~November and reviewed by 7~December; the harness was ready in parts
+from 20~October; and on 7~December the author set the delivery for
+17~December 2026, which moved the end of the plan two weeks earlier.
+\pending{the official dates of the follow-up milestone and of the
+defence, once the defence period is chosen; the director's acceptance
+must come at least seven days before the defence (Art.~10).}
+
+\subsection{The Plan as Executed}
+\label{subsec:gantt-executed}
+
+Figure~\ref{fig:gantt-executed} shows what was done and when, one row
+per stage of the pipeline in the order the data flows through it, from
+the sources to the written draft, with the evaluation of each stage
+beside it. Read against the plan of Figure~\ref{fig:gantt}, it shows
+the two changes that shaped the project: the stages were built earlier
+than planned (October rather than November and December), and the
+evaluation took the time the plan gave to building, moving from the
+custom set to AVeriTeC on 5~November and ending with the joined
+pipeline and its drafts in December.
+
+\begin{landscape}
+\begin{figure}[p]
+\centering
+\begin{adjustbox}{max width=\linewidth, max totalheight=0.88\textheight}
+\begin{ganttchart}[
+    time slot format=isodate,
+    x unit=0.075cm,
+    y unit title=0.6cm,
+    y unit chart=0.46cm,
+    hgrid={*1{draw=black!8}},
+    title/.append style={fill=black!8, draw=black!30},
+    title label font=\footnotesize\bfseries,
+    bar label font=\footnotesize,
+    group label font=\footnotesize\bfseries,
+    milestone label font=\footnotesize\itshape,
+    bar/.append style={fill=ganttdone, draw=ganttdone!70!black},
+    bar height=0.55,
+    group/.append style={fill=black!70},
+    group height=0.25,
+    group peaks height=0.15,
+    group peaks width=2,
+    milestone/.append style={fill=BrickRed, draw=BrickRed!70!black},
+    milestone height=0.55,
+    today=2026-12-07,
+    today label={\footnotesize 7 Dec},
+    today rule/.style={draw=BrickRed, dashed, thick},
+]{2026-06-01}{2026-12-20}
+\gantttitlecalendar{month=name} \\
+\ganttgroup{Foundations}{2026-06-01}{2026-09-28} \\
+\ganttbar{Scraping, enrichment, fact-checking v1, job API}{2026-06-01}{2026-07-31} \\
+\ganttbar{Stabilising, testing, scraping strategies; audit 21 Sep}{2026-09-01}{2026-09-28} \\
+\ganttgroup{Finding and choosing (RQ1)}{2026-09-29}{2026-12-07} \\
+\ganttbar{Topic groups, mission screen, ranking, alignment}{2026-10-05}{2026-10-13} \\
+\ganttbar{Discovery days 1--3, trending lens, source checks}{2026-10-20}{2026-12-02} \\
+\ganttbar{Blind rounds: the editor, then the AI}{2026-10-20}{2026-12-07} \\
+\ganttgroup{Checking (RQ2)}{2026-09-29}{2026-11-17} \\
+\ganttbar{Admission, claims, search, ranking, verifier, aggregation}{2026-09-29}{2026-10-22} \\
+\ganttmilestone{One source at a time (22 Oct)}{2026-10-22} \\
+\ganttbar{Independence of sources, search engines, entities after the check}{2026-11-03}{2026-11-17} \\
+\ganttgroup{Evaluation (RQ2, RQ3)}{2026-09-29}{2026-12-07} \\
+\ganttbar{Custom set labelled; split frozen 19 Oct}{2026-09-29}{2026-10-19} \\
+\ganttbar{X-Fact pilot; harness, attribution, test half}{2026-10-13}{2026-10-22} \\
+\ganttbar{AVeriTeC: protocol, store and web runs, eight verifiers}{2026-11-05}{2026-11-26} \\
+\ganttbar{Tuning half again, test half again, labels reviewed}{2026-11-30}{2026-12-07} \\
+\ganttbar{AVeriTeC balanced sample to 140 claims}{2026-12-07}{2026-12-07} \\
+\ganttgroup{Writing (RQ4)}{2026-10-15}{2026-12-13} \\
+\ganttbar{Draft, review, rewrite, publish; the writing models}{2026-10-15}{2026-10-29} \\
+\ganttbar{Draft checked against its sources (MiniCheck)}{2026-11-17}{2026-11-17} \\
+\ganttbar{Writing evaluation: FActScore, ALCE, hand check}{2026-12-07}{2026-12-13} \\
+\ganttgroup{The joined pipeline (RQ4)}{2026-09-08}{2026-12-07} \\
+\ganttbar{Lake with lineage, graph; integrity check and trace (3 Nov)}{2026-09-08}{2026-11-03} \\
+\ganttbar{Every article followed through every stage}{2026-12-07}{2026-12-07} \\
+\ganttgroup{Shown, not evaluated}{2026-10-02}{2026-12-03} \\
+\ganttbar{Reader view, deployment files, CI}{2026-10-02}{2026-10-04} \\
+\ganttbar{News map, universe, editions, site sync, mobile prototype}{2026-10-29}{2026-12-03} \\
+\ganttgroup{Thesis report}{2026-10-01}{2026-12-17} \\
+\ganttbar{Writing the report}{2026-10-01}{2026-12-16} \\
+\ganttmilestone{Draft to the director}{2026-12-10} \\
+\ganttmilestone{Delivery}{2026-12-17}
+\end{ganttchart}
+\end{adjustbox}
+\caption{The plan as executed, one row per stage of the pipeline in the
+order the data flows through it, each with its evaluation. Bars to the
+right of the dashed line (7~December) are planned. Dates from
+\texttt{docs/roadmap.md}, the deviations of Section~\ref{sec:deviations}
+and the repository's history.}
+\label{fig:gantt-executed}
+\end{figure}
+\end{landscape}

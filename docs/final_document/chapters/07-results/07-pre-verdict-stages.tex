@@ -81,9 +81,9 @@ its top group right 83\% [72, 91], and 2\% [0, 5] of articles had no
 topic at the floor --- so the 0.35 floor stays. Society is still the weak
 group: five of its nine articles right, the other four spread over the
 other groups; three of seven culture articles went to environment.
-The topics of most of these articles are the AI pass's and were
-never reviewed, so these figures measure agreement with a model's labels
-and not accuracy.
+The topics of most of these articles were proposed by the AI pass and
+reviewed by the author with the proposal in view, so these figures
+measure agreement with labels a model first chose.
 
 \paragraph{A topic classifier trained on published labels.} On
 17~November a classifier was trained on MN-DS, 10{,}917 news articles
@@ -108,8 +108,9 @@ makes them today (Table~\ref{tab:laya}). By the rule, written before the
 runs, a decision was adopted only if the interval of its primary
 measure lay above zero. \textbf{None did}. Its one clear gain, on whether
 a story is worth offering at all ($+0.140$ [0.028, 0.249]), was not the
-primary measure. All its labels are the AI pass's, so the model learns
-that pass's judgement and is scored against it. The decision that
+primary measure. All its labels were proposed by the AI pass and then
+reviewed, so the model learns that pass's judgement, as the author kept
+it, and is scored against it. The decision that
 matters most for time, what a source says about a claim, was not
 trained.
 
@@ -236,7 +237,7 @@ carrying every detail rose from 5 to 10 of 20 in the tuning batch.}
 \end{table}
 
 These are string matches against details another model chose, measured
-with no search and no verdict, on labels mostly unreviewed, and several
+with no search and no verdict, on the custom set's labels, and several
 claims share an article. None of the five rounds is in the application's
 defaults yet: whether better terms find better pages, and whether that
 changes a verdict, needs a searched run, and searched runs already

@@ -3,7 +3,7 @@
 # anywhere bash does, including Git Bash on Windows where make usually
 # is not installed.
 
-.PHONY: check fast slow graph backend frontend init dev dev-docker stop update-app update-news
+.PHONY: check fast slow graph backend frontend init dev dev-docker stop update-app update-news thesis
 
 check:
 	@./scripts/check.sh all
@@ -48,3 +48,7 @@ update-app:
 
 update-news:
 	@./scripts/update_news.sh
+
+# The thesis's PDF, in a TeX Live container (no LaTeX on this laptop).
+thesis:
+	@./scripts/build_thesis.sh

@@ -12,7 +12,7 @@
 The harness measures what the fact-checker concludes. A second tool
 measures what decides which articles reach it at all --- discovery, the
 selection step, admission and the topic classifier --- which is where
-the answer to RQ1 and part of RQ3 lie. One command runs each experiment:
+the answer to RQ1 lies. One command runs each experiment:
 
 \begin{lstlisting}
 uv run python -m src.evaluation.experiments <experiment> [options]
@@ -64,12 +64,12 @@ Their data are committed with the experiments.
 against --- clearly positive, worth offering, not worth offering, and
 whether a page is an article at all --- were assigned from each
 candidate's title, summary and link. The labels of the 6 and
-9~October rounds were assigned by the AI labelling pass (Claude) and
-have not yet been checked by a person; the P1 items of
-Table~\ref{tab:priorities} require the author to label at least two
-rounds and to run ten blind selection rounds before RQ1 and RQ3 are
-answered. The blind rounds are the 18 the author had sent by 2~December,
-the model run on each afterwards (Section~\ref{sec:results-rq3}); the
+9~October rounds and of the discovery days were proposed by the AI
+labelling pass (Claude) and reviewed by the author, who kept them, by
+7~December; the review was not blind, since the proposals were in view.
+The blind selection rounds are the 18 the author had sent by
+2~December, the model run on each afterwards
+(Section~\ref{sec:results-rq1}); the
 assisted rounds planned beside them were dropped, because an editor who
 has seen the model's picks is partly agreeing with them. Feeds change through the day, so settings are compared
 within one run and repeated on several days for an interval.

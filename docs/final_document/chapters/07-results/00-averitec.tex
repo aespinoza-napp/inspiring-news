@@ -97,7 +97,8 @@ models ran on Groq's free plan.}
     10 claims of 40 each, with $\kappa = 0.000$ [$-0.176$, $+0.176$] on
     this sample.
     \item \textbf{The three gpt-oss models read the same pages better},
-    each by a paired interval that leaves out zero.
+    each by a paired interval that leaves out zero --- on this sample;
+    on 140 claims the lead shrinks below six points (below).
     \texttt{gpt-oss-120b} was right on 10 claims the 3B got wrong and
     wrong on 2 it got right. Their accuracy intervals are also the only
     ones wholly above always-Refuted, which is the protocol's test.
@@ -117,6 +118,68 @@ models ran on Groq's free plan.}
 The gpt-oss models have open weights, but here they ran on someone
 else's servers, to which every claim and its sources were sent. The gain
 was bought with that, not with a better search.
+
+\paragraph{The same readers on 140 claims.} On 7~December the balanced
+sample was taken to all its 140 claims, 35 a label, for every verifier
+that runs on a provider's free plan and for MiniCheck; the 9B (four
+times the 3B's model time) and \texttt{gpt-oss-safeguard-20b} (2{,}000
+tokens a minute) stay at 40. The 3B's store run retrieved the evidence
+for the 100 new claims as for the first 40, 670 sources in all, and
+every reader was replayed on them (Table~\ref{tab:averitec-140}). Every
+temporal audit held. Two of \texttt{qwen3.8-27b}'s claims met the free
+plan's daily cap and were run again once it had refilled; no other claim
+failed.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lcccccrc@{}}
+\toprule
+Balanced 140 claims & Right & Accuracy [95\% CI] & Macro-$F_1$ & Paired with the 3B [95\% CI] & Wrong, definite & Model s & Local \\
+\midrule
+Always \emph{Refuted} & 35 & 25.0\% & 0.100 & --- & 105 & --- & --- \\
+\texttt{llama3.2:3b} & 43 & 30.7\% [22.9, 38.6] & 0.251 & --- & 80 & 26.9 & yes \\
+MiniCheck-FT5 & 35 & 25.0\% [17.9, 32.1] & 0.163 & $-5.7$ [$-15.7$, $+4.3$] & 33 & 3.8 & yes \\
+\midrule
+\texttt{gpt-oss-120b} & 51 & 36.4\% [28.6, 44.3] & 0.312 & $+5.7$ [$-3.6$, $+15.0$] & 60 & 3.2 & no \\
+\texttt{gpt-oss-20b} & 51 & 36.4\% [28.6, 44.3] & 0.312 & $+5.7$ [$-4.3$, $+15.0$] & 60 & 2.0 & no \\
+\texttt{qwen3.8-27b} & 55 & 39.3\% [31.4, 47.1] & 0.336 & $+8.6$ [$+0.7$, $+16.4$] & 67 & 1.9 & no \\
+\texttt{allam-2-7b} & 42 & 30.0\% [22.1, 37.9] & 0.223 & $-0.7$ [$-10.0$, $+8.6$] & 82 & 1.4 & no \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\caption[Six verifiers on 140 claims]{Six verifiers on all 140 claims
+of the balanced sample and the same 670 sources (7~December), the first
+40 of them those of Table~\ref{tab:averitec-verifiers}. Columns as
+there.}
+\label{tab:averitec-140}
+\end{table}
+
+\begin{itemize}
+    \item \textbf{The lead seen on 40 claims was mostly that sample's.}
+    On the 100 new claims the 3B and both gpt-oss models were each right
+    on 33. At 140 their lead is 5.7 points, and its interval includes
+    zero. The two gpt-oss models reach the same totals by different
+    claims: they gave the same verdict on 114 of the 140.
+    \item \textbf{One reader beats the 3B on 140 claims}:
+    \texttt{qwen3.8-27b}, $+8.6$ points [$+0.7$, $+16.4$], right on 23
+    claims the 3B got wrong and wrong on 11 it got right. It was the one
+    hosted model that did not pass on the first 40 (16 right), and was
+    right on 39 of the next 100. Its interval only just clears zero, it
+    is one of five comparisons with the 3B, and against
+    \texttt{gpt-oss-120b} it gains $+2.9$ points [$-3.6$, $+9.3$]: a
+    better reader than the 3B, but not one that can be told apart from
+    the gpt-oss models.
+    \item \textbf{The protocol's test, an accuracy interval wholly above
+    always-Refuted, is passed by the three larger hosted models} and
+    by none of the others. The 3B's $\kappa$ against the labels is
+    0.076 [$-0.012$, $+0.165$]; \texttt{qwen3.8-27b}'s 0.190 [0.094,
+    0.287] and the gpt-oss models' 0.152 [0.054, 0.249] each.
+    \item \textbf{No self-hosted reader is better than the 3B}.
+    MiniCheck, the most cautious (96 of 140 \texttt{UNVERIFIED}), equals
+    always answering Refuted, and \texttt{allam-2-7b} the 3B.
+\end{itemize}
 
 \paragraph{Four ways of searching the web.} On the same 40 claims the
 whole pipeline, with the 3B verifier, searched the live web behind the
@@ -158,15 +221,22 @@ written. No plan's interval lies wholly above always-Refuted.
 \paragraph{Where the limit is.} On the live web the plain plan scored as
 on the knowledge store (11 and 10 of 40; $+2.5$ points [$-12.5$,
 $+17.5$]), while a stronger reader on the store's fixed pages gained 20
-points. The verifier is the first limit shown here. The search is a
+points on those 40 claims, and 6 to 9 points on all 140
+(Table~\ref{tab:averitec-140}). The verifier is the first limit shown
+here. The search is a
 second one that this comparison cannot rule out: the page the annotators
 used was among a claim's search results for 5--8\% of the claims, and
 never among the sources the model was given.
 
 \paragraph{What these results do not say.} Forty claims are one sample,
-read once, and most accuracy intervals are about 30 points wide. They
-show that some models read these sources better than the 3B, not by how
-much over the whole split. A hosted model may also have seen these
+read once, and most accuracy intervals on them are about 30 points wide;
+on 140 they are about 16. The two readings of the same sample disagree:
+the lead of three hosted models on the first 40 claims did not recur on
+the next 100, and the model that leads on 140 trailed them on 40. What
+holds on both is that the 3B and the self-hosted alternatives are not
+told apart from a constant answer, and that larger hosted models read
+the same sources somewhat better, by an amount these samples cannot
+pin down. The live-web comparison was made on the first 40 claims only. A hosted model may also have seen these
 public fact-checks in training, and no temporal gate reaches what a
 model remembers: in an earlier ten-claim comparison a hosted model
 scored higher with no evidence than with it

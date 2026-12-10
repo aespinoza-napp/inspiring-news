@@ -9,7 +9,7 @@
 \section{Context}
 \label{sec:context}
 
-Three problems of today's news meet in this work.
+Three problems of today's news, and one change in how news is made, meet in this work.
 
 \paragraph{False information travels faster than its correction.}
 On Twitter between 2006 and 2017, false stories reached more people,
@@ -41,9 +41,25 @@ together with the responses to them, keeping journalism's core
 functions while applying what positive psychology has learned about
 how news affects its audience \cite{mcintyre2017constructive}.
 
+\paragraph{Newsrooms are automating parts of their work.} Software has
+written routine news from structured data for over a decade --- results,
+earnings, weather --- and the field calls it automated or algorithmic
+journalism \cite{carlson2015robotic,dorr2016mapping,graefe2016guide}.
+Language models have widened what can be automated to tasks that used to
+need reading: monitoring sources, summarising, drafting, checking
+\cite{diakopoulos2019automating,beckett2019newpowers,simon2024ainews}.
+What newsrooms report is less a replacement of journalists than a
+retooling of their work, with the risks of that work moving to whoever
+supplies the tools \cite{simon2024ainews}, and journalists who tried
+automated writing found it fast and narrow, dependent on its data and
+blind to what the data did not hold \cite{thurman2017robowriting}.
+
 The project behind this thesis starts from the combination of the
-three: a source of constructive news on chosen topics whose claims are
-checked against real evidence before they are published, and whose
-verdicts can be inspected by whoever reads them. This thesis builds
-and evaluates the first part of that project --- finding the news and
-verifying it --- and leaves its distribution to future work.
+four: a newsroom of constructive news on chosen topics, in which the
+work of finding the stories, checking their claims and writing them up
+is done by a pipeline, and in which every verdict and every sentence can
+be traced to the evidence behind it. This thesis is a \emph{proof of
+concept} of that newsroom: it builds the pipeline end to end, from the
+sources to a written and checked draft, and evaluates it stage by stage
+against a person wherever a person takes the same decision. Its
+distribution to readers is shown and left to future work.
