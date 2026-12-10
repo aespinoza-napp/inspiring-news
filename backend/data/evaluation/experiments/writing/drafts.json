@@ -1,0 +1,647 @@
+{
+ "writer": "openai/gpt-oss-120b",
+ "drafts": [
+  {
+   "articleId": "914c7533e53a8b35",
+   "draftId": "a94a1875192f00ad",
+   "language": "en",
+   "model": "openai/gpt-oss-120b",
+   "error": null,
+   "seconds": 10.0,
+   "status": "written"
+  },
+  {
+   "articleId": "f1bbf4685beaa3b9",
+   "draftId": "25fde31400e7d005",
+   "language": "en",
+   "model": "openai/gpt-oss-120b",
+   "error": null,
+   "seconds": 160.3,
+   "status": "written"
+  },
+  {
+   "articleId": "859d6694818c7761",
+   "draftId": "cb99292c4148ae3d",
+   "language": "es",
+   "model": "openai/gpt-oss-120b",
+   "error": null,
+   "seconds": 130.2,
+   "status": "written"
+  },
+  {
+   "articleId": "61a1342e849d1673",
+   "draftId": "1d1663f404e9378d",
+   "language": "es",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: rate limit, retry after 1499 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 190.4,
+   "status": "capped"
+  },
+  {
+   "articleId": "61a1342e849d1673",
+   "draftId": "711b276204ad6606",
+   "language": "es",
+   "model": "openai/gpt-oss-120b",
+   "error": null,
+   "seconds": 180.3,
+   "status": "written"
+  },
+  {
+   "articleId": "3079da9c82c246f6",
+   "draftId": "ad5bd14757b30ca8",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: rate limit, retry after 1799 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 190.4,
+   "status": "capped"
+  },
+  {
+   "articleId": "3079da9c82c246f6",
+   "draftId": "1e53a67c78a1dfc6",
+   "language": "en",
+   "model": "openai/gpt-oss-120b",
+   "error": null,
+   "seconds": 100.2,
+   "status": "written"
+  },
+  {
+   "articleId": "88d00b2e740075b4",
+   "draftId": "9ca5115848e30311",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: rate limit, retry after 2277 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 190.4,
+   "status": "capped"
+  },
+  {
+   "articleId": "88d00b2e740075b4",
+   "draftId": "526a82f08a5a54bd",
+   "language": "en",
+   "model": "openai/gpt-oss-120b",
+   "error": null,
+   "seconds": 100.2,
+   "status": "written"
+  },
+  {
+   "articleId": "d9a6c2b9e84d58c8",
+   "draftId": "3c630ccea680f099",
+   "language": "es",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: rate limit, retry after 1520 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 200.4,
+   "status": "capped"
+  },
+  {
+   "articleId": "d9a6c2b9e84d58c8",
+   "draftId": "ecf9230bf467e0ff",
+   "language": "es",
+   "model": "openai/gpt-oss-120b",
+   "error": null,
+   "seconds": 210.4,
+   "status": "written"
+  },
+  {
+   "articleId": "69937e15dc665cdf",
+   "draftId": "bcae614f808d3ccb",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: rate limit, retry after 1704 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 200.4,
+   "status": "capped"
+  },
+  {
+   "articleId": "69937e15dc665cdf",
+   "draftId": "b0e83e661a803825",
+   "language": "en",
+   "model": "openai/gpt-oss-120b",
+   "error": null,
+   "seconds": 150.3,
+   "status": "written"
+  },
+  {
+   "articleId": "73d2cd43c87e3b0d",
+   "draftId": "146a33aa3912446c",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: rate limit, retry after 3084 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 210.5,
+   "status": "capped"
+  },
+  {
+   "articleId": "73d2cd43c87e3b0d",
+   "draftId": "2efb16fbe9287a84",
+   "language": "en",
+   "model": "openai/gpt-oss-120b",
+   "error": null,
+   "seconds": 160.7,
+   "status": "written"
+  },
+  {
+   "articleId": "b5c88a6b8bfee88a",
+   "draftId": "744cb1f58762c42c",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: rate limit, retry after 2330 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 190.4,
+   "status": "capped"
+  },
+  {
+   "articleId": "b5c88a6b8bfee88a",
+   "draftId": "3f8a1fad8ab80ca4",
+   "language": "en",
+   "model": "openai/gpt-oss-120b",
+   "error": null,
+   "seconds": 120.2,
+   "status": "written"
+  },
+  {
+   "articleId": "80cacea2be87e6d8",
+   "draftId": "ef04f21863bdb14f",
+   "language": "es",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: rate limit, retry after 2631 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 190.4,
+   "status": "capped"
+  },
+  {
+   "articleId": "80cacea2be87e6d8",
+   "draftId": "bf0f7b9a8f9b5f8e",
+   "language": "es",
+   "model": "openai/gpt-oss-120b",
+   "error": null,
+   "seconds": 130.2,
+   "status": "written"
+  },
+  {
+   "articleId": "a261e553e55724f7",
+   "draftId": "1b4764d30fd5d468",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 372 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 340.6,
+   "status": "capped"
+  },
+  {
+   "articleId": "a261e553e55724f7",
+   "draftId": "20347ecdf6588d21",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, unreachable (APIConnectionError)). Is the LLM server running, and is the model pulled?",
+   "seconds": 420.8,
+   "status": "failed"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "e195c5adfa3c58cd",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: rate limit, retry after 1251 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 350.7,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "7abb0ee5a36fa254",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 178 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 380.8,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "e48d2fb444d4ec79",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 332 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 460.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "a14e89498748af23",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 441 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 410.8,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "0513109ee4049116",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 369 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 440.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "f84006fecf329925",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 490 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 440.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "f3eba8034d32ed2f",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 363 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 450.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "eb6e10bb0cfe9e7c",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 328 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 400.8,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "0b5be1a90ac2ee4c",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 314 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 400.8,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "995a6f683e6a5cd8",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 480 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 460.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "9dc78e31836ba8fa",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 446 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 400.8,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "661fa6d640572610",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 371 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 430.8,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "8e39291b851731a8",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 400 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 450.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "6e7b5753e476397d",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 445 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 440.8,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "2b475a33a173a699",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 295 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 420.8,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "1632d5ecfa0166da",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 397 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 450.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "0ea01b68c5a4b34e",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 373 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 430.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "6d5c2eb0246e95af",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 483 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 410.8,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "a9ef394c1870ec79",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 217 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 400.8,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "c4821ba1476b83f9",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 410 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 450.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "cdcd90a0e0b224ca",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 159 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 420.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "ad571c13b92c1173",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 272 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 460.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "9150c70399b38c24",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 506 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 450.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "5d123266949542c4",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 266 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 430.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "fe892e298e29cc55",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 399 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 440.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "473267a3f5208117",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 252 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 450.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "635264cc8d812433",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 352 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 450.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "d9ff7edd4902a45f",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 372 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 450.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "c966c9b7f7947202",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 359 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 420.8,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "3bf9c10c1a09fa9d",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 436 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 440.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "a99af490ea53d359",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 160 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 420.8,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "b0686e84a10ae337",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 188 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 440.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "4d77ed5c77faa80e",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 281 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 420.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "e11a8cb7b815f918",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 479 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 430.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "40a7b96324e7eb6b",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 271 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 450.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "ad2a09dfd223c08d",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 341 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 460.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "59c39b89a195f253",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 375 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 410.8,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "bba23826eb7d1c68",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 309 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 460.9,
+   "status": "capped"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "draftId": "41eb5380fdcbe4fe",
+   "language": "en",
+   "model": null,
+   "error": "generating failed: The writing model (qwen3.5:4b) could not be reached: qwen3.5:4b unreachable after 1 attempt(s) (Groq: paused, rate limit, retry after 312 s). Is the LLM server running, and is the model pulled?",
+   "seconds": 420.8,
+   "status": "capped"
+  }
+ ],
+ "sample": [
+  {
+   "articleId": "914c7533e53a8b35",
+   "language": "en",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "articleId": "f1bbf4685beaa3b9",
+   "language": "en",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "articleId": "859d6694818c7761",
+   "language": "es",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "articleId": "61a1342e849d1673",
+   "language": "es",
+   "verdict": "TRUE"
+  },
+  {
+   "articleId": "3079da9c82c246f6",
+   "language": "en",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "articleId": "88d00b2e740075b4",
+   "language": "en",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "articleId": "d9a6c2b9e84d58c8",
+   "language": "es",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "articleId": "69937e15dc665cdf",
+   "language": "en",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "articleId": "73d2cd43c87e3b0d",
+   "language": "en",
+   "verdict": "TRUE"
+  },
+  {
+   "articleId": "b5c88a6b8bfee88a",
+   "language": "en",
+   "verdict": "TRUE"
+  },
+  {
+   "articleId": "80cacea2be87e6d8",
+   "language": "es",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "articleId": "a261e553e55724f7",
+   "language": "en",
+   "verdict": "TRUE"
+  },
+  {
+   "articleId": "4090dc375c5105de",
+   "language": "en",
+   "verdict": "TRUE"
+  },
+  {
+   "articleId": "dc80139f2bb5f1e7",
+   "language": "es",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "articleId": "d9849a8bb4857eb0",
+   "language": "en",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "articleId": "5ae283925659b70e",
+   "language": "en",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "articleId": "0ddffb9792d65425",
+   "language": "en",
+   "verdict": "TRUE"
+  },
+  {
+   "articleId": "e0a252e23239fd32",
+   "language": "en",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "articleId": "30952ab2ffcefb91",
+   "language": "en",
+   "verdict": "UNVERIFIED"
+  },
+  {
+   "articleId": "abc5cbc02c514969",
+   "language": "es",
+   "verdict": "UNVERIFIED"
+  }
+ ]
+}
