@@ -20,6 +20,9 @@
 #   ./scripts/check.sh livecheck  the live-conversation listener, no models
 #   ./scripts/check.sh universe   the News Universe app (universe/): typecheck
 #   ./scripts/check.sh universe-e2e  the same app, built, in headless Chrome (needs Chrome)
+#   ./scripts/check.sh wordpress  the universe on a WordPress of its own: the
+#                                 plugin, publishing, the page, the publish
+#                                 trigger - needs Docker and Chrome
 #   ./scripts/check.sh slow       the slow model-stack tests, only
 #   ./scripts/check.sh graph      the graph against a real Neo4j - fails,
 #                                 not skips, when it is not running
@@ -171,6 +174,18 @@ run_universe_e2e() {
   fi
 }
 
+# The universe on the site (2026-12-10): wordpress/inspiring-news-universe on
+# a WordPress in Docker, scripts/publish_universe.py, the page in Chrome. Its
+# own containers on a free port, removed after; not part of `all`.
+run_wordpress() {
+  step "The universe on a WordPress site (Docker, headless Chrome)"
+  if (cd "$ROOT" && python3 scripts/e2e_wordpress.py); then
+    pass "wordpress"
+  else
+    fail "wordpress"
+  fi
+}
+
 # Builds the frontend and needs Chrome, so not part of `all` (like graph,
 # which needs Neo4j). Standard library only.
 run_e2e() {
@@ -204,11 +219,12 @@ case "$TARGET" in
   livecheck) run_livecheck ;;
   universe)  run_universe ;;
   universe-e2e) run_universe_e2e ;;
+  wordpress) run_wordpress ;;
   e2e)       run_e2e ;;
   lake)      run_lake ;;
   all)       run_backend; run_inference; run_frontend; run_livecheck; run_universe ;;
   *)
-    echo "Unknown target '$TARGET'. Use: all | fast | slow | graph | gcp | backend | inference | frontend | livecheck | universe | universe-e2e | e2e | lake" >&2
+    echo "Unknown target '$TARGET'. Use: all | fast | slow | graph | gcp | backend | inference | frontend | livecheck | universe | universe-e2e | wordpress | e2e | lake" >&2
     exit 2
     ;;
 esac

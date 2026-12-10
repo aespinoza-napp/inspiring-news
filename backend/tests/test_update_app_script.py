@@ -132,10 +132,12 @@ def ready(tmp_path, monkeypatch):
         f"WORDPRESS_URL={SITE}\nWORDPRESS_USER=editor\nWORDPRESS_APP_PASSWORD='abcd efgh'\n"
         f"STORAGE_API_KEY=key-secret\nMAP_IMAGES_DIR={tmp_path / 'images'}\n", encoding="utf-8")
 
-    for name in ("WORDPRESS_URL", "WORDPRESS_USER", "WORDPRESS_APP_PASSWORD", "STORAGE_API_KEY", "MAP_IMAGES_DIR", "BACKEND_URL"):
+    for name in ("WORDPRESS_URL", "WORDPRESS_USER", "WORDPRESS_APP_PASSWORD", "STORAGE_API_KEY", "MAP_IMAGES_DIR", "BACKEND_URL",
+                 "UNIVERSE_WORDPRESS_USER", "UNIVERSE_WORDPRESS_APP_PASSWORD"):
         monkeypatch.delenv(name, raising=False)
 
-    made = SimpleNamespace(order=[], export=listing(post(1), post(2)), photos=True, signed=None, env=env)
+    made = SimpleNamespace(order=[], export=listing(post(1), post(2)), photos=True, signed=None, env=env, published=[],
+                           publish_answer={"published": True, "release": "20261210T120000Z-0123abcd", "stories": 2})
 
     def reader(url, user, password):
         made.signed = (url, user, password)
@@ -146,6 +148,16 @@ def ready(tmp_path, monkeypatch):
     monkeypatch.setattr(wordpress_site, "read_site", lambda url, get: made.export)
     monkeypatch.setattr(app, "get_photos", lambda export, folder: made.order.append("photos") or made.photos)
     monkeypatch.setattr(app, "build_prototype", lambda export, shown, folder: made.order.append("prototype") or 2)
+
+    # Step 8 never reaches a real site from a test: these settings name the real one.
+    def publish(map_url, site, log=print, **kwargs):
+        made.order.append("universe")
+        made.published.append((map_url, site.url, site.user, site.password))
+        if isinstance(made.publish_answer, Exception):
+            raise made.publish_answer
+        return made.publish_answer
+
+    monkeypatch.setattr(app.publisher, "publish", publish)
 
     def use(backend):
         made.backend = backend
@@ -169,7 +181,9 @@ def test_everything_in_order_and_0_when_the_app_and_the_site_agree(ready, capsys
         # Then the news the pipeline proposes, into the database.
         "POST /imports/news", "GET /imports/news",
     ]
-    assert ready.order == ["photos", "prototype"]
+    # And last the universe, onto the site, from the map just checked.
+    assert ready.order == ["photos", "prototype", "universe"]
+    assert ready.published == [("http://localhost:8000/map", SITE, "editor", "abcd efgh")]
     assert ready.backend.news_sent == {"groups": ["society", "science", "environment", "culture", "health"], "perGroup": 2}
     assert ready.signed == (SITE, "editor", "abcd efgh")
     assert ready.backend.sent["items"] == 2 and ready.backend.sent["posts"][0]["wp_id"] == 1
@@ -470,3 +484,103 @@ def test_the_prototype_is_the_same_every_time(tmp_path):
         made.append((out / "stories.json").read_bytes())
 
     assert made[0] == made[1]
+
+
+# --- On the GitHub runner (2026-12-10, .github/workflows/universe.yml) ---------
+
+
+def test_on_the_updater_it_starts_nothing_and_leaves_the_prototype(ready, monkeypatch, capsys):
+
+    ready.use(Backend(document(post(1), post(2))))
+    monkeypatch.setattr(app, "start_services", lambda base, run=None: pytest.fail("--no-start starts nothing"))
+
+    assert app.main(["--no-start", "--no-prototype", "--no-news"]) == 0
+
+    # The photos still come first; the prototype is left as it is.
+    assert ready.order == ["photos", "universe"]
+    said = capsys.readouterr().out
+    assert "skipped (--no-prototype)" in said and "exactly what the site publishes." in said
+
+
+def test_on_the_updater_a_service_not_answering_stops_it_before_anything_changes(ready, monkeypatch, capsys):
+
+    ready.use(Backend(document(post(1))))
+    ready.backend.health = {"neo4j": {"ok": False}, "inference": {"ok": True}}
+    monkeypatch.setattr(app, "start_services", lambda base, run=None: pytest.fail("--no-start starts nothing"))
+
+    assert app.main(["--no-start", "--no-news"]) == 1
+    assert ready.backend.asked == ["GET /healthz"] and ready.order == []
+    assert "neo4j (--no-start" in capsys.readouterr().err
+
+
+# --- 8. The universe on the site (2026-12-10, scripts/publish_universe.py) --
+
+
+def test_the_universe_s_own_administrator_is_used_before_the_drafts_editor(ready):
+
+    ready.use(Backend(document(post(1), post(2))))
+    ready.env.write_text(ready.env.read_text(encoding="utf-8")
+                         + "UNIVERSE_WORDPRESS_USER=admin\nUNIVERSE_WORDPRESS_APP_PASSWORD=wxyz 1234\n", encoding="utf-8")
+
+    assert app.main(["--no-news"]) == 0
+    assert ready.published == [("http://localhost:8000/map", SITE, "admin", "wxyz 1234")]
+
+
+def test_without_a_password_the_universe_is_skipped_and_said(ready, capsys):
+
+    ready.use(Backend(document(post(1), post(2))))
+    ready.env.write_text(f"WORDPRESS_URL={SITE}\nMAP_IMAGES_DIR=x\n", encoding="utf-8")
+
+    assert app.main(["--no-news"]) == 0
+    assert "universe" not in ready.order
+    assert "8. The universe on the site: skipped (no WordPress administrator" in capsys.readouterr().out
+
+
+def test_no_universe_skips_it(ready, capsys):
+
+    ready.use(Backend(document(post(1), post(2))))
+
+    assert app.main(["--no-news", "--no-universe"]) == 0
+    assert "universe" not in ready.order and "skipped (--no-universe)" in capsys.readouterr().out
+
+
+def test_a_site_without_the_plugin_is_skipped_not_failed(ready, capsys):
+
+    ready.use(Backend(document(post(1), post(2))))
+    ready.publish_answer = app.publisher.NotInstalled(f"{SITE} has no Inspiring News Universe plugin active (wordpress/README.md).")
+
+    assert app.main(["--no-news"]) == 0
+    assert "Skipped: https://inspiringnews.ai has no Inspiring News Universe plugin" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("failure", [
+    "publisher.PublishFailed('The release is 9.0 MB and the site takes 2.0 MB at most')",
+    "export_universe.ExportFailed('/offline: 404')",
+])
+def test_a_universe_that_was_not_published_is_not_complete(ready, capsys, failure):
+
+    ready.use(Backend(document(post(1), post(2))))
+    ready.publish_answer = eval(failure, {"publisher": app.publisher, "export_universe": app.export_universe})
+
+    assert app.main(["--no-news"]) == 1
+    said = capsys.readouterr().out
+    assert "FAILED:" in said and "NOT complete" in said
+
+
+def test_a_universe_of_half_the_posts_is_never_published(ready, capsys):
+
+    # The site publishes two posts and the app shows one.
+    ready.use(Backend(document(post(1))))
+
+    assert app.main(["--no-news"]) == 1
+    assert "universe" not in ready.order
+    assert "Not published: the app and the site do not agree yet (see 6)" in capsys.readouterr().out
+
+
+def test_a_dry_run_says_where_the_universe_would_go_and_sends_nothing(ready, capsys):
+
+    ready.use(Backend(document(post(1), post(2))))
+
+    assert app.main(["--dry-run", "--no-news"]) == 0
+    assert "universe" not in ready.order
+    assert f"8. The universe: would be published to {SITE}." in capsys.readouterr().out

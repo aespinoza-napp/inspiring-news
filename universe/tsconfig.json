@@ -9,6 +9,7 @@
     "dist-e2e",
     "dist-e2e-static",
     "node_modules",
-    "tests"
+    "tests",
+    ".publish-build"
   ]
 }

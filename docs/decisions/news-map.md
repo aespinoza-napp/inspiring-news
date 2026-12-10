@@ -555,6 +555,14 @@ The model benchmark was running (load average 14-16 on 14 threads):
 Named **Inspiring News Universe** since 2026-11-20 (the author); "The News
 Universe" before.
 
+**On the site since 2026-12-10, built and checked, not yet installed there:**
+built static and kept as files by a WordPress plugin, its data exported from
+the backend's answers, search and For you answered in the browser
+(`universe/src/scripts/offline.ts`, the backend's own code ported and held to
+its answers), updated after each publication by a free GitHub run or by
+`update_app.sh` (step 8). Accounts are not in it. `docs/decisions/
+deployment.md`, "The universe on the site"; `wordpress/README.md`.
+
 Asked for by the author after seeing `/map`: keep the distribution, but
 make it feel like a metaverse. That means 3D, in motion, and a separate
 app with an interface of its own; they suggested Astro. Built as

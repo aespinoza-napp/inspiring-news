@@ -3,3 +3,5 @@ dist/
 .astro/
 dist-e2e/
 dist-e2e-static/
+# scripts/publish_universe.py builds a release here, then copies it out.
+.publish-build/

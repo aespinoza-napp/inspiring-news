@@ -24,6 +24,7 @@ compose files' own comments.
 | The lite stack (`docker-compose.lite.yml`) | `docker compose config`, and `./scripts/check.sh gcp` with `stack = "lite"`, 2026-11-26 | Starts backend, caddy, frontend, inference, neo4j and searxng; caps add up to 7.1 GiB; 38 resources apply to Floci, the `.env` renders with Groq's key and the universe's address, the full stack still plans |
 | The seed (`scripts/gcp_seed.sh`, `bootstrap.sh` `seed`) | On scratch volumes and against Floci's Cloud Storage, 2026-11-26 | A dump loads into a fresh volume and opens under another password (25 of 25 nodes); the backend's record without its cache or `users.db`; the download by the VM's REST call. Not yet run on the real data or a real VM |
 | A real Google Cloud deploy | - | **Not done.** Needs a project with billing: "The first deploy: the universe and /discover" below |
+| The universe on the site (`wordpress/`, `.github/workflows/universe.yml`) | `./scripts/check.sh wordpress`, the real universe on a test WordPress, the runner's script rehearsed, 2026-12-10 | Works there; not installed on the site, the workflow never run on GitHub: "The universe on the site" below |
 
 ## The stack, measured (2026-10-01)
 
@@ -473,6 +474,113 @@ analysis without one.
 
 **Left:** the same on a VM, with the Ollama container, and sustained load
 on `/analyze/jobs`.
+
+## The universe on the site (2026-12-10)
+
+Asked for by the author the same day as the design below, with one rule: "as
+little cost as possible". So the universe is **not deployed anywhere of its
+own**: it is plain files on the WordPress site the newsroom already pays for,
+and the work of updating it happens after each publication on a machine that
+exists only for that run. **$0 a month.** Built and checked on the laptop
+against a WordPress of its own in Docker; **not yet installed on
+inspiringnews.ai, and the workflow has never run on GitHub** (it needs `main`
+and the secrets). The runbook is `wordpress/README.md`.
+
+```
+a post published, changed or taken down on WordPress
+  -> the plugin (wordpress/inspiring-news-universe/), 2 min later, one call for several changes:
+     POST api.github.com/.../actions/workflows/universe.yml/dispatches, a fine-grained token
+  -> GitHub's runner (free for a public repository), also daily at 05:23 UTC:
+       publish_universe.py --check: the site's posts and the code against the release it shows
+         unchanged -> stops, in seconds
+       scripts/universe_ci.sh: Neo4j, inference/, the backend, from the last run's state (actions/cache)
+       update_app.sh --no-start --no-prototype --no-news; step 8, publish_universe.py:
+         export_universe.py (the backend's own answers + data/search.json), astro build --base <release>
+         -> the plugin's REST API, an administrator's application password:
+            the new photos into images/, the release zip unpacked beside the others, made current at once
+  -> the page with [inspiring_news_universe]: a frame opening /wp-json/inspiring-universe/v1/open,
+     which sends it to the current release; search and For you answered in the browser
+```
+
+**Why the browser answers search and For you.** They were the only reason
+for a server: everything else a reader sees is the same for every reader
+until the next publication. Over the graph the backend's search has no
+embeddings either (`semantic: "skipped"`), and For you's "meaning" part is
+none, so both are arithmetic over what the map already holds. `GET
+/map/offline` exports the backend's `SearchContext` (each story's folded
+title words, names, topics, claim and source numbers, never a claim's text or
+a URL), and `universe/src/scripts/offline.ts` is `search.py`, `for_you.py` and
+`walk.py` ported line for line: Python's `round()` on the exact binary value,
+CPython 3.12's compensated `sum()`, numpy's pairwise sum, `bincount`, string
+order by code point. `backend/tests/services/news_map/test_offline.py` runs
+both over 48 made-up stories (accents, shared claims, no dates, close
+times), 25 searches and 6 readers and requires the same answers; changing the
+walk's restart by 1% fails it.
+
+**Why releases, and `/open`.** Each publication is a folder of its own
+(`releases/<time>-<content hash>/`), so a reader mid-visit never mixes two,
+nothing needs a cache rule, and the plugin keeps three. The page's frame opens
+`/open`, which redirects to the current one with `no-store`: a page held by a
+cache plugin or a CDN never points at a release since removed. Photos are one
+folder every release shares (only new ones are sent; ones no kept release
+shows are removed), so a release is ~1.3 MB.
+
+**Why the plugin is careful.** A release's scripts run on the site's own
+origin: whoever can send one can act as any visitor, an administrator
+included. So only an administrator's application password is accepted
+(`manage_options`), and a release can only hold the page's kinds of file
+(no `.php`, no hidden file such as `.htaccess`, no path out of its folder,
+unpacked into a staging folder and renamed into place), a photo only the image
+its name says. The publisher refuses to follow a redirect, which would carry
+the password to wherever it points. The universe has its own pair of settings
+(`UNIVERSE_WORDPRESS_USER`, `UNIVERSE_WORDPRESS_APP_PASSWORD`) so the drafts'
+`WORDPRESS_USER` can stay an editor.
+
+**What it does not have.** Accounts (For you keeps what a reader follows in
+their browser), search by meaning, and links to the newsroom's reader pages.
+**A graph built on GitHub holds the posts unchecked**: a verdict from an
+analysis on the laptop (one post's FALSE on 10 Dec) is not in it, so the
+laptop and GitHub should not both publish.
+
+**Measured on 10 Dec.**
+
+- In the browser against the live backend over the dev graph (206 stories,
+  its list of 2 Dec): 22 of 22 searches and 5 of 5 For you lists identical,
+  reasons included.
+- The real universe published to a test WordPress (`wordpress:6-php8.2`):
+  export 3.5 s, 1,512 photos (66.8 MB) sent once, a release of 1.3 MB; a second
+  publish of the same sends nothing; the page in headless Chrome draws all 206,
+  loads the photos from the shared folder, searches, and asks no server but for
+  files.
+- `./scripts/check.sh wordpress` (`scripts/e2e_wordpress.py`, 34 checks): the
+  plugin's refusals, publishing, the page, the call to GitHub against a stub
+  (nothing without a token or for a draft, two posts one call, the token, the
+  branch, taking a post down calls again), three releases kept, an orphan
+  photo removed, uninstalling removes everything.
+- `scripts/universe_ci.sh` rehearsed in a fresh copy of the working tree on the
+  laptop (other ports, beside the dev stack), reading the real site:
+  from nothing, the site's 156 posts brought in (0 failed) in 37 minutes
+  (start 71 s, the photos 190 s, the posts 1,929 s), the app showing exactly
+  what the site publishes; that universe published to the test WordPress in
+  7 s (112 new photos, a 1.1 MB release), and on that graph too 22 of 22
+  searches and 5 of 5 For you lists identical in the browser. Stopped (nothing
+  left running, every file the runner's: 0.6 GB of state, Neo4j 519 MB of
+  it), started again from it: 21 s; an update with nothing new 17-27 s; a
+  second publish sent nothing. It found two things, both fixed: the update
+  needs the backend's Pillow (`update_app.sh`, not the runner's `python3`),
+  and the search file carried the index's version, made of files'
+  timestamps, so every update had been a new release.
+- The site publishes 156 posts on 10 Dec; the dev stack's `site.json` (2 Dec)
+  still lists 206, and its next `update_app.sh` stops to ask for
+  `--allow-removals` (over 10% gone).
+- The workflow: `actionlint` and `shellcheck` clean. Never run on GitHub.
+
+**Not proven until it runs there:** GitHub's runner (Ubuntu 24.04, 4 CPUs,
+16 GB) holding the three models and Neo4j; the cache's size and eviction (an
+entry unused for 7 days is evicted, and the daily run that finds nothing to do
+does not touch it: a later run then starts from nothing, slower, same result);
+the real site's PHP upload limits, its zip extension, and a security plugin
+that may turn application passwords off or close the REST API to visitors.
 
 ## The universe on Google Cloud, not used (2026-12-10)
 
@@ -941,6 +1049,9 @@ healthcheck was a search".
 
 ## What is left
 
+- **The universe on the site, installed**: the plugin on inspiringnews.ai,
+  the first release from the laptop, then the workflow on `main` with its
+  secrets and the site's token (`wordpress/README.md`).
 - **A real `terraform apply`**, then the search check on the VM, then one
   analysis there: "The first real deploy, step by step". Everything after
   "the stack boots on Google Cloud" is unverified until then - the

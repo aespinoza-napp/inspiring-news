@@ -1,0 +1,136 @@
+# The universe on the site (2026-12-10; docs/decisions/deployment.md, "The
+# universe on the site"; wordpress/README.md for setting it up).
+#
+# Started by the site when a post is published, changed or taken down (the
+# WordPress plugin calls workflow_dispatch, about two minutes after), and
+# once a day in case a call was lost. It asks the site first and stops in
+# seconds when neither its posts nor the code changed since the release it
+# shows. Otherwise it brings the posts in (Neo4j, inference/ and the backend
+# on this runner, the state from the last run restored), builds the universe
+# and sends it to the site.
+#
+# Free: GitHub's standard runners cost nothing for a public repository.
+# Needs, under Settings > Secrets and variables > Actions:
+#   secrets   UNIVERSE_WORDPRESS_USER, UNIVERSE_WORDPRESS_APP_PASSWORD
+#             (an administrator and one of its application passwords)
+#   variable  WORDPRESS_URL, if not https://inspiringnews.ai
+# A scheduled workflow runs from the default branch only, and GitHub pauses
+# it after 60 days without activity in the repository (the site's calls
+# still start it).
+
+name: Universe on the site
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Publish even if nothing changed
+        type: boolean
+        default: false
+  schedule:
+    - cron: "23 5 * * *"
+
+permissions:
+  contents: read
+
+# One at a time, and never one cancelled half way: several posts published
+# in a row queue at most one more run, which sees them all.
+concurrency:
+  group: universe
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      WORDPRESS_URL: ${{ vars.WORDPRESS_URL || 'https://inspiringnews.ai' }}
+      UNIVERSE_WORDPRESS_USER: ${{ secrets.UNIVERSE_WORDPRESS_USER }}
+      UNIVERSE_WORDPRESS_APP_PASSWORD: ${{ secrets.UNIVERSE_WORDPRESS_APP_PASSWORD }}
+      FORCE: ${{ inputs.force && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Has anything changed?
+        id: changed
+        run: |
+          if [ "$FORCE" = "true" ]; then
+            echo "update=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          set +e
+          python3 scripts/publish_universe.py --check
+          code=$?
+          set -e
+          case "$code" in
+            0) echo "update=false" >> "$GITHUB_OUTPUT" ;;
+            3) echo "update=true" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$code" ;;
+          esac
+
+      - if: steps.changed.outputs.update == 'true'
+        uses: astral-sh/setup-uv@v6
+
+      - if: steps.changed.outputs.update == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: universe/package-lock.json
+
+      - if: steps.changed.outputs.update == 'true'
+        name: The universe's packages
+        working-directory: universe
+        run: npm ci --no-audit --no-fund
+
+      # The models inference/ loads, about 4 GB: the same until its config changes.
+      - if: steps.changed.outputs.update == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: models-${{ hashFiles('inference/src/config.py') }}
+
+      # The graph, the lake and the photos as the last successful run left them.
+      - if: steps.changed.outputs.update == 'true'
+        name: The state of the last run
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .universe-state
+            backend/data/lake
+            backend/data/imports
+            backend/data/vector_db
+          key: universe-state-${{ github.run_id }}
+          restore-keys: universe-state-
+
+      - if: steps.changed.outputs.update == 'true'
+        name: Start Neo4j, inference/ and the backend
+        run: scripts/universe_ci.sh start
+
+      - if: steps.changed.outputs.update == 'true'
+        name: Bring the posts in and publish the universe
+        run: scripts/universe_ci.sh update
+
+      - if: always() && steps.changed.outputs.update == 'true'
+        name: Stop them
+        run: scripts/universe_ci.sh stop
+
+      - if: success() && steps.changed.outputs.update == 'true'
+        name: Keep the state for the next run
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .universe-state
+            backend/data/lake
+            backend/data/imports
+            backend/data/vector_db
+          key: universe-state-${{ github.run_id }}
+
+      - if: failure()
+        name: The services' logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: universe-logs
+          path: .universe-logs/
+          retention-days: 7
+          if-no-files-found: ignore

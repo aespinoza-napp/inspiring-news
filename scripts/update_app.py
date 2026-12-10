@@ -12,14 +12,17 @@ publication, and it does everything.
    Nobody exports a file. All three are read from backend/.env now, so a
    change needs no restart.
 2. **Starts what it needs**, when it is this machine's and is not running:
-   Neo4j, inference/ and the backend. It stops nothing.
+   Neo4j, inference/ and the backend. It stops nothing. --no-start only
+   checks they answer (the GitHub runner starts its own:
+   .github/workflows/universe.yml).
 3. **Downloads the new photos** and makes their light WebP copies.
 4. **Brings in what is new or says something else** (a new title, text,
    date or address): topics, names and embeddings into the lake and the
    graph, not fact-checked. A post taken down is no longer shown; nothing
    is deleted.
 5. **Rebuilds the mobile prototype** from the same posts: its stories, photos
-   and each story's words, which it reads aloud (Escuchar).
+   and each story's words, which it reads aloud (Escuchar). --no-prototype
+   leaves it as it is.
 6. **Checks the app shows exactly** what the site publishes.
 7. **Brings the news the pipeline proposes into the database**
    (scripts/update_news.py, 2026-12-02): for each topic group, what its
@@ -27,6 +30,15 @@ publication, and it does everything.
    its picks are downloaded, enriched and written to the lake and the graph,
    not fact-checked. What is there already is never fetched or written
    again. The app does not show them (MAP_SITE_ONLY). --no-news skips it.
+8. **Publishes the universe on the site** (scripts/publish_universe.py,
+   2026-12-10), when the app shows exactly what the site publishes: built,
+   with its data as files, sent to the WordPress plugin
+   (wordpress/README.md), which shows it on a page of the site. It needs an
+   administrator's application password (UNIVERSE_WORDPRESS_USER and
+   UNIVERSE_WORDPRESS_APP_PASSWORD, else WORDPRESS_USER and
+   WORDPRESS_APP_PASSWORD); without one, or on a site without the plugin,
+   it is skipped and says so. Nothing is sent when the site already shows
+   the same. --no-universe skips it.
 
 Run it again whenever you like: with nothing new the site's part takes
 seconds, and what failed is tried again. It exits 0 only when the app and
@@ -86,7 +98,9 @@ for folder in (BACKEND, ROOT / "scripts"):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))
 
-import update_news  # noqa: E402 - from scripts/, just put on the path
+import export_universe  # noqa: E402 - from scripts/, just put on the path
+import publish_universe as publisher  # noqa: E402
+import update_news  # noqa: E402
 
 
 class Stop(RuntimeError):
@@ -404,7 +418,16 @@ def update(args) -> int:
 
     print("2. The services", flush=True)
     folder = photos_folder()
-    start_services(base)
+
+    if args.no_start:
+        # The GitHub runner starts its own (.github/workflows/universe.yml):
+        # starting the dev stack there too would be a second Neo4j, empty.
+        missing = missing_services(base)
+        if missing:
+            raise Stop(f"Not answering at {base}: {', '.join(missing)} (--no-start: nothing is started here).")
+        print("  Neo4j, inference and the backend are running.")
+    else:
+        start_services(base)
 
     print("3. What there is to do", flush=True)
     plan = ask(base, export, args, dry=True)
@@ -413,6 +436,10 @@ def update(args) -> int:
     if args.dry_run:
         if not args.no_news:
             print(f"7. The news: would read {update_news.describe(update_news.options_of(args))}.")
+        if not args.no_universe:
+            site = publisher.configured(setting)
+            print(f"8. The universe: would be published to {site.url}." if site else
+                  "8. The universe: would be skipped (no WordPress administrator's application password set).")
         print("Nothing was changed (--dry-run).")
         return 0
 
@@ -434,11 +461,14 @@ def update(args) -> int:
     document, absent, extra = wait_for_the_app(base, export, wait=not failed)
 
     prototype = True
-    try:
-        print(f"  The mobile prototype has {build_prototype(export, document, folder)} stories (the ones with a category and a photo).")
-    except (OSError, ValueError, KeyError) as error:
-        print(f"  FAILED: the mobile prototype was not rebuilt: {error}")
-        prototype = False
+    if args.no_prototype:
+        print("  The mobile prototype: skipped (--no-prototype).")
+    else:
+        try:
+            print(f"  The mobile prototype has {build_prototype(export, document, folder)} stories (the ones with a category and a photo).")
+        except (OSError, ValueError, KeyError) as error:
+            print(f"  FAILED: the mobile prototype was not rebuilt: {error}")
+            prototype = False
 
     local = sum(1 for image in document["articles"]["img"] if image and image.startswith("/images/"))
     print(f"  The app shows {document['count']} stories, {local} with their photo from here.")
@@ -463,15 +493,53 @@ def update(args) -> int:
         print(f"7. The news: {update_news.describe(body)}", flush=True)
         news = update_news.bring_in(base, body, call, pause, Stop)
 
+    universe = publish_the_universe(base, args, agrees=not (failed or absent or extra))
+
     took = f"{time.monotonic() - started:.0f} s"
 
-    if done and news:
+    if done and news and universe:
         print(f"Done in {took}: the app shows exactly what the site publishes"
               + ("." if args.no_news else ", and the news are in the database."))
     else:
         print(f"Finished in {took}, NOT complete: see above, then run it again.")
 
-    return 0 if done and news else 1
+    return 0 if done and news and universe else 1
+
+
+def publish_the_universe(base: str, args, agrees: bool) -> bool:
+    """Step 8. False only when it should have published and did not."""
+
+    if args.no_universe:
+        print("8. The universe on the site: skipped (--no-universe).", flush=True)
+        return True
+
+    site = publisher.configured(setting)
+
+    if site is None:
+        print("8. The universe on the site: skipped (no WordPress administrator's application password set: "
+              "UNIVERSE_WORDPRESS_USER and UNIVERSE_WORDPRESS_APP_PASSWORD, wordpress/README.md).", flush=True)
+        return True
+
+    print(f"8. The universe on the site: {site.url}", flush=True)
+
+    # Never a universe of half the posts: it waits for the run that gets them all.
+    if not agrees:
+        print("  Not published: the app and the site do not agree yet (see 6).")
+        return False
+
+    try:
+        published = publisher.publish(f"{base}/map", site, log=lambda line: print("  " + line.strip()))
+    except publisher.NotInstalled as missing:
+        print(f"  Skipped: {missing}")
+        return True
+    except (publisher.PublishFailed, export_universe.ExportFailed) as failed:
+        print(f"  FAILED: {failed}")
+        return False
+
+    if published["published"]:
+        print(f"  Published: release {published['release']}, {published['stories']} stories.")
+
+    return True
 
 
 def main(argv=None) -> int:
@@ -482,6 +550,10 @@ def main(argv=None) -> int:
     parser.add_argument("--replace-checked", action="store_true", help="bring in again the posts fact-checked before, without their verdict")
     parser.add_argument("--backend", default=os.environ.get("BACKEND_URL", LOCAL), help=f"default {LOCAL}")
     parser.add_argument("--no-news", action="store_true", help="only the site's posts: not the news the pipeline proposes")
+    parser.add_argument("--no-start", action="store_true",
+                        help="never start Neo4j, inference or the backend: stop if one is not answering (the GitHub runner)")
+    parser.add_argument("--no-prototype", action="store_true", help="leave the mobile prototype as it is")
+    parser.add_argument("--no-universe", action="store_true", help="do not publish the universe on the site")
     update_news.add_options(parser)
     args = parser.parse_args(argv)
 
