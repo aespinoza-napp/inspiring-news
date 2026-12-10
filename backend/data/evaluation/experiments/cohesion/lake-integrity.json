@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "records": {
+    "raw": 522,
+    "processed": 522,
+    "exploitation": 520
+  },
+  "runs": 522,
+  "runsComplete": 520,
+  "manifestEntries": 2084,
+  "errors": 0,
+  "warnings": 418,
+  "byKind": [
+    {
+      "severity": "warning",
+      "kind": "no_code_revision",
+      "count": 418
+    }
+  ],
+  "checkedAt": "2026-12-07T19:05+01:00",
+  "how": "docker exec docker-backend-1 python -m src.services.lake_integrity (./scripts/check.sh lake); the 200 issues listed are all no_code_revision warnings, left out here"
+}
