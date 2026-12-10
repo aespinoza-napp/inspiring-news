@@ -1,3 +1,5 @@
+import { forYou as offlineForYou, OFFLINE_VERSION, search as offlineSearch, type ForYouRequest, type OfflineDocument } from "./offline";
+
 // What the universe reads from the backend (src/api/map_routes.py,
 // src/api/account_routes.py), decoded once into typed arrays. Copied
 // from the newsroom frontend's lib/newsMap.ts rather than shared: two
@@ -83,13 +85,52 @@ export interface Universe {
 
 export const NO_GROUP = 255;
 
+// Built as plain files (2026-12-10, PUBLIC_UNIVERSE_STATIC=1 at build time;
+// docs/decisions/deployment.md, "The universe on the site"): served from a
+// folder of the site itself (the WordPress plugin in wordpress/), the map,
+// each story's links and words are files beside the page
+// (scripts/export_universe.py writes them from the backend's own answers),
+// the photos are in one folder shared by every release
+// (PUBLIC_UNIVERSE_IMAGES), and the search and For you are answered here, in
+// the browser (offline.ts, from data/search.json). No server answers for
+// it, and there are no accounts, having no database to keep them in. Unset,
+// the universe reads the backend as it always has.
+export const STATIC = import.meta.env.PUBLIC_UNIVERSE_STATIC === "1";
+export const ACCOUNTS = !STATIC;
+
+// Where this build is served from (astro build --base), ending in "/".
+const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const IMAGES = (import.meta.env.PUBLIC_UNIVERSE_IMAGES || `${BASE}images/`).replace(/\/?$/, "/");
+
+const MAP = STATIC ? `${BASE}data/articles.json` : "/api/map/articles";
+const linksOf = (id: string) => (STATIC ? `${BASE}data/links/${id}.json` : `/api/map/articles/${id}/links`);
+const textOf = (id: string) => (STATIC ? `${BASE}data/text/${id}.json` : `/api/map/articles/${id}/text`);
+
 // A photo as the backend names it, as the browser asks for it: a path under
-// the map goes through this app's /api/map, like every map route; an
-// address on the site as it is. Anything else is no photo.
+// the map goes through this app's /api/map, like every map route (built
+// static, the file of that name in the photos' folder); an address on the
+// site as it is. Anything else is no photo.
 export function photoUrl(path: string | null | undefined): string | null {
   if (!path) return null;
-  if (path.startsWith("/images/")) return `/api/map${path}`;
+  if (path.startsWith("/images/")) return STATIC ? IMAGES + path.slice("/images/".length) : `/api/map${path}`;
   return /^https?:\/\//.test(path) ? path : null;
+}
+
+// What the search and For you read, built static: fetched once, when first asked.
+let offline: Promise<OfflineDocument> | null = null;
+
+function offlineDocument(): Promise<OfflineDocument> {
+  offline ??= fetch(`${BASE}data/search.json`, { cache: "no-cache" })
+    .then((r) => json<OfflineDocument>(r))
+    .then((doc) => {
+      if (doc.offline !== OFFLINE_VERSION) throw new Error("This universe and its data are not of the same version; reload the page.");
+      return doc;
+    })
+    .catch((error) => {
+      offline = null;
+      throw error;
+    });
+  return offline;
 }
 
 export function decode(document: MapDocument): Universe {
@@ -229,16 +270,20 @@ async function json<T>(response: Response): Promise<T> {
 }
 
 export const api = {
-  universe: () => fetch("/api/map/articles", { cache: "no-cache" }).then((r) => json<MapDocument>(r)).then(decode),
-  links: (id: string) => fetch(`/api/map/articles/${id}/links`).then((r) => json<Links>(r)),
+  universe: () => fetch(MAP, { cache: "no-cache" }).then((r) => json<MapDocument>(r)).then(decode),
+  links: (id: string) => fetch(linksOf(id)).then((r) => json<Links>(r)),
   // null when the story has no text of ours: not an error.
-  text: (id: string) => fetch(`/api/map/articles/${id}/text`).then((r) => (r.status === 404 ? null : json<StoryText>(r))),
-  search: (q: string, semantic: boolean) =>
-    fetch(`/api/map/search?q=${encodeURIComponent(q)}&semantic=${semantic}`).then((r) => json<{ results: SearchResult[]; semantic: string }>(r)),
-  forYou: (body: unknown) =>
-    fetch("/api/map/for-you", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((r) =>
-      json<{ items: ForYouItem[]; weights: Record<string, number>; coldStart: boolean }>(r),
-    ),
+  text: (id: string) => fetch(textOf(id)).then((r) => (r.status === 404 ? null : json<StoryText>(r))),
+  search: (q: string, semantic: boolean): Promise<{ results: SearchResult[]; semantic: string }> =>
+    STATIC
+      ? offlineDocument().then((doc) => offlineSearch(doc, q) as { results: SearchResult[]; semantic: string })
+      : fetch(`/api/map/search?q=${encodeURIComponent(q)}&semantic=${semantic}`).then((r) => json<{ results: SearchResult[]; semantic: string }>(r)),
+  forYou: (body: ForYouRequest): Promise<{ items: ForYouItem[]; weights: Record<string, number>; coldStart: boolean }> =>
+    STATIC
+      ? offlineDocument().then((doc) => offlineForYou(doc, body, madridToday()))
+      : fetch("/api/map/for-you", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((r) =>
+          json<{ items: ForYouItem[]; weights: Record<string, number>; coldStart: boolean }>(r),
+        ),
 };
 
 // Reader accounts: same origin, so the session cookie goes with every call.

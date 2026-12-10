@@ -5,6 +5,7 @@ the previews: n published stories placed by the real layout
 them, deterministic by seed.
 
     cd backend && uv run python ../scripts/news_map_fixture.py 10000 > /tmp/map-10k.json
+    cd backend && uv run python ../scripts/news_map_fixture.py 300 --offline   # its offline document
 
 Topics are drawn unevenly, as a real corpus is (a Dirichlet over the 23);
 a fifth of the stories tie a second topic; vectors are random unit
@@ -153,5 +154,70 @@ def fixture(count: int, seed: int = 1) -> dict:
     }
 
 
+# What the universe built static is asked, by scripts/e2e_universe.py --static:
+# three searches and one reader's For you, answered by the backend's own code.
+OFFLINE_QUERIES = ("Barcelona", "solar", "ana")
+
+
+def offline(document: dict) -> dict:
+    """
+    The synthetic map as the backend's search context, its offline document
+    (src/services/news_map/offline.py) and the backend's own answers for
+    OFFLINE_QUERIES and one reader, so the browser's port can be held to them.
+    """
+
+    from datetime import datetime, timezone
+
+    from src.services.news_map.for_you import ReaderProfile, rank
+    from src.services.news_map.index import WALK_STRENGTHS, Entity, MapArticle
+    from src.services.news_map.offline import offline_document
+    from src.services.news_map.search import MapSearch, SearchContext
+    from src.services.news_map.walk import StoryWalk
+
+    a = document["articles"]
+    keys = [topic["key"] for topic in document["topics"]]
+    names = [Entity(e["k"], e["n"], e["t"]) for e in document["entities"]]
+    articles = []
+
+    for i, story in enumerate(a["id"]):
+        day = a["day"][i]
+        articles.append(MapArticle(
+            id=story, record_id=f"r{i}", title=a["title"][i], language=a["lang"][i], day=day,
+            source=document["sources"][a["src"][i]], verdict=a["v"][i], group=document["groups"][a["g"][i]]["key"],
+            topics=tuple((keys[t], 0.4) for t in a["t"][i]), entities=tuple(names[e] for e in a["e"][i]),
+            claims={}, evidence=frozenset(), x=a["x"][i], y=a["y"][i], approximate=None,
+            sort_at=datetime.fromisoformat(day).replace(tzinfo=timezone.utc).timestamp() + i, vector=None,
+        ))
+
+    mentions: dict[str, list[str]] = {}
+    for article in articles:
+        for entity in article.entities:
+            mentions.setdefault(entity.key, []).append(article.id)
+
+    context = SearchContext(
+        version="fixture", articles=articles,
+        entity_rows=[(next(e for e in names if e.key == key), sorted(ids)) for key, ids in mentions.items()],
+        matrix=None, matrix_ids=[], walk=StoryWalk(articles, WALK_STRENGTHS),
+    )
+
+    class Fixed:
+        def search_context(self):
+            return context
+
+    barcelona = next(e for e in names if e.name == "Barcelona")
+    interests = [{"kind": "group", "key": "nature"}, {"kind": "group", "key": "health"}, {"kind": "entity", "key": barcelona.key}]
+    labels = ["Nature", "Health", "Barcelona"]
+
+    return {
+        "offline": offline_document(context),
+        "interests": [{**item, "label": label} for item, label in zip(interests, labels)],
+        "expected": {
+            "search": {query: MapSearch(Fixed()).search(query, "e2e", semantic=False)["results"] for query in OFFLINE_QUERIES},
+            "forYou": rank(context, ReaderProfile.of(interests), 40)["items"],
+        },
+    }
+
+
 if __name__ == "__main__":
-    print(json.dumps(fixture(int(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 1), separators=(",", ":")))
+    made = fixture(int(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 1)
+    print(json.dumps(offline(made) if "--offline" in sys.argv else made, separators=(",", ":")))

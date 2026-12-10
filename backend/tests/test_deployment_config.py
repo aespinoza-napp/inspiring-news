@@ -805,7 +805,10 @@ def test_a_storys_link_to_its_checks_is_sent_to_the_newsroom():
     """
 
     script = (DOCKER.parent / "universe" / "src" / "scripts" / "ui.ts").read_text(encoding="utf-8")
-    assert "${READER_BASE}/reader/${data.ids[index]}" in script
+    assert "${READER}/reader/${data.ids[index]}" in script
+    # READER is READER_BASE wherever there is a newsroom; only the universe on
+    # the site (2026-12-10), built static with no PUBLIC_READER_BASE, has none.
+    assert "const READER: string | null = STATIC && !import.meta.env.PUBLIC_READER_BASE ? null : READER_BASE;" in script
 
     code = universe_code()
     assert re.search(r"^\s*@reader\s+path\s+/reader\s+/reader/\*$", code, flags=re.MULTILINE)

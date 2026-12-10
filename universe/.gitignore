@@ -2,3 +2,4 @@ node_modules/
 dist/
 .astro/
 dist-e2e/
+dist-e2e-static/

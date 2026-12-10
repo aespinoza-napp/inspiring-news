@@ -162,6 +162,13 @@ run_universe_e2e() {
   else
     fail "universe e2e"
   fi
+  # As deployed on the site: built static, its data as files.
+  step "Universe end to end, built static as deployed"
+  if (cd "$ROOT" && python3 scripts/e2e_universe.py --static); then
+    pass "universe e2e (static)"
+  else
+    fail "universe e2e (static)"
+  fi
 }
 
 # Builds the frontend and needs Chrome, so not part of `all` (like graph,

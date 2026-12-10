@@ -3,6 +3,10 @@
 // before): every story as a seed on a floating island of sections and
 // topics, with its photo (docs/decisions/news-map.md, "The universe").
 import "../styles/universe.css";
+
+// Where the build is served from (astro build --base): a folder of the site
+// when it is published there (docs/decisions/deployment.md).
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
 
 <!doctype html>
@@ -13,7 +17,7 @@ import "../styles/universe.css";
     <meta name="color-scheme" content="light" />
     <title>Inspiring News Universe</title>
     <meta name="description" content="Inspiring News Universe: every positive story on a floating island of sections and topics, with its photos and the people, places and organisations that join them, in three dimensions." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   </head>
   <body>
     <div id="space" aria-hidden="true"></div>
@@ -26,7 +30,7 @@ import "../styles/universe.css";
     </div>
 
     <header class="hud top">
-      <a class="brand" href="/" aria-label="Inspiring News Universe, home">
+      <a class="brand" href={base} aria-label="Inspiring News Universe, home">
         <span class="brand-mark"></span>
         <span class="brand-name">Inspiring News <strong>Universe</strong></span>
       </a>

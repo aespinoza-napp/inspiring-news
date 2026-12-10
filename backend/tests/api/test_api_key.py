@@ -74,6 +74,10 @@ OPEN_ENDPOINTS = {
     # (embedding the query in inference/) is limited per client
     # (src/services/news_map/search.py).
     ("GET", "/map/search"),
+    # What that search and For you read, for the universe served as files to
+    # answer them in the browser: the same stories, names and topics, claims
+    # and evidence pages by number only (src/services/news_map/offline.py).
+    ("GET", "/map/offline"),
     # Reader accounts: a reader has no key. The session cookie is the
     # capability; without one these give only the chance to make an
     # account or sign in, both limited per client, and the state changes

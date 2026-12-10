@@ -27,6 +27,7 @@ from pydantic import BaseModel, Field
 
 from src.container import get_map_index, get_map_search
 from src.services.news_map.for_you import ReaderProfile, rank
+from src.services.news_map.offline import offline_document
 from src.services.news_map.search import MAX_QUERY
 from src.services.rate_limit import RateLimited, RateLimiter
 
@@ -191,6 +192,27 @@ def client_of(request: Request) -> str:
     first = forwarded.split(",")[0].strip()
 
     return first or (request.client.host if request.client else "unknown")
+
+
+@router.get("/offline")
+def map_offline(
+    if_none_match: str | None = Header(default=None),
+    accept_encoding: str | None = Header(default=None),
+):
+    """
+    What the search and For you read, as one document (news_map/offline.py),
+    for a universe served as plain files to answer both in the browser
+    (scripts/export_universe.py writes it as data/search.json). The same
+    stories as /map/articles, with what each shares by number, never what a
+    claim says or where an evidence page is.
+    """
+
+    index = get_map_index()
+
+    with graph_reachable():
+        tag, body = index.payload("offline", lambda: offline_document(index.search_context()))
+
+    return _send(tag, body, if_none_match, accept_encoding)
 
 
 @router.get("/search")

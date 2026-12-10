@@ -63,9 +63,12 @@ def fold(text: str) -> str:
 class Local:
     """What the stub cannot answer for a synthetic map: links, a story's words and search."""
 
-    def __init__(self, document: dict):
+    def __init__(self, document: dict, offline: dict | None = None):
 
         self.document = document
+        # What /map/offline sends, for the universe built static
+        # (scripts/news_map_fixture.py --offline); None: a 404, as from an old backend.
+        self.offline = offline
         a = document["articles"]
         self.index = {article_id: i for i, article_id in enumerate(a["id"])}
         self.naming: dict[int, list[int]] = {}
@@ -167,6 +170,8 @@ def handler_for(backend: str, local: Local | None = None, site: Path = UNIVERSE 
                     return True
             elif parts.path == "/api/map/search":
                 answer = local.search(parse_qs(parts.query).get("q", [""])[0])
+            elif parts.path == "/api/map/offline" and local.offline is not None:
+                answer = local.offline
             if answer is None:
                 return False
             payload = json.dumps(answer).encode()

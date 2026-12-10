@@ -2,7 +2,7 @@
 // (search, modes, the legend, the story panel, the list, For you and the
 // account), wired to the backend's /map and /account routes.
 
-import { account, api, madridToday, NO_GROUP, photoUrl, webUrl, type Interest, type Links, type Photo, type SearchResult, type StoryText, type Universe } from "./data";
+import { account, ACCOUNTS, api, STATIC, madridToday, NO_GROUP, photoUrl, webUrl, type Interest, type Links, type Photo, type SearchResult, type StoryText, type Universe } from "./data";
 import { GROUP_COLORS, KINDS, kindOf, UniverseScene, type KindKey, type NetworkNode } from "./scene";
 import { bindWeb, namedTogether, notASubject, storyWeb, webSvg, type StoryWeb } from "./web";
 
@@ -55,6 +55,9 @@ const NEAR_VIEW = 12;
 const ALL_PHOTOS_UNDER = 24;
 
 const READER_BASE = import.meta.env.PUBLIC_READER_BASE ?? "";
+// Built static and served by the site itself (2026-12-10), there is no
+// newsroom beside it: no link to its reader, unless PUBLIC_READER_BASE names one.
+const READER: string | null = STATIC && !import.meta.env.PUBLIC_READER_BASE ? null : READER_BASE;
 const LOCAL_INTERESTS = "inspiring-news:interests";
 // The reader's own Photos switch, kept in this browser (2026-11-23).
 const LOCAL_PHOTOS = "inspiring-news:photos";
@@ -206,7 +209,7 @@ export function start(): void {
       selectNode: (node) => selectNode(node),
     });
   } catch (error) {
-    $("#loading").innerHTML = `<p>This browser could not start WebGL, so the universe cannot be drawn. <a href="${READER_BASE}/reader">Read the stories</a> instead.</p>`;
+    $("#loading").innerHTML = `<p>This browser could not start WebGL, so the universe cannot be drawn. ${READER === null ? `<a href="/">Read the stories on the site</a>` : `<a href="${READER}/reader">Read the stories</a>`} instead.</p>`;
     return;
   }
 
@@ -751,7 +754,13 @@ export function start(): void {
       $("#loading").innerHTML = `<p>The universe could not be loaded: ${escape(error.message)}</p>`;
     });
 
-  void loadAccount();
+  // Built static there are no accounts (data.ts): what a reader follows is
+  // kept in this browser, as when signed out, and there is no way to sign in.
+  if (ACCOUNTS) void loadAccount();
+  else {
+    state.interests = readLocal();
+    $("#account-button").hidden = true;
+  }
 
   // ---- what is shown ------------------------------------------------------
 
@@ -953,10 +962,10 @@ export function start(): void {
     // click to the article link it should be linked with the actual web");
     // the newsroom's reader page beside it only when it has the story.
     const web = webUrl(links.url);
-    const reader = links.readerPage !== false;
+    const reader = links.readerPage !== false && READER !== null;
     $("#panel-read").innerHTML = [
       web ? `<a class="primary-link" href="${escape(web)}" target="_blank" rel="noopener noreferrer">Read it on ${escape(hostOf(web))} ↗</a>` : "",
-      reader ? `<a class="${web ? "secondary-link" : "primary-link"}" href="${READER_BASE}/reader/${data.ids[index]}">${web ? "Its checks →" : "Read the story and its checks →"}</a>` : "",
+      reader ? `<a class="${web ? "secondary-link" : "primary-link"}" href="${READER}/reader/${data.ids[index]}">${web ? "Its checks →" : "Read the story and its checks →"}</a>` : "",
     ]
       .filter(Boolean)
       .join("");
@@ -1106,7 +1115,7 @@ export function start(): void {
     }
     // Names and words only while typing: no embedding per keystroke.
     typing = window.setTimeout(() => {
-      api.search(input.value, false).then((a) => showResults(a.results, "Press Enter to search by meaning too.")).catch(() => undefined);
+      api.search(input.value, false).then((a) => showResults(a.results, STATIC ? "By name and word." : "Press Enter to search by meaning too.")).catch(() => undefined);
     }, 160);
   });
 
