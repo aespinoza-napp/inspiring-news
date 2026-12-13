@@ -14,7 +14,10 @@
 
 A newsroom of constructive news has to find, among many sources, the
 few stories worth offering on the topics it covers, check their claims,
-and write them up. This thesis builds a proof of concept of an automated
+and write them up. Working with a small constructive newspaper,
+Inspiring News, which publishes on weekdays, mostly one story a day from
+Monday to Friday, and does those three jobs by hand for every story,
+this thesis builds a proof of concept of an automated
 newsroom that does the three as one pipeline, in English and Spanish,
 with open-weight models run locally or on a free hosted plan and no paid
 service. Discovery reads up to three topic groups from a catalogue of 65
@@ -26,8 +29,12 @@ self-hosted metasearch engine, the evidence is ranked behind a gate
 that cuts off-target sources, and a language model gives a verdict that
 must cite and quote them. An article that checks out can be written up
 as a new draft from its sources, and the draft is checked again,
-sentence by sentence, against the sources it cites. Every record is kept
-in a data lake with its lineage.
+sentence by sentence, against the sources it cites. Once a person has
+reviewed, approved and published a story, the published text is itself
+enriched --- its topics and the names it mentions --- and inserted into
+a Neo4j graph, from which the readers' three-dimensional news universe
+is drawn. Every record is kept in a data lake of raw, processed and
+exploitation zones, with its lineage.
 
 The contribution is the method of evaluating such a pipeline at the
 sizes one researcher can label, and the evidence that its stages hold

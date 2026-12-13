@@ -30,7 +30,8 @@ The system is a set of services run together by Docker Compose
     OpenAI-compatible endpoint, so a hosted provider can replace it by
     configuration alone.
     \item \textbf{Neo4j}: the graph database every analysis is written
-    to.
+    to, and every published story once it has been reviewed, published
+    and enriched; the readers' news universe is drawn from it.
     \item \textbf{Frontend} (Next.js, TypeScript): the newsroom and lab
     pages and the public reader view. It calls the backend from the
     server side only, so the API key never reaches a browser.

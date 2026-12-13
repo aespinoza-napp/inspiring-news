@@ -19,13 +19,17 @@
     page read as evidence.
     \item \textbf{Enrichment} with local models: entities, keywords,
     topics, sentiment, editorial quality, candidate claims and
-    embeddings.
+    embeddings --- for each article chosen, and again for each story
+    after a person has reviewed and published it, so that the published
+    text reaches the graph and the readers' universe.
     \item \textbf{Fact-checking}: admission, claim selection, open-web
     evidence retrieval, ranking with a pertinence gate, verification by
     a local language model, confidence recalibration and article-level
     aggregation.
-    \item \textbf{Storage}: a three-layer data lake with lineage, a
-    vector store and a graph database written by every analysis.
+    \item \textbf{Storage}: a data lake in three zones (raw, processed,
+    exploitation) with lineage, a vector store, and a Neo4j graph
+    written by every analysis and by every published story once it is
+    enriched.
     \item \textbf{Evaluation}: AVeriTeC as the main benchmark, a pilot
     on X-Fact, a custom set of 139 claims from the system's domain (31
     labelled by the annotator, 108 proposed by a model and reviewed by

@@ -19,6 +19,21 @@ to keep them. It reads only what the reader view already shows anyone:
 published articles, their titles, outlets, topics, names and verdicts,
 never a body or a scraped page.
 
+\paragraph{Only what the newspaper publishes.} Since 1~December the
+universe shows only the newspaper's own posts, by the author's choice.
+The newspaper publishes on weekdays, mostly one story a day from Monday
+to Friday, and after each publication one command reads every post from
+the site's public interface, enriches what is new or changed --- its
+topics and the names it mentions --- into the lake and the Neo4j graph,
+takes out of the app what the site took down, and rebuilds the
+universe, which is drawn from that graph. A post is not admitted or
+checked again: it was reviewed and published by a person. On its first
+run the command brought in 69 of the site's 206 posts with none failing,
+and the app then showed exactly the 206. Since 10~December a second
+command brings in the news the discovery modules propose, enriched but
+unchecked and not shown, so that the published flow and the discovery
+flow each have their own.
+
 \paragraph{A place that never moves.} The map is a disc. The five topic
 groups are sectors of it, and each of the 23 topics is an anchor in its
 group's sector, on one of two rings. An article sits at its main

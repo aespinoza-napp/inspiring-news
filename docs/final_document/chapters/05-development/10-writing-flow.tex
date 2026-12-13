@@ -19,7 +19,9 @@ story: the system finds news related to it, writes a draft from those
 sources and the fact-checks in Catalan, Spanish or English following
 the person's indications, reviews it, rewrites it if its metrics fall
 short, and publishes it once a person approves it --- today only to the
-system's own public reader.
+system's own public reader. Once published, the story itself is enriched
+and inserted into the lake and the Neo4j graph, from which the readers'
+news universe is drawn.
 
 \paragraph{One draft, one store.} Every stage reads and writes one
 draft record, kept as a JSON file per draft beside the lake. Its body
@@ -86,6 +88,22 @@ text under human editorial responsibility; whether this site meets the
 exemption has not been judged, and disclosing does not depend on it.
 Social channels are listed with what each would need (both publish
 media, not text) and are not built.
+
+\paragraph{Enriched after publication.} The text the newsroom writes
+was, until 10~December, the one text the pipeline never read. The
+analysed article is enriched before it is checked, because admission
+and the check need it, and its names only after it checks out; but a
+draft's text still changes in review, rewriting and a person's edits,
+and many drafts are never published. So the story is enriched after it
+is published, from the published snapshot that readers see: its topics,
+the names it mentions, its sentiment and its embedding are written to
+the three zones of the lake and to the graph, as an article of kind
+\emph{story} joined by \texttt{WRITTEN\_FROM} to the analysed article
+it came from (Section~\ref{sec:data-architecture}). It is not admitted
+or checked again, never enters the vector store, and a failure is
+reported without ever failing the publication. The newspaper's own
+posts, published on its site by hand, are brought in the same way after
+each publication (Section~\ref{sec:dev-news-map}).
 
 \paragraph{What was measured.} The writer was run directly, outside the
 stack, with \texttt{llama3.2:3b} on four drafts of a sample article in

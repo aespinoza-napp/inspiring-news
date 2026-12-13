@@ -11,7 +11,12 @@
 Three stores hold what the system produces, each for a different use.
 
 \paragraph{A three-layer data lake.} Every analysis is written into a
-lake of three layers, one write per stage as that stage completes:
+lake of three layers, one write per stage as that stage completes. The
+layers follow the zone architecture that work on data lakes has
+converged on \cite{ravat2019datalakes,giebler2020zone}: data land
+untouched in a raw zone, are cleaned, enriched and joined in an
+intermediate one, and are served from a zone shaped for their use. Here
+the three zones are:
 
 \begin{itemize}
     \item \textbf{Raw}: the extracted article and its fetch metadata.
@@ -53,6 +58,22 @@ is the record and the graph a view of it: a graph write that fails
 costs one event and never the analysis, and a synchronisation endpoint
 rebuilds the graph from the lake and the labelled facts at any time.
 
+\paragraph{Published stories, enriched after review.} The story the
+newsroom publishes is the last text to enter the stores. Once a person
+has reviewed and approved a draft and it is published, the published
+text is enriched like any article --- its topics, the names it mentions,
+its sentiment and its embedding --- and written to the three zones of
+the lake and to the graph, as an article of kind \emph{story} joined by
+\texttt{WRITTEN\_FROM} to the analysed article it was written from, which
+carries the verdict it rests on. It is not admitted or checked again,
+having been chosen, checked twice and approved, and it never enters the
+vector store, where it would become evidence for the articles it cites.
+The newspaper's own posts arrive the same way: after each publication,
+one command reads the site's posts and enriches what is new or changed
+into the lake and the graph. The readers' news universe
+(Section~\ref{sec:dev-news-map}) is drawn from that graph, so what the
+newspaper publishes is what readers see.
+
 \begin{figure}[ht]
 \centering
 \begin{adjustbox}{max width=\linewidth}
@@ -77,9 +98,12 @@ rebuilds the graph from the lake and the labelled facts at any time.
 \draw[arr] (cl) -- node[lbl]{CHECKED\_AGAINST} (ev);
 \draw[arr] (cl) -| node[lbl, pos=0.25]{MENTIONS} (ent);
 \draw[arr] (ev) -| node[lbl, pos=0.25]{PUBLISHED\_BY} (src);
+\draw[arr] ([xshift=-5mm]art.north) to[out=115, in=160, looseness=5] node[lbl, above left, pos=0.45]{WRITTEN\_FROM} ([yshift=2mm]art.west);
 \end{tikzpicture}
 \end{adjustbox}
 \caption{The graph schema. Every relationship carries
-\texttt{method} (\texttt{pipeline} or \texttt{manual}).}
+\texttt{method} (\texttt{pipeline} or \texttt{manual}). A published
+story is an article joined by \texttt{WRITTEN\_FROM} to the analysed
+article it was written from.}
 \label{fig:graph-schema}
 \end{figure}

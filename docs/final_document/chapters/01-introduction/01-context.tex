@@ -58,8 +58,16 @@ The project behind this thesis starts from the combination of the
 four: a newsroom of constructive news on chosen topics, in which the
 work of finding the stories, checking their claims and writing them up
 is done by a pipeline, and in which every verdict and every sentence can
-be traced to the evidence behind it. This thesis is a \emph{proof of
-concept} of that newsroom: it builds the pipeline end to end, from the
-sources to a written and checked draft, and evaluates it stage by stage
-against a person wherever a person takes the same decision. Its
-distribution to readers is shown and left to future work.
+be traced to the evidence behind it. The newsroom is a real one:
+Inspiring News, a small constructive-news site that publishes on
+weekdays, mostly one story a day from Monday to Friday (205 of its 206
+posts since February 2025 appeared on a weekday), and whose every story
+is found, checked and written by hand. This thesis is a \emph{proof of
+concept} of automating that repetitive work: it builds the pipeline end
+to end, from the sources to a written and checked draft, then, once a
+person has reviewed, approved and published the story, enriches the
+published text --- its topics and its names --- and inserts it into the
+Neo4j graph from which the readers' news universe is drawn. It evaluates
+the pipeline stage by stage against a person wherever a person takes the
+same decision. Its distribution to readers is shown and left to future
+work.

@@ -9,6 +9,43 @@
 \subsection{Further Work}
 \label{subsec:future-further}
 
+\paragraph{Verifying the whole pipeline.} The main pending task. Each
+stage has been measured on its own --- the ranking against an editor's
+choices, the entities and topics on public sets, the verdict on
+AVeriTeC, the drafts by FActScore and ALCE --- and one article has been
+followed through every stage, but the pipeline has not been verified as
+a whole. The literature gives the method. A fact-checking pipeline is a
+chain of claim detection, evidence retrieval, verdict prediction and
+justification, each with its own errors \cite{guo2022survey}; FEVER
+counts a verdict right only when the evidence behind it is right too
+\cite{thorne2018fever}, and AVeriTeC scores the retrieved evidence
+before the label \cite{schlichtkrull2023averitec}. Following them, the
+verification would replace one stage at a time with its gold output ---
+the editor's chosen stories, the annotated claims, the annotated
+evidence --- and attribute the end-to-end error to the stage whose
+substitution recovers it, then score the drafts written from the
+result by FActScore and ALCE \cite{min2023factscore,gao2023alce}. Around
+it, the hand-offs between stages would be checked as the ML Test Score
+asks of a system in production \cite{breck2017mltestscore}, since
+failures of entanglement and glue code show in no single stage's
+accuracy \cite{sculley2015hidden}. Last, the evaluation would run
+prospectively on the newspaper's own weekdays: every story it publishes
+in a few weeks, with blind labels by two people so that their agreement
+($\kappa$) sets the ceiling, and the sample sized for the power to see
+the differences that matter \cite{card2020littlepower}.
+
+\paragraph{A trained, deterministic verifier.} Every verdict today is
+written by a language model, token by token, at about 21~s of a
+claim's 44 on the processor. A model that predicts a decision in one
+pass over an embedding space, as joint-embedding predictive
+architectures do \cite{lecun2022path,assran2023ijepa}, would be faster
+and deterministic. It needs training on verified claims, and the
+attempt in that direction shows the obstacle: Laya, fine-tuned on
+23~October, could not be verified on data like the newsroom's in
+production, because its labels were an AI pass's on past rounds
+(Section~\ref{sec:results-pre-verdict}). Worth trying once enough of the
+newspaper's own claims carry checked labels.
+
 \paragraph{Evaluating the writer.} The writing flow is built
 (Section~\ref{sec:dev-writing}) but has been measured only on a handful
 of drafts with a model shown to be unfit for it. Its evaluation would
