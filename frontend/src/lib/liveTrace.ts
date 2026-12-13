@@ -167,8 +167,11 @@ export interface JobTrace {
   title: string | null;
   validation: {
     passed: boolean;
-    topicOk: boolean;
-    positiveOk: boolean;
+    // The topic and tone gates' answers: null since 2026-12-10, when
+    // admission became the duplicate check alone; a journalled run from
+    // before still has them.
+    topicOk: boolean | null;
+    positiveOk: boolean | null;
     duplicate: boolean;
     impactScore: number | null;
     impactReasons: string[];
@@ -413,8 +416,8 @@ export function buildTrace(events: PhaseEvent[]): JobTrace {
       case "validated":
         trace.validation = {
           passed: data.passed === true,
-          topicOk: data.topicOk === true,
-          positiveOk: data.positiveOk === true,
+          topicOk: typeof data.topicOk === "boolean" ? data.topicOk : null,
+          positiveOk: typeof data.positiveOk === "boolean" ? data.positiveOk : null,
           duplicate: data.duplicate === true,
           impactScore: asNumber(data.impactScore),
           impactReasons: asStrings(data.impactReasons),

@@ -27,6 +27,12 @@ rewrite. A channel that posts to someone else's API, after rendering
 media, is minutes of work: that is when publishing moves onto
 `run_in_background(id, "publishing", ...)`, which the contract already
 names.
+
+After it, not part of it: a story published on the web channel is enriched
+into the lake and the graph in the background (2026-12-10,
+services/publishing/enrichment.py), and one taken down is marked so in the
+graph. Neither can fail or delay publishing; `GET /publishing/enrichment`
+says how it went.
 """
 
 from __future__ import annotations
@@ -37,7 +43,8 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Query
 from pydantic import BaseModel, Field
 
 from src.api.routes import reader_edition, require_storage_key
-from src.container import get_draft_store, get_publishers
+from src.config.settings import settings
+from src.container import get_draft_store, get_publishers, get_story_enrichment
 from src.models.writer.draft import ArticleDraft
 from src.services.publishing.publisher import Publisher
 from src.services.writer.draft_store import DraftBusy, DraftNotFound
@@ -54,6 +61,15 @@ NO_DRAFT = "No draft with this id."
 class PublishRequest(BaseModel):
 
     channels: list[str] = Field(min_length=1, max_length=10)
+
+
+class EnrichmentRequest(BaseModel):
+
+    # Published stories by id; none means every one the lake does not have.
+    stories: list[str] = Field(default_factory=list, max_length=500)
+
+    # Enrich them even if the lake has them: after an enrichment change.
+    again: bool = False
 
 
 def dump(draft: ArticleDraft) -> dict:
@@ -188,7 +204,7 @@ def publish_draft(request: PublishRequest, draft_id: str = Path(pattern=ID_PATTE
         draft.status = "published"
 
     try:
-        return change(draft_id, apply)
+        published = change(draft_id, apply)
     except HTTPException:
         raise
     except Exception:
@@ -196,6 +212,41 @@ def publish_draft(request: PublishRequest, draft_id: str = Path(pattern=ID_PATTE
         # down again rather than leave it public under an approved draft.
         withdraw(done)
         raise
+
+    if publishers.web.name in {publisher.name for publisher in chosen}:
+        after_publishing(draft_id)
+
+    return published
+
+
+def after_publishing(story_id: str) -> None:
+    """
+    The story, now public, enriched into the lake and the graph in the
+    background (services/publishing/enrichment.py). Never in the way of
+    publishing: it is done whatever happens here. Without PUBLIC_SITE_URL
+    there is no address to record it under, and the container is not
+    asked at all.
+    """
+
+    if not settings.PUBLIC_SITE_URL:
+        return
+
+    try:
+        get_story_enrichment().start(story_id)
+    except Exception:  # noqa: BLE001 - the story is published either way
+        logger.exception("Could not start enriching the published story %s", story_id)
+
+
+def after_unpublishing(story_id: str, edition: str) -> None:
+    """Its node in the graph marked taken down, in the background, as after_publishing."""
+
+    if not settings.PUBLIC_SITE_URL:
+        return
+
+    try:
+        get_story_enrichment().withdraw(story_id, edition)
+    except Exception:  # noqa: BLE001 - the page is down either way
+        logger.exception("Could not mark the story %s withdrawn in the graph", story_id)
 
 
 def withdraw(done: list[tuple[Publisher, ArticleDraft]]) -> None:
@@ -245,7 +296,41 @@ def unpublish_draft(draft_id: str = Path(pattern=ID_PATTERN)):
         draft.published = []
         draft.status = "approved"
 
-    return change(draft_id, apply)
+    unpublished = change(draft_id, apply)
+
+    after_unpublishing(draft_id, unpublished.get("edition") or "positive")
+
+    return unpublished
+
+
+@router.get("/publishing/enrichment", dependencies=[Depends(require_storage_key)])
+def publishing_enrichment():
+    """
+    Every published story, whether the lake holds it enriched, and this
+    process's last enrichments (services/publishing/enrichment.py). Says
+    why nothing is enriched when PUBLIC_SITE_URL is not set.
+    """
+
+    return get_story_enrichment().status()
+
+
+@router.post("/publishing/enrichment", status_code=202, dependencies=[Depends(require_storage_key)])
+def enrich_published(request: EnrichmentRequest | None = None):
+    """
+    Enrich, in the background, the published stories the lake does not have
+    (published before PUBLIC_SITE_URL was set, or while the lake was down),
+    or the ones named; `again` enriches them even if it has them. 409
+    without PUBLIC_SITE_URL or while one runs. Poll GET for the outcome.
+    """
+
+    request = request or EnrichmentRequest()
+
+    try:
+        queued = get_story_enrichment().backfill(request.stories or None, again=request.again)
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+
+    return {"queued": queued}
 
 
 # ----------------------------------------------------------------------

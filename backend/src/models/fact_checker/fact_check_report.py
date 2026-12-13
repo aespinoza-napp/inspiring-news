@@ -18,11 +18,16 @@ class FactCheckReport(BaseModel):
 
     skipped_reason: Optional[str] = None
 
-    topic_ok: bool = True
+    # Admission's topic and tone gates, as they judged an article until
+    # 2026-12-10, when the author removed both: admission is the duplicate
+    # check alone (services/admission/admission_filter.py). Kept so the
+    # records written before still read as written; None on every report
+    # since, which no gate judged.
+    topic_ok: Optional[bool] = None
 
-    positive_ok: bool = True
+    positive_ok: Optional[bool] = None
 
-    impact_score: float = 0.0
+    impact_score: Optional[float] = None
 
     impact_reasons: list[str] = Field(default_factory=list)
 
@@ -31,10 +36,19 @@ class FactCheckReport(BaseModel):
     # Why no fact-check ran on an admitted article, when none did: "edition"
     # (the Devastating edition, by request, 2026-10-30) or "import" (an
     # article brought in from a file to be compared on later, never
-    # published by it: services/imports/). None when it was checked, or
+    # published by it: services/imports/) or "published" (the newsroom's
+    # own story, enriched after it was published, admitted by nobody since
+    # it was chosen and checked before it was written:
+    # services/publishing/enrichment.py). None when it was checked, or
     # rejected before it could be. Its overall_verdict is then the default
     # UNVERIFIED, which is nobody's finding - read this first.
     fact_check_skipped: Optional[str] = None
+
+    # The analysed article a "published" story was written from, by its URL
+    # (the Article node it rests on). Kept on the report rather than only in
+    # the graph so a graph rebuilt from the lake (GraphSync) links the two
+    # again. None for everything else.
+    written_from: Optional[str] = None
 
     failed_stage: Optional[PipelineStage] = None
 

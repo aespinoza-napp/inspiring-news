@@ -42,7 +42,7 @@ process singletons shared by every request.
 
 | Where | Carried as | What it changes |
 |---|---|---|
-| An analysis | `PipelineThresholds.edition` (`thresholds.edition` on `/analyze*`) | The classifier's labels; admission's tone gate; whether claims are fact-checked at all (not in the Devastating edition). Part of the analysis cache's key, so neither edition is served the other's result |
+| An analysis | `PipelineThresholds.edition` (`thresholds.edition` on `/analyze*`) | The classifier's labels; admission's tone gate (until 2026-12-10, when it was removed); whether claims are fact-checked at all (not in the Devastating edition). Part of the analysis cache's key, so neither edition is served the other's result |
 | A round (`POST /ingest/rounds`) | `edition`, recorded on the round | Its groups, the sources read, the mission screen, the AI selection's question, the trend signals |
 | Queueing a round | the round's own edition | Every pick is analysed in it, whatever the request's thresholds say |
 | A draft (`POST /drafts`) | `edition`, else the analysed article's (its topic label is one of that edition's) | The writer's and the rewrite stage's voice |
@@ -67,13 +67,17 @@ either edition's keywords for the feed filter.
 **Classifier**: embeds each edition's labels once per process, the
 Devastating ones on its first run.
 
-**Admission** (`services/admission/devastation.py`): `DevastationScorer`,
+**Admission, until 2026-12-10** (`services/admission/devastation.py`): `DevastationScorer`,
 `PositiveImpactScorer`'s mirror - negative sentiment and societal impact
 lead, objectivity adds a little, hope and inspiration cost (0.6 each: at
 0.3 the suite's own hopeful article cleared the gate on societal impact
 alone). Minimum `DEVASTATION_MIN_SCORE` (0.25), per run as
-`devastation_min_score`. The rejection code is `not_devastating`.
-**Reasoned, not fitted**: no devastating story has been labelled.
+`devastation_min_score`. The rejection code was `not_devastating`.
+**Reasoned, not fitted**: no devastating story has been labelled. **No
+longer a gate since 2026-12-10**: admission is the duplicate check alone in
+both editions, the tone being the selection's call on `/discover`
+(`backend/src/services/admission/README.md`); the scorer stays as the
+Devastating draft review's tone score.
 
 **Sources** (`devastating_groups` in each `data/sources/*.yaml`,
 `NewsSource.in_edition`): a source is read for the Devastating edition only

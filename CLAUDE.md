@@ -57,7 +57,10 @@ src.main:app --port 8001`.
   in `.env`, the author's choice for now): `./scripts/update_app.sh` after each
   publication does everything ("Only the site's posts, and one command"), and
   since 2026-12-02 also brings the news the pipeline proposes into the lake and
-  the graph, unchecked and not shown (`--no-news` skips it). A site post's panel
+  the graph, unchecked and not shown (`--no-news` skips it). **Two flows since
+  2026-12-10**, each with its own command: the published one
+  (`./scripts/update_site.sh`: what inspiringnews.ai published, into the app)
+  and the discovery one (`./scripts/update_news.sh`); `update_app.sh` runs both. A site post's panel
   shows its text, and every story a web of the names it shares ("The news the
   pipeline proposes, a story's words, and how it connects").
 - `mobile/` — the readers' mobile app: **only a clickable prototype** (30 Nov 2026,
@@ -103,11 +106,11 @@ src.main:app --port 8001`.
 | Claude Code in this repo: the skills (`/verify`, `/debug-verdict`, `/fact-check-change`, `/iterate-fact-check`, `/audit`, `/commit`, `/write-constructive-article`, `/write-devastating-article`) and hooks | `.claude/skills/`, `.claude/hooks/` |
 | The thesis defence: likely questions, the structural gaps, what to do next | `docs/thesis-defense-brief.md` (3 Nov), `docs/audit-2026-10-28.md` |
 | One article's journey across every stage (round → job → lake → reader → draft) | `/trace` (`frontend/CLAUDE.md`), `GET /trace`, `backend/src/services/trace.py` |
-| Bringing the app up to date after a publication, in one command: the site's published posts by its API, what is new or changed into the lake and the graph, what was taken down out of the app, the photos, the prototype | `./scripts/update_app.sh` (`--dry-run` to look), `scripts/update_app.py`, `backend/src/services/imports/site_sync.py`, `wordpress_site.py`, `POST /imports/site`, `docs/decisions/news-map.md` ("Only the site's posts, and one command") |
-| The news the pipeline proposes into the database in one command: a discovery round per topic group, the AI's picks downloaded, enriched (unchecked) into the lake and the graph, never over an article already there or one being checked; not shown in the app | `./scripts/update_news.sh` (step 7 of `update_app.sh`), `scripts/update_news.py`, `backend/src/services/imports/news_sync.py`, `POST /imports/news`, `docs/decisions/news-map.md` ("The news the pipeline proposes") |
+| Bringing the app up to date after a publication, in one command: the site's published posts by its API, what is new or changed into the lake and the graph, what was taken down out of the app, the photos, the prototype (the published flow alone: `./scripts/update_site.sh`) | `./scripts/update_app.sh` (`--dry-run` to look), `scripts/update_app.py`, `scripts/update_site.py`, `backend/src/services/imports/site_sync.py`, `wordpress_site.py`, `POST /imports/site`, `docs/decisions/news-map.md` ("Only the site's posts, and one command") |
+| The news the pipeline proposes into the database in one command: a discovery round per topic group, the AI's picks downloaded, enriched (unchecked) into the lake and the graph, never over an article already there or one being checked; not shown in the app | `./scripts/update_news.sh` (the discovery flow, step 8 of `update_app.sh`), `scripts/update_news.py`, `backend/src/services/imports/news_sync.py`, `POST /imports/news`, `docs/decisions/news-map.md` ("The news the pipeline proposes") |
 | Bringing in a WordPress export unverified, to compare on the same articles (lake + graph, not the reader); its list of sources cut from the text, its photos kept and downloaded | `scripts/import_wordpress.py`, `scripts/wordpress_images.py` (then `optimize_map_photos.py`, WebP), `backend/src/services/imports/`, `POST /imports/wordpress`, `docs/decisions/storage.md` ("Imports") |
 | Pipeline stages, entry points, container | `backend/CLAUDE.md` |
-| What decides whether an article is checked at all | `backend/src/services/admission/README.md` |
+| What decides whether an article is checked at all: since 2026-12-10 the selection on /discover and admission's duplicate check alone (its topic and tone gates removed) | `backend/src/services/admission/README.md` |
 | Why the models live in their own service | `docs/decisions/inference.md` |
 | Per-run thresholds, how overrides resolve | `docs/decisions/thresholds.md` |
 | The three storage layers and lineage; checking they hold together | `docs/decisions/storage.md`, `./scripts/check.sh lake` |
@@ -138,6 +141,7 @@ src.main:app --port 8001`.
 | An agent per part of fact-checking against Claude's blind checks on 20 train claims: one experiment file per part and batch; what to search for a claim | `scripts/troubleshoot.sh`, `backend/src/evaluation/troubleshoot.py`, `docs/troubleshooting/fact-checking/README.md` ("Running it"), `/what-to-search`, `/troubleshoot-fact-check` |
 | An agent iterating on fact-checking (thresholds, prompts, search, model) by a fixed rule, train half only | `/iterate-fact-check`, `cli iterate`, `backend/src/evaluation/iterate.py`, `docs/decisions/evaluation.md` ("The iteration loop") |
 | Writing an article from an analysed one: drafts, review, rewriting, publishing; the readers (15-30) and the five parts, and the two writing skills, one per edition (`/write-constructive-article`, `/write-devastating-article`) | `docs/decisions/writing.md` ("Readers and parts"), `.claude/skills/write-*-article/`, `scripts/check_article.py` |
+| A published story enriched after publication (lake, graph, never Qdrant or the reader's articles), linked `WRITTEN_FROM` its analysed article; nothing without `PUBLIC_SITE_URL` | `backend/src/services/publishing/enrichment.py`, `GET/POST /publishing/enrichment`, `docs/decisions/writing.md` ("Enriched after publication") |
 | Ready-to-post packages: WordPress post files (sent as a draft only with the site's keys), Instagram carousel, stories, TikTok photos; posted by hand | `docs/decisions/writing.md` ("Packages"), `backend/src/services/packages/` |
 | An article's opening photo by AI: an LLM writes the FLUX prompt under an editable pre-prompt, SD 3.5 or FLUX.1 paints it on the Modal GPU chosen per photo, a person judges each photo (use / almost / reject, reasons naming the prompt or the image); verdicts per pre-prompt version, cost per photo and GPU | `docs/decisions/photos.md`, `imagegen/`, `scripts/photos.sh`, `.env_global.example`, `backend/src/services/photos/`, `frontend/src/app/photos/` |
 | Trending: the signals (Google Trends, r/UpliftingNews...), the lens on /discover, the checked positive angle, the TikTok embed; why TikTok is never scraped | `docs/decisions/trends.md` |

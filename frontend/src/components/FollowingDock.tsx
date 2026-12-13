@@ -153,7 +153,7 @@ function FollowedRow({ item }: { item: Followed }) {
 function Outcome({ item }: { item: Followed }) {
   if (item.status === "not_found") return <span className="following-bad">No longer on the server</span>;
   if (item.status === "failed") return <span className="following-bad">Failed{item.error ? `: ${item.error}` : ""}</span>;
-  if (item.validated === false) return <span className="following-muted">Rejected at admission</span>;
+  if (item.validated === false) return <span className="following-muted">Rejected at admission (a duplicate)</span>;
   if (item.publishable) return <span className="following-good">On the reader{item.verdict ? ` · ${verdictName(item.verdict)}` : ""}</span>;
   return <span className="following-muted">Withheld{item.verdict ? ` · ${verdictName(item.verdict)}` : ""}</span>;
 }

@@ -8,7 +8,8 @@ docs/decisions/deployment.md, "The universe on the site").
     python3 scripts/publish_universe.py --dry-run    # build it here, send nothing
     python3 scripts/publish_universe.py --check      # only: has the site, or the code, changed since?
 
-Step 8 of scripts/update_app.py runs it after each update, on this machine
+Step 7 of scripts/update_app.py, the published flow's last (also
+./scripts/update_site.sh), runs it after each update, on this machine
 or on the GitHub runner (.github/workflows/universe.yml).
 
 1. Asks the plugin where a release goes and which photos it holds

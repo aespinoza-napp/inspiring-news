@@ -10,8 +10,6 @@ def test_pipeline_accepts_valid_article(repository):
 
     result = pipeline.admit(article)
 
-    assert result.topic_ok
-    assert result.positive_ok
     assert not result.duplicate
     assert result.passed
 
@@ -35,62 +33,30 @@ def test_pipeline_rejects_duplicate(repository):
     result = pipeline.admit(duplicated)
 
     assert result.duplicate
+    assert result.similarity >= PipelineThresholds().duplicate_threshold
+    assert result.matched_article_id == "11111111-1111-1111-1111-111111111111"
 
     assert not result.passed
+    assert result.reason == "duplicate_article"
 
-def test_pipeline_rejects_invalid_topic(repository):
 
-    pipeline = AdmissionFilter(repository)
+def test_no_topic_and_no_tone_gate_since_they_were_removed(repository):
+    """
+    2026-12-10: admission is the duplicate check alone. An article with no
+    topic, or as negative as it gets, is admitted - a person or the AI
+    chose it on /discover, which is what the two gates repeated.
+    """
 
-    article = create_article()
-
-    article.topics = []
-
-    result = pipeline.admit(article)
-
-    assert not result.topic_ok
-
-    assert not result.passed
-
-def test_pipeline_rejects_negative_article(repository):
-
-    pipeline = AdmissionFilter(repository)
-
-    article = create_article()
-
-    article.sentiment.negative = 0.90
-    article.sentiment.positive = 0.05
+    article = create_article(topics=[])
+    article.sentiment.negative = 0.95
+    article.sentiment.positive = 0.02
     article.sentiment.label = "negative"
 
-    # Explicit: whether strong negative sentiment is a hard fail is a
-    # setting, and this test is about what happens when it is on.
-    result = pipeline.admit(
-        article, PipelineThresholds(positive_impact_hard_fail_enabled=True)
+    result = AdmissionFilter(repository).admit(
+        article, PipelineThresholds(positive_impact_hard_fail_enabled=True, topic_min_confidence=0.99),
     )
 
-    assert not result.positive_ok
-
-    assert not result.passed
-
-def test_every_reason_is_reported_not_only_the_first(repository):
-    """
-    All three checks run even after one has failed, so the report can
-    name every reason an article was turned away.
-    """
-
-    repository.save(create_article(id="11111111-1111-1111-1111-111111111111"))
-
-    article = create_article(
-        id="22222222-2222-2222-2222-222222222222",
-        url="https://example.com/another-outlet",
-        topics=[],
-    )
-
-    result = AdmissionFilter(repository).admit(article)
-
-    assert result.topic_ok is False
-    assert result.duplicate is True
-    assert result.reason == "topic_not_relevant,duplicate_article"
+    assert result.passed and result.reason is None
 
 
 def test_an_admitted_article_has_no_reason(repository):
@@ -103,18 +69,22 @@ def test_an_admitted_article_has_no_reason(repository):
 
 def test_admission_reports_its_phases(repository):
 
+    repository.save(create_article(id="11111111-1111-1111-1111-111111111111"))
+
     events = []
 
     AdmissionFilter(repository).admit(
-        create_article(topics=[]),
+        create_article(id="22222222-2222-2222-2222-222222222222", url="https://example.com/another-outlet"),
         on_phase=lambda phase, data: events.append((phase, data)),
     )
 
     # The frontend's PhaseStepper matches these literals; they did not
-    # change when admission moved out of FactChecker.
+    # change when admission moved out of FactChecker, nor when it lost
+    # its topic and tone gates.
     assert [phase for phase, _ in events] == ["validating", "validated", "skipped"]
-    assert events[1][1]["passed"] is False
-    assert events[2][1] == {"reason": "topic_not_relevant"}
+    assert events[1][1]["passed"] is False and events[1][1]["duplicate"] is True
+    assert "topicOk" not in events[1][1] and "impactScore" not in events[1][1]
+    assert events[2][1] == {"reason": "duplicate_article"}
 
 
 def test_an_admitted_article_reports_no_skip(repository):

@@ -37,8 +37,9 @@ NODES: list[dict] = [
         "label": "Article",
         "key": "url",
         "description": (
-            "A news item: one the pipeline analysed, or one a hand-labelled "
-            "fact was taken from. Keyed by URL, so both meet on one node."
+            "A news item: one the pipeline analysed, one a hand-labelled "
+            "fact was taken from, or a story this newsroom published "
+            "(kind: story). Keyed by URL, so they meet on one node."
         ),
         "properties": [
             "url", "title", "language", "published_at", "analyzed_at",
@@ -46,7 +47,7 @@ NODES: list[dict] = [
             "overall_confidence", "sentiment_label", "impact_score",
             "claims_total", "claims_selected", "content_hash", "run_id",
             "labelled", "fact_checked", "fact_check_skipped", "topic_ok",
-            "positive_ok", "source_id",
+            "positive_ok", "source_id", "kind", "withdrawn_at",
         ],
     },
     {
@@ -173,6 +174,17 @@ RELATIONSHIPS: list[dict] = [
         "to": "Source",
         "description": "Where the evidence page was published.",
         "properties": [],
+    },
+    {
+        "type": "WRITTEN_FROM",
+        "from": "Article",
+        "to": "Article",
+        "description": (
+            "A story this newsroom published, to the analysed article it was "
+            "written from - whose node carries the verdict it rests on "
+            "(services/publishing/enrichment.py)."
+        ),
+        "properties": ["method"],
     },
 ]
 

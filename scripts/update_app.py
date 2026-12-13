@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """
-Bring the app up to date with what the site publishes: run it after each
-publication, and it does everything.
+Bring the app up to date after each publication: both of Inspiring News's
+flows, one after the other (2026-12-10).
 
-    ./scripts/update_app.sh
+    ./scripts/update_app.sh                      # both flows
     ./scripts/update_app.sh --dry-run            # only say what it would do
+    ./scripts/update_site.sh                     # the published flow alone
+    ./scripts/update_news.sh                     # the discovery flow alone
+
+**The published flow** (steps 1-7, scripts/update_site.py runs it alone):
+what inspiringnews.ai has already published, into the app.
 
 1. **Reads the site's published posts** from its WordPress API
    (WORDPRESS_URL). Published posts are public, so no credentials are
@@ -24,13 +29,7 @@ publication, and it does everything.
    and each story's words, which it reads aloud (Escuchar). --no-prototype
    leaves it as it is.
 6. **Checks the app shows exactly** what the site publishes.
-7. **Brings the news the pipeline proposes into the database**
-   (scripts/update_news.py, 2026-12-02): for each topic group, what its
-   sources published that the database does not hold; the AI chooses, and
-   its picks are downloaded, enriched and written to the lake and the graph,
-   not fact-checked. What is there already is never fetched or written
-   again. The app does not show them (MAP_SITE_ONLY). --no-news skips it.
-8. **Publishes the universe on the site** (scripts/publish_universe.py,
+7. **Publishes the universe on the site** (scripts/publish_universe.py,
    2026-12-10), when the app shows exactly what the site publishes: built,
    with its data as files, sent to the WordPress plugin
    (wordpress/README.md), which shows it on a page of the site. It needs an
@@ -39,6 +38,18 @@ publication, and it does everything.
    WORDPRESS_APP_PASSWORD); without one, or on a site without the plugin,
    it is skipped and says so. Nothing is sent when the site already shows
    the same. --no-universe skips it.
+
+**The discovery flow** (step 8, scripts/update_news.py runs it alone): the
+modules that find the news - topic-group rounds, ranking, the AI's choice.
+
+8. **Brings the news the pipeline proposes into the database**
+   (2026-12-02): for each topic group, what its sources published that the
+   database does not hold; the AI chooses, and its picks are downloaded,
+   enriched and written to the lake and the graph, not fact-checked. What
+   is there already is never fetched or written again. The app does not
+   show them (MAP_SITE_ONLY). --no-news skips it. The full check of a pick
+   - the duplicate check, then the fact-check - is a person's choice on
+   /discover.
 
 Run it again whenever you like: with nothing new the site's part takes
 seconds, and what failed is tried again. It exits 0 only when the app and
@@ -413,6 +424,47 @@ def update(args) -> int:
     base = args.backend.rstrip("/")
     started = time.monotonic()
 
+    print("The published flow: what inspiringnews.ai has published, into the app", flush=True)
+    site = update_site(args, base)
+
+    news = True
+
+    if getattr(args, "site_only", False):
+        pass  # update_site: the discovery flow is update_news's
+    elif args.no_news:
+        print("The discovery flow: skipped (--no-news).", flush=True)
+    elif args.dry_run:
+        print("The discovery flow: the news discovery proposes", flush=True)
+        print(f"8. The news: would read {update_news.describe(update_news.options_of(args))}.")
+    else:
+        print("The discovery flow: the news discovery proposes", flush=True)
+        body = update_news.options_of(args)
+        print(f"8. The news: {update_news.describe(body)}", flush=True)
+        news = update_news.bring_in(base, body, call, pause, Stop)
+
+    if args.dry_run:
+        print("Nothing was changed (--dry-run).")
+        return 0
+
+    took = f"{time.monotonic() - started:.0f} s"
+
+    if site and news:
+        print(f"Done in {took}: the app shows exactly what the site publishes"
+              + ("." if args.no_news else ", and the news are in the database."))
+    else:
+        print(f"Finished in {took}, NOT complete: see above, then run it again.")
+
+    return 0 if site and news else 1
+
+
+def update_site(args, base: str) -> bool:
+    """
+    The published flow, steps 1-7: the site's posts into the app, then the
+    universe onto the site. True when the app and the site agree, with every
+    photo downloaded, the prototype rebuilt and the universe published (or
+    rightly skipped). A dry run only plans.
+    """
+
     print("1. The site", flush=True)
     export = read_posts()
 
@@ -434,14 +486,11 @@ def update(args) -> int:
     show_plan(plan)
 
     if args.dry_run:
-        if not args.no_news:
-            print(f"7. The news: would read {update_news.describe(update_news.options_of(args))}.")
         if not args.no_universe:
             site = publisher.configured(setting)
-            print(f"8. The universe: would be published to {site.url}." if site else
-                  "8. The universe: would be skipped (no WordPress administrator's application password set).")
-        print("Nothing was changed (--dry-run).")
-        return 0
+            print(f"7. The universe: would be published to {site.url}." if site else
+                  "7. The universe: would be skipped (no WordPress administrator's application password set).")
+        return True
 
     print("4. The photos", flush=True)
     try:
@@ -482,45 +531,28 @@ def update(args) -> int:
         print("  It shows stories the site does not publish: set MAP_SITE_ONLY=true in backend/.env, then\n  "
               + " ".join([*COMPOSE, "up", "-d", "--no-deps", "backend"]))
 
-    done = not (failed or absent or extra) and photos and prototype
+    agrees = not (failed or absent or extra)
 
-    news = True
+    universe = publish_the_universe(base, args, agrees=agrees)
 
-    if args.no_news:
-        print("7. The news: skipped (--no-news).", flush=True)
-    else:
-        body = update_news.options_of(args)
-        print(f"7. The news: {update_news.describe(body)}", flush=True)
-        news = update_news.bring_in(base, body, call, pause, Stop)
-
-    universe = publish_the_universe(base, args, agrees=not (failed or absent or extra))
-
-    took = f"{time.monotonic() - started:.0f} s"
-
-    if done and news and universe:
-        print(f"Done in {took}: the app shows exactly what the site publishes"
-              + ("." if args.no_news else ", and the news are in the database."))
-    else:
-        print(f"Finished in {took}, NOT complete: see above, then run it again.")
-
-    return 0 if done and news and universe else 1
+    return agrees and photos and prototype and universe
 
 
 def publish_the_universe(base: str, args, agrees: bool) -> bool:
-    """Step 8. False only when it should have published and did not."""
+    """Step 7. False only when it should have published and did not."""
 
     if args.no_universe:
-        print("8. The universe on the site: skipped (--no-universe).", flush=True)
+        print("7. The universe on the site: skipped (--no-universe).", flush=True)
         return True
 
     site = publisher.configured(setting)
 
     if site is None:
-        print("8. The universe on the site: skipped (no WordPress administrator's application password set: "
+        print("7. The universe on the site: skipped (no WordPress administrator's application password set: "
               "UNIVERSE_WORDPRESS_USER and UNIVERSE_WORDPRESS_APP_PASSWORD, wordpress/README.md).", flush=True)
         return True
 
-    print(f"8. The universe on the site: {site.url}", flush=True)
+    print(f"7. The universe on the site: {site.url}", flush=True)
 
     # Never a universe of half the posts: it waits for the run that gets them all.
     if not agrees:
@@ -542,20 +574,32 @@ def publish_the_universe(base: str, args, agrees: bool) -> bool:
     return True
 
 
-def main(argv=None) -> int:
+def options(description: str, news: bool = True) -> argparse.ArgumentParser:
+    """
+    The command's options: both flows' (update_app), or the published
+    flow's alone (update_site, `news=False`).
+    """
 
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(description=description, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="only say what it would do (it still starts what it needs)")
     parser.add_argument("--allow-removals", action="store_true", help="take down however many posts the site no longer publishes")
     parser.add_argument("--replace-checked", action="store_true", help="bring in again the posts fact-checked before, without their verdict")
     parser.add_argument("--backend", default=os.environ.get("BACKEND_URL", LOCAL), help=f"default {LOCAL}")
-    parser.add_argument("--no-news", action="store_true", help="only the site's posts: not the news the pipeline proposes")
+    if news:
+        parser.add_argument("--no-news", action="store_true",
+                            help="only the published flow: not the news the discovery flow proposes")
     parser.add_argument("--no-start", action="store_true",
                         help="never start Neo4j, inference or the backend: stop if one is not answering (the GitHub runner)")
     parser.add_argument("--no-prototype", action="store_true", help="leave the mobile prototype as it is")
     parser.add_argument("--no-universe", action="store_true", help="do not publish the universe on the site")
-    update_news.add_options(parser)
-    args = parser.parse_args(argv)
+    if news:
+        update_news.add_options(parser)
+
+    return parser
+
+
+def run(args) -> int:
+    """`update`, with what stops it said once."""
 
     try:
         return update(args)
@@ -565,6 +609,11 @@ def main(argv=None) -> int:
     except KeyboardInterrupt:
         print("\nStopped here. A post being brought in carries on in the backend; run it again for the rest.", file=sys.stderr)
         return 130
+
+
+def main(argv=None) -> int:
+
+    return run(options(__doc__).parse_args(argv))
 
 
 if __name__ == "__main__":

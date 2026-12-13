@@ -39,8 +39,10 @@ class AnalysisService:
     -> admit -> fact-check, and shapes the result for the frontend.
 
     Admission and fact-checking are separate modules, composed here:
-    `admission` decides whether the article is on topic, of positive
-    impact and new; only an admitted article reaches `fact_checker`.
+    `admission` decides whether the article is new - since 2026-12-10 the
+    duplicate check alone, the topic and tone gates removed, as a person or
+    the AI chose the article first (services/admission/admission_filter.py);
+    only an admitted article reaches `fact_checker`.
 
     Results are cached by URL (see AnalysisCache) - a repeat request for
     the same URL returns the stored result instead of re-scraping and
@@ -187,17 +189,28 @@ class AnalysisService:
         remember: bool = True,
         extractor: str = "supplied",
         unchecked_entities: bool = False,
+        published_story: bool = False,
+        written_from: str | None = None,
     ) -> dict:
         """
         An article already in hand - its text from a file, not fetched - through
         every stage after extraction: the lake's three layers, enrichment,
-        admission, the fact-check, the graph. Not cached: the cache is keyed by
+        admission (the duplicate check), the fact-check, the graph. Not cached: the cache is keyed by
         URL for what a fetch would return, and this text was not fetched.
 
-        `verify=False` stops after admission, which is still asked and recorded
-        but decides nothing: an admitted article is stored as checked by
-        nobody (`fact_check_skipped="import"`), never publishable, and a
-        rejected one as rejected, both in the graph. `remember=False` keeps it
+        `published_story=True` is the newsroom's own story, enriched after it
+        was published (services/publishing/enrichment.py, 2026-12-10): no
+        admission and no check - it was chosen, checked twice and approved
+        before it went out - never remembered, never publishable as an
+        analysed article, and with its names; `written_from` is the URL of
+        the analysed article it was written from, kept on its report
+        (FactCheckReport.written_from). `verify` and `remember` are then
+        ignored.
+
+        `verify=False` stops after enrichment: no admission, which would decide
+        nothing (it was asked and recorded until 2026-12-10), and no check. The
+        article is stored as checked by nobody (`fact_check_skipped="import"`),
+        never publishable, and goes into the graph. `remember=False` keeps it
         out of the vector store: that collection is the corpus the fact-checker
         searches, so an imported article remembered there would be found as
         evidence for itself when the same text is verified later
@@ -215,6 +228,8 @@ class AnalysisService:
             news.url, news, report_phase, thresholds,
             verify=verify, remember=remember, extractor=extractor,
             unchecked_entities=unchecked_entities,
+            published_story=published_story,
+            written_from=written_from,
         )
 
         final = {**result, "cached": False}
@@ -232,6 +247,8 @@ class AnalysisService:
         remember: bool = True,
         extractor: str | None = None,
         unchecked_entities: bool = False,
+        published_story: bool = False,
+        written_from: str | None = None,
     ) -> dict:
 
         # Layer 1, immediately: what was extracted is worth keeping even
@@ -265,9 +282,16 @@ class AnalysisService:
         # NLP pass.
         processed = self._store_processed(run, raw, article, report_phase)
 
-        report = self._check(article, report_phase, thresholds, verify=verify, remember=remember)
+        report = self._check(
+            article, report_phase, thresholds, verify=verify, remember=remember,
+            published_story=published_story, written_from=written_from,
+        )
 
-        article = self._entities_if_verified(article, report, report_phase, thresholds, unchecked_entities)
+        article = self._entities_if_verified(
+            article, report, report_phase, thresholds,
+            unchecked_entities or published_story,
+            reason="published" if published_story else "import",
+        )
 
         # Layer 3, and the report attached back onto layer 2 - with the
         # entities, when the check let them be extracted.
@@ -291,10 +315,9 @@ class AnalysisService:
             "validity": {
                 "isValid": report.validation_passed,
                 "isDuplicate": report.duplicate,
-                "hasTopic": report.topic_ok,
+                # hasTopic, impactScore and impactReasons went with the
+                # topic and tone gates (2026-12-10, cache schema 17).
                 "reasons": report.skipped_reason.split(",") if report.skipped_reason else [],
-                "impactScore": report.impact_score,
-                "impactReasons": report.impact_reasons,
                 "failedStage": report.failed_stage,
             },
             "factCheck": {
@@ -319,6 +342,7 @@ class AnalysisService:
         report_phase: OnPhase,
         thresholds: PipelineThresholds,
         unchecked: bool = False,
+        reason: str = "import",
     ) -> EnrichedArticle:
         """
         The article's entities, extracted only once it checked out: the
@@ -335,11 +359,13 @@ class AnalysisService:
         it either - never publishable, so never drafted - but its names are
         what the graph and the readers' universe join its posts by: without
         them, the import of 2026-11-20 would have none (it ran on 3 Nov,
-        before this rule, with them).
+        before this rule, with them). The newsroom's own published story
+        keeps them too (`reason` "published"): it checked out before it was
+        written.
         """
 
         if unchecked:
-            report_phase("article_entities", {"reason": "import"})
+            report_phase("article_entities", {"reason": reason})
 
         elif not DataLakeRepository.is_publishable(report):
             report_phase("article_entities_skipped", {"reason": "not_verified", "verdict": report.overall_verdict})
@@ -366,21 +392,41 @@ class AnalysisService:
         thresholds: PipelineThresholds,
         verify: bool = True,
         remember: bool = True,
+        published_story: bool = False,
+        written_from: str | None = None,
     ) -> FactCheckReport:
         """
-        Admission, then - only for an admitted article - the fact-check.
+        Admission (the duplicate check), then - only for an admitted
+        article - the fact-check.
 
-        The report keeps its admission fields (the lake stores them, the
-        response's `validity` block reads them), so the two modules'
+        The report keeps admission's finding (`duplicate`: the lake stores
+        it, the response's `validity` block reads it), so the two modules'
         results are joined into it here rather than either module knowing
         about the other.
         """
 
-        if self.admission is None:
+        # The newsroom's own published story (2026-12-10): chosen, checked
+        # twice and approved before it went out, so there is nothing to
+        # admit and nothing to check again. Admission would only record
+        # noise - its duplicate search finds the very article the story was
+        # written from - and the story is never remembered: in the corpus it
+        # would be evidence for the articles it cites.
+        if published_story:
+            report_phase("fact_check_skipped", {"reason": "published", "writtenFrom": written_from})
+            report = self._unchecked(article, "published")
+            report.written_from = written_from
+            return report
 
-            if not verify:
-                report_phase("fact_check_skipped", {"reason": "import"})
-                return self._unchecked(article, "import")
+        # Brought in to be compared on or shown, not checked: an export's or
+        # the site's posts, the news the pipeline proposes. Admission is not
+        # asked (since 2026-12-10): it would decide nothing, and its
+        # duplicate search would only find the article a post was written
+        # from. Never remembered either: its own check, if any, comes later.
+        if not verify:
+            report_phase("fact_check_skipped", {"reason": "import"})
+            return self._unchecked(article, "import")
+
+        if self.admission is None:
 
             return self.fact_checker.run(
                 article,
@@ -403,11 +449,6 @@ class AnalysisService:
         if thresholds.edition == "devastating":
             report_phase("fact_check_skipped", {"reason": "edition", "edition": thresholds.edition})
             report = self._unchecked(article)
-        elif not verify:
-            # Brought in to be compared on, not to be published: the same
-            # record a check would start from, with no verdict of ours.
-            report_phase("fact_check_skipped", {"reason": "import"})
-            report = self._unchecked(article, "import")
         else:
             report = self.fact_checker.run(
                 article,
@@ -416,25 +457,18 @@ class AnalysisService:
             )
 
         # Only now, after its own claims were checked: stored earlier, the
-        # article would be found as internal evidence for itself. Not at all
-        # for an import, whose own check comes later (analyze_news).
+        # article would be found as internal evidence for itself.
         if remember:
             self.admission.remember(article)
 
-        return report.model_copy(update={
-            "topic_ok": admission.topic_ok,
-            "positive_ok": admission.positive_ok,
-            "duplicate": admission.duplicate,
-            "impact_score": admission.impact_score,
-            "impact_reasons": admission.impact_reasons,
-        })
+        return report.model_copy(update={"duplicate": admission.duplicate})
 
     @staticmethod
     def _unchecked(article: EnrichedArticle, reason: str = "edition") -> FactCheckReport:
         """
         An admitted article no one checked, with no verdict of ours on any
         claim: publishable for the Devastating edition, never for an import
-        (DataLakeRepository._is_publishable).
+        or the newsroom's own published story (DataLakeRepository._is_publishable).
         """
 
         return FactCheckReport(
@@ -454,10 +488,6 @@ class AnalysisService:
             article_id=article.id,
             validation_passed=False,
             skipped_reason=admission.reason,
-            topic_ok=admission.topic_ok,
-            positive_ok=admission.positive_ok,
-            impact_score=admission.impact_score,
-            impact_reasons=admission.impact_reasons,
             duplicate=admission.duplicate,
             failed_stage=PipelineStage.ADMISSION_FILTER,
             claims_total=len(article.claims or []),
@@ -712,7 +742,7 @@ class AnalysisService:
 
         if not report.validation_passed:
 
-            # The article never got past the admission filter, so nothing
+            # The article never got past admission (a duplicate), so nothing
             # was selected or checked - show the raw extracted claims,
             # all tagged as having failed at that first gate.
             return [

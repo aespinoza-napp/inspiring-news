@@ -27,19 +27,37 @@ artefact; the evaluation is the contribution.
 
 ## How it works
 
+Inspiring News runs as **two flows** that meet in the same data lake and
+knowledge graph: one finds and checks the news, the other follows what
+inspiringnews.ai has already published.
+
+### 1. The discovery flow: finding and checking the news
+
 ```mermaid
 flowchart LR
     A[33 sources<br/>RSS, sitemaps,<br/>section pages] --> B[Discover<br/>by topic group]
     B --> C[Rank and select<br/>up to 20<br/>person or AI]
     C --> D[Extract<br/>cheapest first]
     D --> E[Enrich<br/>entities, topics,<br/>sentiment, claims]
-    E --> F{Admission<br/>on-topic, positive,<br/>not a duplicate}
-    F --> G[Fact-check<br/>each anchor claim]
+    E --> F{Already<br/>stored?}
+    F -- a duplicate --> H
+    F -- new --> G[Fact-check<br/>each anchor claim]
     G --> H[(Data lake<br/>+ Neo4j graph)]
     H --> I[Write, review,<br/>rewrite a new article]
     I --> J[Person approves]
-    J --> K[Public reader<br/>verdicts and sources shown]
+    J --> K[Published<br/>verdicts and sources shown]
 ```
+
+What is checked is what was chosen: a person or the AI picks at most twenty
+stories from a ranked list on `/discover`, and the only gate after that is
+whether the same story is already stored. (Until 10 December 2026 the
+pipeline also judged each pick's topic and tone again; those gates turned
+the editor's picks away and were removed:
+[`backend/src/services/admission/README.md`](backend/src/services/admission/README.md).)
+The same modules also bring in **the news the pipeline proposes**: a round
+per topic group, the AI's picks downloaded and enriched into the lake and the
+graph, not fact-checked, for a person to send to a full check later
+(`./scripts/update_news.sh`).
 
 **Fact-checking one claim**, the core of the project:
 
@@ -63,6 +81,28 @@ citation on every factual sentence, no claim the fact-checks rejected),
 reviewed on nine metrics checked against the sources, rewritten towards
 targets, and published only after a person approves it, with the AI's
 part disclosed on the page.
+
+### 2. The published flow: what inspiringnews.ai has published
+
+```mermaid
+flowchart LR
+    S[inspiringnews.ai<br/>published posts] --> R[Read every post<br/>WordPress API]
+    R --> P[Photos<br/>light WebP copies]
+    P --> N[Enrich<br/>topics, names,<br/>embeddings]
+    N --> L[(Data lake<br/>+ Neo4j graph)]
+    L --> U[Inspiring News Universe,<br/>mobile prototype]
+    U --> W[The universe<br/>on the site]
+```
+
+The site is the publication, and the readers' apps show exactly what it
+publishes (`MAP_SITE_ONLY`). After each publication its posts are read
+through the WordPress API: what is new or changed is enriched into the lake
+and the graph, what was taken down leaves the app, and the universe is sent
+back to the site. A post is **not admitted or fact-checked again** - it is
+published already, and its story was checked before it was written
+(`./scripts/update_site.sh`). A story published from the app is enriched
+the same way once it is public (with `PUBLIC_SITE_URL` set), and linked in the
+graph to the article it was written from.
 
 ## What has been measured
 
@@ -147,7 +187,7 @@ Evaluation has been on a published benchmark, AVeriTeC, since 5 November
 | [`universe/`](universe/) | **Inspiring News Universe**, the readers' 3D news universe (Astro + three.js); how to run it is in [`universe/README.md`](universe/README.md) |
 | [`mobile/`](mobile/) | A clickable prototype of the readers' mobile app; what it shows and what the app still needs is in [`mobile/README.md`](mobile/README.md) |
 | [`docker/`](docker/), [`deploy/gcp/`](deploy/gcp/) | Compose stacks and the Google Cloud Terraform |
-| [`scripts/`](scripts/) | `check.sh` (the definition of done), `dev.sh` (start everything), `init_env.sh` (settings from `.env_global`), `photos.sh` (the photos' Modal app), `stack.sh` (what to run per activity), model trials |
+| [`scripts/`](scripts/) | `check.sh` (the definition of done), `dev.sh` (start everything), `update_site.sh` and `update_news.sh` (the two flows; `update_app.sh` runs both), `init_env.sh` (settings from `.env_global`), `photos.sh` (the photos' Modal app), `stack.sh` (what to run per activity), model trials |
 | [`docs/decisions/`](docs/decisions/) | Why each part is the way it is |
 | [`docs/roadmap.md`](docs/roadmap.md) | The plan and its verified status, task by task |
 | [`docs/final_document/`](docs/final_document/) | The thesis (LaTeX and PDF) |
@@ -220,18 +260,24 @@ dependency is down. To run the pieces without Docker, see
 
 ### After each publication
 
+Each flow has its own command, and one runs both:
+
 ```bash
-./scripts/update_app.sh              # or: make update-app
+./scripts/update_app.sh              # both flows, one after the other (make update-app)
 ./scripts/update_app.sh --dry-run    # only say what it would do
+./scripts/update_site.sh             # the published flow alone (make update-site)
+./scripts/update_news.sh             # the discovery flow alone (make update-news)
 ```
 
-The app shows only what inspiringnews.ai publishes (`MAP_SITE_ONLY=true`). This
-one command reads the site's published posts, starts what it needs, and
-downloads their photos. It brings in what is new or changed (topics, names and
-embeddings, not fact-checked), takes down what is no longer published, rebuilds
-the mobile prototype, and checks that the app shows exactly what the site
-publishes. With nothing new it takes seconds, and whatever failed is tried
-again the next time.
+The app shows only what inspiringnews.ai publishes (`MAP_SITE_ONLY=true`).
+**The published flow** reads the site's published posts, starts what it
+needs, and downloads their photos. It brings in what is new or changed
+(topics, names and embeddings, not fact-checked), takes down what is no longer
+published, rebuilds the mobile prototype, checks that the app shows exactly
+what the site publishes, and sends the universe to the site. With nothing new
+it takes seconds, and whatever failed is tried again the next time. **The
+discovery flow** then reads every topic group's sources, lets the AI choose
+and stores its picks, unchecked; the app does not show them.
 
 It needs `WORDPRESS_URL` in `backend/.env` (set in `.env-example`). Published
 posts are public, so it needs no password. To sign in anyway, add

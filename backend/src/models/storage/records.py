@@ -112,7 +112,9 @@ class ExploitationRecord(BaseModel):
 
     societal_impact: float = 0.0
 
-    impact_score: float = 0.0
+    # Admission's positive-impact score, until its gate was removed on
+    # 2026-12-10 (FactCheckReport.impact_score): None since.
+    impact_score: Optional[float] = None
 
     # ---- editorial decision ---------------------------------------
     publishable: bool = False

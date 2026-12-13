@@ -162,6 +162,16 @@ class WebPublisher:
             logger.warning("Skipping unreadable published story %s: %s", path.name, exc)
             return None
 
+    def snapshot(self, story_id: str) -> PublishedStory | None:
+        """The published snapshot itself, whatever its edition, or None."""
+
+        path = self._path(story_id)
+
+        if path is None or not path.exists():
+            return None
+
+        return self._read(path)
+
     def story(self, story_id: str, edition: str | None = None) -> dict | None:
         """
         One published story, as the public page shows it, or None - also

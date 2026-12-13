@@ -492,6 +492,14 @@ ANALYZE_RESPONSE_SHAPE = {
         "topics", "sentiment", "quality", "claims", "validity",
         "factCheck", "cached",
     },
+    # 17: the same keys. `validity` lost hasTopic, impactScore and
+    # impactReasons when admission became the duplicate check alone
+    # (2026-12-10); a v16 entry still carries the gates' verdicts.
+    17: {
+        "url", "storage", "thresholds", "title", "keywords", "entities",
+        "topics", "sentiment", "quality", "claims", "validity",
+        "factCheck", "cached",
+    },
 }
 
 

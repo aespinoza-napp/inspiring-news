@@ -494,7 +494,7 @@ a post published, changed or taken down on WordPress
        publish_universe.py --check: the site's posts and the code against the release it shows
          unchanged -> stops, in seconds
        scripts/universe_ci.sh: Neo4j, inference/, the backend, from the last run's state (actions/cache)
-       update_app.sh --no-start --no-prototype --no-news; step 8, publish_universe.py:
+       update_app.sh --no-start --no-prototype --no-news; step 7, publish_universe.py:
          export_universe.py (the backend's own answers + data/search.json), astro build --base <release>
          -> the plugin's REST API, an administrator's application password:
             the new photos into images/, the release zip unpacked beside the others, made current at once

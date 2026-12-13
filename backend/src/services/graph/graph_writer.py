@@ -98,6 +98,24 @@ WHERE claim IS NOT NULL AND NOT (claim)<-[:CONTAINS_CLAIM]-()
 DETACH DELETE claim
 """
 
+# The newsroom's own published story to the analysed article it was written
+# from (services/publishing/enrichment.py). The source is MERGEd, not
+# MATCHed: a sync rebuilding the graph from the lake may write the story
+# before its source, whose own write then fills the node in (SET a += ...).
+LINK_WRITTEN_FROM = """
+MATCH (story:Article {url: $url})
+MERGE (source:Article {url: $source})
+MERGE (story)-[r:WRITTEN_FROM {method: 'pipeline'}]->(source)
+"""
+
+# Taken down from the reader (POST /drafts/{id}/unpublish): the node stays,
+# as an analysis's does, and says since when it is not public. Only a story's.
+WITHDRAW_STORY = """
+MATCH (a:Article {url: $url})
+WHERE a.kind = 'story'
+SET a.withdrawn_at = $at
+"""
+
 PRUNE_ORPHANS = """
 MATCH (n)
 WHERE (n:Entity OR n:Claim OR n:Evidence) AND NOT (n)--()
@@ -284,6 +302,18 @@ class GraphWriter:
             "evidence": sum(len(check.evidence) for check in report.claim_checks),
         }
 
+    def withdraw_story(self, url: str, at: str) -> None:
+        """
+        A published story's node marked as taken down; nothing when the
+        graph never got it. Not in the lake, which records analyses, not
+        publishing: a graph rebuilt by GraphSync shows it public again
+        until it is published or taken down anew.
+        """
+
+        self.ensure_schema()
+
+        self.client.write([(WITHDRAW_STORY, {"url": url, "at": at})])
+
     def write_labelled_fact(self, fact: dict) -> dict:
 
         self.ensure_schema()
@@ -344,6 +374,15 @@ class GraphWriter:
             "image_alt": article.image_alt,
         }
 
+        # The newsroom's own published story (2026-12-10): told apart from
+        # the articles it is written from, and public again if it had been
+        # taken down and is published anew.
+        story = report.fact_check_skipped == "published"
+
+        if story:
+            props["kind"] = "story"
+            props["withdrawn_at"] = None
+
         statements: list[Statement] = [
             (UPSERT_ARTICLE, {
                 "url": url,
@@ -399,6 +438,9 @@ class GraphWriter:
 
         if checks:
             statements += self._verdict_statements(checks)
+
+        if story and report.written_from:
+            statements.append((LINK_WRITTEN_FROM, {"url": url, "source": report.written_from}))
 
         statements.append((PRUNE_ORPHANS, {}))
 

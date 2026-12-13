@@ -22,7 +22,7 @@ export function SentimentBar({
   flagged = false,
 }: {
   sentiment: SentimentScores;
-  /** The admission filter reported "Strong negative sentiment". */
+  /** The admission filter reported "Strong negative sentiment" (its tone gate, until 2026-12-10). */
   flagged?: boolean;
 }) {
   const raw = SEGMENTS.map((segment) => Math.max(0, sentiment[segment.key]));

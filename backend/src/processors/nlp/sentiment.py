@@ -40,9 +40,10 @@ class SentimentAnalyzer(BaseProcessor):
         """
         Raises InferenceUnavailable (propagated from InferenceClient) on
         failure, rather than degrading - NewsEnrichmentPipeline.process
-        feeds this straight into PositiveImpactScorer's admission
-        gate, which reads sentiment.positive/negative as core scoring
-        inputs. A silently neutral/zeroed SentimentResult here would
+        feeds this into the stored record and the scores built on it -
+        PositiveImpactScorer, admission's gate until 2026-12-10 and the
+        draft review's tone score since - which read
+        sentiment.positive/negative as core scoring inputs. A silently neutral/zeroed SentimentResult here would
         corrupt that decision rather than just weaken one signal, so a
         visibly failed analysis (propagating up through
         AnalysisService's existing per-URL try/except) is the safer

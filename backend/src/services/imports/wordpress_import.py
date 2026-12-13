@@ -1,7 +1,7 @@
 """
 A WordPress export brought into the lake and the graph as it is: every post
-enriched, every post through admission - recorded, deciding nothing - and
-none fact-checked. The point is a fixed set to compare on: everyone works on
+enriched and none fact-checked; no admission either (since 2026-12-10:
+it would decide nothing) unless the run is verified. The point is a fixed set to compare on: everyone works on
 the same articles, word for word, and a verified run later on the same file
 is judged against the same text (`verify=True`, the same code path).
 
@@ -18,10 +18,10 @@ What an unverified import leaves behind, per post:
   exploitation record is **never publishable**, so nothing
   imported shows up on the reader as an article this newsroom checked;
 - the graph's Article node with `fact_checked: false`,
-  `fact_check_skipped: "import"`, no verdict, and `admitted`, `topic_ok`,
-  `positive_ok`, `duplicate`, `impact_score` and `skipped_reason` saying
-  whether it would have passed the filters - a rejected post is in the
-  graph too, with `admitted: false`;
+  `fact_check_skipped: "import"`, no verdict and `admitted: true`. Until
+  2026-12-10 admission was asked and recorded (`topic_ok`, `positive_ok`,
+  `duplicate`, `impact_score`); a verified run (`verify=True`) still asks
+  its one remaining check, the duplicate, and records a rejection;
 - **nothing in the vector store**, which is the corpus the fact-checker
   searches: remembered now, a post would be found as evidence for itself
   when it is verified later. So a duplicate *within* the file is told by
@@ -97,7 +97,7 @@ def to_news(post: Post, source: str) -> News:
 
 
 def outcome(post: Post, result: dict) -> dict:
-    """One post's line: what admission said, what was stored, what the graph got."""
+    """One post's line: what admission said (verified runs only), what was stored, what the graph got."""
 
     if "error" in result:
         return {"wpId": post.wp_id, "url": post.url, "title": post.title, "error": result["error"]}
@@ -117,9 +117,7 @@ def outcome(post: Post, result: dict) -> dict:
         "duplicateInFile": post.duplicate_of,
         "passedFilters": bool(validity.get("isValid")),
         "rejectedFor": validity.get("reasons") or [],
-        "topicOk": validity.get("hasTopic"),
         "duplicate": validity.get("isDuplicate"),
-        "impactScore": validity.get("impactScore"),
         "topics": [topic.get("topic") for topic in (result.get("topics") or [])][:3],
         "entities": sum(len(names) for names in (result.get("entities") or {}).values()),
         "sourcesListed": len(post.source_list),

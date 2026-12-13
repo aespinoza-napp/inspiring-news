@@ -15,9 +15,12 @@ it exists to spend it only on articles worth it:
 1. discovery is cheapest-first (the feed, then trafilatura's lenient
    discovery - see src/services/scraper/discovery.py);
 2. discovery keeps only links that look like articles and match a
-   configured topic, so off-topic pieces are never fetched just to be
-   rejected by the admission filter, and only items from the last
-   MAX_CANDIDATE_AGE when the feed dates them;
+   configured topic, so off-topic pieces are never fetched, and only items
+   from the last MAX_CANDIDATE_AGE when the feed dates them. Since
+   2026-12-10 nothing after this rejects an article for its topic (the
+   author removed admission's topic gate: /discover's picks are chosen by
+   a person or the AI), so this filter and the mission screen below are
+   all that keep POST /ingest on topic;
 3. articles already in the lake are skipped - compared by host and path,
    so a tracking parameter does not make an old article new;
 4. the mission screen leaves out what is not an article (podcasts,

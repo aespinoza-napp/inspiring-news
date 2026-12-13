@@ -773,6 +773,29 @@ def get_publishers():
     return _publishers
 
 
+_story_enrichment = None
+
+
+def get_story_enrichment():
+    """
+    Enriches each story once it is published (src/services/publishing/
+    enrichment.py): the app's analysis service over the web publisher's
+    snapshots. A singleton because its lock is what keeps a publish and a
+    backfill from enriching one story twice at once. Tests replace it.
+    """
+
+    global _story_enrichment
+
+    if _story_enrichment is None:
+        with _lock:
+            if _story_enrichment is None:
+                from src.services.publishing.enrichment import StoryEnrichment
+
+                _story_enrichment = StoryEnrichment(get_analysis_service(), get_publishers().web)
+
+    return _story_enrichment
+
+
 _package_builder = None
 
 

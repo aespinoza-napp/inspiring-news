@@ -70,7 +70,8 @@ UNIVERSE_WORDPRESS_USER=<the administrator>
 UNIVERSE_WORDPRESS_APP_PASSWORD=<the application password>
 ```
 
-Then `./scripts/update_app.sh`, which publishes the universe as its step 8,
+Then `./scripts/update_site.sh` (or `update_app.sh`, both flows), which
+publishes the universe as the published flow's last step,
 or with the backend already up and in step with the site,
 `python3 scripts/publish_universe.py` (`--dry-run` builds it here and sends
 nothing). Open the page.

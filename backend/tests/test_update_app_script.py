@@ -178,10 +178,11 @@ def test_everything_in_order_and_0_when_the_app_and_the_site_agree(ready, capsys
     # Looked at first, then the photos, so that a story is never shown without its own.
     assert ready.backend.asked == [
         "GET /healthz", "POST /imports/site?dry=true", "POST /imports/site", "GET /imports/site", "GET /map/articles",
-        # Then the news the pipeline proposes, into the database.
+        # Then the discovery flow: the news the pipeline proposes, into the database.
         "POST /imports/news", "GET /imports/news",
     ]
-    # And last the universe, onto the site, from the map just checked.
+    # The published flow ends with the universe, onto the site, from the
+    # map just checked - before the discovery flow starts (2026-12-10).
     assert ready.order == ["photos", "prototype", "universe"]
     assert ready.published == [("http://localhost:8000/map", SITE, "editor", "abcd efgh")]
     assert ready.backend.news_sent == {"groups": ["society", "science", "environment", "culture", "health"], "perGroup": 2}
@@ -513,7 +514,7 @@ def test_on_the_updater_a_service_not_answering_stops_it_before_anything_changes
     assert "neo4j (--no-start" in capsys.readouterr().err
 
 
-# --- 8. The universe on the site (2026-12-10, scripts/publish_universe.py) --
+# --- 7. The universe on the site (2026-12-10, scripts/publish_universe.py) --
 
 
 def test_the_universe_s_own_administrator_is_used_before_the_drafts_editor(ready):
@@ -533,7 +534,7 @@ def test_without_a_password_the_universe_is_skipped_and_said(ready, capsys):
 
     assert app.main(["--no-news"]) == 0
     assert "universe" not in ready.order
-    assert "8. The universe on the site: skipped (no WordPress administrator" in capsys.readouterr().out
+    assert "7. The universe on the site: skipped (no WordPress administrator" in capsys.readouterr().out
 
 
 def test_no_universe_skips_it(ready, capsys):
@@ -583,4 +584,49 @@ def test_a_dry_run_says_where_the_universe_would_go_and_sends_nothing(ready, cap
 
     assert app.main(["--dry-run", "--no-news"]) == 0
     assert "universe" not in ready.order
-    assert f"8. The universe: would be published to {SITE}." in capsys.readouterr().out
+    assert f"7. The universe: would be published to {SITE}." in capsys.readouterr().out
+
+
+# --- The published flow alone: scripts/update_site.py (2026-12-10) ----------
+
+
+def site_script(monkeypatch):
+    """update_site.py over this module's update_app, so the fixtures' fakes reach it."""
+
+    monkeypatch.setitem(sys.modules, "update_app", app)
+
+    return load("update_site_script", ROOT / "scripts" / "update_site.py")
+
+
+def test_the_published_flow_alone_never_reads_the_news(ready, monkeypatch, capsys):
+
+    site = site_script(monkeypatch)
+    ready.use(Backend(document(post(1), post(2))))
+
+    assert site.main([]) == 0
+
+    assert not any("news" in asked for asked in ready.backend.asked)
+    assert ready.order == ["photos", "prototype", "universe"]
+
+    said = capsys.readouterr().out
+    assert "The published flow" in said and "The discovery flow" not in said
+    assert "exactly what the site publishes." in said
+
+
+def test_the_published_flow_takes_none_of_the_news_options(ready, monkeypatch):
+
+    site = site_script(monkeypatch)
+
+    with pytest.raises(SystemExit):
+        site.main(["--groups", "health"])
+
+    with pytest.raises(SystemExit):
+        site.main(["--no-news"])
+
+
+def test_each_flow_has_its_own_command():
+
+    for flow in ("update_site", "update_news"):
+        command = ROOT / "scripts" / f"{flow}.sh"
+        assert command.stat().st_mode & 0o111, f"{command.name} is not executable"
+        assert f'scripts/{flow}.py' in command.read_text(encoding="utf-8")

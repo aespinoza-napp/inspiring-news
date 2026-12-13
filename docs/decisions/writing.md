@@ -1349,6 +1349,67 @@ or `/api/reader/*`, which `@reader` already serves without the password;
 `deployment.md`); it has three now, and the story page reads the backend
 from the server. Text only, nothing to change in behaviour.
 
+### Enriched after publication (2026-12-10)
+
+The text the newsroom writes was the one text the pipeline never read: no
+topics, names, claims, sentiment or embedding of its own in the lake, and
+nothing in the graph from it to the article it was written from. Asked
+whether enrichment should move after writing, the answer was: not the
+article's (admission and the check need it, and drafts start only from
+checked articles), and not the names (already after the check since
+17 Nov). What was missing is the story's own, and it belongs after
+publication rather than after writing: a draft's text is still changed by
+the review, the rewrite and a person, and many drafts are never published.
+The author chose that on 10 Dec.
+
+So publishing on the web channel starts, in the background,
+`services/publishing/enrichment.py` over the **published snapshot** - what
+the reader is shown - through `AnalysisService.analyze_news(published_story=True)`:
+
+- **The lake's three layers**, the story's address as its URL
+  (`PUBLIC_SITE_URL` + `/reader/stories/<id>`), its provenance in the raw
+  record's metadata (draft, the analysed article and its URL, sources,
+  models, whether a person edited it), `source_id: "newsroom"`, extractor
+  `published_story`.
+- **Enrichment as for any article, with the names.** The text is the
+  subtitle and body without Markdown or `[n]` (`grounding.plain`).
+- **No admission and no check:** chosen, checked twice and approved
+  already. Admission would only record noise - its duplicate search finds
+  the very article the story was written from. The report says
+  `fact_check_skipped: "published"` and carries `written_from`.
+- **Never in the Qdrant corpus:** it would be evidence for the articles it
+  cites. **Never publishable as an analysed article**
+  (`DataLakeRepository`, `published_story` as its reason): the reader serves
+  it as a story.
+- **In its edition's graph** as an `Article` with `kind: "story"` and
+  `WRITTEN_FROM` to the analysed article's node, which carries the verdict it
+  rests on. The edge is written from the report, so `GraphSync` rebuilds it.
+- **Taken down,** its node gets `withdrawn_at`; published again, it is
+  enriched again and the mark goes. The lake keeps every record, as it
+  keeps every analysis; it does not record publishing, so a graph rebuilt
+  from it shows a withdrawn story as public until it is published or
+  taken down anew.
+
+**Fail-soft, never in the way:** publishing returns before it starts, and
+an error is an outcome (`GET /publishing/enrichment`), never a failed
+publish. **Without `PUBLIC_SITE_URL` nothing is enriched:** the backend
+cannot know where the site is served, and a made-up address would be a
+wrong record in the lake and the graph. `GET /publishing/enrichment` says
+so and lists every published story with whether the lake has it;
+`POST /publishing/enrichment` (202; `stories`, `again`) enriches the ones
+published meanwhile, one at a time, 409 while one runs. Set the address
+once, to the public one: a changed address gives a story a second URL, so a
+second node.
+
+**Not the site's posts.** What reaches inspiringnews.ai is posted by hand
+from a package, and `./scripts/update_app.sh` already enriches every site
+post after publication, unchecked (`services/imports/site_sync.py`). A site
+post does not yet say which draft it came from: on 10 Dec none of the 206
+posts' titles matched any of the 73 drafts', and none of their 382 cited
+sources was an analysed article in the graph, so there was nothing to link.
+Carrying the draft's id to WordPress (a post meta the site's plugin would
+have to register) is what would let the site sync draw `WRITTEN_FROM` too.
+
 ### TikTok and Instagram: what each would need
 
 Both publish **media** with a caption; neither takes text alone. So the

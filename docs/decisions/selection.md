@@ -842,6 +842,22 @@ src.services.selection.judgements --backend http://127.0.0.1:8000 --out
 the rounds (`docker cp docker-backend-1:/app/data/lake/stats/selection
 <dir>`).
 
+## After the selection, only the duplicate check (2026-12-10)
+
+Until 10 Dec an article picked here met admission's three gates before its
+fact-check: on topic, of its edition's tone, not a duplicate. The author
+removed the first two: they asked again, with a coarser reading (a topic
+confidence, a count of upbeat words), what the ranking and the person or the
+AI had just decided, and they turned the editor's picks away - 3 of 13 on
+25 Nov, light culture stories the impact score rates low (`experiments
+admission`). So **what is checked is what was chosen**, unless the same
+story is already stored, which only the duplicate check can tell
+(`backend/src/services/admission/README.md`). The weight of a pick is all
+in this step now, and in the person who makes it.
+
+`POST /ingest`, below, queues without a choice: with the topic gate gone,
+only its keyword filter and the mission screen keep it on topic.
+
 ## What was left out
 
 - **No age limit on a candidate dated nowhere** - no feed time and no
@@ -852,4 +868,5 @@ the rounds (`docker cp docker-backend-1:/app/data/lake/stats/selection
   is chosen; the AI scores such candidates low, and says why.
 - **The old one-shot path stays.** `POST /ingest` (now with optional
   `groups`) still queues everything it finds; the Scraper page's panel
-  for it is gone in favour of `/discover`.
+  for it is gone in favour of `/discover`. Since 2026-12-10 no topic gate
+  stands behind it (above).

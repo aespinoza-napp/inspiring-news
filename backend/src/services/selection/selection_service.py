@@ -15,8 +15,9 @@ analysis. A round puts a choice in between:
    The AI's picks are a proposal: the person sees them ticked, with the
    reason for each, and can change them.
 3. **Queue** (`queue`): at most MAX_SELECTED of the round's candidates
-   become ordinary analysis jobs (purpose "ingestion"), and admission and
-   the fact-check run on them as on any other.
+   become ordinary analysis jobs (purpose "ingestion"), and admission (the
+   duplicate check, since 2026-12-10) and the fact-check run on them as on
+   any other.
 
 Every step is written into the round (src/services/selection/rounds.py):
 who chose, what the AI had proposed, and how far the two agreed - the

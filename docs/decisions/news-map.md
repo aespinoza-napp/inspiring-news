@@ -560,7 +560,7 @@ built static and kept as files by a WordPress plugin, its data exported from
 the backend's answers, search and For you answered in the browser
 (`universe/src/scripts/offline.ts`, the backend's own code ported and held to
 its answers), updated after each publication by a free GitHub run or by
-`update_app.sh` (step 8). Accounts are not in it. `docs/decisions/
+`update_app.sh` (step 7, the published flow's last). Accounts are not in it. `docs/decisions/
 deployment.md`, "The universe on the site"; `wordpress/README.md`.
 
 Asked for by the author after seeing `/map`: keep the distribution, but
@@ -1160,6 +1160,36 @@ photo, and so did the prototype.
   (`optimize_map_photos.copy_name`). Both are 768 px wide.
 - A story with no topic of ours (27 of 206) is placed by the site's.
 
+## Two flows, two commands (2026-12-10)
+
+The author's request: the news should have "another part that would follow
+the flow of the inspiring news ai already published in the web and the other
+part that would use the modules of discovery". So `update_app.sh` is two flows
+now, each with a command of its own:
+
+```bash
+./scripts/update_site.sh    # the published flow: inspiringnews.ai's posts into the app, steps 1-7
+./scripts/update_news.sh    # the discovery flow: the news the pipeline proposes, step 8
+./scripts/update_app.sh     # both, the published flow first (--no-news: the first alone)
+```
+
+**The published flow** reads every post the site publishes, brings the new and
+changed into the lake and the graph (enriched, no admission, no check: the post
+is published, and its story was checked before it was written), takes down
+what is gone, rebuilds the prototype, checks the app agrees and sends the
+universe to the site. The universe moved from after the news to the end of
+this flow (step 8 became 7): it is built from the site's posts, which is what
+this flow just brought in, and it no longer waits for a discovery round.
+`update_site.py` is a thin command over `update_app.py`'s steps
+(`options(news=False)`, `run`), so the two cannot drift; it takes none of the
+news options. **The discovery flow** is the news step below, unchanged, and a
+person's full check of a pick is still `/discover`.
+
+The same day admission lost its topic and tone gates: what is checked is what
+was picked, unless it is a story already stored
+(`backend/src/services/admission/README.md`). Imports - the site's posts, the
+news proposed, an export - ask no admission at all.
+
 ## The news the pipeline proposes, a story's words, and how it connects (2026-12-02)
 
 Asked for by the author: "preset the pipeline for updating the app according
@@ -1174,7 +1204,7 @@ Then: "if you find another way better to show the interconnections inside
 the app, do it".
 
 ```bash
-./scripts/update_app.sh              # the site's posts, then the news (step 7)
+./scripts/update_app.sh              # the site's posts, then the news (step 7; step 8 since 10 Dec)
 ./scripts/update_app.sh --no-news    # the site's posts only
 ./scripts/update_news.sh             # the news only; --groups, --per-group, --dry-run
 ```

@@ -1,13 +1,10 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Callable, Optional
 
 from src.config.thresholds import PipelineThresholds
 from src.models.core.enriched_article import EnrichedArticle
 from src.repositories.vector_repository import VectorRepository
-from src.services.admission.devastation import DevastationScorer
 from src.services.admission.duplicate_detector import DuplicateDetector
-from src.services.admission.positive_impact import PositiveImpactScorer
-from src.services.admission.topic_filter import TopicFilter
 
 OnPhase = Callable[[str, dict], None]
 
@@ -21,79 +18,55 @@ class AdmissionResult:
 
     passed: bool
 
-    topic_ok: bool
-
-    positive_ok: bool
-
     duplicate: bool
 
-    impact_score: float
+    # How close the nearest stored article is (DuplicateDetector), and which
+    # one, when it is close enough to be a duplicate or related.
+    similarity: float = 0.0
 
-    impact_reasons: list[str] = field(default_factory=list)
-
-    # Which tone `positive_ok` and `impact_score` measured: the run's
-    # edition (src/config/editions.py). The field keeps its old name -
-    # the report, the cache and the frontend read it - and means "of the
-    # tone this edition asks for".
-    edition: str = "positive"
+    matched_article_id: str | None = None
 
     @property
     def reason(self) -> str | None:
         """
-        Why the article was turned away, as the comma-joined codes the
-        report and the frontend already read. None when it was admitted.
+        Why the article was turned away, as the code the report and the
+        frontend read. None when it was admitted.
         """
 
         if self.passed:
             return None
 
-        reasons = []
-
-        if not self.topic_ok:
-            reasons.append("topic_not_relevant")
-
-        if not self.positive_ok:
-            reasons.append("not_devastating" if self.edition == "devastating" else "not_positive_impact")
-
-        if self.duplicate:
-            reasons.append("duplicate_article")
-
-        return ",".join(reasons) or "validation_failed"
+        return "duplicate_article" if self.duplicate else "validation_failed"
 
 
 class AdmissionFilter:
     """
     Decides whether an enriched article is worth fact-checking at all:
-    on topic, of the tone its edition asks for (positive impact, or
-    devastation - src/config/editions.py), and not already stored.
+    since 2026-12-10, only whether it is a story already stored
+    (DuplicateDetector, a similarity search in Qdrant).
 
-    A module of its own, run before the fact-checker rather than inside
-    it. The three checks judge an *article* - its topics, its tone, its
-    neighbours in the vector store - and none of them needs evidence, a
-    search or an LLM; the fact-checker judges *claims* and needs all
-    three. Kept apart, each can be called, tested and replaced without
-    the other: the corrector scores impact on text that will never be
-    fact-checked, and /verify-claim fact-checks a claim that has no
-    article to admit.
+    Until then it also asked whether the article was on topic (TopicFilter,
+    its topics' confidence) and of the tone its edition asks for (the
+    positive-impact or devastation score). The author removed both gates on
+    10 Dec: every article that reaches analysis was chosen first - by a
+    person or the AI on /discover, from rounds already read by topic group
+    and ranked by their positive (or devastating) impact - so the two gates
+    repeated that choice with a coarser reading and turned away stories a
+    person had picked. The scorers stay: the draft review and the corrector
+    score a text's tone with them (services/corrector/). The duplicate check
+    is the one admission keeps, as no one else makes it: the same story from
+    another outlet is not checked twice.
 
-    All three always run, even when an earlier one has already failed,
-    so the report can say every reason an article was turned away.
+    A module of its own, run before the fact-checker rather than inside it:
+    it judges an *article* - its neighbours in the vector store - and needs
+    no evidence, search or LLM; the fact-checker judges *claims*.
     """
 
     def __init__(
         self,
         repository: VectorRepository,
-        topic_filter: TopicFilter | None = None,
-        impact_scorer: PositiveImpactScorer | None = None,
         duplicate_detector: DuplicateDetector | None = None,
-        devastation_scorer: DevastationScorer | None = None,
     ):
-
-        self.topic_filter = topic_filter or TopicFilter()
-
-        self.impact_scorer = impact_scorer or PositiveImpactScorer()
-
-        self.devastation_scorer = devastation_scorer or DevastationScorer()
 
         self.duplicate_detector = duplicate_detector or DuplicateDetector(repository)
 
@@ -110,45 +83,20 @@ class AdmissionFilter:
 
         report_phase("validating", {})
 
-        topic_ok = self.topic_filter.accepts(article, thresholds)
-
-        # The tone the run's edition asks for: hope, or harm.
-        scorer = (
-            self.devastation_scorer
-            if thresholds.edition == "devastating"
-            else self.impact_scorer
-        )
-
-        impact = scorer.score(
-            article.sentiment,
-            article.quality,
-            thresholds,
-        )
-
         duplicate = self.duplicate_detector.check(article, thresholds)
 
         result = AdmissionResult(
-            passed=(
-                topic_ok
-                and impact.passed
-                and not duplicate.duplicate
-            ),
-            topic_ok=topic_ok,
-            positive_ok=impact.passed,
+            passed=not duplicate.duplicate,
             duplicate=duplicate.duplicate,
-            impact_score=impact.score,
-            impact_reasons=impact.reasons,
-            edition=thresholds.edition,
+            similarity=duplicate.similarity,
+            matched_article_id=duplicate.matched_article_id,
         )
 
         report_phase("validated", {
-            "topicOk": result.topic_ok,
-            "positiveOk": result.positive_ok,
             "duplicate": result.duplicate,
             "passed": result.passed,
-            "impactScore": result.impact_score,
-            "impactReasons": result.impact_reasons,
-            "edition": result.edition,
+            "similarity": round(result.similarity, 4),
+            "edition": thresholds.edition,
         })
 
         if not result.passed:

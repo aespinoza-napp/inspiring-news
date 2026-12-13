@@ -12,7 +12,8 @@ and one person's Devastating round must not turn another's Positive one.
 What it changes, and only this:
 
 - the topic labels (TOPICS or DEVASTATING_TOPICS) and their five groups;
-- admission's tone gate (positive impact, or devastation);
+- the draft review's tone score (positive impact, or devastation) - and,
+  until 2026-12-10, admission's tone gate, since removed;
 - the mission screen's idea of on and off mission, and so the ranking;
 - the AI selection's question;
 - the trend signals read;

@@ -435,3 +435,116 @@ def test_the_public_stories_answer_without_the_key_and_the_rest_refuse(publisher
     keyed = {"X-API-Key": KEY}
     assert client.get("/publishing/channels", headers=keyed).status_code == 200
     assert client.post(f"/drafts/{draft.id}/unpublish", headers=keyed).status_code == 200
+
+
+# ----------------------------------------------------------------------
+# After publishing: the story enriched (services/publishing/enrichment.py)
+# ----------------------------------------------------------------------
+
+
+class FakeEnrichment:
+    """Stands in for StoryEnrichment in the container: records what it was asked."""
+
+    def __init__(self, fail: bool = False):
+        self.started: list[str] = []
+        self.withdrawn: list[tuple[str, str]] = []
+        self.fail = fail
+
+    def start(self, story_id):
+        if self.fail:
+            raise RuntimeError("the lake is gone")
+        self.started.append(story_id)
+        return True
+
+    def withdraw(self, story_id, edition):
+        self.withdrawn.append((story_id, edition))
+        return True
+
+
+@pytest.fixture
+def enrichment(monkeypatch):
+
+    import src.container as container
+
+    fake = FakeEnrichment()
+    monkeypatch.setattr(container, "_story_enrichment", fake)
+    monkeypatch.setattr(settings, "PUBLIC_SITE_URL", "https://news.example.org")
+
+    return fake
+
+
+def test_a_story_published_on_the_web_is_enriched_and_taken_down_is_marked(publishers, draft_store, enrichment):
+
+    draft = draft_store.save(create_draft(status="approved"))
+
+    assert publish(draft.id).status_code == 200
+    assert enrichment.started == [draft.id]
+
+    assert client.post(f"/drafts/{draft.id}/unpublish").status_code == 200
+    assert enrichment.withdrawn == [(draft.id, "positive")]
+
+
+def test_without_the_sites_address_publishing_never_asks_for_enrichment(publishers, draft_store, monkeypatch):
+    """No PUBLIC_SITE_URL: the container is not asked, so it builds no analysis service."""
+
+    import src.container as container
+
+    monkeypatch.setattr(settings, "PUBLIC_SITE_URL", None)
+    monkeypatch.setattr(container, "get_story_enrichment", lambda: pytest.fail("asked for enrichment"))
+
+    draft = draft_store.save(create_draft(status="approved"))
+
+    assert publish(draft.id).status_code == 200
+    assert client.post(f"/drafts/{draft.id}/unpublish").status_code == 200
+
+
+def test_an_enrichment_that_cannot_start_never_fails_publishing(publishers, draft_store, monkeypatch):
+
+    import src.container as container
+
+    monkeypatch.setattr(container, "_story_enrichment", FakeEnrichment(fail=True))
+    monkeypatch.setattr(settings, "PUBLIC_SITE_URL", "https://news.example.org")
+
+    draft = draft_store.save(create_draft(status="approved"))
+
+    assert publish(draft.id).status_code == 200
+    assert draft_store.get(draft.id).status == "published"
+
+
+def test_the_enrichment_endpoints_report_and_backfill(publishers, draft_store, tmp_path, monkeypatch):
+
+    import src.container as container
+    from src.services.publishing.enrichment import StoryEnrichment
+
+    analysis = type("Analysis", (), {"lake": None, "graph": None, "devastating_graph": None})()
+    real = StoryEnrichment(analysis, publishers.web, spawn=lambda work: None)
+    monkeypatch.setattr(container, "_story_enrichment", real)
+
+    monkeypatch.setattr(settings, "PUBLIC_SITE_URL", None)
+    draft = draft_store.save(create_draft(status="approved"))
+    publish(draft.id)
+
+    status = client.get("/publishing/enrichment").json()
+    assert status["enabled"] is False and "PUBLIC_SITE_URL" in status["reason"]
+    assert [story["id"] for story in status["stories"]] == [draft.id]
+    assert client.post("/publishing/enrichment").status_code == 409
+
+    monkeypatch.setattr(settings, "PUBLIC_SITE_URL", "https://news.example.org/")
+
+    response = client.post("/publishing/enrichment", json={"stories": [draft.id]})
+    assert response.status_code == 202 and response.json() == {"queued": [draft.id]}
+
+    # The background work never ran (spawn above): one at a time.
+    assert client.post("/publishing/enrichment").status_code == 409
+
+    status = client.get("/publishing/enrichment").json()
+    assert status["running"] is True
+    assert status["stories"][0]["url"] == f"https://news.example.org/reader/stories/{draft.id}"
+
+
+def test_the_enrichment_endpoints_take_the_key(publishers, monkeypatch):
+
+    monkeypatch.setattr(settings, "STORAGE_API_KEY", SecretStr(KEY))
+
+    assert client.get("/publishing/enrichment").status_code == 401
+    assert client.post("/publishing/enrichment").status_code == 401

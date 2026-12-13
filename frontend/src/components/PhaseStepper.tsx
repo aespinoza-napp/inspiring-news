@@ -27,7 +27,7 @@ export const CURRENT_PHASE_LABELS: Record<string, string> = {
   enriched: "Enrichment complete",
   validating: "Checking topic & positivity…",
   validated: "Validation complete",
-  skipped: "Fact-check skipped — article did not pass validation",
+  skipped: "Fact-check skipped — the same story is already stored",
   fact_check_skipped: "Not fact-checked — the Devastating edition publishes as reported",
   selecting_claims: "Selecting claims to verify…",
   claims_selected: "Claims selected",

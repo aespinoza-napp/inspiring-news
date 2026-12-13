@@ -303,7 +303,7 @@ function JobCardView({
             {validity.isDuplicate && (
               <span className="badge badge-misleading">Duplicate</span>
             )}
-            {!validity.hasTopic && (
+            {validity.hasTopic === false && (
               <span className="badge badge-unverified">No matching topic</span>
             )}
           </div>

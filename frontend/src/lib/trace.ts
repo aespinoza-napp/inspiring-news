@@ -83,7 +83,8 @@ export interface TraceRun {
     claimsTotal: number;
     claimsChecked: number;
     primaryTopic: string | null;
-    impactScore: number;
+    // Admission's positive-impact score, until its gate was removed on 2026-12-10.
+    impactScore: number | null;
     citedEvidence: number;
   } | null;
 }

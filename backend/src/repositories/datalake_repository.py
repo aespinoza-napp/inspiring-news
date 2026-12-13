@@ -287,7 +287,7 @@ class DataLakeRepository:
             constructiveness=article.quality.constructiveness,
             inspirational_score=article.quality.inspirational_score,
             societal_impact=article.quality.societal_impact,
-            impact_score=report.impact_score if report else 0.0,
+            impact_score=report.impact_score if report else None,
             publishable=self._is_publishable(report),
             validation_passed=bool(report and report.validation_passed),
             rejection_reasons=self._rejection_reasons(report),
@@ -458,7 +458,10 @@ class DataLakeRepository:
 
         # Imported to be compared on: on the reader it would read as one of
         # the newsroom's checked articles, which it is not (services/imports/).
-        if report.fact_check_skipped == "import":
+        # The newsroom's own published story is not one either: the reader
+        # serves it as a story (/reader/stories), from its snapshot
+        # (services/publishing/enrichment.py).
+        if report.fact_check_skipped in ("import", "published"):
             return False
 
         return report.overall_verdict not in _BLOCKING_VERDICTS
@@ -473,6 +476,9 @@ class DataLakeRepository:
 
             if report.fact_check_skipped == "import":
                 return ["imported_not_checked"]
+
+            if report.fact_check_skipped == "published":
+                return ["published_story"]
 
             if report.overall_verdict in _BLOCKING_VERDICTS:
                 return [f"verdict_{report.overall_verdict.value.lower()}"]

@@ -31,8 +31,8 @@ site's posts. For each topic group in turn:
    - `analysing` when an analysis of it is queued or running (a person sent
      it from /discover while this ran): left to that full check;
    - else fetched with the extraction cascade (purpose `ingestion`) and
-     brought in as the site's posts are (site_sync.py): enriched, through
-     admission (recorded, deciding nothing), into the lake and the graph,
+     brought in as the site's posts are (site_sync.py): enriched, with no
+     admission (since 2026-12-10), into the lake and the graph,
      not fact-checked, never publishable, never evidence, with its names.
      It counts only when the graph took it: that write is fail-soft
      (AnalysisService._store_graph).
@@ -413,8 +413,6 @@ class NewsSync:
             "kind": "new",
             "seconds": seconds,
             "title": result.get("title") or line["title"],
-            "passedFilters": bool(validity.get("isValid")),
-            "rejectedFor": validity.get("reasons") or [],
             "topics": [topic.get("topic") for topic in (result.get("topics") or [])][:3],
             "entities": sum(len(names) for names in (result.get("entities") or {}).values()),
             "runId": (result.get("storage") or {}).get("runId"),

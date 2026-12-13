@@ -322,8 +322,9 @@ class RSSDiscoveryStrategy(DiscoveryStrategy):
         A link whose path names no section is left to the keyword
         filter: on an English feed, always; on a Spanish one, only when
         the run was narrowed to some topics (TOPIC_KEYWORDS_ES) - asked
-        for everything, a Spanish feed keeps every article and topic is
-        the admission filter's call, as it always was.
+        for everything, a Spanish feed keeps every article. Topic was then
+        the admission filter's call; since 2026-12-10, when its topic gate
+        was removed, it is the person's or the AI's on /discover.
         """
 
         entries = self._entries(source)
@@ -436,9 +437,9 @@ class RSSDiscoveryStrategy(DiscoveryStrategy):
         source. Every TOPICS keyword is English, so against a Spanish feed
         it matched almost nothing and dropped articles at random (El País:
         149 entries, 5 kept). For those sources discovery keeps every
-        article-shaped link and leaves topic to the admission filter,
-        which rejects before any LLM call - a scrape and an enrichment
-        each, not a fact-check.
+        article-shaped link and leaves topic to the selection that follows
+        (/discover: the ranking, then a person or the AI). Admission's topic
+        gate did it until 2026-12-10.
         """
 
         return _language(source) == KEYWORD_LANGUAGE

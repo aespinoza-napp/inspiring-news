@@ -108,7 +108,7 @@ def main(argv=None) -> int:
 
         for line in state["results"][shown:]:
             verdict = "error: " + line["error"] if "error" in line else (
-                "passes the filters" if line["passedFilters"] else "rejected: " + ", ".join(line["rejectedFor"]))
+                "stored" if line["passedFilters"] else "rejected: " + ", ".join(line["rejectedFor"]))
             print(f"  {line.get('wpId'):>5}  {line['title'][:70]:<70}  {verdict}")
         shown = len(state["results"])
 
@@ -131,7 +131,10 @@ def main(argv=None) -> int:
     summary = state.get("summary") or {}
     print()
     print(f"Imported {summary.get('imported', 0)} of {state['total']}, {summary.get('failed', 0)} failed.")
-    print(f"Would pass the filters: {summary.get('passedFilters', 0)}; rejected: {summary.get('rejected', 0)} {summary.get('rejectedFor') or ''}")
+    # Rejected only in a verified run, as a duplicate: since 2026-12-10 an
+    # unverified one asks no admission (AnalysisService._check).
+    if summary.get("rejected"):
+        print(f"Rejected: {summary['rejected']} {summary.get('rejectedFor') or ''}")
     print(f"Duplicates within the file: {summary.get('duplicatesInFile', 0)}. Claims found: {summary.get('claims', 0)}.")
     print(f"Kept in {out}")
 

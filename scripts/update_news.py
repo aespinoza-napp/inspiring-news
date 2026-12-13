@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
-The news the pipeline proposes, into the database. Run by itself, or as the
-last step of ./scripts/update_app.sh:
+The discovery flow (2026-12-10): the news the pipeline proposes, into the
+database, through the modules that find it - topic-group rounds, their
+ranking and the AI's choice, as /discover uses them. Run by itself, or as the
+last step of ./scripts/update_app.sh, after the published flow
+(./scripts/update_site.sh):
 
     ./scripts/update_news.sh                          # the five groups, 2 each
     ./scripts/update_news.sh --groups health culture --per-group 1

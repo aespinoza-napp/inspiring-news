@@ -72,17 +72,15 @@ class FakeAdmission:
 
 def admitted(**kwargs) -> AdmissionResult:
 
-    values = dict(
-        passed=True, topic_ok=True, positive_ok=True, duplicate=False,
-        impact_score=0.6, impact_reasons=[],
-    )
+    values = dict(passed=True, duplicate=False)
     values.update(kwargs)
     return AdmissionResult(**values)
 
 
 def rejected(**kwargs) -> AdmissionResult:
+    """A duplicate: since 2026-12-10 the only thing admission turns away."""
 
-    return admitted(passed=False, **kwargs)
+    return admitted(**{"passed": False, "duplicate": True, "similarity": 0.97, **kwargs})
 
 
 def make_service(extract_return, article, report, cache=None, admission=None) -> AnalysisService:
@@ -187,10 +185,7 @@ def test_analyze_shapes_successful_result_with_sorted_claims():
     assert result["validity"] == {
         "isValid": True,
         "isDuplicate": False,
-        "hasTopic": True,
         "reasons": [],
-        "impactScore": 0.0,
-        "impactReasons": [],
         "failedStage": None,
     }
 
@@ -299,7 +294,7 @@ def test_analyze_falls_back_to_raw_claims_when_validation_failed():
 
     article = create_article(claims=[claim])
 
-    admission = FakeAdmission(rejected(topic_ok=False))
+    admission = FakeAdmission(rejected())
 
     service = make_service(make_news(), article, report=None, admission=admission)
 
@@ -311,8 +306,8 @@ def test_analyze_falls_back_to_raw_claims_when_validation_failed():
     assert admission.remembered == []
 
     assert result["validity"]["isValid"] is False
-    assert result["validity"]["hasTopic"] is False
-    assert result["validity"]["reasons"] == ["topic_not_relevant"]
+    assert result["validity"]["isDuplicate"] is True
+    assert result["validity"]["reasons"] == ["duplicate_article"]
 
     assert result["claims"] == [
         {
@@ -324,7 +319,7 @@ def test_analyze_falls_back_to_raw_claims_when_validation_failed():
             "evidence": [],
             "rejectedSources": [],
             "reachedStage": PipelineStage.ADMISSION_FILTER,
-            "stageNote": "topic_not_relevant",
+            "stageNote": "duplicate_article",
             "rawVerdict": None,
             "rawConfidence": None,
             # Present and empty rather than absent: every claim the API
@@ -712,7 +707,7 @@ def test_an_article_that_failed_validation_is_still_persisted(tmp_path):
     article = create_article()
 
     service = _service_with_lake(lake, article=article)
-    service.admission = FakeAdmission(rejected(positive_ok=False))
+    service.admission = FakeAdmission(rejected())
 
     result = service.analyze("https://example.com/a")
 
@@ -721,7 +716,8 @@ def test_an_article_that_failed_validation_is_still_persisted(tmp_path):
     exploitation = lake.list(DataLayer.EXPLOITATION)[0]
 
     assert exploitation["publishable"] is False
-    assert exploitation["rejection_reasons"] == ["not_positive_impact"]
+    assert exploitation["rejection_reasons"] == ["duplicate_article"]
+    assert exploitation["is_duplicate"] is True and exploitation["impact_score"] is None
 
     # ...and the raw fetch is still there to re-run from.
     assert lake.list(DataLayer.RAW)[0]["article"]["content"] == "Some article content."
@@ -949,7 +945,7 @@ def test_an_admitted_article_is_fact_checked_then_remembered():
 
     article = create_article()
     log = []
-    admission = FakeAdmission(admitted(impact_score=0.72, impact_reasons=["Low objectivity"]), log)
+    admission = FakeAdmission(admitted(similarity=0.41), log)
 
     service = make_service(make_news(), article, _successful_report(article), admission=admission)
     service.fact_checker.run.side_effect = lambda *args, **kwargs: (
@@ -963,24 +959,25 @@ def test_an_admitted_article_is_fact_checked_then_remembered():
     assert log == ["admit", "fact_check", "remember"]
     assert admission.remembered == [article]
 
-    # The report's admission fields come from the admission module.
+    # The report's admission field comes from the admission module, and
+    # nothing of the gates removed on 2026-12-10 is left in the answer.
     assert result["validity"]["isValid"] is True
-    assert result["validity"]["impactScore"] == 0.72
-    assert result["validity"]["impactReasons"] == ["Low objectivity"]
+    assert result["validity"]["isDuplicate"] is False
+    assert not {"hasTopic", "impactScore", "impactReasons"} & set(result["validity"])
 
 
-def test_a_rejected_article_reports_every_reason():
+def test_a_rejected_article_says_it_is_a_duplicate():
 
     article = create_article(claims=[create_claim()])
 
     service = make_service(
         make_news(), article, report=None,
-        admission=FakeAdmission(rejected(topic_ok=False, duplicate=True)),
+        admission=FakeAdmission(rejected()),
     )
 
     result = service.analyze("https://example.com/a")
 
-    assert result["validity"]["reasons"] == ["topic_not_relevant", "duplicate_article"]
+    assert result["validity"]["reasons"] == ["duplicate_article"]
     assert result["validity"]["isDuplicate"] is True
     assert result["validity"]["failedStage"] == PipelineStage.ADMISSION_FILTER
     assert result["factCheck"]["claimsChecked"] == 0
@@ -988,7 +985,9 @@ def test_a_rejected_article_reports_every_reason():
 
 def test_admission_phases_come_between_enrichment_and_the_fact_check(repository):
 
-    article = create_article(topics=[])
+    # A duplicate, the one thing admission turns away since 2026-12-10.
+    repository.save(create_article(id="11111111-1111-1111-1111-111111111111", url="https://example.com/first"))
+    article = create_article(id="22222222-2222-2222-2222-222222222222")
 
     service = make_service(
         make_news(), article, report=None, admission=AdmissionFilter(repository),

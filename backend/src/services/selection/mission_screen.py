@@ -36,7 +36,8 @@ doubtful ones four National Geographic war-history pieces and one
 data-centre regulation story. Below MARGIN the mistakes grow (a UN story
 on breaking prison stigma, a tourism record), so it stays: a screen for
 the obvious, not a judge of positive impact - that is still the AI
-selection's and the person's, and admission's after them.
+selection's and the person's (and was admission's after them, until its
+tone gate was removed on 2026-12-10).
 
 Second, the same 527 plus a Science and Society round's 114, after that
 round still listed a general strike three times, ABC's mortgage and tax

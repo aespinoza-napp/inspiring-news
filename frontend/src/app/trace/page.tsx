@@ -424,7 +424,7 @@ function RunCard({ run, latest }: { run: TraceRun; latest: boolean }) {
           {" · "}
           {outcome.claimsChecked}/{outcome.claimsTotal} claims checked · {outcome.citedEvidence} sources cited
           {outcome.primaryTopic && <> · {outcome.primaryTopic}</>}
-          {" · "}impact {outcome.impactScore.toFixed(2)}
+          {outcome.impactScore != null && <>{" · "}impact {outcome.impactScore.toFixed(2)}</>}
           {outcome.isDuplicate && " · duplicate"}
         </p>
       )}

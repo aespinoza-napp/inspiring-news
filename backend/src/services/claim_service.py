@@ -28,9 +28,8 @@ class ClaimService:
     run cannot reach different conclusions.
 
     What it deliberately skips is everything that judges an *article*:
-    the admission filter (topic relevance, positive impact, duplicate
-    detection) and claim selection. A bare claim has no topic score and
-    no article to be a duplicate of, and gating on those would reject
+    admission (the duplicate check) and claim selection. A bare claim has
+    no article to be a duplicate of, and gating on that would reject
     perfectly checkable claims for reasons that do not apply to them.
     """
 

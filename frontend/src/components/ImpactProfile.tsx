@@ -3,8 +3,9 @@ import { QualityScores } from "@/lib/types";
 
 type Dimension = keyof QualityScores;
 
-// Grouped by how much each dimension counts in the admission filter's
-// positive-impact score (backend/src/services/admission/positive_impact.py):
+// Grouped by how much each dimension counts in the positive-impact score
+// (backend/src/services/admission/positive_impact.py; admission's gate until
+// 2026-12-10, the draft review's tone score since):
 // constructiveness, inspiration and hopefulness weigh 1.0 each of the 3.5
 // the score is divided by; societal impact 0.15, objectivity and
 // readability 0.10; novelty is not in it. The grouping is what this panel
@@ -48,8 +49,9 @@ function percent(value: number): number {
 }
 
 /**
- * The positive-impact score first - the one number the admission filter
- * gates on, with the run's minimum marked on its meter - and then the
+ * The positive-impact score first, when the result has one (admission gated
+ * on it until 2026-12-10; a run since has none, and the meter is not drawn),
+ * with the run's minimum marked on its meter - and then the
  * quality dimensions it is made of, grouped by how much each counts. The
  * radar this replaced drew seven unordered axes whose shape depended on
  * their order around the circle; bars on one 0-100 scale compare
@@ -62,7 +64,7 @@ export function ImpactProfile({
   reasons = [],
 }: {
   quality: QualityScores;
-  /** validity.impactScore, once admission has run. */
+  /** validity.impactScore, in a result from before 2026-12-10. */
   score?: number;
   /** The run's positive_impact_min_score. */
   minimum?: number;

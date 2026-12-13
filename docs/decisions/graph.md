@@ -24,7 +24,17 @@ query uses a label or relationship type that is not declared.
     |                                    |                  |
     `-[:CONTAINS_CLAIM]->(:Claim)-[:MENTIONS]      (:Claim)-'
                             `-[:HAS_VERDICT]->(:Verdict)
+
+(:Article {kind: 'story'})-[:WRITTEN_FROM]->(:Article)
 ```
+
+A story the newsroom published is an `Article` too, enriched after it was
+published (2026-12-10, `services/publishing/enrichment.py`;
+`docs/decisions/writing.md`, "Enriched after publication"): `kind: 'story'`,
+no verdict of its own (`fact_check_skipped: 'published'`), `withdrawn_at`
+once taken down, and `WRITTEN_FROM` the analysed article whose verdict it
+rests on - written from the report's `written_from`, so `GraphSync` draws it
+again.
 
 | Label | Keyed by | Why that key |
 |---|---|---|

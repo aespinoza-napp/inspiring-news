@@ -3,7 +3,8 @@ The AI half of the selection step: an LLM scores each candidate's
 positive impact from its title and feed summary, before any page is
 fetched.
 
-Why an LLM here and not the admission filter's positive-impact score:
+Why an LLM here and not the positive-impact score (admission's gate until
+2026-12-10, when it was removed for repeating this choice):
 that score counts upbeat words. Measured on 2026-10-05's ten articles,
 it ranked a football match report (0.34) and an arson story (0.43) above
 an analysis of Chinese industry leaving fossil fuels (0.28). What the
@@ -12,8 +13,8 @@ and for whom, which is what DEFINITION asks the model for.
 
 Why it costs little: one call per BATCH candidates, not one per article,
 over a title and a few sentences each. A candidate it picks still goes
-through the whole pipeline - admission included - so this ranks what to
-spend analyses on; it does not replace any check.
+through the whole pipeline - the duplicate check and the fact-check - so
+this ranks what to spend analyses on; it does not replace any check.
 """
 
 from __future__ import annotations

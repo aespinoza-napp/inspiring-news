@@ -158,8 +158,11 @@ export interface SecondLook {
 export interface ValidityInfo {
   isValid: boolean;
   isDuplicate: boolean;
-  hasTopic: boolean;
   reasons: string[];
+  // Admission's topic and tone gates, removed on 2026-12-10 (it is the
+  // duplicate check alone since; cache schema 17): only a result from
+  // before carries them.
+  hasTopic?: boolean;
   impactScore?: number;
   impactReasons?: string[];
   failedStage?: PipelineStage | null;

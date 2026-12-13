@@ -268,9 +268,10 @@ export default function EnrichPage() {
               </div>
             ) : (
               <p className="claims-note">
-                No topic scored above the classifier threshold — the
-                article analyzer would reject this text at the admission
-                filter.
+                No topic scored above the classifier threshold. The article
+                analyzer no longer rejects such a text (its topic gate was
+                removed on 10 Dec 2026): the topic is the selection&apos;s
+                call on Discover.
               </p>
             )}
 

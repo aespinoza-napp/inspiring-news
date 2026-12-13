@@ -1291,7 +1291,7 @@ button.topic-fit-row:not(:disabled):hover .topic-fit-dot {
 }
 
 /* ---------- positive impact ----------
-   The score the admission filter gates on, as a meter with the run's
+   The score admission gated on until 2026-12-10, as a meter with the run's
    minimum marked, then the quality dimensions it is made of. The bars
    get lighter with the weight their group carries in the score (one hue,
    darker = counts more), so the eye lands on the three that decide it. */

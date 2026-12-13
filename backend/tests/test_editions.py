@@ -187,18 +187,17 @@ def test_a_hopeful_story_does_not_clear_it():
     assert "Too hopeful" in result.reasons
 
 
-def test_admission_asks_for_the_tone_of_the_runs_edition(repository):
+def test_admission_asks_no_tone_in_either_edition(repository):
+    """
+    Its tone gate was removed on 2026-12-10: a hopeful story picked for the
+    Devastating edition is admitted, as a bleak one for the Positive. What
+    each edition asks for is the selection's call on /discover.
+    """
 
     gate = AdmissionFilter(repository)
-    hopeful = create_article()
 
-    assert gate.admit(hopeful).positive_ok
-
-    turned_away = gate.admit(hopeful, PipelineThresholds(edition="devastating"))
-
-    assert not turned_away.positive_ok
-    assert turned_away.edition == "devastating"
-    assert "not_devastating" in turned_away.reason
+    assert gate.admit(create_article(), PipelineThresholds(edition="devastating")).passed
+    assert gate.admit(_bleak(create_article())).passed
 
 
 def test_the_validated_event_says_which_edition_judged(repository):
@@ -214,7 +213,7 @@ def test_the_validated_event_says_which_edition_judged(repository):
     validated = next(data for phase, data in events if phase == "validated")
 
     assert validated["edition"] == "devastating"
-    assert validated["positiveOk"]
+    assert validated["passed"] and "positiveOk" not in validated
 
 
 # ----------------------------------------------------------------------

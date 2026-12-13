@@ -595,9 +595,9 @@ def verify_claim(request: VerifyClaimRequest):
     Runs the article pipeline's verification stage unchanged (evidence
     retrieval -> ranking -> LLM -> confidence recalibration), so a claim
     checked here gets the same verdict it would get inside a full run.
-    The article-level gates (topic relevance, positive impact, duplicate
-    detection, claim selection) do not apply and are skipped: they judge
-    an article, and a bare claim is not one.
+    The article-level stages (admission's duplicate check, claim
+    selection) do not apply and are skipped: they judge an article, and a
+    bare claim is not one.
 
     Synchronous, like POST /analyze: it still costs a live search plus
     one LLM call, but only one, so it does not need the job machinery.

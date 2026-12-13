@@ -20,7 +20,7 @@ from src.services.imports.wordpress_import import WordPressImport, summarise, to
 from tests.factories import create_article, create_claim
 from tests.services.graph.fake_graph_client import RecordingGraphClient
 from tests.services.imports.test_wordpress import BODY, export, item
-from tests.services.test_analysis_service import FakeAdmission, admitted
+from tests.services.test_analysis_service import FakeAdmission, admitted, rejected
 
 
 def service(admission, graph=None):
@@ -53,7 +53,7 @@ def news():
     return to_news(post, "wordpress:inspiringnews.ai")
 
 
-def test_an_unverified_import_is_enriched_and_admitted_but_never_checked_or_remembered():
+def test_an_unverified_import_is_enriched_but_never_admitted_checked_or_remembered():
 
     admission = FakeAdmission(admitted())
     graph = Mock()
@@ -65,6 +65,9 @@ def test_an_unverified_import_is_enriched_and_admitted_but_never_checked_or_reme
     made.extractor.extract.assert_not_called()
     made.fact_checker.run.assert_not_called()
     assert "fact_check_skipped" in phases
+
+    # No admission since 2026-12-10: it would decide nothing here.
+    assert admission.log == [] and "validating" not in phases
 
     # Not in the corpus a later check searches: it would be its own evidence.
     assert admission.remembered == []
@@ -79,16 +82,20 @@ def test_an_unverified_import_is_enriched_and_admitted_but_never_checked_or_reme
     assert DataLakeRepository._rejection_reasons(report) == ["imported_not_checked"]
 
 
-def test_a_post_that_fails_the_filters_is_still_imported_as_rejected():
+def test_a_verified_import_of_a_duplicate_is_stored_as_rejected():
+    """The one check admission keeps (2026-12-10) is asked only when the import is verified."""
 
     graph = Mock()
-    made = service(FakeAdmission(admitted(passed=False, positive_ok=False)), graph)
+    made = service(FakeAdmission(rejected()), graph)
 
-    result = made.analyze_news(news(), verify=False, remember=False)
+    unverified = made.analyze_news(news(), verify=False, remember=False)
+    verified = made.analyze_news(news(), verify=True, remember=True)
 
-    assert result["validity"]["isValid"] is False
-    assert result["validity"]["reasons"] == ["not_positive_impact"]
-    graph.write_analysis.assert_called_once()
+    assert unverified["validity"]["isValid"] is True
+    assert verified["validity"]["isValid"] is False
+    assert verified["validity"]["reasons"] == ["duplicate_article"]
+    made.fact_checker.run.assert_not_called()
+    assert graph.write_analysis.call_count == 2
 
 
 def test_a_verified_import_is_checked_on_the_same_text():
@@ -113,7 +120,9 @@ def test_the_graph_says_no_one_checked_it_rather_than_unverified():
     assert props["admitted"] is True
     assert props["fact_checked"] is False and props["fact_check_skipped"] == "import"
     assert props["overall_verdict"] is None and props["overall_confidence"] is None
-    assert props["topic_ok"] is True and props["source_id"] == "wordpress:inspiringnews.ai"
+    # No gate judged it (removed 2026-12-10): no topic or tone verdict.
+    assert props["topic_ok"] is None and props["positive_ok"] is None and props["impact_score"] is None
+    assert props["source_id"] == "wordpress:inspiringnews.ai"
 
 
 def test_a_checked_article_keeps_its_verdict_in_the_graph():
@@ -254,9 +263,9 @@ def test_an_unverified_import_keeps_its_names_though_it_never_checks_out():
 
 def test_a_rejected_import_keeps_its_names_too():
 
-    made = service(FakeAdmission(admitted(passed=False, positive_ok=False)), Mock())
+    made = service(FakeAdmission(rejected()), Mock())
 
-    result = made.analyze_news(news(), verify=False, remember=False, unchecked_entities=True)
+    result = made.analyze_news(news(), verify=True, remember=True, unchecked_entities=True)
 
     assert result["validity"]["isValid"] is False and result["entities"]["person"] == ["Olga Moraga"]
 

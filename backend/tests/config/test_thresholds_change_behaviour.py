@@ -16,7 +16,6 @@ from src.models.nlp.topic_prediction import TopicPrediction
 from src.models.scraper.extraction import ExtractionResult
 from src.services.fact_checker.claim_selector import ClaimSelector
 from src.services.admission.positive_impact import PositiveImpactScorer
-from src.services.admission.topic_filter import TopicFilter
 from src.services.scraper.extraction_validator import ExtractionValidator
 
 from tests.factories import create_article, create_claim
@@ -24,7 +23,9 @@ from tests.services.fact_checker.fakes import FakeEmbeddingService
 
 
 # ----------------------------------------------------------------------
-# Admission filter
+# The positive-impact score: admission's tone gate until 2026-12-10, the
+# draft review's and the corrector's score since (the topic gate, and its
+# TopicFilter, went with it)
 # ----------------------------------------------------------------------
 
 
@@ -61,7 +62,7 @@ def make_sentiment(**kwargs) -> SentimentResult:
     return SentimentResult(**values)
 
 
-def test_positive_impact_min_score_decides_admission():
+def test_positive_impact_min_score_decides_whether_a_text_passes():
 
     validator = PositiveImpactScorer()
 
@@ -93,32 +94,6 @@ def test_positive_impact_falls_back_to_the_default_when_not_given():
 
     assert explicit.passed == implicit.passed
     assert explicit.score == implicit.score
-
-
-def test_topic_min_confidence_decides_whether_an_article_is_on_topic():
-
-    validator = TopicFilter()
-
-    article = create_article(
-        topics=[TopicPrediction(topic="climate", confidence=0.40, probability=0.4)]
-    )
-
-    assert validator.accepts(article, PipelineThresholds(topic_min_confidence=0.30))
-    assert not validator.accepts(
-        article, PipelineThresholds(topic_min_confidence=0.50)
-    )
-
-
-def test_topic_filter_still_rejects_an_article_with_no_topics_at_all():
-    """
-    A threshold of 0.0 lowers the bar; it does not invent a topic.
-    """
-
-    validator = TopicFilter()
-
-    article = create_article(topics=[])
-
-    assert not validator.accepts(article, PipelineThresholds(topic_min_confidence=0.0))
 
 
 # ----------------------------------------------------------------------
