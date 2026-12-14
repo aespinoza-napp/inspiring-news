@@ -661,29 +661,39 @@ def test_the_sites_labels_come_from_its_list_and_place_a_story_without_a_topic(t
 # --- The story's own words (2026-12-02, GET /map/articles/{id}/text) --------
 
 
-def test_a_site_post_s_text_is_served_in_paragraphs_with_its_sources(tmp_path):
+def test_a_site_post_s_opening_is_served_alone_with_where_to_read_the_rest(tmp_path):
 
+    # Since 2026-12-14 its first paragraph alone (the author: "it should only
+    # appear the first paragraph at most ... it should redirect to the page
+    # of the new"), never the sources, which the site shows.
     path = site_file(
         tmp_path, "uno",
-        text="Primer párrafo.\n\n  Segundo, con tres palabras más. \n\n\n",
-        sources=[{"text": "Euronews ES", "url": "https://es.euronews.com/x"}, {"text": "Un libro", "url": None},
-                 {"text": "Otro", "url": "javascript:alert(1)"}, {"text": "  "}, "no es un dict"],
+        text="Primer párrafo de la historia, con palabras bastantes para ser una entrada.\n\n  Segundo, con tres palabras más. \n\n\n",
+        sources=[{"text": "Euronews ES", "url": "https://es.euronews.com/x"}],
     )
     other = {**row("otra"), "url": "https://www.theguardian.com/una-historia", "title": "De otro medio"}
     index = GraphMapIndex(RecordingGraphClient([ReadResult(["url"], [row("uno"), other], False, [])]), site_path=path)
 
     found = index.text(reader_id(row("uno")["url"]))
 
-    assert found["paragraphs"] == ["Primer párrafo.", "Segundo, con tres palabras más."] and found["words"] == 7
-    assert found["title"] == "Una historia sobre uno" and found["url"] == row("uno")["url"]
-    # Only http(s) links leave, and an item with no words is no item.
-    assert found["sources"] == [
-        {"text": "Euronews ES", "url": "https://es.euronews.com/x"}, {"text": "Un libro", "url": None},
-        {"text": "Otro", "url": None},
-    ]
+    assert found == {
+        "id": reader_id(row("uno")["url"]), "title": "Una historia sobre uno", "url": row("uno")["url"],
+        "paragraphs": ["Primer párrafo de la historia, con palabras bastantes para ser una entrada."],
+        "words": 17, "more": True,
+    }
 
     # Another outlet's body never leaves the server, nor anything for no story.
     assert index.text(reader_id(other["url"])) is None and index.text("0" * 16) is None
+
+
+def test_a_post_s_opening_is_its_first_paragraph_of_words_not_a_reading_time_or_a_credit():
+
+    lead = "Resumen: un ensayo clínico reciente ha mostrado que el fármaco experimental funciona en niños."
+
+    assert graph_source.opening(["⏱️ Tiempo estimado de lectura: 4 minutos", lead, "El resto."]) == lead
+    assert graph_source.opening(["Fotografía por Holland Park Media", lead]) == lead
+    # Nothing long enough: the first, as it is.
+    assert graph_source.opening(["Corto.", "También corto."]) == "Corto."
 
 
 def test_a_post_brought_in_before_its_text_was_kept_has_none_yet(tmp_path):

@@ -6,6 +6,12 @@ them, deterministic by seed.
 
     cd backend && uv run python ../scripts/news_map_fixture.py 10000 > /tmp/map-10k.json
     cd backend && uv run python ../scripts/news_map_fixture.py 300 --offline   # its offline document
+    cd backend && uv run python ../scripts/news_map_fixture.py 300 --site      # the site's own sections
+
+With `--site` (2026-12-14) the stories are laid out as the app lays out the
+site's posts (backend/src/services/news_map/site_layout.py): each in the
+section its main topic is in, one in HUB_SHARE in the week's good news, in the
+centre, and SITE_STORIES_PER_DAY a day.
 
 Topics are drawn unevenly, as a real corpus is (a Dirichlet over the 23);
 a fifth of the stories tie a second topic; vectors are random unit
@@ -37,7 +43,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "backend"))
 from src.config.topics import TOPICS  # noqa: E402
 from src.services.graph.graph_writer import entity_key  # noqa: E402
 from src.services.news_map.days import today  # noqa: E402
-from src.services.news_map.layout import GROUP_ORDER, anchors, frame, place  # noqa: E402
+from src.services.news_map.layout import anchors, frame, place  # noqa: E402
+from src.services.news_map.site_layout import HUB, place_post, site_anchors, site_frame  # noqa: E402
 
 from datetime import timedelta  # noqa: E402
 
@@ -68,14 +75,23 @@ KINDS = (("city", CITIES, 0.55, (2, 5)), ("country", COUNTRIES, 0.2, (3, 7)), ("
 # real names cluster around what they are about, with exceptions.
 AFFINITY = 0.8
 
+# With --site, the share of stories in the week's good news: 24 of the site's
+# 157 posts on 14 Dec. And a few stories a day, as the site publishes, not
+# the newsroom's 45: the last month is then a part of the universe.
+HUB_SHARE = 0.15
+SITE_STORIES_PER_DAY = 3
+
 WORDS = ("community", "garden", "river", "school", "volunteers", "solar", "library", "clinic", "forest",
          "students", "rescue", "museum", "wetland", "reef", "village", "market", "bridge", "festival")
 
 
-def fixture(count: int, seed: int = 1) -> dict:
+def fixture(count: int, seed: int = 1, site: bool = False) -> dict:
 
     rng = np.random.default_rng(seed)
     keys = list(anchors())
+    fixed = site_frame() if site else frame()
+    group_index = {group["key"]: index for index, group in enumerate(fixed["groups"])}
+    topic_index = {topic["key"]: index for index, topic in enumerate(fixed["topics"])}
     weights = rng.dirichlet(np.ones(len(keys)) * 0.8)
     directions = {k: rng.standard_normal((40, 1024)) for k in keys}
     # Each name's home topics, drawn once; per kind and topic, the names at
@@ -104,7 +120,7 @@ def fixture(count: int, seed: int = 1) -> dict:
         return entity_ref[key]
 
     last = today()
-    span = max(1, count // STORIES_PER_DAY)
+    span = max(1, count // (SITE_STORIES_PER_DAY if site else STORIES_PER_DAY))
 
     columns = {name: [] for name in ("id", "title", "lang", "day", "src", "g", "t", "e", "v", "x", "y", "z", "approx")}
 
@@ -117,7 +133,11 @@ def fixture(count: int, seed: int = 1) -> dict:
             topics.append({"topic": TOPICS[other].name, "confidence": 0.4 - rng.random() * 0.06})
 
         vector = directions[key][rng.integers(40)] + 0.7 * rng.standard_normal(1024)
-        placed = place(f"{i:016x}", topics, list(vector))
+        if site:
+            section = HUB if rng.random() < HUB_SHARE else site_anchors()[key].section
+            placed = place_post(f"{i:016x}", section, topics).placement
+        else:
+            placed = place(f"{i:016x}", topics, list(vector))
 
         words = " ".join(rng.choice(WORDS, size=rng.integers(7, 13)))
         columns["id"].append(f"{i:016x}")
@@ -125,8 +145,8 @@ def fixture(count: int, seed: int = 1) -> dict:
         columns["lang"].append("es" if rng.random() < 0.4 else "en")
         columns["day"].append((last - timedelta(days=int(rng.integers(span)))).isoformat())
         columns["src"].append(int(rng.integers(32)))
-        columns["g"].append(GROUP_ORDER.index(placed.group))
-        columns["t"].append([keys.index(t) for t in placed.topics])
+        columns["g"].append(group_index[placed.group])
+        columns["t"].append([topic_index[t] for t in placed.topics])
         main = keys.index(key)
         named = []
         for kind, names, chance, popularity, at_home in pools:
@@ -145,7 +165,7 @@ def fixture(count: int, seed: int = 1) -> dict:
         columns["approx"].append(None)
 
     return {
-        **frame(),
+        **fixed,
         "day": None,
         "count": count,
         "sources": [f"Outlet {i}" for i in range(32)],
@@ -219,5 +239,6 @@ def offline(document: dict) -> dict:
 
 
 if __name__ == "__main__":
-    made = fixture(int(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 1)
+    made = fixture(int(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdigit() else 1,
+                   site="--site" in sys.argv)
     print(json.dumps(offline(made) if "--offline" in sys.argv else made, separators=(",", ":")))

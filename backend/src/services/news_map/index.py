@@ -31,7 +31,7 @@ from src.config.editions import DEFAULT_EDITION
 from src.models.storage.lineage import DataLayer, build_record_id
 from src.services.graph.graph_writer import claim_id, entity_key
 from src.services.news_map.days import publication_day, zone_of
-from src.services.news_map.layout import GROUP_ORDER, LAYOUT_VERSION, anchors, frame, place, topic_key
+from src.services.news_map.layout import LAYOUT_VERSION, anchors, frame, place, topic_key
 from src.services.news_map.search import SearchContext
 from src.services.news_map.walk import StoryWalk
 from src.services.reader.views import card
@@ -104,6 +104,10 @@ class MapArticle:
     # The article on the web, where its outlet published it (2026-11-23):
     # the universe links a story to it, "to be consistent" (the author).
     url: str | None = None
+    # The topic whose anchor placed it, when that is not its first: one of
+    # the site's posts sits at its best topic its section lists
+    # (site_layout.place_post). The map document puts it first.
+    anchor: str | None = None
 
 
 def web_address(url) -> str | None:
@@ -481,6 +485,11 @@ class MapIndex:
 
         return tag, cached
 
+    def layout_frame(self) -> dict:
+        """The fixed part of the map: its sections and the topics' anchors (layout.frame)."""
+
+        return frame()
+
     def articles_document(self, day: str | None = None) -> dict:
         """
         The articles as columns: one list per field, the same index across
@@ -490,7 +499,12 @@ class MapIndex:
         """
 
         articles = self.articles(day)
-        topic_index = {key: index for index, key in enumerate(anchors())}
+        # The sections and topics as this map lays them out (layout.frame,
+        # or the site's own, site_layout.site_frame): a story's section and
+        # topics are indices into them.
+        fixed = self.layout_frame()
+        group_index = {group["key"]: index for index, group in enumerate(fixed["groups"])}
+        topic_index = {topic["key"]: index for index, topic in enumerate(fixed["topics"])}
 
         sources: dict[str, int] = {}
         entities: dict[str, int] = {}
@@ -518,8 +532,13 @@ class MapIndex:
             columns["lang"].append(article.language)
             columns["day"].append(article.day)
             columns["src"].append(source_ref(article.source))
-            columns["g"].append(GROUP_ORDER.index(article.group) if article.group else -1)
-            columns["t"].append([topic_index[key] for key, _ in article.topics])
+            columns["g"].append(group_index.get(article.group, -1) if article.group else -1)
+            # The topic whose anchor placed it first, when it is one of its own.
+            keys = [key for key, _ in article.topics]
+            if article.anchor in keys:
+                keys.remove(article.anchor)
+                keys.insert(0, article.anchor)
+            columns["t"].append([topic_index[key] for key in keys if key in topic_index])
             columns["e"].append([entity_ref(entity) for entity in article.entities[: self.top_entities]])
             columns["v"].append(article.verdict)
             columns["x"].append(round(article.x, 4))
@@ -530,7 +549,7 @@ class MapIndex:
             columns["thumb"].append(article.thumb)
 
         return {
-            **frame(),
+            **fixed,
             "day": day,
             "count": len(articles),
             "sources": list(sources),

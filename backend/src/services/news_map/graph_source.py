@@ -78,6 +78,7 @@ from src.services.imports.site_sync import read_site_file
 from src.services.news_map.days import publication_day, zone_of
 from src.services.news_map.index import MapArticle, MapIndex, ranked_entities, web_address
 from src.services.news_map.layout import anchors, place, topic_key
+from src.services.news_map.site_layout import place_post, section_of_post, site_frame
 from src.services.reader.views import reader_id
 
 logger = getLogger(__name__)
@@ -176,13 +177,14 @@ def _timestamp(value) -> float:
 
 
 def article_from_graph(row: dict, countries: dict[str, str], labels: dict | None = None,
-                       photos: list[dict] | None = None) -> MapArticle:
+                       photos: list[dict] | None = None, site: bool = False) -> MapArticle:
     """
     One graph Article, with its topics, names and claims, as the map shows
     it. `labels` is its entry in the WordPress labels, if any: its closest
     topic places it when our classifier gave it none. `photos` are its
     downloaded photos (served_photo), the featured one first; without them,
-    the photo the graph links to.
+    the photo the graph links to. With `site`, one of the site's posts on the
+    site's own map: in its section, by site_layout.place_post (2026-12-14).
     """
 
     url = str(row["url"])
@@ -202,7 +204,13 @@ def article_from_graph(row: dict, countries: dict[str, str], labels: dict | None
         topics = [{"topic": labels["closest_topic"], "confidence": 0.0}]
         from_wordpress = True
 
-    placement = place(article_id, topics, None)
+    anchor = None
+
+    if site:
+        placed = place_post(article_id, section_of_post(url, (labels or {}).get("categories") or []), topics)
+        placement, anchor = placed.placement, placed.anchor
+    else:
+        placement = place(article_id, topics, None)
 
     confidences: dict[str, float] = {}
 
@@ -259,7 +267,21 @@ def article_from_graph(row: dict, countries: dict[str, str], labels: dict | None
         thumb=main["thumb"],
         image_alt=main.get("alt") or row.get("image_alt"),
         url=url,
+        anchor=anchor,
     )
+
+
+# A post's first paragraph of this many words or more is its opening: 13 of
+# the 157 posts of 14 Dec open with a line of five or seven ("⏱️ Tiempo
+# estimado de lectura: 4 minutos", "Fotografía por ..."), and their lead
+# ("Resumen: ...") follows it.
+OPENING_MIN_WORDS = 12
+
+
+def opening(paragraphs: list[str]) -> str:
+    """The story's opening paragraph: the first of OPENING_MIN_WORDS words or more, else the first."""
+
+    return next((p for p in paragraphs if len(p.split()) >= OPENING_MIN_WORDS), paragraphs[0])
 
 
 class SiteNotRead(RuntimeError):
@@ -424,12 +446,17 @@ class GraphMapIndex(MapIndex):
 
     def text(self, article_id: str) -> dict | None:
         """
-        The story's own words, when it is one of the site's posts (2026-12-02,
-        asked for by the author: "include the text to the news app"): the
-        text `site.json` keeps for the version the app shows, in paragraphs,
-        and the post's list of sources. None for any other story - another
-        outlet's body never leaves the server - and for a post brought in
-        before its text was kept, until the next ./scripts/update_app.sh.
+        The opening of the story, when it is one of the site's posts: its
+        first paragraph, from the text `site.json` keeps for the version the
+        app shows, with how many words the whole story has and where to read
+        it. None for any other story - another outlet's body never leaves the
+        server - and for a post brought in before its text was kept, until
+        the next ./scripts/update_app.sh.
+
+        The whole text and its sources until 2026-12-14 (2026-12-02: "include
+        the text to the news app"); then the author: "it should only appear
+        the first paragraph at most ... it should redirect to the page of the
+        new". The rest, and the sources, are on the site.
         """
 
         self.refresh()
@@ -446,19 +473,13 @@ class GraphMapIndex(MapIndex):
 
         paragraphs = [part.strip() for part in text.split("\n\n") if part.strip()]
 
-        sources = [
-            {"text": item["text"].strip(), "url": web_address(item.get("url"))}
-            for item in post.get("sources") or []
-            if isinstance(item, dict) and isinstance(item.get("text"), str) and item["text"].strip()
-        ]
-
         return {
             "id": article_id,
             "title": article.title,
             "url": web_address(post.get("url")),
-            "paragraphs": paragraphs,
+            "paragraphs": [opening(paragraphs)],
             "words": sum(len(part.split()) for part in paragraphs),
-            "sources": sources,
+            "more": len(paragraphs) > 1,
         }
 
     def photos(self, article: MapArticle) -> list[dict]:
@@ -510,7 +531,7 @@ class GraphMapIndex(MapIndex):
                 own = labels_of(post["url"], post.get("categories") or [], post.get("tags") or []) if post else labels_by_url.get(url)
 
                 try:
-                    article = article_from_graph(row, self.countries, own, photos_by_url.get(url))
+                    article = article_from_graph(row, self.countries, own, photos_by_url.get(url), site=self.site_only)
                 except Exception:  # noqa: BLE001 - one odd node must not empty the map
                     logger.warning("News map skips graph article %s", row.get("url"), exc_info=True)
                     continue
@@ -542,6 +563,11 @@ class GraphMapIndex(MapIndex):
                     self._rebuild(articles)
 
             self._fetched_at = self.clock()
+
+    def layout_frame(self) -> dict:
+        """The site's own sections when the map shows only its posts (site_layout), else the lake map's."""
+
+        return site_frame() if self.site_only else super().layout_frame()
 
     def articles_document(self, day: str | None = None) -> dict:
         """
