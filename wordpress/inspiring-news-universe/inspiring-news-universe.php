@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Inspiring News Universe
  * Description:       Shows the Inspiring News Universe on this site, from the files its updater sends, and asks for an update when a post is published or changed.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Inspiring News
@@ -33,7 +33,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const INU_VERSION  = '1.0.0';
+const INU_VERSION  = '1.1.0';
 const INU_NS       = 'inspiring-universe/v1';
 const INU_FOLDER   = 'inspiring-universe';
 const INU_STATE    = 'inspiring_universe_state';
@@ -474,15 +474,22 @@ function inu_prune( $place ) {
 	}
 }
 
-/** What a link to the universe may carry on to it: a story, and how it is shown. */
+/**
+ * What a link to the universe may carry on to it: a story, how it is shown
+ * (the last month; 1.1.0, 2026-12-14: no more For you, and the last week is
+ * the last month) and its language.
+ */
 function inu_shared( $source ) {
 	$shared = array();
 
 	if ( isset( $source['story'] ) && preg_match( '/^[0-9a-f]{16}$/', (string) $source['story'] ) ) {
 		$shared['story'] = (string) $source['story'];
 	}
-	if ( isset( $source['mode'] ) && in_array( (string) $source['mode'], array( 'week', 'foryou' ), true ) ) {
-		$shared['mode'] = (string) $source['mode'];
+	if ( isset( $source['mode'] ) && 'month' === (string) $source['mode'] ) {
+		$shared['mode'] = 'month';
+	}
+	if ( isset( $source['lang'] ) && in_array( (string) $source['lang'], array( 'es', 'en' ), true ) ) {
+		$shared['lang'] = (string) $source['lang'];
 	}
 
 	return $shared;

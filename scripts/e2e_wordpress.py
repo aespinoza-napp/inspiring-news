@@ -229,7 +229,8 @@ def stories() -> tuple[dict, dict]:
     """The synthetic map, a photo on every story, and what the backend answers for it."""
 
     made = []
-    for extra in ([], ["--offline"]):
+    # Laid out by the site's own sections, as the app lays out its posts (2026-12-14).
+    for extra in (["--site"], ["--site", "--offline"]):
         done = subprocess.run(["uv", "run", "python", "../scripts/news_map_fixture.py", str(STORIES), *extra],
                               cwd=ROOT / "backend", capture_output=True, text=True)
         if done.returncode:
@@ -295,7 +296,8 @@ def page(checks: e2e.Checks, chrome: str, url: str, expected: dict, release: str
                          f"{source} -> {landed}")
 
             status = browser.evaluate(f"{inside}.querySelector('#status').textContent") if drawn else None
-            checks.check("it holds every story", f"{STORIES} of {STORIES}" in (status or ""), status)
+            # In the browser's language (universe/src/scripts/i18n.ts): Spanish or English.
+            checks.check("it holds every story", any(f"{STORIES} {word} {STORIES}" in (status or "") for word in ("of", "de")), status)
 
             browser.evaluate(f"{inside}.querySelector('#list-button').click()")
             browser.until(f"{inside}.querySelectorAll('#list [data-story] img').length > 0", timeout=20)
@@ -396,10 +398,16 @@ def run(checks: e2e.Checks, site: Site, chrome: str, map_url: str, expected: dic
             "--post_content=[inspiring_news_universe]")
     page(checks, chrome, f"{site.url}/universo/", expected, done["release"])
 
-    # A story linked to from the page opens in the universe; nothing else is carried on.
-    status, where = ask(f"{site.url}{API}/open?story=0000000000000003&mode=foryou&x=<script>")
-    checks.check("a link to a story is carried on to the release, and nothing else",
-                 status == 302 and (where or "").endswith(f"/releases/{done['release']}/index.html?story=0000000000000003&mode=foryou"),
+    # A story linked to from the page opens in the universe, with the last
+    # month and a language; nothing else is carried on, For you no more
+    # (2026-12-14).
+    status, where = ask(f"{site.url}{API}/open?story=0000000000000003&mode=month&lang=en&x=<script>")
+    checks.check("a link to a story is carried on to the release, with its month and language, and nothing else",
+                 status == 302 and (where or "").endswith(f"/releases/{done['release']}/index.html?story=0000000000000003&mode=month&lang=en"),
+                 str(where))
+    status, where = ask(f"{site.url}{API}/open?story=0000000000000003&mode=foryou&lang=fr")
+    checks.check("and For you, gone, or a language the universe does not speak, is not",
+                 status == 302 and (where or "").endswith(f"/releases/{done['release']}/index.html?story=0000000000000003"),
                  str(where))
 
     # --- Asking for an update ------------------------------------------------

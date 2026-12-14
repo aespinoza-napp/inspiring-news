@@ -22,7 +22,7 @@ a post is published, changed or taken down
      /wp-json/inspiring-universe/v1/open, which sends it to the current release
 ```
 
-The universe on the site answers search and For you **in the browser**, from
+The universe on the site answers its search **in the browser**, from
 a file the backend exported (`data/search.json`, `universe/src/scripts/
 offline.ts`, held to the backend's own answers by a test). Nothing it asks
 for is a server's answer: only files.
@@ -59,8 +59,11 @@ page's template **Elementor Canvas** for the whole screen.
 `[inspiring_news_universe height="80vh"]` for less. Publish it. Until the
 first release, an administrator sees a line saying so and a reader nothing.
 
-A link to a story opens it: `/universo/?story=<id>` (and `&mode=foryou` or
-`&mode=week`).
+A link to a story opens it: `/universo/?story=<id>` (and `&mode=month` for
+the last month, `&lang=es` or `&lang=en` for its language). Since 1.1.0 (14
+Dec 2026); 1.0.0 carried `foryou` and `week`, which the universe no longer
+has. **Upload the plugin again** after a new version: zip it as above and,
+in **Plugins > Add New > Upload Plugin**, replace the current one.
 
 ### 4. The first release, from the laptop
 
@@ -111,8 +114,7 @@ daily run catches anything a call missed.
 
 ## What it does not have
 
-Against the app on the laptop: **no accounts** (For you keeps what a reader
-follows in their browser, as it does signed out), **no search by meaning**
+Against the app on the laptop: **no search by meaning**
 (by name and word only, as the backend over the graph answers too), and **no
 links to the newsroom's reader pages**.
 
