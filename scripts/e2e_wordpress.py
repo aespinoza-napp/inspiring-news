@@ -277,7 +277,7 @@ def page(checks: e2e.Checks, chrome: str, url: str, expected: dict, release: str
     frame = "document.querySelector('.inspiring-news-universe iframe')"
     inside = f"{frame}.contentDocument"
 
-    with tempfile.TemporaryDirectory() as profile:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:  # Chrome can still be writing it (scripts/e2e.py, close)
         browser = open_page(chrome, profile, url, WEBGL, gpu=True)
         try:
             drawn = browser.until(
