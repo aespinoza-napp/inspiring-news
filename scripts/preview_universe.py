@@ -18,13 +18,14 @@ Then open http://127.0.0.1:4321/. Ctrl-C stops it. With no backend
 answering it says so and stops, rather than showing made-up stories.
 
 `--synthetic` shows the e2e stub's synthetic universe instead, `--count`
-stories placed by the real layout (scripts/news_map_fixture.py), depth
-included: for the map's performance, never its content. Until 23 Nov that
-was the default, and the universe a person opened was made up. With it, a
-story's links and the search are answered here from the synthetic map, as
-the backend answers them (shared names weigh 2 over how many stories name
-them, a shared topic 0.3; names, then words in titles); For you answers the
-stub's canned result; accounts need the real backend.
+stories placed by the real layout of the site's sections
+(scripts/news_map_fixture.py --site), depth included: for the map's
+performance, never its content. Until 23 Nov that was the default, and the
+universe a person opened was made up. With it, a story's links, its opening
+and the search are answered here from the synthetic map, as the backend
+answers them (shared names weigh 2 over how many stories name them, a shared
+topic 0.3; names, then words in titles). The universe has no For you and no
+accounts since 2026-12-14.
 
 Not `astro dev`: Astro 7 started it as a background daemon when there was
 no terminal (29 Oct), so a script could not hold it. A static build and
@@ -95,23 +96,31 @@ class Local:
         ranked = sorted(reasons.items(), key=lambda item: -sum(r["weight"] for r in item[1]))[:10]
         return {
             "id": article_id, "title": a["title"][i], "x": a["x"][i], "y": a["y"][i],
+            # A story with words of ours is one of the site's posts, published where the site publishes.
+            "url": self.address(i),
             "topics": [{"key": d["topics"][t]["key"], "name": d["topics"][t]["name"], "confidence": 0.5} for t in a["t"][i]],
             "entities": [{"key": d["entities"][r]["k"], "name": d["entities"][r]["n"], "type": d["entities"][r]["t"], "articles": len(self.naming[r])} for r in a["e"][i]],
             "related": [{"id": a["id"][j], "title": a["title"][j], "x": a["x"][j], "y": a["y"][j],
                          "score": round(sum(r["weight"] for r in why), 4), "via": why} for j, why in ranked],
         }
 
+    def address(self, i: int) -> str | None:
+        """Where a made-up site post is published: the even ones are the site's (text)."""
+
+        return None if i % 2 else f"https://site.example/historias/{self.document['articles']['id'][i]}/"
+
     def text(self, article_id: str) -> dict | None:
-        """A made-up story's words, as GET /map/articles/{id}/text gives a site post's; every other one has none."""
+        """A made-up story's opening, as GET /map/articles/{id}/text gives a site post's; every other one has none."""
 
         a = self.document["articles"]
         i = self.index.get(article_id)
         if i is None or i % 2:
             return None
         paragraphs = [f"{a['title'][i]}: the opening of a made-up story, long enough to be read as one, with nothing in it."]
-        paragraphs += [f"Paragraph {n} of a story nobody wrote, here so the panel has more to open." for n in range(2, 6)]
-        return {"id": article_id, "title": a["title"][i], "url": None, "paragraphs": paragraphs,
-                "words": sum(len(p.split()) for p in paragraphs), "sources": [{"text": "A source", "url": "https://example.org/"}]}
+        paragraphs += [f"Paragraph {n} of a story nobody wrote, on the site and not in the universe." for n in range(2, 6)]
+        # The backend's answer since 2026-12-14 (graph_source.text): the opening alone.
+        return {"id": article_id, "title": a["title"][i], "url": self.address(i), "paragraphs": paragraphs[:1],
+                "words": sum(len(p.split()) for p in paragraphs), "more": True}
 
     def search(self, query: str) -> dict:
 
@@ -283,7 +292,7 @@ def main(argv=None) -> int:
         return 0
 
     print(f"Placing {args.count} synthetic stories...")
-    made = subprocess.run(["uv", "run", "python", "../scripts/news_map_fixture.py", str(args.count)],
+    made = subprocess.run(["uv", "run", "python", "../scripts/news_map_fixture.py", str(args.count), "--site"],
                           cwd=ROOT / "backend", capture_output=True, text=True, check=True)
     e2e.MAP.clear()
     e2e.MAP.update(json.loads(made.stdout))

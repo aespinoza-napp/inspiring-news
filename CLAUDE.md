@@ -61,8 +61,11 @@ src.main:app --port 8001`.
   2026-12-10**, each with its own command: the published one
   (`./scripts/update_site.sh`: what inspiringnews.ai published, into the app)
   and the discovery one (`./scripts/update_news.sh`); `update_app.sh` runs both. A site post's panel
-  shows its text, and every story a web of the names it shares ("The news the
-  pipeline proposes, a story's words, and how it connects").
+  shows its first paragraph and a link to the post, and every story a web of the names it shares ("The news the
+  pipeline proposes, a story's words, and how it connects"). **Since 2026-12-14** the universe is laid out by
+  the site's own sections (`site_layout.py`, "Buenas de la semana" in the centre), in the reader's language
+  (es/en), with no verdict, no For you and no account, and the last month for the last week ("The site's own
+  universe").
 - `mobile/` — the readers' mobile app: **only a clickable prototype** (30 Nov 2026,
   `mobile/prototype/`), static, with real stories and a demonstration sign-in; no
   backend behind it. Its photos and its stories' words are not in git (public

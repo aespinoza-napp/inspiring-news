@@ -2,6 +2,9 @@
 // Inspiring News Universe (the name since 20 Nov; "The News Universe"
 // before): every story as a seed on a floating island of sections and
 // topics, with its photo (docs/decisions/news-map.md, "The universe").
+// Its words are in the reader's language (scripts/i18n.ts, 2026-12-14):
+// each element names its string (data-i18n, data-i18n-title, -label,
+// -placeholder), and the English written here is replaced at start.
 import "../styles/universe.css";
 
 // Where the build is served from (astro build --base): a folder of the site
@@ -26,101 +29,80 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
     <div id="loading" class="loading" role="status">
       <div class="loading-orbit"><span></span><span></span><span></span></div>
-      <p>Entering Inspiring News Universe…</p>
+      <p data-i18n="loading">Entering Inspiring News Universe…</p>
     </div>
 
     <header class="hud top">
-      <a class="brand" href={base} aria-label="Inspiring News Universe, home">
+      <a class="brand" href={base} aria-label="Inspiring News Universe, home" data-i18n-label="home">
         <span class="brand-mark"></span>
         <span class="brand-name">Inspiring News <strong>Universe</strong></span>
       </a>
 
       <div class="search" role="search">
-        <label for="search-input" class="visually-hidden">Search stories and names</label>
-        <input id="search-input" type="search" autocomplete="off" maxlength="200" placeholder="Search a name, a place, a topic…  ( / )"
+        <label for="search-input" class="visually-hidden" data-i18n="searchLabel">Search stories and names</label>
+        <input id="search-input" type="search" autocomplete="off" maxlength="200" placeholder="Search a name, a place, a topic…  ( / )" data-i18n-placeholder="searchPlaceholder"
           role="combobox" aria-expanded="false" aria-controls="search-results" />
         <ul id="search-results" class="search-results" role="listbox" hidden></ul>
       </div>
 
-      <nav class="modes" aria-label="What to show">
-        <button type="button" data-mode="universe" aria-pressed="true">Universe</button>
-        <button type="button" data-mode="week" aria-pressed="false">Last week</button>
-        <button type="button" data-mode="foryou" aria-pressed="false">For you</button>
+      <nav class="modes" aria-label="What to show" data-i18n-label="modes">
+        <button type="button" data-mode="universe" aria-pressed="true" data-i18n="universe">Universe</button>
+        <button type="button" data-mode="month" aria-pressed="false" data-i18n="lastMonth">Last month</button>
       </nav>
-
-      <button type="button" id="account-button" class="ghost">Sign in</button>
     </header>
 
-    <aside class="hud legend" aria-label="Sections">
-      <p class="hud-label">Sections</p>
+    <aside class="hud legend" aria-label="Sections" data-i18n-label="sections">
+      <p class="hud-label" data-i18n="sections">Sections</p>
       <ul id="legend"></ul>
       <p class="hud-label connections-label">
-        Connections
-        <button type="button" id="network-button" class="switch" aria-pressed="true" title="Show or hide the names and their threads">on</button>
+        <span data-i18n="connections">Connections</span>
+        <button type="button" id="network-button" class="switch" aria-pressed="true" title="Show or hide the names and their threads" data-i18n-title="networkTitle" data-i18n="on">on</button>
       </p>
       <ul id="kinds"></ul>
-      <div class="names-tools" role="group" aria-label="Which names are drawn">
-        <span>Names in</span>
-        <button type="button" class="switch" data-min-stories="2" aria-pressed="true" title="Names two stories or more share">2+ stories</button>
-        <button type="button" class="switch" data-min-stories="1" aria-pressed="false" title="Every name of every story">any</button>
+      <div class="names-tools" role="group" aria-label="Which names are drawn" data-i18n-label="namesWhich">
+        <span data-i18n="namesIn">Names in</span>
+        <button type="button" class="switch" data-min-stories="2" aria-pressed="true" title="Names two stories or more share" data-i18n-title="twoStoriesTitle" data-i18n="twoStories">2+ stories</button>
+        <button type="button" class="switch" data-min-stories="1" aria-pressed="false" title="Every name of every story" data-i18n-title="anyTitle" data-i18n="any">any</button>
       </div>
-      <div class="names-tools" role="group" aria-label="How many names are labelled">
-        <span>Labels</span>
-        <button type="button" class="switch" data-labels="few" aria-pressed="true">few</button>
-        <button type="button" class="switch" data-labels="many" aria-pressed="false">many</button>
+      <div class="names-tools" role="group" aria-label="How many names are labelled" data-i18n-label="labelsHowMany">
+        <span data-i18n="labels">Labels</span>
+        <button type="button" class="switch" data-labels="few" aria-pressed="true" data-i18n="few">few</button>
+        <button type="button" class="switch" data-labels="many" aria-pressed="false" data-i18n="many">many</button>
       </div>
       <p class="hud-label connections-label">
-        Photos
-        <button type="button" id="photos-button" class="switch" aria-pressed="true" title="Show or hide the stories' photos floating over them (P)">on</button>
+        <span data-i18n="photos">Photos</span>
+        <button type="button" id="photos-button" class="switch" aria-pressed="true" title="Show or hide the stories' photos floating over them (P)" data-i18n-title="photosTitle" data-i18n="on">on</button>
       </p>
       <div class="legend-tools">
-        <button type="button" id="home-button" class="ghost" title="The whole universe (H)">⌂ Whole view</button>
-        <button type="button" id="motion-button" class="ghost" aria-pressed="true" title="Motion on or off (M)">◐ Motion</button>
-        <button type="button" id="list-button" class="ghost" title="Every story shown, as a list (L)">☰ List</button>
+        <button type="button" id="home-button" class="ghost" title="The whole universe (H)" data-i18n-title="wholeViewTitle" data-i18n="wholeView">⌂ Whole view</button>
+        <button type="button" id="motion-button" class="ghost" aria-pressed="true" title="Motion on or off (M)" data-i18n-title="motionTitle" data-i18n="motion">◐ Motion</button>
+        <button type="button" id="list-button" class="ghost" title="Every story shown, as a list (L)" data-i18n-title="listTitle" data-i18n="list">☰ List</button>
       </div>
     </aside>
 
-    <aside id="panel" class="hud panel" aria-label="The selected story" hidden></aside>
+    <aside id="panel" class="hud panel" aria-label="The selected story" data-i18n-label="panel" hidden></aside>
 
     <div id="tooltip" class="hud tooltip" hidden></div>
 
     <footer class="hud status">
       <span id="status" aria-live="polite">—</span>
-      <span class="hint">Drag to turn · scroll to zoom · click a story or its photo</span>
+      <span class="hint" data-i18n="hint">Drag to turn · scroll to zoom · click a story or its photo</span>
     </footer>
 
     <div id="list-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="list-title" hidden>
       <div class="overlay-card wide">
-        <button type="button" class="close" data-close aria-label="Close">×</button>
-        <h2 id="list-title">The stories shown</h2>
+        <button type="button" class="close" data-close aria-label="Close" data-i18n-label="close">×</button>
+        <h2 id="list-title" data-i18n="listHeading">The stories shown</h2>
         <ol id="list"></ol>
       </div>
     </div>
 
-    <div id="chooser-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="chooser-title" hidden>
-      <div class="overlay-card wide">
-        <button type="button" class="close" data-close aria-label="Close">×</button>
-        <h2 id="chooser-title">What would you like to read about?</h2>
-        <p class="muted">Choose at least three: whole sections, or topics in them. They are kept in your account, or in this browser if you are not signed in.</p>
-        <div id="chooser"></div>
-        <button type="button" id="chooser-done" class="primary" disabled>Show my stories</button>
-      </div>
-    </div>
-
-    <div id="photo-overlay" class="overlay photo-overlay" role="dialog" aria-modal="true" aria-label="A story's photo" hidden>
+    <div id="photo-overlay" class="overlay photo-overlay" role="dialog" aria-modal="true" aria-label="A story's photo" data-i18n-label="photoDialog" hidden>
       <figure class="photo-card">
-        <button type="button" class="close" data-close aria-label="Close">×</button>
+        <button type="button" class="close" data-close aria-label="Close" data-i18n-label="close">×</button>
         <img id="photo-large" alt="" />
         <figcaption id="photo-caption"></figcaption>
       </figure>
-    </div>
-
-    <div id="account-overlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="account-title" hidden>
-      <div class="overlay-card">
-        <button type="button" class="close" data-close aria-label="Close">×</button>
-        <h2 id="account-title">Your account</h2>
-        <div id="account"></div>
-      </div>
     </div>
 
     <script>

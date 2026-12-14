@@ -21,8 +21,11 @@ cd universe && npm ci && cd ..
 The universe shows what the backend's map holds, and since 23 Nov that is
 **every article of the positive graph**: the 187 posts of the WordPress
 import, with their photos and WordPress labels, and every article the
-pipeline analysed, with its verdict. Start the Docker stack (Neo4j and the
-backend), then the universe, from the repository's root:
+pipeline analysed. With `MAP_SITE_ONLY` (the setting since 1 Dec) only what
+the site publishes, laid out by the site's own sections, with no verdict
+(docs/decisions/news-map.md, "The site's own universe"). Start the Docker
+stack (Neo4j and the backend), then the universe, from the repository's
+root:
 
 ```bash
 ./scripts/dev.sh docker              # once; the backend on port 8000
@@ -59,11 +62,18 @@ made-up stories.
 ## Clicking
 
 Everything you can click in a story's panel shows that concept in the
-universe: its section, its source, its verdict, a topic, a name, a WordPress
-category or tag. Its stories light up, the camera goes to them and the panel
-lists them. The "+" beside a topic follows it in For you. Only "Read it on
-... ↗" leaves the universe: it opens the article on the web, where it was
-published, in a new tab.
+universe: its section, its source, a name, a category or tag of the site
+(and a topic, on our own map). Its stories light up, the camera goes to them
+and the panel lists them. A site post's panel shows its first paragraph;
+"Read the whole story on ... ↗", the one link that leaves the universe,
+opens it where it was published, in a new tab. There is no For you and no
+account since 14 Dec.
+
+## Language
+
+Spanish or English, as the browser asks: the first of its languages that is
+one of them, else Spanish. `?lang=en` or `?lang=es` in the address chooses
+(`src/scripts/i18n.ts`). The stories are the site's, in Spanish.
 
 ## Photos
 

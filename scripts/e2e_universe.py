@@ -8,8 +8,10 @@ it: `./scripts/check.sh universe-e2e`.
 The site is built (into universe/dist-e2e, never the universe/dist that
 scripts/preview_universe.py may be serving) and served as production serves
 it, by the preview's own server: static files, with /api/map answered from
-300 synthetic stories placed by the real layout. Chrome draws it with
-software WebGL, so no graphics card is needed.
+300 synthetic stories placed by the real layout of the site's sections
+(news_map_fixture.py --site). Chrome draws it with software WebGL, so no
+graphics card is needed. The checks read the universe in English
+(`?lang=en`); one reads it in Spanish.
 
 What it holds:
 
@@ -22,8 +24,13 @@ What it holds:
   clicked one.
 - **How a story connects** (2026-12-02): its web draws the names it shares
   and the stories they reach, lights a name's lines when pointed at, and
-  opens a story clicked in it; a story with words of ours shows its opening
-  and the rest on a click, one with none shows no text and no error.
+  opens a story clicked in it; a story with words of ours shows its first
+  paragraph alone and, under it, the link to the whole story where the site
+  publishes it (2026-12-14); one with none shows no text and no error.
+- **What the site shows** (2026-12-14): its sections' names and no topic's
+  on the map, the week's good news in the centre, no verdict, no For you
+  and no account, the last month rather than the last week, and the whole
+  of it in Spanish for a reader who reads Spanish.
 - **The search** finds a name, and choosing it lights up its stories.
 - **A phone**: nothing is laid out wider than a 375 px screen.
 - **No WebGL**: the page says so and links to the reader instead of
@@ -38,7 +45,8 @@ synthetic stories, and no server behind it. It checks the map came from a
 file, that there is no way to sign in and no link to a newsroom, and that
 the search and For you, answered in the browser, show exactly what the
 backend's own code answers for the same stories
-(scripts/news_map_fixture.py --offline).
+(scripts/news_map_fixture.py --offline). For you is not asked since
+2026-12-14: the universe has none.
 
 Not in `./scripts/check.sh` (all), like e2e: it needs Chrome, a build and
 the backend's environment (the synthetic stories use its layout). Not in CI
@@ -56,7 +64,9 @@ import subprocess
 import sys
 import tempfile
 import threading
+from datetime import datetime, timedelta
 from http.server import ThreadingHTTPServer
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -108,7 +118,8 @@ def shown_results(results: list[dict]) -> list[str]:
 
 def run(checks: e2e.Checks, chrome: str, base: str, static: dict | None = None) -> None:
 
-    page = f"{base}{RELEASE}" if static else f"{base}/"
+    # In English: the checks read its words (i18n.ts).
+    page = f"{base}{RELEASE}?lang=en" if static else f"{base}/?lang=en"
 
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         browser = open_page(chrome, profile, page, WEBGL, gpu=True)
@@ -125,7 +136,7 @@ def run(checks: e2e.Checks, chrome: str, base: str, static: dict | None = None) 
                 checks.check("built static, the map comes from its release's file and never from a backend",
                              f"{RELEASE}data/articles.json" in asked and not any("/api/" in path for path in asked), str(asked[:8]))
                 checks.check("built static, there is no way to sign in",
-                             browser.evaluate("document.querySelector('#account-button').hidden") is True)
+                             browser.evaluate("document.querySelector('#account-button') === null") is True)
 
             status = browser.evaluate("document.querySelector('#status').textContent")
             checks.check("the status counts every story", f"{STORIES} of {STORIES} stories" in (status or ""), str(status))
@@ -159,19 +170,44 @@ def run(checks: e2e.Checks, chrome: str, base: str, static: dict | None = None) 
 
             # A synthetic story has words when its index is even (preview_universe.Local.text).
             even = e2e.MAP["articles"]["id"][0]
-            browser.evaluate(f"history.replaceState(null, '', '?story={even}'); location.reload()")
-            shown = browser.until("!document.querySelector('#panel-story')?.hidden && document.querySelectorAll('#panel-story .story-text p').length === 5")
-            hidden = browser.evaluate("[...document.querySelectorAll('#panel-story .story-text p')].filter(p => p.hidden).length")
-            browser.evaluate("document.querySelector('.story-more').click()")
-            opened = browser.evaluate("[...document.querySelectorAll('#panel-story .story-text p')].every(p => !p.hidden)")
-            checks.check("a story with words of ours shows its opening, and the rest on a click", shown and hidden > 0 and opened,
-                         f"shown {shown}, {hidden} hidden, opened {opened}")
+            browser.evaluate(f"history.replaceState(null, '', '?lang=en&story={even}'); location.reload()")
+            shown = browser.until("!document.querySelector('#panel-story')?.hidden && document.querySelectorAll('#panel-story .story-text p').length === 1"
+                                  " && (document.querySelector('#panel-read a[data-web]') || {}).textContent?.startsWith('Read the whole story on site.example')")
+            read = browser.evaluate(
+                "(a => a && [a.getAttribute('href'), !!(document.querySelector('#panel-story').compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING)])"
+                "(document.querySelector('#panel-read a[data-web]'))") or [None, False]
+            checks.check("a story with words of ours shows its first paragraph alone, and under it the whole story on the site",
+                         shown and read[0] == f"https://site.example/historias/{even}/" and read[1], f"shown {shown}, {read}")
             odd = e2e.MAP["articles"]["id"][1]
-            browser.evaluate(f"history.replaceState(null, '', '?story={odd}'); location.reload()")
+            browser.evaluate(f"history.replaceState(null, '', '?lang=en&story={odd}'); location.reload()")
             # Its links drawn: on the site a synthetic story has none to read, so its related list instead.
             browser.until("document.querySelectorAll('#panel-links svg.web .web-node').length > 0" if static
                           else "document.querySelector('#panel-read a') !== null")
             checks.check("a story with none shows no text and no error", browser.evaluate("document.querySelector('#panel-story').hidden"))
+            checks.check("and no verdict: every story shown is published",
+                         browser.evaluate("!/not checked|unverified|verified/i.test(document.querySelector('#panel').innerText)"
+                                          " && document.querySelector('[data-verdict], .verdict') === null"))
+
+            print("What the site shows")
+            groups = [group["key"] for group in e2e.MAP["groups"]]
+            names = browser.evaluate("[...document.querySelectorAll('.space-label.group')].map(l => l.textContent)") or []
+            hub = browser.evaluate("(l => l && l.textContent)(document.querySelector('.space-label.group.hub'))")
+            checks.check("the map's labels are the site's sections, the week's good news in the centre, and no topic's",
+                         names == ["Society", "Science", "Technology", "Health", "Environment", "Culture", "Good news of the week"]
+                         and groups[-1] == "buenas-de-la-semana" and hub == "Good news of the week"
+                         and browser.evaluate("document.querySelectorAll('.space-label.topic').length") == 0, f"{names} / {hub}")
+            checks.check("there is no For you and no account",
+                         browser.evaluate("[...document.querySelectorAll('.modes button')].map(b => b.dataset.mode).join() === 'universe,month'"
+                                          " && !document.querySelector('#account-button, #chooser-overlay, [data-follow]')"))
+            browser.evaluate("document.querySelector('#panel .close')?.click(); document.querySelector('.modes [data-mode=month]').click()")
+            month = browser.evaluate("document.querySelector('#status').textContent") or ""
+            # Madrid's today, as the universe counts it (data.ts madridToday).
+            today = datetime.now(ZoneInfo("Europe/Madrid")).date()
+            recent = sum(1 for day in e2e.MAP["articles"]["day"] if day and (today - timedelta(days=29)).isoformat() <= day <= today.isoformat())
+            checks.check("the last month shows the thirty days to today",
+                         month.startswith(f"{recent} of {STORIES} stories · the last month") and "to today" in month
+                         and browser.evaluate("location.search.includes('mode=month')"), f"{month} ({recent} in the thirty days)")
+            browser.evaluate("document.querySelector('.modes [data-mode=universe]').click()")
 
             link = browser.evaluate(
                 "(document.querySelector('#panel-read a[href*=\"/reader/\"]') || {getAttribute: () => null}).getAttribute('href')")
@@ -212,26 +248,20 @@ def run(checks: e2e.Checks, chrome: str, base: str, static: dict | None = None) 
         finally:
             browser.close()
 
-    if static:
-        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
-            browser = open_page(chrome, profile, page, WEBGL, gpu=True)
-            try:
-                browser.until(DRAWN, timeout=90)
-                # A reader signed out keeps what they follow in their browser (ui.ts readLocal).
-                interests = json.dumps(json.dumps(static["interests"]))
-                browser.evaluate(f"localStorage.setItem('inspiring-news:interests', {interests}); location.reload()")
-                browser.until(DRAWN, timeout=90)
-                browser.evaluate("document.querySelector('.modes [data-mode=foryou]').click()")
-                expected = static["expected"]["forYou"]
-                want = [item["id"] for item in expected]
-                listed = browser.until(f"document.querySelectorAll('#panel ol.related [data-story]').length === {len(want)}")
-                got = browser.evaluate("[...document.querySelectorAll('#panel ol.related [data-story]')].map(b => b.dataset.story)") or []
-                because = browser.evaluate("[...document.querySelectorAll('#panel ol.related .muted')].map(s => s.textContent)") or []
-                reasons = [f" because {'; '.join(item['reasons']) or 'it is new'}" for item in expected]
-                checks.check("For you ranks what the backend ranks, for the same reader", listed and got == want, f"{got[:5]} / {want[:5]}")
-                checks.check("and says why as the backend says it", because == reasons, f"{because[:2]} / {reasons[:2]}")
-            finally:
-                browser.close()
+    print("In Spanish")
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
+        browser = open_page(chrome, profile, page.replace("lang=en", "lang=es"), WEBGL, gpu=True)
+        try:
+            drawn = browser.until(DRAWN, timeout=90)
+            said = browser.evaluate(
+                "[document.documentElement.lang, document.querySelector('#status').textContent,"
+                " document.querySelector('[data-mode=month]').textContent, document.querySelector('#search-input').placeholder,"
+                " (l => l && l.textContent)(document.querySelector('.space-label.group.hub'))]") or []
+            checks.check("a reader who reads Spanish reads it in Spanish",
+                         drawn and said[:1] == ["es"] and f"{STORIES} de {STORIES} historias" in (said[1] or "")
+                         and said[2:] == ["Último mes", "Busca un nombre, un lugar, un tema…  ( / )", "Buenas de la semana"], str(said))
+        finally:
+            browser.close()
 
     print("Other screens")
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
@@ -286,7 +316,7 @@ def main(argv=None) -> int:
             return 1
 
     print(f"Placing {STORIES} synthetic stories...")
-    made = subprocess.run(["uv", "run", "python", "../scripts/news_map_fixture.py", str(STORIES)],
+    made = subprocess.run(["uv", "run", "python", "../scripts/news_map_fixture.py", str(STORIES), "--site"],
                           cwd=preview.ROOT / "backend", capture_output=True, text=True)
     if made.returncode:
         print(f"The synthetic stories could not be made:\n{made.stderr[-800:]}", file=sys.stderr)
@@ -299,7 +329,7 @@ def main(argv=None) -> int:
     static = None
     if args.static:
         # The same stories as the backend's search context, and its own answers.
-        answered = subprocess.run(["uv", "run", "python", "../scripts/news_map_fixture.py", str(STORIES), "--offline"],
+        answered = subprocess.run(["uv", "run", "python", "../scripts/news_map_fixture.py", str(STORIES), "--site", "--offline"],
                                   cwd=preview.ROOT / "backend", capture_output=True, text=True)
         if answered.returncode:
             print(f"The backend's answers could not be made:\n{answered.stderr[-800:]}", file=sys.stderr)

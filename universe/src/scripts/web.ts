@@ -17,6 +17,7 @@
 // Built in the browser from the map's own payload (every name of every
 // story), so it costs the backend nothing.
 
+import { T } from "./i18n";
 import type { Universe } from "./data";
 import { KINDS, kindOf, type KindKey } from "./scene";
 
@@ -262,7 +263,7 @@ export function webSvg(web: StoryWeb, labels: WebLabels): string {
     const via = story.via.map((n) => web.names[n].name).join(", ");
     const title = labels.title(story.index);
     const r = 5 + Math.min(story.via.length, 3) * 1.6;
-    return `<g class="web-node story" id="web-s${s}" data-node="s${s}" data-story-index="${story.index}" tabindex="0" role="button" aria-label="${escape(`${title}. Both name ${via}.`)}" data-caption="${escape(title)}" data-via="${escape(`Both name ${via}`)}"><circle cx="${round(x)}" cy="${round(y)}" r="${round(r)}" fill="${labels.color(story.index)}"/></g>`;
+    return `<g class="web-node story" id="web-s${s}" data-node="s${s}" data-story-index="${story.index}" tabindex="0" role="button" aria-label="${escape(T.webStory(title, via))}" data-caption="${escape(title)}" data-via="${escape(T.webVia(via))}"><circle cx="${round(x)}" cy="${round(y)}" r="${round(r)}" fill="${labels.color(story.index)}"/></g>`;
   });
 
   const nameNodes = web.names.map((name, n) => {
@@ -274,10 +275,10 @@ export function webSvg(web: StoryWeb, labels: WebLabels): string {
     const [tx, ty] = below ? [x, y + size + 11] : [x, y - size - 3];
     const anchor = "middle";
     const label = name.name.length > 16 ? `${name.name.slice(0, 15)}…` : name.name;
-    return `<g class="web-node name" id="web-n${n}" data-node="n${n}" data-entity="${escape(name.key)}" tabindex="0" role="button" aria-label="${escape(`${name.name}, named in ${name.total} stories`)}" data-caption="${escape(name.name)}" data-via="${escape(`Named in ${name.total} stories`)}"><rect x="${round(x - size / 2)}" y="${round(y - size / 2)}" width="${round(size)}" height="${round(size)}" transform="rotate(45 ${round(x)} ${round(y)})" fill="${name.color}"/><text x="${round(tx)}" y="${round(ty)}" text-anchor="${anchor}">${escape(label)}</text></g>`;
+    return `<g class="web-node name" id="web-n${n}" data-node="n${n}" data-entity="${escape(name.key)}" tabindex="0" role="button" aria-label="${escape(T.webName(name.name, name.total))}" data-caption="${escape(name.name)}" data-via="${escape(T.webNamedIn(name.total))}"><rect x="${round(x - size / 2)}" y="${round(y - size / 2)}" width="${round(size)}" height="${round(size)}" transform="rotate(45 ${round(x)} ${round(y)})" fill="${name.color}"/><text x="${round(tx)}" y="${round(ty)}" text-anchor="${anchor}">${escape(label)}</text></g>`;
   });
 
-  return `<svg class="web" viewBox="0 0 ${W} ${H}" role="group" aria-label="How this story connects: ${web.names.length} names it shares, ${web.stories.length} stories they reach">
+  return `<svg class="web" viewBox="0 0 ${W} ${H}" role="group" aria-label="${escape(T.webLabel(web.names.length, web.stories.length))}">
     <g class="web-lines">${lines.join("")}</g>
     <g class="web-node centre" data-node="c"><circle cx="${CX}" cy="${CY}" r="13" fill="${labels.color(web.center)}"/></g>
     ${storyNodes.join("")}

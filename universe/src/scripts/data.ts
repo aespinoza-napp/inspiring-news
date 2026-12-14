@@ -1,15 +1,21 @@
-import { forYou as offlineForYou, OFFLINE_VERSION, search as offlineSearch, type ForYouRequest, type OfflineDocument } from "./offline";
+import { T } from "./i18n";
+import { OFFLINE_VERSION, search as offlineSearch, type OfflineDocument } from "./offline";
 
-// What the universe reads from the backend (src/api/map_routes.py,
-// src/api/account_routes.py), decoded once into typed arrays. Copied
-// from the newsroom frontend's lib/newsMap.ts rather than shared: two
-// separate apps, and this one adds the depth (layout version 2).
+// What the universe reads from the backend (src/api/map_routes.py),
+// decoded once into typed arrays. Copied from the newsroom frontend's
+// lib/newsMap.ts rather than shared: two separate apps, and this one adds
+// the depth (layout version 2). No For you and no accounts since
+// 2026-12-14 (the author: "there should not be for you interaction"): the
+// backend still answers both, for the newsroom.
 
 export interface Group {
   key: string;
   name: string;
   angle: number;
   span: number;
+  // The site's week's good news (site_layout.py, 2026-12-14): its stories
+  // in the centre, between every section, not a sector of its own.
+  hub?: boolean;
 }
 
 export interface Topic {
@@ -22,6 +28,9 @@ export interface Topic {
 
 export interface MapDocument {
   layout: number;
+  // Laid out by the site's own sections (site_layout.py): their names are
+  // the labels on the map, and no topic's is.
+  site?: boolean;
   groups: Group[];
   topics: Topic[];
   count: number;
@@ -58,6 +67,7 @@ export interface Label {
 }
 
 export interface Universe {
+  site: boolean;
   groups: Group[];
   topics: Topic[];
   count: number;
@@ -73,7 +83,6 @@ export interface Universe {
   topicsOf: number[][];
   entitiesOf: number[][];
   entities: { k: string; n: string; t: string }[];
-  verdicts: (string | null)[];
   // Each story's photo at about 768 px and at 150, ready for an <img src>.
   images: (string | null)[];
   thumbs: (string | null)[];
@@ -91,12 +100,11 @@ export const NO_GROUP = 255;
 // each story's links and words are files beside the page
 // (scripts/export_universe.py writes them from the backend's own answers),
 // the photos are in one folder shared by every release
-// (PUBLIC_UNIVERSE_IMAGES), and the search and For you are answered here, in
-// the browser (offline.ts, from data/search.json). No server answers for
-// it, and there are no accounts, having no database to keep them in. Unset,
-// the universe reads the backend as it always has.
+// (PUBLIC_UNIVERSE_IMAGES), or the site's own files (2026-12-14), and the
+// search is answered here, in the browser (offline.ts, from
+// data/search.json). No server answers for it. Unset, the universe reads
+// the backend as it always has.
 export const STATIC = import.meta.env.PUBLIC_UNIVERSE_STATIC === "1";
-export const ACCOUNTS = !STATIC;
 
 // Where this build is served from (astro build --base), ending in "/".
 const BASE = import.meta.env.BASE_URL.replace(/\/?$/, "/");
@@ -116,14 +124,14 @@ export function photoUrl(path: string | null | undefined): string | null {
   return /^https?:\/\//.test(path) ? path : null;
 }
 
-// What the search and For you read, built static: fetched once, when first asked.
+// What the search reads, built static: fetched once, when first asked.
 let offline: Promise<OfflineDocument> | null = null;
 
 function offlineDocument(): Promise<OfflineDocument> {
   offline ??= fetch(`${BASE}data/search.json`, { cache: "no-cache" })
     .then((r) => json<OfflineDocument>(r))
     .then((doc) => {
-      if (doc.offline !== OFFLINE_VERSION) throw new Error("This universe and its data are not of the same version; reload the page.");
+      if (doc.offline !== OFFLINE_VERSION) throw new Error(T.otherVersion);
       return doc;
     })
     .catch((error) => {
@@ -151,6 +159,7 @@ export function decode(document: MapDocument): Universe {
   }
 
   return {
+    site: document.site === true,
     groups: document.groups,
     topics: document.topics,
     count,
@@ -165,7 +174,6 @@ export function decode(document: MapDocument): Universe {
     topicsOf: a.t,
     entitiesOf: a.e,
     entities: document.entities,
-    verdicts: a.v,
     images: a.id.map((_, i) => photoUrl(a.img?.[i])),
     thumbs: a.id.map((_, i) => photoUrl(a.thumb?.[i]) ?? photoUrl(a.img?.[i])),
     labels: document.labels ?? [],
@@ -214,7 +222,8 @@ export interface Links {
   related: { id: string; title: string; thumb?: string | null; x: number; y: number; score: number; via: { kind: string; via: string; weight: number }[] }[];
 }
 
-// A story's own words (2026-12-02): only the site's own posts have them;
+// A story's opening (2026-12-02; its first paragraph alone since
+// 2026-12-14, the rest on the site): only the site's own posts have one;
 // any other story answers 404, since another outlet's body never leaves the
 // backend (map_routes.py GET /map/articles/{id}/text).
 export interface StoryText {
@@ -222,8 +231,9 @@ export interface StoryText {
   title: string;
   url: string | null;
   paragraphs: string[];
+  // The whole story's, and whether it goes on past the opening.
   words: number;
-  sources: { text: string; url: string | null }[];
+  more?: boolean;
 }
 
 export interface SearchResult {
@@ -238,35 +248,18 @@ export interface SearchResult {
   reason: string;
 }
 
-export interface ForYouItem {
-  id: string;
-  title: string;
-  source: string;
-  day: string | null;
-  score: number;
-  parts: Record<string, number>;
-  mainPart: string;
-  reasons: string[];
-}
-
-export interface Interest {
-  kind: "group" | "topic" | "entity";
-  key: string;
-  label: string;
-}
-
 // Today in Madrid, YYYY-MM-DD: the backend dates every story by Madrid's day.
 export function madridToday(): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 }
 
-async function json<T>(response: Response): Promise<T> {
-  if (response.status === 429) throw new Error(`Too many requests from here; try again in ${response.headers.get("retry-after") ?? "a moment"} s.`);
+async function json<R>(response: Response): Promise<R> {
+  if (response.status === 429) throw new Error(T.tooMany(response.headers.get("retry-after")));
   if (!response.ok) {
     const body = await response.json().catch(() => null);
-    throw new Error(typeof body?.detail === "string" ? body.detail : `The request failed (${response.status}).`);
+    throw new Error(typeof body?.detail === "string" ? body.detail : T.failed(response.status));
   }
-  return response.json() as Promise<T>;
+  return response.json() as Promise<R>;
 }
 
 export const api = {
@@ -278,24 +271,4 @@ export const api = {
     STATIC
       ? offlineDocument().then((doc) => offlineSearch(doc, q) as { results: SearchResult[]; semantic: string })
       : fetch(`/api/map/search?q=${encodeURIComponent(q)}&semantic=${semantic}`).then((r) => json<{ results: SearchResult[]; semantic: string }>(r)),
-  forYou: (body: ForYouRequest): Promise<{ items: ForYouItem[]; weights: Record<string, number>; coldStart: boolean }> =>
-    STATIC
-      ? offlineDocument().then((doc) => offlineForYou(doc, body, madridToday()))
-      : fetch("/api/map/for-you", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then((r) =>
-          json<{ items: ForYouItem[]; weights: Record<string, number>; coldStart: boolean }>(r),
-        ),
 };
-
-// Reader accounts: same origin, so the session cookie goes with every call.
-const OURS = { "X-Requested-With": "inspiring-news" };
-
-export async function account<T>(path: string, body?: unknown, csrf?: string | null): Promise<T | null> {
-  const response = await fetch(`/api/account/${path}`, {
-    method: body === undefined ? "GET" : "POST",
-    cache: "no-store",
-    headers: { ...OURS, ...(body !== undefined ? { "Content-Type": "application/json" } : {}), ...(csrf ? { "X-CSRF-Token": csrf } : {}) },
-    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
-  });
-  if (response.status === 204) return null;
-  return json<T>(response);
-}

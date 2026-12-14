@@ -556,6 +556,9 @@ the password to wherever it points. The universe has its own pair of settings
 
 **What it does not have.** Accounts (For you keeps what a reader follows in
 their browser), search by meaning, and links to the newsroom's reader pages.
+Since 2026-12-14 no For you either, nor a verdict, on the laptop or the site:
+the browser answers the search alone, and a story's text is its first
+paragraph (news-map.md, "The site's own universe"); the plugin is 1.1.0.
 **A graph built on GitHub holds the posts unchecked**: a verdict from an
 analysis on the laptop (one post's FALSE on 10 Dec) is not in it, so the
 laptop and GitHub should not both publish.

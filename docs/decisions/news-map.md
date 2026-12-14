@@ -17,6 +17,8 @@ as a cloud of points. The goals are in `docs/goals.md`, "News map"
   follows, saves and connects (N6).
 - For you ranks the stories with parts a reader can see add up (N7);
   since 1 Dec three of them are a PageRank from the reader's own stories.
+  The readers' universe has none since 14 Dec: it shows the site's own
+  sections, in the reader's language ("The site's own universe").
 - Its budget (N8) holds for first paint, size and picking; frames wait
   for a run on an idle machine.
 - Public pages and routes: `/map`, `/today`, `/for-you`, `/account`,
@@ -1315,3 +1317,70 @@ and a story without one.
 - The web's list of outlets is fixed: a new outlet's name joins stories until
   it is added. Two spellings of one name (OMS, Organización Mundial de la
   Salud) are two names.
+
+## The site's own universe (2026-12-14)
+
+Asked for by the author for the app on the laptop and on the site alike,
+seven things at once. What each became:
+
+- **The site's sections, and its labels.** "The app of the universe should be
+  aligned according to the topic of the actual web ... and it should have the
+  same labels in the map." With `MAP_SITE_ONLY` the map is laid out by
+  `news_map/site_layout.py`, not by our five groups: six equal sectors,
+  Sociedad, Ciencia, Tecnología, Salud, Medio ambiente and Cultura, a post in
+  the one its address names (`/salud/...`, the category WordPress files it
+  under; else its first category). On 14 Dec: 43, 14, 5, 18, 26 and 27 of the
+  157 posts. Each of our 23 topics is in one section and only clusters its
+  posts inside it, at the anchor of the best topic their section lists (else
+  the section's own, `CATEGORY_TOPICS`); the map draws the sections' names
+  and no topic's (`site: true` in the document), and a story's panel shows
+  the site's categories and tags rather than our topics. Equal sectors, not
+  as wide as their posts: a new post would move every other one.
+- **"Buenas de la semana" in the centre.** The author found it "a little
+  ambiguous because it is done based on different" news: each week's five
+  stories come from every section. Its 24 posts are a hub within 0.3 of the
+  centre (`hub: true`), between all the sectors rather than one more of them,
+  labelled in the brand's yellow.
+- **No verdict.** "Since all of them are published it should not appear a
+  label with no verified": the panel's verdict button, the hover card's
+  verdict and the verdict as a concept are gone. The map's document still
+  carries `v`, for the newsroom.
+- **The last month, not the last week.** The thirty days to today, Madrid's;
+  `?mode=month`.
+- **The reader's language.** Spanish or English, the first of the browser's
+  languages that is either, else Spanish, the site's (`universe/src/scripts/
+  i18n.ts`; `?lang=es|en` chooses). Every word of the interface, the
+  sections, our topics, the kinds of name, the dates and a search's reasons
+  (the backend and `offline.ts` give them in English; the port must stay
+  exact, so they are translated where they are shown). The stories, their
+  categories and tags are the site's, in Spanish.
+- **The first paragraph, then the site.** "It should only appear the first
+  paragraph at most ... it should redirect to the page of the new." `GET
+  /map/articles/{id}/text` sends the opening alone: the first paragraph of 12
+  words or more (13 posts open with a reading time or a photo credit), how
+  many words the story has, and `more`; the sources are on the site. Under
+  it, "Read the whole story on inspiringnews.ai ↗". A release published to
+  the site carries no more than that of any post.
+- **Threads that end at a star.** "There are some edges that do not point as
+  they should, they are pointing to some place that have no node." Three
+  causes, all fixed in `scene.ts`: a faint line between each pair of
+  sections, from near the centre to the rim (gone); every name's threads
+  built once at the stories' resting places, so a story raised into focus or
+  sunk out of it left its threads ending in the air, and threads still ran to
+  stories faded out of view (each thread now follows its story's height and
+  fades with it); and the selected story's arcs, drawn to stories out of
+  focus, or to where a story the map did not show would have been (arcs now
+  go only to stories on the map, which stay shown while their arc is).
+- **No For you.** "There should not be for you interaction." The mode, the
+  chooser, the "+" to follow a topic and the account, whose only use was
+  keeping what a reader follows, are gone from the universe. The backend's
+  `/map/for-you` and `/account/*` stay, for the newsroom's pages, and so does
+  `offline.ts`'s port, held to the backend by `test_offline.py`; the static
+  release still carries its data, unused.
+
+The WordPress plugin is 1.1.0: a link carries `mode=month` and `lang`, never
+`foryou` or `week`. It has to be uploaded again for that; the universe
+itself changes with the next release. `./scripts/check.sh universe-e2e`
+checks the sections, the hub, the opening and its link, the month, the
+Spanish, and that no verdict, For you or account is left;
+`news_map_fixture.py --site` makes synthetic stories laid out this way.

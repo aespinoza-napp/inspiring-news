@@ -1,8 +1,9 @@
-// The universe in three.js: every published story a star, the five
-// sections and 23 topics as the newsroom map lays them out (x and y on
-// the disc), each story's depth (z) from a third direction of its meaning,
-// so a topic is a cloud and the whole a galaxy. One draw call for every
-// story; nothing moves a story's place but the view.
+// The universe in three.js: every published story a star, the sections
+// and topics as the backend's map lays them out (x and y on the disc; the
+// site's own six sections and its week's good news in the centre since
+// 2026-12-14, site_layout.py), each story's depth (z) from a third
+// direction of its meaning, so a topic is a cloud and the whole a galaxy.
+// One draw call for every story; nothing moves a story's place but the view.
 //
 // The look (29 Oct, the author: "more related to health, environment,
 // positiveness ... I do not enjoy a lot the lights, but keep the
@@ -12,14 +13,14 @@
 // on thin threads like vines; pollen drifts up. No bloom, no stars.
 //
 // Motion: the galaxy turns slowly, stars twinkle and drift a little, and
-// a change of view (a section, Today, For you, a search) eases each star
+// a change of view (a section, the last month, a search) eases each star
 // towards its new brightness and height rather than switching it. All of
 // it stops for a reader who asked the system for reduced motion.
 
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-import { NO_GROUP, type Universe } from "./data";
+import { NO_GROUP, type Group, type Universe } from "./data";
 
 // How long after the reader lets go the view counts as still moving: the
 // controls glide on (damping) for about that long.
@@ -32,9 +33,49 @@ const DEPTH_SCALE = 1.6;
 
 // Each section's colour, from nature and good news rather than neon:
 // Society coral, Science sky, Environment leaf, Culture sunflower,
-// Health mint - each readable on the light island.
-export const GROUP_COLORS = ["#f2765a", "#3d93d6", "#43a447", "#e8a41c", "#1fae9c"];
+// Health mint - each readable on the light island - by key, the site's
+// sections (2026-12-14) as our groups of the same subject. Technology, a
+// section of the site's own, slate; its week's good news the brand's yellow
+// (#effd2d), darkened to read on the island. None of them a kind of name's.
+const SECTION_COLORS: Record<string, string> = {
+  society: "#f2765a", sociedad: "#f2765a",
+  science: "#3d93d6", ciencia: "#3d93d6",
+  environment: "#43a447", "medio-ambiente": "#43a447",
+  culture: "#e8a41c", cultura: "#e8a41c",
+  health: "#1fae9c", salud: "#1fae9c",
+  tecnologia: "#5b7089",
+  "buenas-de-la-semana": "#c2b000",
+};
+const SPARE_COLORS = ["#f2765a", "#3d93d6", "#43a447", "#e8a41c", "#1fae9c", "#5b7089", "#c2b000"];
 const NO_GROUP_COLOR = "#8d9a96";
+
+// Each section's colour, in the map's order.
+export function sectionColors(groups: Group[]): string[] {
+  return groups.map((group, i) => SECTION_COLORS[group.key] ?? SPARE_COLORS[i % SPARE_COLORS.length]);
+}
+
+// The hub's reach in map units, its stories within 0.3 (site_layout.py
+// HUB_RADIUS), and where its name is drawn.
+export const HUB_RADIUS = 0.34;
+
+// How far a story shows, 0 to 1, from its emphasis (0.06 out of focus, 1 at
+// rest, more in focus): what its threads and arcs are drawn at.
+function seen(emphasis: number): number {
+  return Math.min(1, Math.max(0, (emphasis - 0.06) / 0.94));
+}
+
+// Threads from names to stories, drawn as pairs of points: for each point,
+// the story it ends at (-1 at the name), its height before any lift, and
+// its strength. Each follows its story as it rises, sinks or fades
+// (2026-12-14): built once at the stories' resting places, threads ran on
+// to where a story had been, and to stories faded out of view - "edges
+// that do not point as they should, ... to some place that have no node".
+interface Threads {
+  lines: THREE.LineSegments;
+  story: Int32Array;
+  rest: Float32Array;
+  strength: Float32Array;
+}
 
 // The island's own colours and the sky's haze.
 const ISLAND = "#f7fbf6";
@@ -209,15 +250,23 @@ export class UniverseScene {
   private material: THREE.ShaderMaterial | null = null;
   private links: THREE.LineSegments | null = null;
   private linkMaterial: THREE.ShaderMaterial | null = null;
+  // The selected story and the ones its arcs go to: shown, and lifted with
+  // the stories in focus, whatever is in focus, so an arc ends at a star.
+  private linkFrom = -1;
+  private linkTo: number[] = [];
+  private marked = -1;
   private marker: THREE.Mesh;
   private data: Universe | null = null;
+  private colors: string[] = [];
+  private strong: Set<number> | null = null;
+  private strongLift = 0.35;
 
   // The network of names: their diamonds, every thread, and the bright
   // threads of the name in focus.
   private nodes: NetworkNode[] = [];
   private nodePoints: THREE.Points | null = null;
-  private edges: THREE.LineSegments | null = null;
-  private highlight: THREE.LineSegments | null = null;
+  private edges: Threads | null = null;
+  private highlight: Threads | null = null;
   private nodeMaterial: THREE.ShaderMaterial | null = null;
   private edgeMaterial: THREE.ShaderMaterial | null = null;
   private hoverNode = -1;
@@ -371,12 +420,15 @@ export class UniverseScene {
       // Laid flat (rotation.x = -90°), a circle's angle runs from +x
       // towards -z, and the map's y is -z in the world: the angles agree.
       // Mirrored, as first written, Society's tint lay under Environment.
+      // The hub, the site's week's good news, is a disc in the centre.
       const sector = new THREE.Mesh(
-        new THREE.CircleGeometry(radius * 0.99, 48, group.angle - group.span / 2, group.span),
-        new THREE.MeshBasicMaterial({ color: GROUP_COLORS[i], transparent: true, opacity: 0.1, depthWrite: false }),
+        group.hub
+          ? new THREE.CircleGeometry(HUB_RADIUS * R, 64)
+          : new THREE.CircleGeometry(radius * 0.99, 48, group.angle - group.span / 2, group.span),
+        new THREE.MeshBasicMaterial({ color: this.colors[i], transparent: true, opacity: group.hub ? 0.16 : 0.1, depthWrite: false }),
       );
       sector.rotation.x = -Math.PI / 2;
-      sector.position.y = -0.53;
+      sector.position.y = group.hub ? -0.525 : -0.53;
       island.add(sector);
     });
 
@@ -389,8 +441,10 @@ export class UniverseScene {
     this.scene.add(island);
   }
 
-  // The holographic guides: the two rings the topics sit on, and a faint
-  // line between each pair of sections.
+  // The holographic guides: the two rings the topics sit on, the rim, and
+  // the hub's edge when there is one. No line between two sections since
+  // 2026-12-14: straight lines from near the centre to the rim, they read
+  // as threads to no story.
   private addGuides(data: Universe): void {
     const guides = new THREE.Group();
     const ring = (radius: number, opacity: number) => {
@@ -404,27 +458,14 @@ export class UniverseScene {
     ring(0.6, 0.35);
     ring(0.88, 0.35);
     ring(1.08, 0.15);
-
-    // Midway between one section's end and the next one's start: sections
-    // run clockwise, so a section ends at angle - span / 2.
-    data.groups.forEach((group, i) => {
-      const next = data.groups[(i + 1) % data.groups.length];
-      let start = next.angle + next.span / 2;
-      const end = group.angle - group.span / 2;
-      if (start > end) start -= Math.PI * 2;
-      const edge = (start + end) / 2;
-      const line = new THREE.Line(
-        new THREE.BufferGeometry().setFromPoints([this.world(Math.cos(edge) * 0.3, Math.sin(edge) * 0.3), this.world(Math.cos(edge) * 1.05, Math.sin(edge) * 1.05)]),
-        new THREE.LineBasicMaterial({ color: "#5d8f80", transparent: true, opacity: 0.35 }),
-      );
-      guides.add(line);
-    });
+    if (data.groups.some((group) => group.hub)) ring(HUB_RADIUS, 0.3);
 
     this.scene.add(guides);
   }
 
   setData(data: Universe): void {
     this.data = data;
+    this.colors = sectionColors(data.groups);
     this.addIsland(data);
     this.addGuides(data);
 
@@ -433,7 +474,7 @@ export class UniverseScene {
     const colors = new Float32Array(n * 3);
     const sizes = new Float32Array(n);
     const phases = new Float32Array(n);
-    const palette = [...GROUP_COLORS, NO_GROUP_COLOR].map((c) => new THREE.Color(c));
+    const palette = [...this.colors, NO_GROUP_COLOR].map((c) => new THREE.Color(c));
 
     for (let i = 0; i < n; i++) {
       const p = this.world(data.positions[i * 3], data.positions[i * 3 + 1], data.positions[i * 3 + 2]);
@@ -487,9 +528,13 @@ export class UniverseScene {
   // at the brightness the whole universe has.
   focus(strong: Set<number> | null, lift = 0.35): void {
     if (!this.data) return;
+    this.strong = strong;
+    this.strongLift = lift;
     const glow = strong ? 1.5 + 1.0 * (1 - Math.min(1, strong.size / 2000)) : 1;
+    // The selected story and its arcs' ends are in focus whatever is.
+    const pinned = this.linkFrom >= 0 ? new Set([this.linkFrom, ...this.linkTo]) : null;
     for (let i = 0; i < this.data.count; i++) {
-      const on = !strong || strong.has(i);
+      const on = !strong || strong.has(i) || (pinned?.has(i) ?? false);
       this.emphasisTarget[i] = on ? glow : 0.06;
       this.liftTarget[i] = strong ? (on ? lift : -0.25) : 0;
     }
@@ -501,7 +546,56 @@ export class UniverseScene {
     this.emphasis.set(this.emphasisTarget);
     this.lift.set(this.liftTarget);
     this.markDirty();
+    this.follow();
     this.easing = false;
+  }
+
+  // Everything drawn to a star follows it as it eases: the threads, the
+  // arcs and the selected story's marker.
+  private follow(): void {
+    for (const threads of [this.edges, this.highlight]) if (threads) this.followThreads(threads);
+    if (this.linkFrom >= 0) this.drawLinks();
+    if (this.marked >= 0) this.marker.position.copy(this.position(this.marked));
+  }
+
+  private followThreads(threads: Threads): void {
+    const position = threads.lines.geometry.getAttribute("position") as THREE.BufferAttribute;
+    const strength = threads.lines.geometry.getAttribute("strength") as THREE.BufferAttribute;
+    for (let v = 0; v < threads.story.length; v += 2) {
+      // A thread is two points, the name's first: both fade with its story.
+      const story = threads.story[v + 1];
+      const shown = seen(this.emphasis[story] ?? 1);
+      position.setY(v + 1, threads.rest[v + 1] + (this.lift[story] ?? 0));
+      strength.setX(v, threads.strength[v] * shown);
+      strength.setX(v + 1, threads.strength[v + 1] * shown);
+    }
+    position.needsUpdate = true;
+    strength.needsUpdate = true;
+  }
+
+  // Threads from one name or many to their stories: `ends` per thread, the
+  // name's point, its story, and the strength at each end.
+  private makeThreads(ends: { at: THREE.Vector3; story: number; color: THREE.Color; strength: [number, number] }[], material: THREE.ShaderMaterial): Threads {
+    const positions = new Float32Array(ends.length * 6);
+    const colors = new Float32Array(ends.length * 6);
+    const story = new Int32Array(ends.length * 2);
+    const rest = new Float32Array(ends.length * 2);
+    const strength = new Float32Array(ends.length * 2);
+    ends.forEach((end, e) => {
+      const s = this.world(this.data!.positions[end.story * 3], this.data!.positions[end.story * 3 + 1], this.data!.positions[end.story * 3 + 2]);
+      positions.set([end.at.x, end.at.y, end.at.z, s.x, s.y, s.z], e * 6);
+      colors.set([end.color.r, end.color.g, end.color.b, end.color.r, end.color.g, end.color.b], e * 6);
+      story.set([-1, end.story], e * 2);
+      rest.set([end.at.y, s.y], e * 2);
+      strength.set(end.strength, e * 2);
+    });
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
+    geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    geometry.setAttribute("strength", new THREE.BufferAttribute(strength.slice(), 1).setUsage(THREE.DynamicDrawUsage));
+    const threads = { lines: new THREE.LineSegments(geometry, material), story, rest, strength };
+    this.followThreads(threads);
+    return threads;
   }
 
   private markDirty(): void {
@@ -517,22 +611,31 @@ export class UniverseScene {
     return p;
   }
 
-  // Raised arcs of flowing light from one story to others (map points).
-  setLinks(from: number, to: { x: number; y: number; z?: number }[], color = "#1d6b52"): void {
+  // Raised arcs of flowing light from the selected story to others, by
+  // index: only to stories on the map, each shown while its arc is
+  // (focus), and redrawn as they ease, so every arc ends at a star.
+  setLinks(from: number, to: number[]): void {
+    this.linkFrom = from;
+    this.linkTo = from >= 0 ? to.filter((j) => j >= 0 && j < (this.data?.count ?? 0) && j !== from) : [];
+    this.focus(this.strong, this.strongLift);
+    this.drawLinks();
+  }
+
+  private drawLinks(): void {
     if (this.links) {
       this.scene.remove(this.links);
       this.links.geometry.dispose();
       this.links = null;
     }
-    if (from < 0 || to.length === 0) return;
+    if (this.linkFrom < 0 || this.linkTo.length === 0) return;
 
-    const start = this.position(from);
+    const start = this.position(this.linkFrom);
     const segments = 24;
     const positions: number[] = [];
     const along: number[] = [];
 
-    for (const target of to) {
-      const end = this.world(target.x, target.y, target.z ?? 0);
+    for (const target of this.linkTo) {
+      const end = this.position(target);
       const middle = start.clone().lerp(end, 0.5);
       middle.y += start.distanceTo(end) * 0.35 + 0.3;
       const curve = new THREE.QuadraticBezierCurve3(start, middle, end);
@@ -549,7 +652,7 @@ export class UniverseScene {
     this.linkMaterial ??= new THREE.ShaderMaterial({
       vertexShader: LINK_VERTEX,
       fragmentShader: LINK_FRAGMENT,
-      uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color(color) }, uMotion: { value: this.motion ? 1 : 0 } },
+      uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color("#1d6b52") }, uMotion: { value: this.motion ? 1 : 0 } },
       transparent: true,
       depthWrite: false,
       blending: THREE.NormalBlending,
@@ -559,6 +662,7 @@ export class UniverseScene {
   }
 
   mark(index: number): void {
+    this.marked = index;
     this.marker.visible = index >= 0;
     if (index >= 0) this.marker.position.copy(this.position(index));
   }
@@ -673,10 +777,14 @@ export class UniverseScene {
   // ---- the network of names ---------------------------------------------------
 
   setNetwork(nodes: NetworkNode[]): void {
-    for (const object of [this.nodePoints, this.edges, this.highlight]) {
-      if (object) {
-        this.scene.remove(object);
-        object.geometry.dispose();
+    if (this.nodePoints) {
+      this.scene.remove(this.nodePoints);
+      this.nodePoints.geometry.dispose();
+    }
+    for (const threads of [this.edges, this.highlight]) {
+      if (threads) {
+        this.scene.remove(threads.lines);
+        threads.lines.geometry.dispose();
       }
     }
     this.nodePoints = this.edges = this.highlight = null;
@@ -687,13 +795,10 @@ export class UniverseScene {
     const positions = new Float32Array(nodes.length * 3);
     const nodeColors = new Float32Array(nodes.length * 3);
     const sizes = new Float32Array(nodes.length);
-    const edgePositions: number[] = [];
-    const edgeColors: number[] = [];
-    const strength: number[] = [];
+    const ends: { at: THREE.Vector3; story: number; color: THREE.Color; strength: [number, number] }[] = [];
 
     nodes.forEach((node, n) => {
-      const at = this.world(node.x, node.y, 0);
-      at.y = node.z;
+      const at = this.nodeAt(node);
       positions.set([at.x, at.y, at.z], n * 3);
       const color = colors[node.kind];
       nodeColors.set([color.r, color.g, color.b], n * 3);
@@ -701,12 +806,7 @@ export class UniverseScene {
       // A thread's light divided across its name's stories: on 29 Oct,
       // 7,500 threads at one brightness added up to a white ball.
       const share = Math.min(1, 2.5 / Math.sqrt(node.stories.length));
-      for (const story of node.stories) {
-        const s = this.world(this.data!.positions[story * 3], this.data!.positions[story * 3 + 1], this.data!.positions[story * 3 + 2]);
-        edgePositions.push(at.x, at.y, at.z, s.x, s.y, s.z);
-        edgeColors.push(color.r, color.g, color.b, color.r, color.g, color.b);
-        strength.push(share, share * 0.12);
-      }
+      for (const story of node.stories) ends.push({ at, story, color, strength: [share, share * 0.12] });
     });
 
     const nodeGeometry = new THREE.BufferGeometry();
@@ -724,10 +824,6 @@ export class UniverseScene {
     this.nodePoints = new THREE.Points(nodeGeometry, this.nodeMaterial);
     this.scene.add(this.nodePoints);
 
-    const edgeGeometry = new THREE.BufferGeometry();
-    edgeGeometry.setAttribute("position", new THREE.Float32BufferAttribute(edgePositions, 3));
-    edgeGeometry.setAttribute("color", new THREE.Float32BufferAttribute(edgeColors, 3));
-    edgeGeometry.setAttribute("strength", new THREE.Float32BufferAttribute(strength, 1));
     // Normal blending, faint: added together, thousands of threads summed
     // to white and bloom spread it over the galaxy (29 Oct). Blended, an
     // overlap stays its kind's colour. The name in focus is drawn bright,
@@ -740,40 +836,31 @@ export class UniverseScene {
       depthWrite: false,
       blending: THREE.NormalBlending,
     });
-    this.edges = new THREE.LineSegments(edgeGeometry, this.edgeMaterial);
-    this.scene.add(this.edges);
+    this.edges = this.makeThreads(ends, this.edgeMaterial);
+    this.scene.add(this.edges.lines);
+  }
+
+  // Where a name floats, in the world.
+  private nodeAt(node: NetworkNode): THREE.Vector3 {
+    const at = this.world(node.x, node.y, 0);
+    at.y = node.z;
+    return at;
   }
 
   // The threads of one name, bright; -1 for none. The rest dim meanwhile.
   highlightNode(node: number): void {
     if (this.highlight) {
-      this.scene.remove(this.highlight);
-      this.highlight.geometry.dispose();
+      this.scene.remove(this.highlight.lines);
+      this.highlight.lines.geometry.dispose();
+      (this.highlight.lines.material as THREE.Material).dispose();
       this.highlight = null;
     }
     if (this.edgeMaterial) this.edgeMaterial.uniforms.uOpacity.value = node >= 0 ? EDGE_OPACITY / 3 : EDGE_OPACITY;
     if (node < 0 || !this.data || !this.nodes[node]) return;
 
     const n = this.nodes[node];
-    const at = this.world(n.x, n.y, 0);
-    at.y = n.z;
+    const at = this.nodeAt(n);
     const color = new THREE.Color(KINDS.find((k) => k.key === n.kind)!.color);
-    const positions: number[] = [];
-    const colors: number[] = [];
-    const strength: number[] = [];
-    for (const story of n.stories) {
-      const s = this.position(story);
-      positions.push(at.x, at.y, at.z, s.x, s.y, s.z);
-      colors.push(color.r, color.g, color.b, color.r, color.g, color.b);
-      // Brightest where it reaches a story, fading towards the name: the
-      // reader looks for the stories, and hundreds of threads meeting at
-      // full light burned the name white (29 Oct).
-      strength.push(0.15, 1);
-    }
-    const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-    geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
-    geometry.setAttribute("strength", new THREE.Float32BufferAttribute(strength, 1));
     const material = new THREE.ShaderMaterial({
       vertexShader: EDGE_VERTEX,
       fragmentShader: EDGE_FRAGMENT,
@@ -785,14 +872,18 @@ export class UniverseScene {
       depthWrite: false,
       blending: THREE.NormalBlending,
     });
-    this.highlight = new THREE.LineSegments(geometry, material);
-    this.scene.add(this.highlight);
+    // Brightest where it reaches a story, fading towards the name: the
+    // reader looks for the stories, and hundreds of threads meeting at
+    // full light burned the name white (29 Oct).
+    this.highlight = this.makeThreads(n.stories.map((story) => ({ at, story, color, strength: [0.15, 1] as [number, number] })), material);
+    this.highlight.lines.visible = this.edges?.lines.visible ?? true;
+    this.scene.add(this.highlight.lines);
   }
 
   setNetworkVisible(visible: boolean): void {
     if (this.nodePoints) this.nodePoints.visible = visible;
-    if (this.edges) this.edges.visible = visible;
-    if (this.highlight) this.highlight.visible = visible;
+    if (this.edges) this.edges.lines.visible = visible;
+    if (this.highlight) this.highlight.lines.visible = visible;
   }
 
   // Where a name floats, on screen.
@@ -858,6 +949,7 @@ export class UniverseScene {
         }
       }
       this.markDirty();
+      this.follow();
       if (still) this.easing = false;
     }
 
