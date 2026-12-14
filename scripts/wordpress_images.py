@@ -223,8 +223,11 @@ def download(export, out: Path, sizes, *, featured_only: bool = False, workers: 
                 "caption": image.get("caption"),
                 "width": image.get("width"),
                 "height": image.get("height"),
+                # Each size's address on the site too (2026-12-14): the universe
+                # published on the site shows the site's own files rather than
+                # copies of them (scripts/publish_universe.py, site_photos).
                 "sizes": {
-                    size: {"width": found["width"], "height": found["height"]}
+                    size: {"width": found["width"], "height": found["height"], "url": found.get("url")}
                     for size, found in (image.get("sizes") or {}).items() if size in files
                 },
                 "files": files,

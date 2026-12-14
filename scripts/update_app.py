@@ -560,7 +560,9 @@ def publish_the_universe(base: str, args, agrees: bool) -> bool:
         return False
 
     try:
-        published = publisher.publish(f"{base}/map", site, log=lambda line: print("  " + line.strip()))
+        # The site's own photo files, not copies of them (2026-12-14).
+        published = publisher.publish(f"{base}/map", site, log=lambda line: print("  " + line.strip()),
+                                      at_site=publisher.site_photos())
     except publisher.NotInstalled as missing:
         print(f"  Skipped: {missing}")
         return True

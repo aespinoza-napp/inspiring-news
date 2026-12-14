@@ -23,6 +23,12 @@ and writes `data/export.json`: when, how many, and which photos. The bytes
 are the backend's own, unchanged, so the files say exactly what the backend
 says: the universe on the site shows the map as this machine shows it.
 
+With `at_site` (2026-12-14, asked for by the author "in order to save
+space"), a photo the site already has is not copied: the map and the links
+name the site's own file of that size instead of "/images/<file>", and only
+the rest is fetched and written. These are the only two payloads that name
+photos; the bytes of every other file are still the backend's own.
+
 Built with `PUBLIC_UNIVERSE_STATIC=1`, the universe reads these paths
 (universe/src/scripts/data.ts); scripts/publish_universe.py builds it and
 sends both to the site. Standard library only. Exits 1 when the map is empty
@@ -98,6 +104,37 @@ def photos_in(value, found: set[str]) -> set[str]:
     return found
 
 
+def pointed(value, at_site: dict[str, str]):
+    """The payload with every "/images/<file>" the site has as the site's own address of it."""
+
+    if isinstance(value, str):
+        if value.startswith("/images/") and value[len("/images/"):] in at_site:
+            return at_site[value[len("/images/"):]]
+        return value
+    if isinstance(value, dict):
+        return {key: pointed(item, at_site) for key, item in value.items()}
+    if isinstance(value, list):
+        return [pointed(item, at_site) for item in value]
+
+    return value
+
+
+def at_the_site(body: bytes, at_site: dict[str, str] | None, used: set[str]) -> bytes:
+    """
+    A payload as the site's universe reads it: unchanged without addresses, or
+    when it names none of them. The photos it names at the site go into `used`.
+    """
+
+    if not at_site:
+        return body
+
+    document = json.loads(body)
+    used.update(name for name in photos_in(document, set()) if name in at_site)
+    changed = pointed(document, at_site)
+
+    return body if changed == document else json.dumps(changed, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+
+
 def write(path: Path, body: bytes) -> None:
 
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -106,10 +143,13 @@ def write(path: Path, body: bytes) -> None:
     temporary.replace(path)
 
 
-def export(base: str, out: Path, get=fetch, log=print, photos_dir: Path | None = None) -> dict:
+def export(base: str, out: Path, get=fetch, log=print, photos_dir: Path | None = None,
+           at_site: dict[str, str] | None = None) -> dict:
     """
     Writes the universe's data under `out`, and its photos under `photos_dir`
     (out/images by default); the summary it also writes as data/export.json.
+    `at_site`: photo file name -> the site's own address of that file, named
+    in its place and never fetched.
     """
 
     base = base.rstrip("/")
@@ -130,6 +170,10 @@ def export(base: str, out: Path, get=fetch, log=print, photos_dir: Path | None =
     if not all(isinstance(story, str) and STORY_ID.match(story) for story in ids):
         raise ExportFailed("the map names a story by something that is not an id")
 
+    at_site = at_site or {}
+    used: set[str] = set()
+    body = at_the_site(body, at_site, used)
+    document = json.loads(body)
     write(data / "articles.json", body)
     log(f"  the map: {len(ids)} stories, {len(body) / 1e3:.0f} KB")
 
@@ -160,6 +204,7 @@ def export(base: str, out: Path, get=fetch, log=print, photos_dir: Path | None =
     texts = 0
 
     for article_id, (links, text) in zip(ids, stories):
+        links = at_the_site(links, at_site, used)
         write(data / "links" / f"{article_id}.json", links)
         photos_in(json.loads(links), photos)
         if text is not None:
@@ -185,7 +230,7 @@ def export(base: str, out: Path, get=fetch, log=print, photos_dir: Path | None =
         write(photos_dir / name, content)
         size += len(content)
 
-    log(f"  {len(fetched)} photos, {size / 1e6:.1f} MB")
+    log(f"  {len(fetched)} photos, {size / 1e6:.1f} MB" + (f"; {len(used)} more are the site's own files" if used else ""))
 
     summary = {
         "exportedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -195,6 +240,7 @@ def export(base: str, out: Path, get=fetch, log=print, photos_dir: Path | None =
         "photos": len(fetched),
         "photoBytes": size,
         "photoNames": [name for name, _ in fetched],
+        "photosAtSite": len(used),
         "layout": document.get("layout"),
     }
     write(data / "export.json", json.dumps(summary, indent=1).encode("utf-8"))

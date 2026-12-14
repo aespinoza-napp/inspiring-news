@@ -15,8 +15,9 @@ a post is published, changed or taken down
        yes -> Neo4j + inference/ + the backend on the runner, the state of the last run restored
               scripts/update_app.sh: the site's posts in (topics, names: not fact-checked)
               scripts/publish_universe.py: the universe exported, built, sent
-  -> the plugin: the new photos into one shared folder, the release unpacked
-     beside the others and made current in one step (the last three kept)
+  -> the plugin: the release unpacked beside the others and made current in
+     one step (the last three kept); its photos are the site's own files in
+     its uploads, not copies (since 14 Dec)
   -> the page with [inspiring_news_universe]: a frame opening
      /wp-json/inspiring-universe/v1/open, which sends it to the current release
 ```
@@ -105,7 +106,7 @@ daily run catches anything a call missed.
 | a run when nothing changed | seconds (it asks the site and stops) |
 | a run after one publication, from the last state | under a minute of work on the laptop (start 21 s, update 17-27 s, publish 7 s, about 10 s more per new post); on GitHub, with its setting up and ~5 GB of cache to restore, an estimated 5-10 minutes |
 | a first run, from nothing (the site's 156 posts) | 37 minutes on the laptop (14 threads); longer on GitHub's 4 CPUs, within the workflow's 150 minutes |
-| a release | ~1.1 MB zipped, photos sent only when new (1,400 photos, 61 MB, for the 156 posts on 10 Dec) |
+| a release | ~1.1 MB zipped; the photos are the posts' own files on the site, so none is sent (on 14 Dec, 2 files of 29 KB, for a photo with no 768 px size, instead of ~62 MB; `--send-photos` for copies, as before) |
 | money | $0: the site's hosting as it is, GitHub's runners free for a public repository |
 
 ## What it does not have

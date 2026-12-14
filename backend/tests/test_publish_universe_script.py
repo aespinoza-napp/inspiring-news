@@ -86,14 +86,17 @@ def made(tmp_path, monkeypatch):
 
     data = SimpleNamespace(stories=3, photos=["a.webp", "b.webp"], built=[])
 
-    def export(base, out, log=print, photos_dir=None, get=None):
+    def export(base, out, log=print, photos_dir=None, get=None, at_site=None):
+        at_site = at_site or {}
+        own = [name for name in data.photos if name not in at_site]
         (out / "data").mkdir(parents=True)
-        (out / "data" / "articles.json").write_text(json.dumps({"count": data.stories}), encoding="utf-8")
+        (out / "data" / "articles.json").write_text(json.dumps({"count": data.stories, "img": [at_site.get(name, f"/images/{name}") for name in data.photos]}),
+                                                    encoding="utf-8")
         (out / "data" / "search.json").write_text("{}", encoding="utf-8")
         photos_dir.mkdir(parents=True)
-        for name in data.photos:
+        for name in own:
             (photos_dir / name).write_bytes(b"RIFF....WEBP")
-        return {"stories": data.stories, "texts": 1, "photoNames": list(data.photos)}
+        return {"stories": data.stories, "texts": 1, "photoNames": own, "photosAtSite": len(data.photos) - len(own)}
 
     def build(out, base, photos_url, log=print):
         data.built.append((base, photos_url))
@@ -130,6 +133,70 @@ def test_a_release_is_built_for_its_own_folder_and_sent_after_the_missing_photos
     assert order[1].startswith("POST /wp-json/inspiring-universe/v1/releases?id=")
     assert site.asked[-2:] == [f"GET {RELEASES.removeprefix(SITE)}{done['release']}/index.html (unsigned)",
                                f"GET {RELEASES.removeprefix(SITE)}{done['release']}/data/articles.json (unsigned)"]
+
+
+def test_a_photo_the_site_already_has_is_never_sent(made):
+
+    site = FakeSite()
+    address = "https://site.example/wp-content/uploads/2026/11/b-768x439.webp"
+
+    done = publisher.publish("http://backend/map", site, log=lambda line: None, at_site={"b.webp": address})
+
+    # Only the copy the site has no file for is sent, and only it is the release's to keep.
+    assert done["published"] and site.photos_sent == ["a.webp"] and done["photosSent"] == 1 and done["photosAtSite"] == 1
+    assert json.loads(site.release.read("release.json"))["photos"] == ["a.webp"]
+    assert address in site.release.read("data/articles.json").decode("utf-8")
+
+
+def test_where_each_copy_is_on_the_site_comes_from_the_photos_manifest(tmp_path):
+
+    site = "https://inspiringnews.ai/wp-content/uploads/2026/11"
+    (tmp_path / "manifest.json").write_text(json.dumps({"posts": {
+        "https://inspiringnews.ai/ciencia/una/": {"images": [{
+            "url": f"{site}/7776.webp",
+            "sizes": {"thumbnail": {"width": 150, "height": 150, "url": f"{site}/7776-150x150.webp"},
+                      "medium_large": {"width": 768, "height": 439, "url": f"{site}/7776-768x439.webp"}},
+            "files": {"thumbnail_webp": "7776-thumbnail.webp", "small_webp": "7776-small.webp",
+                      "medium_large_webp": "7776-medium_large.webp", "full_webp": "7776-full.webp", "full": "7776-full.webp"},
+        }]},
+        "https://inspiringnews.ai/salud/otra/": {"images": [
+            # A manifest from before 14 Dec: its sizes say no address, so only the original is the site's.
+            {"url": f"{site}/¡Un Entrenamiento.png", "sizes": {"thumbnail": {"width": 150, "height": 150}},
+             "files": {"thumbnail_webp": "9-thumbnail.webp", "full": "9-full.png"}},
+            # One copy two of the site's files would claim: left to be sent.
+            {"url": f"{site}/a.webp", "files": {"full": "10-full.webp"}},
+            {"url": f"{site}/b.webp", "files": {"full": "10-full.webp"}},
+            # Never anything but a web address, nor a file the map would not name.
+            {"url": "javascript:alert(1)", "files": {"full": "11-full.webp"}},
+            {"url": f"{site}/c.webp", "files": {"full": "../c.webp"}},
+        ]},
+    }}), encoding="utf-8")
+
+    found = publisher.site_photos(tmp_path)
+
+    assert found == {
+        "7776-thumbnail.webp": f"{site}/7776-150x150.webp",
+        # WordPress makes no 480 px size: the hover card's photo is its 768 px one.
+        "7776-small.webp": f"{site}/7776-768x439.webp",
+        "7776-medium_large.webp": f"{site}/7776-768x439.webp",
+        "7776-full.webp": f"{site}/7776.webp",
+        "9-full.png": f"{site}/%C2%A1Un%20Entrenamiento.png",
+    }
+
+    assert publisher.site_photos(tmp_path / "none") == {}
+
+
+def test_the_command_points_at_the_site_s_photos_unless_asked_for_copies(monkeypatch):
+
+    asked = []
+    monkeypatch.setattr(publisher, "site_from", lambda args: SimpleNamespace(url=SITE))
+    monkeypatch.setattr(publisher, "site_photos", lambda: {"a.webp": "https://site.example/a.webp"})
+    monkeypatch.setattr(publisher, "publish", lambda *args, **kwargs: asked.append(kwargs.get("at_site")) or {"published": False})
+
+    publisher.main([])
+    publisher.main(["--send-photos"])
+
+    assert asked == [{"a.webp": "https://site.example/a.webp"}, None]
 
 
 def test_the_same_data_code_and_posts_send_nothing_unless_forced(made):

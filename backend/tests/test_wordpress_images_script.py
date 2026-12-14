@@ -72,7 +72,9 @@ def test_every_photo_in_every_size_it_has_and_a_manifest(tmp_path, monkeypatch):
 
     assert featured["featured"] and featured["alt"] == "Monos"
     assert featured["files"] == {"full": "267-full.png", "medium_large": "267-medium_large.png", "thumbnail": "267-thumbnail.png"}
-    assert featured["sizes"]["medium_large"] == {"width": 768, "height": 439}
+    # Each size's address on the site too: the universe on the site points at it (2026-12-14).
+    assert featured["sizes"]["medium_large"] == {"width": 768, "height": 439,
+                                                 "url": "https://inspiringnews.ai/wp-content/uploads/2025/02/tmpnjt92rgc-768x439.png"}
     assert inline["caption"] == "Participantes del Spogomi 2025." and inline["files"] == {"full": "5814-full.png"}
     # Its address is kept; no copy.
     assert elsewhere["url"] == "https://upload.wikimedia.org/foto.jpg" and elsewhere["files"] == {}

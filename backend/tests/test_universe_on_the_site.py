@@ -139,6 +139,48 @@ def test_the_photos_can_go_to_a_folder_of_their_own(backend, tmp_path):
     assert (tmp_path / "shared" / "7-thumbnail.webp").exists() and not (tmp_path / "release" / "images").exists()
 
 
+def test_a_photo_the_site_has_is_named_at_its_address_and_never_fetched(backend, tmp_path):
+
+    client, get = backend
+    out = tmp_path / "release"
+    address = "https://inspiringnews.ai/wp-content/uploads/2026/11/7-150x150.webp"
+    asked = []
+
+    def counting(base, path):
+        asked.append(path)
+        return get(base, path)
+
+    summary = export_universe.export("/map", out, get=counting, log=lambda line: None, at_site={"7-thumbnail.webp": address})
+
+    # The map and the links name the site's own file where they named the copy; nothing else changed.
+    served = client.get("/map/articles").json()
+    written = json.loads((out / "data" / "articles.json").read_bytes())
+    assert export_universe.pointed(served, {"7-thumbnail.webp": address}) == written
+
+    for article_id in served["articles"]["id"]:
+        links = client.get(f"/map/articles/{article_id}/links").json()
+        assert json.loads((out / "data" / "links" / f"{article_id}.json").read_bytes()) == export_universe.pointed(links, {"7-thumbnail.webp": address})
+
+    every = "".join(path.read_text(encoding="utf-8") for path in (out / "data").rglob("*.json"))
+    assert address in every and "/images/7-thumbnail.webp" not in every
+
+    # Never asked for, never written, counted apart.
+    assert "/images/7-thumbnail.webp" not in asked and not (out / "images").exists()
+    assert summary["photos"] == 0 and summary["photoNames"] == [] and summary["photosAtSite"] == 1
+
+
+def test_without_addresses_the_bytes_are_the_backend_s_own():
+
+    body = b'{"img": ["/images/a.webp"]}'
+    used = set()
+
+    assert export_universe.at_the_site(body, None, used) is body and export_universe.at_the_site(body, {}, used) is body
+    # Addresses for photos the payload does not name leave it as the backend wrote it, too.
+    assert export_universe.at_the_site(body, {"b.webp": "https://site/b.webp"}, used) is body and not used
+    assert json.loads(export_universe.at_the_site(body, {"a.webp": "https://site/a.webp"}, used)) == {"img": ["https://site/a.webp"]}
+    assert used == {"a.webp"}
+
+
 def test_an_empty_map_a_photo_not_served_or_an_old_backend_is_never_exported(backend, tmp_path):
 
     _, get = backend

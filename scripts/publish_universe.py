@@ -22,7 +22,10 @@ or on the GitHub runner (.github/workflows/universe.yml).
 3. Builds the universe static (PUBLIC_UNIVERSE_STATIC=1) for the release's
    folder on the site, with Node.
 4. Sends the photos the site does not hold yet, one by one, then the release
-   as one zip; the plugin makes it the current one in one step.
+   as one zip; the plugin makes it the current one in one step. Since
+   2026-12-14 a photo the site already has (every post's own, at the sizes
+   WordPress made) is not sent: the release names the site's own file
+   (site_photos; --send-photos for copies, as before).
 5. Reads the release back from the site, as a reader would, and compares.
 
 Nothing is sent when the site already shows exactly this (the same data,
@@ -106,6 +109,66 @@ def setting(name: str) -> str | None:
         return found[1:-1] or None
 
     return found or None
+
+
+# Which of the site's own files stands for each copy the map names
+# (scripts/wordpress_images.py downloads them, optimize_map_photos.py makes
+# the WebP ones): the same size, and for the 480 px copy, which WordPress
+# does not make, its 768 px one. Measured on 2026-12-14, the site's files are
+# WebP already and weigh what the copies weigh (median 6, 44 and 86 KB
+# against 6, 43 and 85); only the hover card's photo is heavier (44 KB, not 16).
+SITE_SIZE = {"thumbnail_webp": "thumbnail", "thumbnail": "thumbnail", "small_webp": "medium_large",
+             "medium_large_webp": "medium_large", "medium_large": "medium_large", "full_webp": "full", "full": "full"}
+
+
+def web_address(url: str) -> str:
+    """
+    An address as an <img> can carry it: a file name WordPress kept as
+    uploaded ("¡Un-Entrenamiento-Hoy-....png") percent-encoded, one already
+    encoded left as it is (scripts/wordpress_images.py, address).
+    """
+
+    parts = urllib.parse.urlsplit(url)
+
+    return parts._replace(path=urllib.parse.quote(parts.path, safe="/%:@!$&'()*+,;=-._~")).geturl()
+
+
+def site_photos(folder: Path | None = None) -> dict[str, str]:
+    """
+    Every photo file the map can name -> the site's own file of that size
+    (2026-12-14, asked for by the author: the site already has every photo,
+    so the universe on it points at them rather than holding copies: about
+    62 MB for the 157 posts of that day). Read from the photos' manifest
+    (MAP_IMAGES_DIR); empty without one, and a copy whose size the site does
+    not have, or that two of the site's files would claim, is left out, so it
+    is sent as before.
+    """
+
+    if folder is None:
+        named = setting("MAP_IMAGES_DIR")
+        if not named:
+            return {}
+        # backend/.env names it from backend/, as scripts/update_app.py reads it.
+        folder = (ROOT / "backend" / named).resolve()
+
+    try:
+        manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+    found: dict[str, set[str]] = {}
+
+    for entry in (manifest.get("posts") or {}).values():
+        for photo in (entry or {}).get("images") or []:
+            sizes = photo.get("sizes") or {}
+            for kind, name in (photo.get("files") or {}).items():
+                size = SITE_SIZE.get(kind)
+                address = photo.get("url") if size == "full" else (sizes.get(size) or {}).get("url") if size else None
+                if isinstance(name, str) and export_universe.IMAGE_FILE.match(name) and isinstance(address, str) \
+                        and address.startswith(("https://", "http://")):
+                    found.setdefault(name, set()).add(web_address(address))
+
+    return {name: next(iter(addresses)) for name, addresses in found.items() if len(addresses) == 1}
 
 
 class NoRedirects(urllib.request.HTTPRedirectHandler):
@@ -318,8 +381,12 @@ def send_photos(site: Site, photos: Path, names: list[str], log=print) -> int:
 
 
 def publish(map_url: str, site: Site, force: bool = False, dry_run: bool = False, keep: Path | None = None,
-            log=print) -> dict:
-    """Returns what it did: {"published": bool, "release": id or None, ...}."""
+            log=print, at_site: dict[str, str] | None = None) -> dict:
+    """
+    Returns what it did: {"published": bool, "release": id or None, ...}.
+    `at_site` (site_photos): the photos the site already has, named at their
+    own address and never sent.
+    """
 
     state = site.api("GET", "/state")
     releases = urllib.parse.urlsplit(state["releasesUrl"]).path
@@ -333,7 +400,8 @@ def publish(map_url: str, site: Site, force: bool = False, dry_run: bool = False
         release, photos = work / "release", work / "photos"
 
         log(f"  exporting from {map_url}")
-        summary = export_universe.export(map_url, release, log=lambda line: log("  " + line.strip()), photos_dir=photos)
+        summary = export_universe.export(map_url, release, log=lambda line: log("  " + line.strip()), photos_dir=photos,
+                                         at_site=at_site)
         names = summary["photoNames"]
 
         fingerprints = {
@@ -378,7 +446,8 @@ def publish(map_url: str, site: Site, force: bool = False, dry_run: bool = False
         missing = sorted(set(names) - set(state.get("photos") or []))
 
         if dry_run:
-            log(f"  --dry-run: would send {len(missing)} photos and a release of {len(archive) / 1e6:.1f} MB")
+            log(f"  --dry-run: would send {len(missing)} photos and a release of {len(archive) / 1e6:.1f} MB"
+                + (f"; {summary['photosAtSite']} photos are the site's own files" if summary.get("photosAtSite") else ""))
             return {"published": False, "release": release_id, "stories": summary["stories"], "dryRun": True}
 
         upload_max = int(state.get("uploadMax") or 0)
@@ -404,10 +473,11 @@ def publish(map_url: str, site: Site, force: bool = False, dry_run: bool = False
         if status != 200 or b"<html" not in page.lower() or status_map != 200 or document != (release / "data" / "articles.json").read_bytes():
             raise PublishFailed(f"The site does not serve release {release_id} as it was sent ({status}, {status_map})")
 
-        log(f"  the site serves release {release_id}: {summary['stories']} stories, {len(names)} photos")
+        log(f"  the site serves release {release_id}: {summary['stories']} stories, {len(names)} photos of its own"
+            + (f", {summary.get('photosAtSite')} of the site's" if summary.get("photosAtSite") else ""))
 
         return {"published": True, "release": release_id, "stories": summary["stories"], "photosSent": len(missing),
-                "open": state.get("openUrl")}
+                "photosAtSite": summary.get("photosAtSite", 0), "open": state.get("openUrl")}
 
 
 def configured(setting=setting, url: str | None = None) -> Site | None:
@@ -442,6 +512,8 @@ def main(argv=None) -> int:
     parser.add_argument("--force", action="store_true", help="publish even when the site already shows the same")
     parser.add_argument("--dry-run", action="store_true", help="export and build here, send nothing")
     parser.add_argument("--keep", type=Path, help="also keep the built release in this folder")
+    parser.add_argument("--send-photos", action="store_true",
+                        help="send copies of the photos rather than pointing at the site's own files (as before 14 Dec)")
     args = parser.parse_args(argv)
 
     try:
@@ -451,7 +523,8 @@ def main(argv=None) -> int:
             return 0 if check(site) else NEEDS_UPDATE
 
         print(f"Publishing the universe to {site.url}")
-        done = publish(args.map, site, force=args.force, dry_run=args.dry_run, keep=args.keep)
+        done = publish(args.map, site, force=args.force, dry_run=args.dry_run, keep=args.keep,
+                       at_site=None if args.send_photos else site_photos())
     except (PublishFailed, export_universe.ExportFailed) as failed:
         print(f"Not published: {failed}", file=sys.stderr)
         return 1

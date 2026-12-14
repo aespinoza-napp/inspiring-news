@@ -525,6 +525,24 @@ cache plugin or a CDN never points at a release since removed. Photos are one
 folder every release shares (only new ones are sent; ones no kept release
 shows are removed), so a release is ~1.3 MB.
 
+**The photos are the site's own files (2026-12-14).** Asked for by the author
+before the first publication, "in order to save space": every photo the
+universe shows is a post's photo, already in the site's uploads at the sizes
+WordPress made, so copies of them were the same pictures twice. Measured that
+day, the site's files are WebP and weigh what the copies weigh (median 6, 44
+and 86 KB for the thumbnail, the 768 px size and the original, against 6, 43
+and 85). So the photos' manifest keeps each size's address on the site
+(`scripts/wordpress_images.py`), `publish_universe.py`'s `site_photos` maps
+each copy to the site's file of the same size, and the export names that
+address in the map and the links where it named `/images/<file>`; only a
+copy the site has no file for is still sent. WordPress makes no 480 px size,
+so the hover card and the selected photo show the 768 px one (44 KB, not 16).
+On the 157 posts of that day: 1,422 of the map's photos at the site, 2 files
+(29 KB) sent instead of ~62 MB, and all 1,067 addresses answered 200. The
+photos are plain `<img>`, never a WebGL texture, so where they come from needs
+no CORS. `--send-photos` sends copies as before. The app on the laptop and the
+prototype keep their copies (`MAP_IMAGES_DIR`): only the site's release points.
+
 **Why the plugin is careful.** A release's scripts run on the site's own
 origin: whoever can send one can act as any visitor, an administrator
 included. So only an administrator's application password is accepted

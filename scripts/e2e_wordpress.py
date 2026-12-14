@@ -30,8 +30,11 @@ What it checks:
 - asking for an update: nothing without a token or for a draft; two posts
   published, one request, to the workflow's dispatch with the token; taking
   a post down asks again;
-- three releases kept, a photo none of them shows removed; deleting the
-  plugin removes its settings and its files.
+- three releases kept, a photo none of them shows removed;
+- photos the site already has (2026-12-14): a release that points at a file
+  in the site's own uploads sends no copy, names the site's address, and the
+  page shows the photo from there;
+- deleting the plugin removes its settings and its files.
 """
 
 from __future__ import annotations
@@ -320,6 +323,31 @@ def page(checks: e2e.Checks, chrome: str, url: str, expected: dict, release: str
             browser.close()
 
 
+def photos_from_the_site(checks: e2e.Checks, chrome: str, url: str) -> None:
+    """The page again, its photos now the site's own files in its uploads."""
+
+    frame = "document.querySelector('.inspiring-news-universe iframe')"
+    inside = f"{frame}.contentDocument"
+
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:  # Chrome can still be writing it (scripts/e2e.py, close)
+        browser = open_page(chrome, profile, url, WEBGL, gpu=True)
+        try:
+            browser.until(
+                f"!!{frame} && !!{inside} && {inside}.querySelector('#space canvas') !== null"
+                f" && ({inside}.querySelector('#loading') === null || {inside}.querySelector('#loading').classList.contains('gone'))",
+                timeout=90)
+            browser.evaluate(f"{inside}.querySelector('#list-button').click()")
+            browser.until(f"{inside}.querySelectorAll('#list [data-story] img').length > 0", timeout=20)
+            loaded = browser.until(f"[...{inside}.querySelectorAll('#list img')].slice(0, 6).every(i => i.complete && i.naturalWidth > 0)"
+                                   f" && {inside}.querySelectorAll('#list img').length > 0", timeout=30)
+            shown = browser.evaluate(f"[...{inside}.querySelectorAll('#list img')].map(i => new URL(i.src).pathname).slice(0, 2)")
+            checks.check("and the page shows them from the site's own uploads",
+                         loaded and all(path.startswith("/wp-content/uploads/") and "/inspiring-universe/" not in path for path in shown or [None]),
+                         str(shown))
+        finally:
+            browser.close()
+
+
 def run(checks: e2e.Checks, site: Site, chrome: str, map_url: str, expected: dict, photos: dict[str, bytes]) -> None:
 
     password = site.wp("user", "application-password", "create", "admin", "e2e", "--porcelain")
@@ -418,6 +446,24 @@ def run(checks: e2e.Checks, site: Site, chrome: str, map_url: str, expected: dic
     checks.check("the last three releases are kept", sorted(kept) == sorted(releases), f"{len(kept)}: {kept}")
     checks.check("a photo none of them shows is removed, theirs kept", sorted(site.files("images/*")) == sorted(photos),
                  str(len(site.files("images/*"))))
+
+    # --- Photos the site already has (2026-12-14) --------------------------------
+    # A post's photo is in the site's uploads already, at the sizes WordPress
+    # made: the release points at that file rather than holding a copy.
+    upload = urllib.request.Request(f"{site.url}/wp-json/wp/v2/media", data=png(239, 253, 45, size=48), method="POST",
+                                    headers={"Authorization": auth, "Content-Type": "image/png",
+                                             "Content-Disposition": 'attachment; filename="e2e-site-photo.png"'})
+    with urllib.request.urlopen(upload, timeout=60) as answer:
+        address = json.load(answer)["source_url"]
+    time.sleep(1.1)  # a release id is to the second
+    done = publisher.publish(map_url, publish, log=quiet, at_site={name: address for name in photos})
+    state = ask(f"{site.url}{API}/state", auth=auth)[1]
+    checks.check("a release over photos the site already has sends none of them",
+                 done["published"] and done["photosSent"] == 0 and done["photosAtSite"] == len(photos) and state["meta"]["photos"] == [],
+                 str({key: done.get(key) for key in ("published", "photosSent", "photosAtSite")}))
+    served = urllib.request.urlopen(f"{state['releasesUrl'].rstrip('/')}/{done['release']}/data/articles.json", timeout=60).read().decode("utf-8")
+    checks.check("and names the site's own file where it named the copy", address in served and '"/images/' not in served, address)
+    photos_from_the_site(checks, chrome, f"{site.url}/universo/")
 
     site.wp("plugin", "uninstall", "inspiring-news-universe", "--deactivate", "--skip-delete")
     gone = not site.files(".") and site.wp("option", "list", "--search=inspiring_universe_*", "--format=count") == "0"
