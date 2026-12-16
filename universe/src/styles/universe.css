@@ -1,20 +1,47 @@
-/* Inspiring News Universe: light glass over a sunlit floating island (the
-   author, 29 Oct: closer to health, environment and good news, fewer
-   lights, still a metaverse), and the stories' photos over it (20 Nov).
-   System fonts only: the project uses no third-party fonts. */
+/* Inspiring News Universe: a floating island of the site's sections, and
+   the stories' photos over it (20 Nov).
+
+   Dressed as inspiringnews.ai since 2026-12-14 (the author: shown on the
+   site, it "seemed like another application"): its white page, its ink
+   (#0f172a), its yellow (#ffff00, the Suscríbete button; #fff79c, its pale
+   accent), the warm grey of its section bands (#f6f5ef), its badges (a
+   section's colour, black capitals) and its fonts, Bricolage Grotesque for
+   titles and DM Sans for the rest. The fonts are copies here (src/fonts,
+   SIL Open Font License, Latin only), not Google's: a reader's browser asks
+   nobody else for them. Until then the system's fonts, and a sky of pale
+   blue and green the site has nowhere. */
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/dm-sans-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url("../fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
 
 :root {
-  --sky: linear-gradient(180deg, #d6ecfb 0%, #e8f5ef 50%, #fbf4e3 100%);
-  --ink: #17302a;
-  --muted: #587069;
-  --line: rgba(23, 48, 42, 0.13);
-  --glass: rgba(255, 255, 255, 0.68);
-  --glass-strong: rgba(255, 255, 255, 0.94);
-  --accent: #1f8f63;
-  --accent-2: #2f74b5;
-  --glow: 0 10px 32px rgba(29, 74, 58, 0.12);
-  --radius: 14px;
-  --font: ui-sans-serif, "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --sky: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: rgba(15, 23, 42, 0.12);
+  --glass: rgba(255, 255, 255, 0.8);
+  --glass-strong: rgba(255, 255, 255, 0.96);
+  --accent: #0f172a;
+  --accent-2: #364151;
+  --brand: #ffff00;
+  --brand-soft: #fff79c;
+  --glow: 0 8px 28px rgba(15, 23, 42, 0.08);
+  --radius: 10px;
+  --font: "DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Bricolage Grotesque", var(--font);
   --mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", monospace;
   color-scheme: light;
 }
@@ -36,6 +63,8 @@ body {
 
 a {
   color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
 }
 
 button {
@@ -85,31 +114,33 @@ button {
   will-change: transform, opacity;
 }
 
+/* A section's name as the site badges a post of it: its colour, black
+   capitals. */
 .space-label.group {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.32em;
+  padding: 0.22rem 0.55rem;
+  border-radius: 3px;
+  background: var(--tag, #fff);
+  color: #000;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: color-mix(in oklch, var(--tint) 75%, #000);
-  text-shadow: 0 0 6px #fff, 0 0 2px #fff;
+  box-shadow: 0 1px 5px rgb(15 23 42 / 0.14);
 }
 
 /* The site's week's good news, over the centre of the island (2026-12-14):
-   the brand's yellow and black, a label among the stories, not on the rim. */
+   the same badge, a little larger, a label among the stories, not on the rim. */
 .space-label.group.hub {
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: #effd2d;
-  color: #111;
-  letter-spacing: 0.18em;
-  text-shadow: none;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 700;
   box-shadow: 0 1px 6px rgb(0 0 0 / 0.18);
 }
 
 .space-label.topic {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: #2f4d44;
+  color: var(--accent-2);
   text-shadow: 0 0 4px #fff;
   padding: 0.1rem 0.4rem;
   border-left: 1px solid var(--line);
@@ -135,7 +166,7 @@ button {
   border: 3px solid #fff;
   border-radius: 14px;
   background: #fff;
-  box-shadow: 0 6px 18px rgba(23, 48, 42, 0.22), 0 0 0 1.5px color-mix(in oklch, var(--tint, #ffffff) 70%, #fff);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2), 0 0 0 1.5px var(--tag, #ffffff);
   transform-origin: 50% 100%;
   pointer-events: auto;
   transition: opacity 0.35s;
@@ -160,7 +191,7 @@ button {
   height: 7px;
   transform: translateX(-50%);
   background: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 1px 3px rgba(23, 48, 42, 0.2);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
 }
 
 .space-photo.near {
@@ -179,12 +210,12 @@ button {
   aspect-ratio: 16 / 10;
   border-width: 4px;
   border-radius: 16px;
-  box-shadow: 0 14px 34px rgba(23, 48, 42, 0.3);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.28);
   cursor: zoom-in;
 }
 
 .space-photo:hover {
-  box-shadow: 0 10px 26px rgba(23, 48, 42, 0.32), 0 0 0 2px var(--accent);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.3), 0 0 0 2px var(--accent);
 }
 
 /* ---- the heads-up display ---- */
@@ -204,7 +235,7 @@ button {
   margin: 0.9rem 0 0.4rem;
   font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -232,15 +263,20 @@ button {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: radial-gradient(circle, #fff 0 22%, transparent 24%), conic-gradient(from 0deg, #f2765a, #3d93d6, #43a447, #e8a41c, #1fae9c, #f2765a);
-  box-shadow: 0 2px 8px rgba(29, 74, 58, 0.25);
+  background: radial-gradient(circle, #fff 0 22%, transparent 24%), conic-gradient(from 0deg, #85c4ff, #cfff7f, #7ff0d4, #ffde59, #ff9eb8, #c4a8ff, #85c4ff);
+  box-shadow: 0 0 0 1.5px var(--ink);
   animation: spin 14s linear infinite;
 }
 
 .brand-name {
-  font-size: 0.82rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Inside the site's page, under its own header (ui.ts): no second masthead. */
+.embedded .brand {
+  display: none;
 }
 
 .search {
@@ -263,7 +299,7 @@ button {
 
 .search input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(31, 143, 99, 0.18);
+  box-shadow: 0 0 0 3px var(--brand-soft);
 }
 
 .search-results {
@@ -290,7 +326,7 @@ button {
 
 .search-results li:hover,
 .search-results li.active {
-  background: rgba(31, 143, 99, 0.1);
+  background: var(--brand-soft);
 }
 
 .search-results li.note {
@@ -336,10 +372,11 @@ button {
   transition: background 0.25s, color 0.25s;
 }
 
+/* The site's yellow and black, as its Suscríbete button. */
 .modes button[aria-pressed="true"] {
-  background: rgba(31, 143, 99, 0.13);
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1px rgba(31, 143, 99, 0.35);
+  background: var(--brand);
+  color: #000;
+  font-weight: 600;
 }
 
 .ghost {
@@ -356,10 +393,10 @@ button {
 
 .primary {
   padding: 0.55rem 1.1rem;
-  border-radius: 999px;
-  background: linear-gradient(120deg, #2aa877, #3d93d6);
-  color: #fff;
-  font-weight: 700;
+  border-radius: 6px;
+  background: var(--brand);
+  color: #000;
+  font-weight: 600;
 }
 
 .primary:disabled {
@@ -413,6 +450,15 @@ button {
   text-underline-offset: 0.2em;
 }
 
+/* A story's section in its panel: the site's badge. */
+.concept.tag {
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  background: var(--tag);
+  color: #000;
+  letter-spacing: 0.08em;
+}
+
 .legend {
   top: 92px;
   left: 14px;
@@ -456,6 +502,7 @@ button {
 
 .switch[aria-pressed="true"] {
   border-color: var(--accent);
+  background: var(--brand-soft);
   color: var(--accent);
 }
 
@@ -481,9 +528,14 @@ button {
   text-align: left;
 }
 
-.legend li button:hover,
-.legend li button[aria-pressed="true"] {
-  background: rgba(31, 143, 99, 0.08);
+.legend li button:hover {
+  background: rgba(15, 23, 42, 0.05);
+}
+
+/* A section picked: the site's pale yellow. The kinds of name are all on
+   unless the reader turns one off, so theirs stays plain. */
+#legend li button[aria-pressed="true"] {
+  background: var(--brand-soft);
 }
 
 .legend .dot {
@@ -520,8 +572,10 @@ button {
 
 .panel h2 {
   margin: 0.2rem 1.8rem 0.4rem 0;
-  font-size: 1.12rem;
-  line-height: 1.35;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 /* The story's photo, edge to edge at the top of its panel. */
@@ -560,7 +614,7 @@ button {
 .panel > .close {
   z-index: 1;
   background: rgba(255, 255, 255, 0.88);
-  box-shadow: 0 2px 8px rgba(23, 48, 42, 0.15);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
 }
 
 .gallery {
@@ -603,7 +657,7 @@ button {
 
 .thumb.none {
   display: inline-block;
-  background: linear-gradient(135deg, rgba(31, 143, 99, 0.12), rgba(47, 116, 181, 0.12));
+  background: linear-gradient(135deg, #f6f5ef, var(--brand-soft));
 }
 
 .related.with-thumbs,
@@ -655,6 +709,7 @@ button {
 .chip:hover,
 .chip[aria-pressed="true"] {
   border-color: var(--accent);
+  background: var(--brand-soft);
   color: var(--accent);
 }
 
@@ -879,7 +934,7 @@ svg.web.lit .web-node:not(.hot):not(.centre) {
   display: grid;
   place-items: center;
   padding: 1rem;
-  background: rgba(214, 233, 226, 0.55);
+  background: rgba(15, 23, 42, 0.3);
   backdrop-filter: blur(6px);
 }
 
@@ -905,6 +960,8 @@ svg.web.lit .web-node:not(.hot):not(.centre) {
 
 .overlay-card h2 {
   margin-top: 0;
+  font-family: var(--display);
+  font-weight: 700;
 }
 
 .overlay fieldset {
@@ -994,7 +1051,7 @@ svg.web.lit .web-node:not(.hot):not(.centre) {
   gap: 1.2rem;
   background: var(--sky);
   color: var(--muted);
-  letter-spacing: 0.3em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   font-size: 0.78rem;
   transition: opacity 1s;
@@ -1017,12 +1074,13 @@ svg.web.lit .web-node:not(.hot):not(.centre) {
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #43a447;
+  background: #85c4ff;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 
 .loading-orbit span:nth-child(1) { top: 0; left: 27px; }
-.loading-orbit span:nth-child(2) { bottom: 6px; left: 4px; background: #1fae9c; }
-.loading-orbit span:nth-child(3) { bottom: 6px; right: 4px; background: #e8a41c; }
+.loading-orbit span:nth-child(2) { bottom: 6px; left: 4px; background: #ff9eb8; }
+.loading-orbit span:nth-child(3) { bottom: 6px; right: 4px; background: var(--brand); }
 
 @keyframes spin {
   to { transform: rotate(360deg); }

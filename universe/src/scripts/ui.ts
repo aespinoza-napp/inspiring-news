@@ -7,7 +7,7 @@
 
 import { api, STATIC, madridToday, NO_GROUP, photoUrl, webUrl, type Links, type Photo, type SearchResult, type StoryText, type Universe } from "./data";
 import { count, dayText, kindName, reasonText, sectionName, T, topicName, translatePage } from "./i18n";
-import { KINDS, kindOf, sectionColors, UniverseScene, type KindKey, type NetworkNode } from "./scene";
+import { KINDS, kindOf, sectionColors, sectionTags, UniverseScene, type KindKey, type NetworkNode } from "./scene";
 import { bindWeb, namedTogether, notASubject, storyWeb, webSvg, type StoryWeb } from "./web";
 
 // Not "today": at the 30-60 stories a day the newsroom publishes, one day
@@ -158,9 +158,14 @@ interface State {
 
 export function start(): void {
   translatePage();
+  // Inside the site's page (the WordPress plugin's frame), under the site's
+  // own header: the universe's name and mark would be a second masthead.
+  if (window.self !== window.top) document.documentElement.classList.add("embedded");
   const state: State = { data: null, mode: "universe", section: null, strong: null, selected: -1, related: [] };
-  // Each section's colour, in the map's order (scene.ts sectionColors).
+  // Each section's colour, in the map's order (scene.ts sectionColors), and
+  // its tag, the site's badge colour (sectionTags).
   let COLORS: string[] = [];
+  let TAGS: string[] = [];
 
   let scene: UniverseScene;
   try {
@@ -189,6 +194,7 @@ export function start(): void {
       const element = document.createElement("div");
       element.className = `space-label group${group.hub ? " hub" : ""}`;
       element.style.setProperty("--tint", COLORS[i]);
+      element.style.setProperty("--tag", TAGS[i]);
       element.textContent = sectionName(group.key, group.name);
       host.appendChild(element);
       labels.push(group.hub
@@ -624,7 +630,10 @@ export function start(): void {
       const src = kind === "selected" ? data.images[i] : data.thumbs[i];
       // The selected story's photo is what the reader asked for; the rest can wait.
       element.innerHTML = `<img src="${escape(src!)}" alt="" decoding="async" fetchpriority="${kind === "selected" ? "high" : "low"}" />`;
-      if (kind !== "selected" && data.group[i] !== NO_GROUP) element.style.setProperty("--tint", COLORS[data.group[i]]);
+      if (kind !== "selected" && data.group[i] !== NO_GROUP) {
+        element.style.setProperty("--tint", COLORS[data.group[i]]);
+        element.style.setProperty("--tag", TAGS[data.group[i]]);
+      }
       element.addEventListener("click", () => (i === state.selected ? openPhoto(data.images[i]!, data.titles[i], null) : void select(i)));
       element.addEventListener("pointerenter", () => {
         const box = element.getBoundingClientRect();
@@ -708,6 +717,7 @@ export function start(): void {
     .then((data) => {
       state.data = data;
       COLORS = sectionColors(data.groups);
+      TAGS = sectionTags(data.groups);
       scene.setData(data);
       makeLabels(data);
       makeLegend(data);
@@ -877,7 +887,7 @@ export function start(): void {
       ${hero ? `<figure class="photo-hero"><button type="button" class="photo-open" aria-label="${escape(T.openPhoto)}"><img id="panel-photo" src="${escape(hero)}" alt="" decoding="async" fetchpriority="high" /></button><figcaption id="panel-photo-caption" hidden></figcaption></figure>` : ""}
       ${data.group[index] === NO_GROUP
         ? `<p class="hud-label" style="color:#8a90a6">${T.notPlaced}</p>`
-        : `<p class="hud-label"><button type="button" class="concept" data-section="${data.group[index]}" style="color:${COLORS[data.group[index]]}" title="${escape(T.sectionTitle)}">${escape(sectionName(data.groups[data.group[index]].key, data.groups[data.group[index]].name))}</button></p>`}
+        : `<p class="hud-label"><button type="button" class="concept tag" data-section="${data.group[index]}" style="--tag:${TAGS[data.group[index]]}" title="${escape(T.sectionTitle)}">${escape(sectionName(data.groups[data.group[index]].key, data.groups[data.group[index]].name))}</button></p>`}
       <h2>${escape(data.titles[index])}</h2>
       <p class="muted"><button type="button" class="concept" data-source="${data.sourceOf[index]}" title="${escape(T.itsStories)}">${escape(data.sources[data.sourceOf[index]])}</button>${data.days[index] ? ` · ${dayText(data.days[index])}` : ""}</p>
       <section id="panel-story" hidden></section>

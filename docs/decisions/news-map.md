@@ -1384,3 +1384,33 @@ itself changes with the next release. `./scripts/check.sh universe-e2e`
 checks the sections, the hub, the opening and its link, the month, the
 Spanish, and that no verdict, For you or account is left;
 `news_map_fixture.py --site` makes synthetic stories laid out this way.
+
+## Dressed as the site (2026-12-14)
+
+Shown at inspiringnews.ai/universo/, the universe "seemed like another
+application" (the author): a sky of pale blue and green, a green accent and the
+system's fonts, under a site that is white, black and yellow. It now wears the
+site's own, read from its pages (Astra + Elementor):
+
+- **The page** white (`--sky`), the island the warm grey of the site's section
+  bands (`#f6f5ef`), the haze white, the lines its slate (`#0f172a`, `#64748b`).
+- **The sections' colours** are the site's badges, the colour it gives a post
+  of each category (`.elementor-posts article.category-<slug>
+  .elementor-post__badge`): Sociedad `#85c4ff`, Ciencia `#cfff7f`, Tecnología
+  `#c4a8ff`, Salud `#ff9eb8`, Medio ambiente `#7ff0d4`, Cultura `#ffde59`,
+  Buenas de la semana `#eefd2d`. A section's name on the island and in a
+  story's panel is that badge, black capitals, as on the site; its region of
+  the island is tinted with it. Those pastels vanish as a dot on white, so a
+  story's dot and the legend's are the same hue darkened in OKLCH until it
+  holds 3:1 against white (`SECTION_TAGS` and `SECTION_COLORS`, `scene.ts`).
+- **The accent** the site's yellow and black (`#ffff00`, its Suscríbete
+  button; `#fff79c` for what is picked), in place of the green.
+- **The fonts** the site's, Bricolage Grotesque for titles and DM Sans for the
+  rest: copies in `universe/src/fonts/` (SIL Open Font License, Latin only,
+  140 KB), not Google's, so a reader's browser asks nobody else for them.
+- **In the site's frame** (`window.self !== window.top`) the universe's own
+  name and mark are hidden: the site's header is right above it.
+
+What is the site's, not the universe's: the page's title ("Universo") and its
+margins are WordPress's. Hidden and full width, the universe starts under the
+site's menu (`wordpress/README.md`, "The page").

@@ -31,27 +31,44 @@ const SETTLE_MS = 350;
 const R = 10;
 const DEPTH_SCALE = 1.6;
 
-// Each section's colour, from nature and good news rather than neon:
-// Society coral, Science sky, Environment leaf, Culture sunflower,
-// Health mint - each readable on the light island - by key, the site's
-// sections (2026-12-14) as our groups of the same subject. Technology, a
-// section of the site's own, slate; its week's good news the brand's yellow
-// (#effd2d), darkened to read on the island. None of them a kind of name's.
-const SECTION_COLORS: Record<string, string> = {
-  society: "#f2765a", sociedad: "#f2765a",
-  science: "#3d93d6", ciencia: "#3d93d6",
-  environment: "#43a447", "medio-ambiente": "#43a447",
-  culture: "#e8a41c", cultura: "#e8a41c",
-  health: "#1fae9c", salud: "#1fae9c",
-  tecnologia: "#5b7089",
-  "buenas-de-la-semana": "#c2b000",
+// Each section's colours are the site's own (2026-12-14, the author: the
+// universe on inspiringnews.ai looked like another application). Its tag is
+// the badge colour inspiringnews.ai gives a post of that category
+// (`.elementor-posts article.category-<slug> .elementor-post__badge`): a
+// section's name and its region of the island wear it, with black text, as
+// the site's badges do. Those pastels vanish as a dot on white, so a story's
+// dot is the same hue darkened in OKLCH until it holds 3:1 against white.
+// By key, the site's sections as our groups of the same subject.
+const SECTION_TAGS: Record<string, string> = {
+  society: "#85c4ff", sociedad: "#85c4ff",
+  science: "#cfff7f", ciencia: "#cfff7f",
+  environment: "#7ff0d4", "medio-ambiente": "#7ff0d4",
+  culture: "#ffde59", cultura: "#ffde59",
+  health: "#ff9eb8", salud: "#ff9eb8",
+  tecnologia: "#c4a8ff",
+  "buenas-de-la-semana": "#eefd2d",
 };
-const SPARE_COLORS = ["#f2765a", "#3d93d6", "#43a447", "#e8a41c", "#1fae9c", "#5b7089", "#c2b000"];
-const NO_GROUP_COLOR = "#8d9a96";
+const SECTION_COLORS: Record<string, string> = {
+  society: "#0697f6", sociedad: "#0697f6",
+  science: "#749e00", ciencia: "#749e00",
+  environment: "#08a58a", "medio-ambiente": "#08a58a",
+  culture: "#ac9002", cultura: "#ac9002",
+  health: "#f7578e", salud: "#f7578e",
+  tecnologia: "#a976fe",
+  "buenas-de-la-semana": "#8f9807",
+};
+const SPARE_TAGS = ["#85c4ff", "#cfff7f", "#7ff0d4", "#ffde59", "#ff9eb8", "#c4a8ff", "#eefd2d"];
+const SPARE_COLORS = ["#0697f6", "#749e00", "#08a58a", "#ac9002", "#f7578e", "#a976fe", "#8f9807"];
+const NO_GROUP_COLOR = "#94a3b8";
 
-// Each section's colour, in the map's order.
+// Each section's dot colour, in the map's order.
 export function sectionColors(groups: Group[]): string[] {
   return groups.map((group, i) => SECTION_COLORS[group.key] ?? SPARE_COLORS[i % SPARE_COLORS.length]);
+}
+
+// Each section's tag, the site's badge colour, in the map's order.
+export function sectionTags(groups: Group[]): string[] {
+  return groups.map((group, i) => SECTION_TAGS[group.key] ?? SPARE_TAGS[i % SPARE_TAGS.length]);
 }
 
 // The hub's reach in map units, its stories within 0.3 (site_layout.py
@@ -77,10 +94,11 @@ interface Threads {
   strength: Float32Array;
 }
 
-// The island's own colours and the sky's haze.
-const ISLAND = "#f7fbf6";
-const GRID = "#7fa99a";
-const HAZE = "#e4f1ee";
+// The island's own colours and the sky's haze: the site's white page and the
+// warm grey of its section bands (#f6f5ef), its slate for lines.
+const ISLAND = "#f6f5ef";
+const GRID = "#94a3b8";
+const HAZE = "#ffffff";
 
 const POINT_VERTEX = /* glsl */ `
 attribute vec3 color;
@@ -258,6 +276,7 @@ export class UniverseScene {
   private marker: THREE.Mesh;
   private data: Universe | null = null;
   private colors: string[] = [];
+  private tags: string[] = [];
   private strong: Set<number> | null = null;
   private strongLift = 0.35;
 
@@ -326,7 +345,7 @@ export class UniverseScene {
     // The selected story's ring, the same size on screen whatever the distance.
     this.marker = new THREE.Mesh(
       new THREE.RingGeometry(0.82, 1, 64),
-      new THREE.MeshBasicMaterial({ color: "#1d3b33", transparent: true, opacity: 0.75, side: THREE.DoubleSide, depthWrite: false }),
+      new THREE.MeshBasicMaterial({ color: "#0f172a", transparent: true, opacity: 0.75, side: THREE.DoubleSide, depthWrite: false }),
     );
     this.marker.visible = false;
     this.scene.add(this.marker);
@@ -390,7 +409,7 @@ export class UniverseScene {
     context.fillRect(0, 0, 32, 32);
     this.pollen = new THREE.Points(
       geometry,
-      new THREE.PointsMaterial({ color: "#f1cf63", map: new THREE.CanvasTexture(canvas), size: 0.12, sizeAttenuation: true, transparent: true, opacity: 0.75, depthWrite: false }),
+      new THREE.PointsMaterial({ color: "#e6dc00", map: new THREE.CanvasTexture(canvas), size: 0.12, sizeAttenuation: true, transparent: true, opacity: 0.75, depthWrite: false }),
     );
     this.scene.add(this.pollen);
   }
@@ -411,7 +430,7 @@ export class UniverseScene {
 
     const edge = new THREE.Mesh(
       new THREE.CylinderGeometry(radius, radius * 0.94, 0.5, 128, 1, true),
-      new THREE.MeshBasicMaterial({ color: "#cfe3da", transparent: true, opacity: 0.7, side: THREE.DoubleSide, depthWrite: false }),
+      new THREE.MeshBasicMaterial({ color: "#e7e5dc", transparent: true, opacity: 0.7, side: THREE.DoubleSide, depthWrite: false }),
     );
     edge.position.y = -0.8;
     island.add(edge);
@@ -425,7 +444,7 @@ export class UniverseScene {
         group.hub
           ? new THREE.CircleGeometry(HUB_RADIUS * R, 64)
           : new THREE.CircleGeometry(radius * 0.99, 48, group.angle - group.span / 2, group.span),
-        new THREE.MeshBasicMaterial({ color: this.colors[i], transparent: true, opacity: group.hub ? 0.16 : 0.1, depthWrite: false }),
+        new THREE.MeshBasicMaterial({ color: this.tags[i], transparent: true, opacity: group.hub ? 0.45 : 0.22, depthWrite: false }),
       );
       sector.rotation.x = -Math.PI / 2;
       sector.position.y = group.hub ? -0.525 : -0.53;
@@ -452,7 +471,7 @@ export class UniverseScene {
         const a = (i / 160) * Math.PI * 2;
         return this.world(Math.cos(a) * radius, Math.sin(a) * radius);
       });
-      const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(points), new THREE.LineBasicMaterial({ color: "#5d8f80", transparent: true, opacity }));
+      const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(points), new THREE.LineBasicMaterial({ color: "#64748b", transparent: true, opacity }));
       guides.add(line);
     };
     ring(0.6, 0.35);
@@ -466,6 +485,7 @@ export class UniverseScene {
   setData(data: Universe): void {
     this.data = data;
     this.colors = sectionColors(data.groups);
+    this.tags = sectionTags(data.groups);
     this.addIsland(data);
     this.addGuides(data);
 
@@ -652,7 +672,7 @@ export class UniverseScene {
     this.linkMaterial ??= new THREE.ShaderMaterial({
       vertexShader: LINK_VERTEX,
       fragmentShader: LINK_FRAGMENT,
-      uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color("#1d6b52") }, uMotion: { value: this.motion ? 1 : 0 } },
+      uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color("#0f172a") }, uMotion: { value: this.motion ? 1 : 0 } },
       transparent: true,
       depthWrite: false,
       blending: THREE.NormalBlending,

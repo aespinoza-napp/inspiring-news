@@ -54,9 +54,13 @@ and falls back to the drafts' when they are not set.
 ### 3. The page
 
 **Pages > Add New**, for example `Universo`, with the shortcode
-`[inspiring_news_universe]`. With Elementor: a **Shortcode** widget, and the
-page's template **Elementor Canvas** for the whole screen.
-`[inspiring_news_universe height="80vh"]` for less. Publish it. Until the
+`[inspiring_news_universe]`. With Elementor: a **Shortcode** widget, the
+page's template **Elementor Full Width** (the site's header stays above it:
+the universe hides its own name inside it, 2026-12-14), the page's title
+hidden (**Hide Title** in the page's settings) and the section's padding at 0,
+so it starts right under the menu. **Elementor Canvas** is the whole screen,
+without the site's header. `[inspiring_news_universe height="80vh"]` for
+less. Publish it. Until the
 first release, an administrator sees a line saying so and a reader nothing.
 
 A link to a story opens it: `/universo/?story=<id>` (and `&mode=month` for
