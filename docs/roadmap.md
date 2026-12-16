@@ -144,6 +144,25 @@ described; anything less is `[ ]` with a note saying exactly how far it got.
   From Oct 20, 233h remain planned: development 35 (infrastructure 15,
   reader 20), evaluation 60, model testing 39, paper 55, testing 44.
 
+- **Reconciled on Dec 16: 900h in all, 840 done and 60 left.** Dec 17 (13:00) is
+  FIB's follow-up milestone, not the final delivery; the defence is planned for
+  Jan 26-29, 2027. The thesis's Table A.1 has the same figures, and its Table 8.2
+  distributes the 60. The blocks logged "on top of the 900" (18h of experiments,
+  76h of trends, 96h of the news map) are absorbed. An allocation made for the
+  report, not recorded time: no time sheet was kept.
+
+  | Block | Dates | Plan of Sep 30 | Done | Left | Total |
+  |---|---|---:|---:|---:|---:|
+  | Foundations | Jun 1 – Jul 31 | 300 | 300 | 0 | 300 |
+  | Pipeline completion | Sep 1 – 28 | 140 | 140 | 0 | 140 |
+  | Finding and checking the news | Sep 15 – Oct 22 | 120 | 120 | 0 | 120 |
+  | Data lake, graph, infrastructure | Sep 8 – Nov 3 | 50 | 40 | 0 | 40 |
+  | Writing flow, reader view, universe | Oct 2 – Dec 14 | 35 | 60 | 0 | 60 |
+  | Evaluation and model comparison | Sep 29 – Jan 9 | 170 | 120 | 25 | 145 |
+  | Testing | Sep 29 – Jan 12 | 50 | 35 | 5 | 40 |
+  | Report and defence | Oct 1 – Jan 29 | 35 | 25 | 30 | 55 |
+  | **Total** | | **900** | **840** | **60** | **900** |
+
 - **Verification used for "done"** is `./scripts/check.sh`: on Sep 28, 737
   backend tests passed (11 skipped, 2 slow ones deselected), 9 inference
   tests against the real models, the frontend typechecks, and the fact
@@ -628,7 +647,7 @@ own phase since Sep 30, Phase 5.
 
 Not in the original plan; own budget since the Sep 28 rebalance, own
 window since Sep 29. The paper commits to it
-(`docs/final_document/chapters/06-experimental-design/02-evaluation-dataset/`, "Custom Validation
+(`docs/final_document/chapters/05-experimental-design/02-datasets.tex`, "Custom Validation
 Set") and x-fact cannot replace it: x-fact is political statements, not
 the claims of positive-news articles. Gates the tuning below and 3 of
 Sprint 7's 6 items.
