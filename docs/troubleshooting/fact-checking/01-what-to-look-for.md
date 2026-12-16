@@ -108,10 +108,10 @@ claim (an official report, the study, the organisation's own site).
 The rule-based checkable point is **kept as it is, as the baseline** that a
 question-based plan is measured against. The papers, and where this stage sits
 among them, are in the thesis: `docs/final_document/chapters/02-state-of-the-art/
-01-automated-fact-checking/04-what-to-search.tex`; the five rounds are in its
-results (`07-results/07-pre-verdict-stages.tex`, "Knowing what to look for"),
-and the planned question plan in `09-conclusions/04-future-work/02-further-work.tex`
-("Asking questions before searching").
+02-automated-fact-checking.tex` ("Deciding what to search"). The five rounds and
+the planned question plan are told in full only in the long version of the thesis
+(commit `d196cbd`, `07-results/07-pre-verdict-stages.tex` and
+`09-conclusions/04-future-work/02-further-work.tex`).
 
 - **Questions first:** QABriefs (Fan et al. 2020), literal vs implied subquestions
   (Chen et al. 2022: >70% literal, 18% implied recovered), Varifocal (Ousidhoum

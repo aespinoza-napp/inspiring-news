@@ -2,7 +2,7 @@
 
 Written 2026-11-06, before the question plan existed as code and before any
 verdict under it. The literature behind it is in the thesis
-(`docs/final_document/chapters/02-state-of-the-art/01-automated-fact-checking/04-what-to-search.tex`)
+(`docs/final_document/chapters/02-state-of-the-art/02-automated-fact-checking.tex`)
 and `docs/troubleshooting/fact-checking/01-what-to-look-for.md`.
 
 ## The question

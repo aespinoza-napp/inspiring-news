@@ -44,7 +44,7 @@ built and what it measured, like every other file in this folder.
 ## Research questions
 
 **Fixed by the author on 2026-10-14** (thesis §1.5, metrics §6.1 in
-`docs/final_document/chapters/06-experimental-design/01-research-questions-metrics.tex`;
+`docs/final_document/chapters/05-experimental-design/01-questions-metrics.tex`;
 `docs/roadmap.md`, "Thesis priorities"). They replace the Sep 29
 proposal kept below. The sections of this file named "(RQ2)" still
 serve RQ2; "Journalist effort", RQ3 in the old numbering, serves RQ4.
