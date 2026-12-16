@@ -13,6 +13,7 @@ import base64
 import functools
 import http.server
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -393,12 +394,16 @@ page.tap("brief")
 check("Resumen starts in the tap, saying what it is", said() == ["Hola, esto es Inspiring News. Te cuento las 8 historias más recientes."], said())
 finish()
 first = stories[0]
-check("then the first: its category, its title and how it opens", last()["text"].startswith(f"La primera, de Sociedad: {first['t']}. Una frase de prueba"), last()["text"][:90])
+# The newest story's own section: it changes with every publication.
+# Its name is read from the page's file: the script keeps CATS to itself.
+section = re.search(rf"^  {first['c']}: \{{name: '([^']+)'", (HERE / "index.html").read_text(encoding="utf-8"), re.M).group(1)
 check("the list marks the story being told", speaking() == str(first["id"]), speaking())
 while not said()[-1].startswith("La segunda, de ") and finish():
     time.sleep(.02)
 link = stories[first["r"][0][0]]
 told = " ".join(said()[1:-1])
+# Over its pieces together: a long title is a piece of its own (PIECE, 180 characters).
+check("then the first: its category, its title and how it opens", told.startswith(f"La primera, de {section}: {first['t']}. Una frase de prueba"), told[:240])
 inner = link["t"].rstrip(".").replace("«", "“").replace("»", "”")
 check("and says how it connects", f"Se conecta con «{inner}»:" in told, told[-90:])
 check("then it goes on by itself to the next, and the list follows", speaking() == str(stories[1]["id"]), speaking())
