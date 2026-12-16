@@ -1,0 +1,28 @@
+\section{Testing and Deployment}
+\label{sec:dev-testing}
+\label{sec:dev-deployment}
+
+\paragraph{Tests.} One command runs the project's checks; the backend alone
+has more than 3{,}300 tests. Four kinds matter for this thesis.
+
+\begin{itemize}
+    \item \textbf{Rules as tests.} The rules most costly to break, such as
+    ``no threshold is frozen when the program starts'', fail the suite
+    when broken.
+    \item \textbf{The whole pipeline.} An integration test runs the real
+    stages from an article's address to the lake, with only the web and
+    the model simulated.
+    \item \textbf{A model that bluffs.} A simulated model tries 83 ways of
+    cheating the rules: invented citations, stitched quotes, impossible
+    confidences. Six got through and were fixed. Three remain, recorded as
+    known failures.
+    \item \textbf{The metrics.} Every metric of the evaluation is checked
+    against values worked out by hand, because a wrong metric makes a
+    wrong thesis.
+\end{itemize}
+
+\paragraph{Deployment.} The stack needs about 9.6~GiB of memory. It runs
+on a laptop, and the production version, with its model on a processor,
+analysed one article in 184~seconds. Terraform files describe a
+single virtual machine on Google Cloud. They are checked against a local
+emulator and have never been applied to a real account.

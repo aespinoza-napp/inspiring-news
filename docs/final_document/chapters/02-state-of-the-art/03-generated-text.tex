@@ -1,0 +1,16 @@
+\section{Evaluating Text Written from Sources}
+\label{sec:sota-generated-text}
+
+Whether a generated article says only what its sources say is a question
+of \emph{attribution}: a sentence is attributable when a reader would agree
+that the sources support it \cite{rashkin2023attribution}. Fluency is no
+guide. In generative search engines only about half of the sentences were
+fully supported by their citations \cite{liu2023verifiability}.
+
+Two measures are used here. \textbf{FActScore} splits a text into facts and
+reports the share that a knowledge source supports
+\cite{min2023factscore}. \textbf{ALCE} scores the citations: \emph{recall}
+is the share of sentences their citations support, and \emph{precision} the
+share of citations that are needed \cite{gao2023alce}. Both rely on an
+automatic judge, and such judges carry biases of their own
+\cite{zheng2023judging}, so the judge has to be checked against a person.

@@ -1,0 +1,15 @@
+\section{Concurrency}
+\label{sec:design-concurrency}
+
+Most of the time of a fact-check is spent waiting for search engines, web
+pages and models, so claims are checked in parallel, under three rules.
+The stages of one claim stay in order, because each feeds the next. Limits
+belong to the resource and not to the request: one ceiling per external
+service is shared by every run, because three articles would otherwise
+open some hundred connections at once and the search engines would refuse
+them. And results always come back in input order, because the model cites
+its sources by number.
+
+On a simulated network the design is 3.4 times faster with a fast model,
+but only 1.16 times with a local model on a processor, where the model
+takes 180 of the 184 seconds.

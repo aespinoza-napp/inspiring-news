@@ -1,0 +1,37 @@
+\section{Technology Stack}
+\label{sec:stack}
+
+Every component is open source and runs on the project's own machines
+(Table~\ref{tab:stack}).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The technology stack.}
+\label{tab:stack}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+\textbf{Layer} & \textbf{Technology} & \textbf{Why} \\
+\midrule
+Backend & Python, FastAPI & The language libraries are in Python \\
+Frontend & Next.js, TypeScript & Keeps the interface key on the server \\
+Search & SearXNG & No key; a closed list of engines, measured one by one \\
+Extraction & trafilatura, Playwright & From the cheapest method to the most
+expensive \\
+Entities & GLiNER & Entity types given at run time, no training \\
+Sentiment & XLM-RoBERTa & One model for both languages \\
+Embeddings & BGE-M3 & Multilingual; one space for every similarity \\
+Language model & \texttt{llama3.2:3b} (Ollama) & Fits a laptop; replaced by
+configuration \\
+Stores & Files, Qdrant, Neo4j & The record, the vectors and the graph \\
+Infrastructure & Docker Compose, Terraform & The same stack everywhere \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{The language model.} The 3-billion-parameter default was chosen
+for its size, not its quality; measuring the alternatives is the subject
+of RQ3. Since 25~November the application asks a hosted open-weight model
+first, \texttt{gpt-oss-120b} on Groq's free tier, and falls back to the
+local one when the provider refuses. The evaluations always ask the model
+they name.

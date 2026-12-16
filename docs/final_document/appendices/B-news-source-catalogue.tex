@@ -13,15 +13,11 @@
 \chapter{News Source Catalogue}
 \label{app:sources}
 
-Table~\ref{tab:source-catalogue} lists every configured source
-(Section~\ref{subsec:scraping-sources}) as of 7~December~2026: 65, 42 in
-English and 23 in Spanish, of which 57 are enabled. The Positive edition
-reads the 47 enabled sources that have groups; the Devastating edition
-reads 21 ($^{d}$), ten of them for it alone.
-\emph{Rel.} is the source's \texttt{reliability\_index}; the groups are
-the Positive edition's: society (So), science (Sc), environment (En),
-culture (Cu) and health (He). A disabled source is not ingested, but its
-pages keep their rating when they are found as evidence.
+Table~\ref{tab:source-catalogue} lists the 65 configured sources, 42 in
+English and 23 in Spanish, as of 7~December~2026; 57 are read. \emph{Rel.} is
+the reliability rating given by hand. The groups are society (So), science
+(Sc), environment (En), culture (Cu) and health (He). A disabled source is not
+read for news, but its rating counts when it is found as evidence.
 
 {\small
 \begin{longtable}{@{}lllllll@{}}
@@ -105,31 +101,15 @@ Yale Environment 360       & en & US  & academic   & 0.90 & En           & enabl
 \end{longtable}
 }
 
-\noindent
-$^{a}$~A fact-checker: rated as evidence, not ingested, because a
-fact-check quotes the claim it debunks.\\
-$^{b}$~Refused every request from 23~September to 6~October~2026
-(EFE 403, Reuters 401).\\
-$^{d}$~Read for the Devastating edition
-(Subsection~\ref{subsec:ethics-devastating}); with no groups (---), for
-that edition alone. Added on 30~October~2026, except the eleven that
-serve both editions.\\
-$^{f}$~Disabled on 29~October~2026: its feed is live, but no group's
-keywords match it.\\
-$^{h}$~Read only through the headless browser.\\
-$^{o}$~Solutions journalism, added on 9~October~2026; not marked
-\texttt{positive\_editorial}, because its feed also carries lifestyle
-tips, which the mission screen judges like anyone else's.\\
-$^{p}$~Publishes only positive news (\texttt{positive\_editorial}); the
-mission screen does not apply to it.\\
-$^{s}$~Its feed is dead or stale; its articles are discovered through
-its topic section pages.\\
-$^{w}$~Refuses the fetch or shows only a paywall (checked on
-10~November~2026): rated as evidence, never ingested.
-
-Eighteen sources were added on 11~November~2026, each checked with the
-source check the day before: fifteen magazines and positive-news sites
-that are read (Cuéntame algo bueno, Dazed, Dezeen, Esquire, Gatopardo,
-GQ, New York Magazine, Noticias Positivas, Rolling Stone, The Atlantic,
-The New Yorker, Vanity Fair, Vogue, Vogue España and Wired), and the
-three marked $^{w}$.
+{\footnotesize\noindent
+$^{a}$~A fact-checker, rated but not read: a fact-check quotes the claim it
+debunks.
+$^{b}$~Refused every request for two weeks.
+$^{d}$~Read for the second edition (Section~\ref{subsec:ethics-devastating});
+with no groups, for that edition alone.
+$^{f}$~Its feed matches no topic group.
+$^{h}$~Read only through the headless browser.
+$^{o}$~Solutions journalism, screened like any other.
+$^{p}$~Publishes only positive news, so the mission screen does not apply.
+$^{s}$~No working feed: read through its section pages.
+$^{w}$~Refuses the request or shows a paywall.\par}

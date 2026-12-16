@@ -1,0 +1,20 @@
+\section{Setup}
+\label{sec:setup}
+
+\paragraph{Machines.} Three personal computers were used: a laptop with a
+4~GB graphics card (Intel i7-12700H), a desktop without one (Intel
+i9-10900) and a laptop without one (Intel Core Ultra~7 165U). Models are
+compared only on the same evidence. Times say where they were measured,
+since a hosted model and a local one do not run on the same machine.
+
+\paragraph{Models.}
+\label{sec:benchmarks}
+Six verifiers are compared: \texttt{llama3.2:3b}, run locally; MiniCheck,
+run locally; and \texttt{gpt-oss-120b}, \texttt{gpt-oss-20b},
+\texttt{qwen3.8-27b} and \texttt{allam-2-7b}, open-weight models served by
+Groq. Each is judged on its accuracy, its time, its cost and whether a
+newsroom could host it.
+
+\paragraph{Reproducibility.} Every record names its model, thresholds and
+code revision, and the reports are stored in the repository with the
+commands that made them (Appendix~\ref{app:reproducibility}).

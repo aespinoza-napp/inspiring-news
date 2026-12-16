@@ -1,0 +1,35 @@
+% ============================================================
+% Appendix E: Reproducibility
+% Included from main.tex
+% ============================================================
+
+\chapter{Reproducibility}
+\label{app:reproducibility}
+
+Everything comes from one repository. Results and the data behind them are
+under \path{backend/data/evaluation/}, and the reason for each
+design decision under \path{docs/decisions/}.
+
+\begin{lstlisting}
+# The project's checks, and the system
+./scripts/check.sh
+./scripts/dev.sh all
+
+# From backend/: run a labelled set, judge its stored evidence
+# with another model, and report
+uv run python -m src.evaluation.cli run --dataset <file> --model <model>
+uv run python -m src.evaluation.cli run --dataset <file> --model <model> \
+    --replay <run>
+uv run python -m src.evaluation.cli report --run <run>
+
+# Discovery, ranking and selection; the data lake; this document
+uv run python -m src.evaluation.experiments <experiment>
+./scripts/check.sh lake
+./scripts/build_thesis.sh
+\end{lstlisting}
+
+The main protocols and results are in these folders of
+\path{backend/data/evaluation/experiments/}: \path{averitec} (the benchmark),
+\path{test-half} (the three evidence conditions), \path{verifier} (one source at
+a time), \path{selection} (the blind rounds), \path{cohesion} (every article
+followed) and \path{writing} (the drafts).

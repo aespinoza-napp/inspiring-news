@@ -1,0 +1,81 @@
+\section{Objectives}
+\label{sec:objectives}
+
+The general objective is to design, build and evaluate a low-cost proof of
+concept of an automated newsroom of constructive news; to verify that its
+stages hold together; and to establish a method that measures each stage
+against the work of a person. Figure~\ref{fig:overview} shows the pipeline
+and Table~\ref{tab:objectives} its specific objectives.
+
+\begin{figure}[ht]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+    st/.style={draw, rounded corners=2pt, font=\footnotesize, align=center,
+               text width=3.15cm, minimum height=11mm, fill=ganttplan!15},
+    person/.style={st, fill=ganttextra!45, thick},
+    lane/.style={font=\small\bfseries, align=right, text width=2cm},
+    arr/.style={-{Stealth[length=2mm]}, thick},
+]
+\foreach \y/\name/\rq in {0/FIND/RQ1, -1.65/CHECK/{RQ2, RQ3},
+                          -3.3/WRITE/RQ4, -4.95/PUBLISH/RQ4}
+  \node[lane] at (-2.9,\y) {\name\\{\scriptsize\mdseries \rq}};
+
+\node[st] (f1) at (0,0) {Read the sources of the topics asked for};
+\node[st] (f2) at (3.9,0) {Screen out what is off mission};
+\node[st] (f3) at (7.8,0) {Rank the candidates};
+\node[person] (f4) at (11.7,0) {Choose at most twenty \textit{(a person, or a model)}};
+
+\node[st] (c1) at (0,-1.65) {Extract, enrich, drop duplicates};
+\node[st] (c2) at (3.9,-1.65) {Select two to four claims};
+\node[st] (c3) at (7.8,-1.65) {Search, rank and cut off-target sources};
+\node[st] (c4) at (11.7,-1.65) {Judge each claim, then the article};
+
+\node[st] (w1) at (0,-3.3) {Draft from the numbered sources};
+\node[st] (w2) at (3.9,-3.3) {Check each sentence against its source};
+\node[st] (w3) at (7.8,-3.3) {Review on nine metrics};
+\node[st] (w4) at (11.7,-3.3) {Rewrite or edit};
+
+\node[person] (p1) at (0,-4.95) {Approve\\\textit{(a person)}};
+\node[st] (p2) at (3.9,-4.95) {Publish, with the AI disclosed};
+\node[st] (p3) at (7.8,-4.95) {Enrich the published text};
+\node[st] (p4) at (11.7,-4.95) {Data lake, graph and readers' universe};
+
+\foreach \r in {f,c,w,p}{
+  \draw[arr] (\r1) -- (\r2); \draw[arr] (\r2) -- (\r3); \draw[arr] (\r3) -- (\r4);}
+\foreach \a/\b/\m in {f4/c1/-0.82, c4/w1/-2.47, w4/p1/-4.12}
+  \draw[arr] (\a.south) -- (11.7,\m) -- (0,\m) -- (\b.north);
+\end{tikzpicture}
+\end{adjustbox}
+\caption[The pipeline in four lanes.]{The pipeline in four lanes, with the research question each lane
+answers. The darker boxes marked with a person are the two decisions a
+person takes: what to analyse and what to publish.}
+\label{fig:overview}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Specific objectives.}
+\label{tab:objectives}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+& \textbf{Objective} & \textbf{What it delivers} \\
+\midrule
+O1 & Discovery and selection & Candidates for up to three topic groups,
+ranked, with at most twenty chosen by a person or a model \\
+O2 & Extraction and enrichment & Clean text, metadata and annotations from
+any article address, stored with their lineage \\
+O3 & Open-web fact-checking & A verdict per claim that cites its sources
+and can be traced stage by stage \\
+O4 & Validation set and harness & A labelled set of the domain, and a tool
+that scores the pipeline on it and on public benchmarks \\
+O5 & Model benchmarks & Local and hosted models compared on the same
+evidence, with their time and cost \\
+O6 & Reader view & A public page with each claim's verdict and evidence \\
+O7 & Writing and its evaluation & A draft written and checked against its
+sources, and a measure of how faithful it is \\
+O8 & The pipeline as a whole & Every article followed through every stage \\
+\bottomrule
+\end{tabularx}
+\end{table}

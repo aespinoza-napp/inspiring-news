@@ -1,0 +1,19 @@
+\section{Evaluating a Pipeline}
+\label{sec:sota-pipelines}
+
+Design science treats a built system as a contribution when it addresses a
+relevant problem and is evaluated rigorously
+\cite{hevner2004design,peffers2007dsrm}. For a pipeline of models the
+evaluation cannot stop at each model's accuracy, because such systems fail
+at their joints: entangled inputs, glue code, and stages that depend on
+outputs nobody checks \cite{sculley2015hidden,amershi2019se4ml}. The ML
+Test Score turns that lesson into tests of the data, the models and the
+infrastructure \cite{breck2017mltestscore}.
+
+The second difficulty is size. Many comparisons in language processing are
+too small to detect the differences they claim, and a difference that is
+not significant is not evidence of no difference
+\cite{card2020littlepower}. The remedies are paired designs, tests suited
+to the metric \cite{dror2018hitchhiker} and intervals, which the bootstrap
+gives for any statistic \cite{efron1993bootstrap}. This work applies them
+to samples of 40 to 140 claims.

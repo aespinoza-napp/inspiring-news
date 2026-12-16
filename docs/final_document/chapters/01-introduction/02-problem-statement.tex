@@ -1,0 +1,32 @@
+\section{Problem Statement}
+\label{sec:problem}
+
+Given topics chosen by an editor, the system has to find the recent
+articles worth offering, decide which to analyse, verify their claims, and
+write a new article that says no more than its sources say. Five
+properties of constructive news make this hard.
+
+\begin{enumerate}
+    \item \textbf{Claims mix facts with interpretation.} ``The first
+    hospital in the region to\ldots'' can be checked; ``a hopeful step for
+    the sector'' cannot.
+    \item \textbf{Evidence is scarce and recent.} Often the only source is
+    the press release of the organisation the story is about, which is not
+    independent confirmation.
+    \item \textbf{Two languages.} Every stage must work, and be measured,
+    in English and Spanish.
+    \item \textbf{False claims are rare.} A system can look accurate by
+    answering ``true'' to everything.
+    \item \textbf{The stages depend on each other.} A stage that silently
+    drops or mislabels what it hands on corrupts every later one, and no
+    single stage's accuracy shows it.
+\end{enumerate}
+
+Formally, for each claim $c$ of an article published at time $t_c$, the
+system retrieves evidence $E$ from the open web at time $t_v \geq t_c$ and
+predicts one of five verdicts (\textsc{true}, \textsc{partially true},
+\textsc{misleading}, \textsc{false} or \textsc{unverified}), with the
+subset of $E$ it rests on. \textsc{unverified} is a legitimate answer. The
+gap between $t_c$ and $t_v$ matters, because evidence published after a
+claim can make it look easier to verify than it was
+\cite{glockner2022missing}.

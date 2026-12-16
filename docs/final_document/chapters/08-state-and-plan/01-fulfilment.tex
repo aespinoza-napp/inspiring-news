@@ -1,0 +1,65 @@
+% ============================================================
+% Chapter 8: State of the Work and Plan
+%   Section: Fulfilment of the Work Plan and Objectives
+% Included from chapters/08-state-and-plan/state-and-plan.tex
+% ============================================================
+
+\section{Fulfilment of the Work Plan and Objectives}
+\label{sec:fulfilment}
+\label{sec:objectives-achieved}
+
+\paragraph{Work plan.} Of the 900 hours of the thesis, 840 have been used and
+60 remain (Table~\ref{tab:hours}, Appendix~\ref{app:planning}). Everything that
+had to be built is built, and the pipeline runs from the sources to a published
+draft. What remains is evaluation, the final report and the defence.
+
+\paragraph{Objectives.} Four of the eight objectives are met, three are met with
+a measurement still open, and one is in progress
+(Table~\ref{tab:objectives-state}).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The objectives of Section~\ref{sec:objectives} on 17 December 2026.}
+\label{tab:objectives-state}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+\textbf{Objective} & \textbf{State} & \textbf{Still open} \\
+\midrule
+O1 Discovery and selection & Met, measuring & Two of the five planned days of
+discovery; the model's choice on four more blind rounds \\
+O2 Extraction, enrichment & Met & -- \\
+O3 Open-web fact-checking & Met & -- \\
+O4 Validation set, harness & Met, measuring & The second, blind labelling \\
+O5 Model benchmarks & Met & -- \\
+O6 Reader view & Met & -- \\
+O7 Writing, its evaluation & In progress & The writer works; 11 of 20 drafts are
+written and 3 scored, and the judge is not yet checked against a person \\
+O8 The pipeline as a whole & Met, measuring & The sixteen articles judged
+\textsc{false}, read by hand; the check repeated on the final version \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Research questions.} The answers so far, and how firm each one is:
+\begin{itemize}
+    \item \textbf{RQ1, finding and choosing.} \emph{Finding, yes; choosing like
+    the editor, not yet.} The ranking separates what is worth offering (AUC 0.78
+    [0.67, 0.87]). The model's choice agrees with the editor's only a little more
+    than chance would ($\kappa = 0.19$ [0.04, 0.34]). The new rounds can still
+    move this second figure.
+    \item \textbf{RQ2, verifying.} \emph{The claims can be verified automatically
+    and every error traced to a stage, but the local model's verdicts cannot be
+    used without a person.} On people's labels its accuracy cannot be told apart
+    from a constant answer's (54\% against 58\%). No more runs are planned; the
+    blind labelling will say how far the custom set can be trusted.
+    \item \textbf{RQ3, person and model.} \emph{The limit is the model that reads,
+    more than the evidence.} The best hosted model comes 8.6 points [0.7, 16.4]
+    closer to people's verdicts on the same sources. On constructive news the
+    annotator's own pages add nothing to the local model's accuracy ($-1.4$ points
+    [$-14.3$, 11.4]). No more runs are planned.
+    \item \textbf{RQ4, the pipeline.} \emph{The stages hold together, and a person
+    is needed at every step that judges.} All 59 articles were accounted for, with
+    no error in 1{,}564 records. How faithful the drafts are is the least settled
+    result of the thesis: three of them are not enough to answer it.
+\end{itemize}

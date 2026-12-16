@@ -1,0 +1,24 @@
+\section{The Writing Evaluation}
+\label{sec:design-writing-eval}
+
+The protocol, written before any draft existed, takes twenty publishable
+articles, has \texttt{gpt-oss-120b} write one draft of each, and scores its
+first text against the excerpts the writer was given:
+
+\begin{itemize}
+    \item \textbf{supported facts}, as FActScore \cite{min2023factscore}:
+    the share of checkable sentences that one of the three nearest sources
+    supports;
+    \item \textbf{citation recall}, as ALCE \cite{gao2023alce}: the share of
+    sentences their citations support, an uncited one counting as
+    unsupported;
+    \item \textbf{citation precision}: the share of citations that support
+    their sentence or are needed for it.
+\end{itemize}
+
+MiniCheck is the judge, at its authors' threshold of 0.5. Simplifications
+of the original measures make the figures lower bounds: a sentence that
+holds two facts, for instance, counts only if one source supports both. The
+protocol also has the author judge twenty sentences without seeing
+MiniCheck's scores. That check of the judge has not been done yet, and only
+three drafts have been scored so far, so the results are preliminary.

@@ -1,0 +1,97 @@
+% ============================================================
+% Appendix D: Supplementary Results
+% Included from main.tex
+% ============================================================
+
+\chapter{Supplementary Results}
+\label{app:supplementary}
+
+Results that informed the system or the method but do not answer a research
+question by themselves.
+
+\section{X-Fact, the First Benchmark}
+\label{sec:results-pilot}
+
+On 13~October the pipeline was run on a 64-claim pilot of X-Fact and on 165
+claims of its Spanish test set, with \texttt{llama3.2:3b}
+(Table~\ref{tab:xfact}). The system was weak and leaned to \textsc{false}.
+Evidence helped a little on the pilot ($+10.9$ points [3.1, 20.3]) and not
+measurably on the Spanish set ($+3.0$ [$-3.0$, 9.1]).
+
+\begin{table}[ht]
+\centering
+\small
+\caption{X-Fact, October 2026.}
+\label{tab:xfact}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \textbf{Claims} & \textbf{Accuracy [95\% CI]} & \textbf{Majority class} \\
+\midrule
+Pilot, English and Spanish & 64 & 29.7\% [18.8, 40.6] & -- \\
+Spanish test set & 165 & 19.4\% [13.3, 25.5] & 30.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The run also showed why another benchmark was needed. Of the 20 claims for
+which it can be decided, 16 cited a source newer than the claim, and the
+fact-checker's own verdict was among the sources of 9 of the 24 English claims.
+A score on old claims searched on today's web partly measures time, not
+verification.
+
+\section{The Models behind Each Stage}
+\label{sec:results-models}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The component in use against its alternatives.}
+\label{tab:components}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Stage} & \textbf{In use} & \textbf{Alternatives} \\
+\midrule
+Topic, 56 articles of the project & Embeddings, untrained: 66\% & 3B model 52\%,
+Claude Sonnet 77\% \\
+\addlinespace
+Topic, public set (SIB-200 \cite{adelani2024sib200}), English / Spanish &
+Embeddings, untrained: 75 / 74\% & The same, trained: 89 / 91\%; Claude Haiku
+88 / 88\% \\
+\addlinespace
+Entities, public set (CoNLL
+\cite{tjongkimsang2003conll,tjongkimsang2002conll}), $F_1$, English / Spanish
+& GLiNER: 0.59 / 0.73 & Fine-tuned XLM-R 0.89 / 0.91; Claude Haiku 0.84 / 0.88 \\
+\addlinespace
+Verifier, annotator's pages & \texttt{llama3.2:3b} & \texttt{qwen3.5:4b}: $-20.3$
+points [$-34.8$, $-5.8$] \\
+\addlinespace
+Reviewer of drafts, planted errors found & \texttt{gemma4:e4b}: 95\% &
+\texttt{llama3.2:3b}: 80\% \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For topics and entities a small model trained for the task would be the better
+trade, once enough articles are labelled. Two such attempts were measured and
+not adopted. A topic classifier trained on a public news set
+\cite{petukhova2023mnds} was right on 30 of 56 articles, against 46 for the one
+in use, by group. And a small model trained on the project's own decisions beat
+none of the three it was meant to replace.
+
+\section{Finding the News}
+\label{sec:results-finding-extra}
+
+\paragraph{Topic against impact.} Over ten rounds of one topic group, the
+default balance ($e = 0.6$) fills the first ten places with stories of the group
+asked for (100 of 100). The price is fewer clearly positive ones among the first
+twenty, 53 in all instead of 62.
+
+\paragraph{Starting from what is trending.} On three of five planned days, a
+round built from public trend signals offered 60 stories in its first twenty
+places. Of these, 19 were worth offering and in none of that day's topic rounds.
+Nothing is decided before the fifth day.
+
+\paragraph{A reader's suggestions.} On the newspaper's own posts, the
+personalised PageRank places related stories higher than the earlier method
+(nDCG@10 $+0.136$ [0.019, 0.261]), but it may follow a reader's topics less well
+(precision of the first ten $-0.070$ [$-0.143$, 0.000]).

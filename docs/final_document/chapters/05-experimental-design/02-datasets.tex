@@ -1,0 +1,82 @@
+\section{Datasets}
+\label{sec:dataset-selection}
+
+FEVER, the most cited benchmark, was discarded because its evidence is a
+closed copy of Wikipedia and its claims are altered sentences, while this
+system searches the open web for real news. Three sets are used instead.
+
+\paragraph{AVeriTeC, the main benchmark.}
+\label{subsec:averitec-design}
+It has real claims, labelled by other people
+\cite{schlichtkrull2023averitec}. Two samples of its 500 development claims
+are used: the first 100 in a fixed random order, 58 of them refuted, and a
+\emph{balanced} sample of 140, 35 of each label (\emph{Supported},
+\emph{Refuted}, \emph{Not Enough Evidence}, \emph{Conflicting}). Always
+giving the same answer scores 58\% on the first and 25\% on the second.
+
+\emph{Nothing from the claim's day on may reach the verifier.} Any page
+that shows a later date is refused, and an audit voids a run that holds a
+single one. The first run was voided and repeated, because 33 of its 480
+sources turned out to be late. To compare models, the sources are fixed
+once, from the benchmark's own pages, and every model reads the same ones.
+
+\paragraph{The custom set, the system's own domain.}
+\label{sec:custom-dataset}
+\label{subsec:custom-size}
+AVeriTeC has no Spanish and no constructive news, so a set of 139 claims
+was built from the outlets the system reads: 109 natural claims (74 in
+English, 35 in Spanish) and 30 altered ones
+(Table~\ref{tab:custom-matrix}). The annotation guide, with its rules for
+independent sources, dates and figures, is in
+Appendix~\ref{app:annotation}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The custom set, by label and topic group.}
+\label{tab:custom-matrix}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \textbf{Society} & \textbf{Science} & \textbf{Environment} &
+\textbf{Culture} & \textbf{Health} & \textbf{Total} \\
+\midrule
+\textsc{true}            & 10 & 23 & 21 & 14 & 23 & 91 \\
+\textsc{partially true}  &  0 &  2 &  2 &  1 &  2 &  7 \\
+\textsc{misleading}      &  1 &  0 &  0 &  0 &  0 &  1 \\
+\textsc{unverified}      &  3 &  2 &  5 &  0 &  0 & 10 \\
+\textsc{false} (altered) & 6 &  6 &  6 &  6 &  6 & 30 \\
+\midrule
+Total                    & 20 & 33 & 34 & 21 & 31 & 139 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\label{subsec:custom-mutations}
+None of the 109 natural claims is \textsc{false}: constructive news tends
+to be true. What it lacks is sources, since 34 of the 109 rest on one
+source or none. A set without false claims cannot test a fact-checker, so
+thirty were made as FEVER and SciFact made theirs
+\cite{thorne2018fever,wadden2020scifact}: one figure, date, name or
+relation of a true claim is replaced by a plausible one. For example, ``more
+than 200,000 new cases of breast cancer a year in Latin America'' became ``more
+than 2~million'', which is about the figure for the whole world. Negations are never used, because they would give the
+answer away \cite{schuster2019debiasing}. These \emph{altered} claims are
+always reported apart.
+
+\label{subsec:custom-review}
+\label{subsec:custom-split}
+\emph{Who labelled it.} The author labelled 31 claims. A model proposed the
+other 108, and the author reviewed each with the proposal in view and kept
+them all. They are a person's labels, but not blind ones. A second, blind
+labelling of fourteen claims is still to be done (Section~\ref{sec:work-plan}).
+For this reason the main result rests on AVeriTeC.
+\emph{How it is used.} The set was split once, before any run: 69 claims to
+choose settings and 70 to report, with all the claims of an article on the
+same side.
+
+\paragraph{X-Fact, the first benchmark.} A pilot of 64 claims and a Spanish
+test of 165 were run on X-Fact \cite{gupta2021xfact} before AVeriTeC
+replaced it. Much of the evidence found for its old claims had been
+published after them, the leak that Glockner and colleagues describe
+\cite{glockner2022missing}. Its results are in
+Appendix~\ref{app:supplementary}.

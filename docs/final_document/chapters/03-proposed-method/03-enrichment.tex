@@ -1,0 +1,23 @@
+\section{Extraction and Enrichment}
+\label{sec:design-enrichment}
+
+A chosen address is turned into clean text by three methods of increasing
+cost (Section~\ref{sec:dev-scraping}) and annotated in its own language:
+
+\begin{itemize}
+    \item \textbf{entities} by GLiNER \cite{zaratiana2024gliner}, with
+    long articles read in chunks, and \textbf{keywords} by YAKE
+    \cite{campos2020yake};
+    \item \textbf{topics}, by comparing the article's BGE-M3 embedding
+    \cite{chen2024bgem3} with a description of each of the 23 topics;
+    \item \textbf{sentiment} by a multilingual XLM-RoBERTa
+    \cite{barbieri2022xlmt}, and readability, objectivity and
+    constructiveness from word lists;
+    \item \textbf{candidate claims}: sentences with the form of a
+    checkable fact, recognised by names, figures, dates and reporting
+    verbs.
+\end{itemize}
+
+The names and topics are what later join a story to others in the graph,
+so an article's full list of entities is stored only once the article has
+checked out.

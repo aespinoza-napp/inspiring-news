@@ -1,0 +1,30 @@
+\section{The Evaluation Harness}
+\label{sec:harness}
+
+The harness runs the same claim check as the application over a labelled
+set and records, for each claim, every query, source, rating and model
+answer. Four of its functions matter here.
+
+\begin{itemize}
+    \item \textbf{Replay.} Different models, or rules, judge the stored
+    evidence of one run, so only the reading changes.
+    \item \textbf{Failures apart.} A claim whose search or model failed is
+    listed, never scored.
+    \item \textbf{Stage attribution.}
+    \label{subsec:harness-attribution}
+    Each wrong verdict is traced to the first stage that explains it:
+    retrieval (the annotator's source was never found), ranking (found but
+    cut), reasoning (read but misjudged) or aggregation.
+    \item \textbf{Abstention.} Besides accuracy, it reports the share of
+    claims given a definitive verdict (\emph{coverage}) and the accuracy on
+    those alone \cite{geifman2017selective}. A verdict that is definitive
+    and wrong is called \emph{confidently wrong}, because it is the one
+    that would mislead a reader.
+\end{itemize}
+
+\paragraph{The stages before the verdict.}
+\label{sec:experiments-pre-verdict}
+A second tool measures discovery, ranking and selection. Candidates were
+labelled \emph{not worth offering}, \emph{worth offering} or \emph{clearly
+positive}, again proposed by a model and reviewed by the author. The
+choices of the 18 blind rounds are the author's own.

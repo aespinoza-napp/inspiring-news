@@ -1,0 +1,17 @@
+\section{Searching for Evidence}
+\label{sec:dev-fact-checking}
+
+The free web search was the least reliable part of the system, and its
+failures were silent. On 25~September, 68 of 69 searches came back empty
+because the engines had limited or blocked the machine, and every claim
+looked like an honest \textsc{unverified}. One cause was the system
+itself: a health check was sending a real search to every engine every
+five seconds, some 17{,}000 a day.
+
+Four changes followed. The health check no longer searches. A failed
+search is reported as a failure, never as a verdict. An answer whose best
+result holds fewer than 35\% of the query's words counts as a failure. And
+the engines were measured one by one, so those that refuse are out of the
+list. The lesson shaped the evaluation: models are compared on
+\emph{stored} evidence, because two live searches of the same claim do not
+return the same pages.

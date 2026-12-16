@@ -1,0 +1,52 @@
+% ============================================================
+% Chapter 6: Results
+% Included from main.tex
+% ============================================================
+
+\chapter{Results to Date}
+\label{ch:results}
+
+Table~\ref{tab:results-glance} gives the answers obtained by
+17~December and what is still being measured. Each section then shows the evidence
+for one question. Secondary results are in
+Appendix~\ref{app:supplementary}.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The results on 17 December 2026.}
+\label{tab:results-glance}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+& \textbf{Answer so far} & \textbf{Main figure} & \textbf{Still open} \\
+\midrule
+RQ1 & The ranking finds stories worth offering. The model does not choose
+like the editor & AUC 0.78 [0.67, 0.87]; $\kappa$ 0.19 [0.04, 0.34] & Four more
+blind rounds; two days of discovery \\
+\addlinespace
+RQ2 & Claims can be checked and their errors traced. The local verifier is
+not reliable on its own & 54\% on 100 benchmark claims, against 58\% for a
+constant answer & A second, blind labelling of the custom set \\
+\addlinespace
+RQ3 & A stronger model helps more than better evidence & Best hosted model
+$+8.6$ points [0.7, 16.4]; annotator's pages $-1.4$ [$-14.3$, 11.4] & The same
+labelling \\
+\addlinespace
+RQ4 & The stages hold together. The drafts need a careful editor & 59 of 59
+articles accounted for; 17 of 35 facts supported in three drafts & Seventeen
+drafts to score; sixteen \textsc{false} articles to read \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\input{chapters/06-results/01-rq1-finding}
+
+\input{chapters/06-results/02-rq2-verifying}
+
+\input{chapters/06-results/03-rq3-person-and-model}
+
+\input{chapters/06-results/04-rq4-pipeline}
+
+\input{chapters/06-results/05-discussion}
+
+\input{chapters/06-results/06-threats-to-validity}

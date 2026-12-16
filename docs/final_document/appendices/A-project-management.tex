@@ -1,0 +1,143 @@
+% ============================================================
+% Appendix A: Project Management
+% Included from main.tex
+%
+% The one place the hours are given. In Table tab:hours the plan adds
+% up to 900 (30 ECTS x 30 h, Art. 62), and so do the hours done (840)
+% and left (60). The hours in the Gantt chart are the Total column,
+% and the 60 left are distributed in Table tab:work-plan. Change one
+% and change the others.
+% ============================================================
+
+\chapter{Project Management}
+\label{app:planning}
+
+\section{Methodology}
+\label{sec:methodology}
+
+The project was developed by one person in short iterations, each of which
+had to leave a system that runs from end to end. From 29~September three
+lines of work advanced side by side: development, evaluation and testing.
+Two rules kept them honest. A task counted as done only when the project's
+automatic checks passed. And design decisions, incidents and experiments
+were written down in the repository with their reasons.
+
+\section{Planning}
+\label{sec:planning}
+
+The thesis is worth 30~ECTS, that is, 900~hours. Table~\ref{tab:hours} compares
+their distribution as planned on 30~September with the present one, and
+Figure~\ref{fig:gantt} shows it in time. Until 17~December the work took 24
+weeks, about 35~hours a week, with none in August. The 60 hours left are some ten
+a week until the defence (Section~\ref{sec:work-plan}). The hours are those assigned
+to each block and reconciled for this report. No time sheet was kept.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Distribution of the 900 hours.}
+\label{tab:hours}
+\begin{tabularx}{\linewidth}{@{}Xlrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{\textbf{17 December}} \\
+\cmidrule(l){4-6}
+\textbf{Block} & \textbf{Dates} & \textbf{Plan} & \textbf{Done} & \textbf{Left} & \textbf{Total} \\
+\midrule
+Foundations: sources, enrichment, first fact-checker and interface & 1 Jun -- 31 Jul & 300 & 300 & 0 & 300 \\
+Pipeline completion: stabilising, testing, audit & 1 Sep -- 28 Sep & 140 & 140 & 0 & 140 \\
+Finding and checking: sources, rounds, ranking, search, verifier & 15 Sep -- 22 Oct & 120 & 120 & 0 & 120 \\
+Data lake, graph and infrastructure & 8 Sep -- 3 Nov & 50 & 40 & 0 & 40 \\
+Writing flow, reader view and universe & 2 Oct -- 14 Dec & 35 & 60 & 0 & 60 \\
+Evaluation and model comparison & 29 Sep -- 9 Jan & 170 & 120 & 25 & 145 \\
+Testing, alongside the rest & 29 Sep -- 12 Jan & 50 & 35 & 5 & 40 \\
+Report and defence & 1 Oct -- 29 Jan & 35 & 25 & 30 & 55 \\
+\midrule
+\textbf{Total} & & \textbf{900} & \textbf{840} & \textbf{60} & \textbf{900} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{ganttchart}[
+    time slot format=isodate,
+    x unit=0.051cm,
+    y unit title=0.75cm,
+    y unit chart=0.62cm,
+    hgrid={*1{draw=black!8}},
+    title/.append style={fill=black!8, draw=black!30},
+    title label font=\footnotesize\bfseries,
+    bar label font=\footnotesize,
+    milestone label font=\footnotesize\itshape,
+    bar/.append style={fill=ganttdone, draw=ganttdone!70!black},
+    bar height=0.55,
+    milestone/.append style={fill=BrickRed, draw=BrickRed!70!black},
+    milestone height=0.5,
+    milestone left shift=-2,
+    milestone right shift=3,
+]{2026-06-01}{2027-01-31}
+\gantttitlecalendar{month=shortname} \\
+\ganttbar{Foundations (300 h)}{2026-06-01}{2026-07-31} \\
+\ganttbar[bar/.append style={fill=ganttpause}]{Holidays (0 h)}{2026-08-01}{2026-08-31} \\
+\ganttbar{Pipeline completion (140 h)}{2026-09-01}{2026-09-28} \\
+\ganttbar{Finding and checking (120 h)}{2026-09-15}{2026-10-22} \\
+\ganttbar{Lake, graph, infrastructure (40 h)}{2026-09-08}{2026-11-03} \\
+\ganttbar{Writing, reader view, universe (60 h)}{2026-10-02}{2026-12-14} \\
+\ganttbar[bar/.append style={fill=ganttplan}]{Evaluation, model comparison (145 h)}{2026-09-29}{2026-12-17}
+\ganttbar[bar/.append style={fill=ganttplan!35}]{}{2026-12-18}{2027-01-09} \\
+\ganttbar[bar/.append style={fill=ganttplan}]{Testing (40 h)}{2026-09-29}{2026-12-17}
+\ganttbar[bar/.append style={fill=ganttplan!35}]{}{2026-12-18}{2027-01-12} \\
+\ganttbar[bar/.append style={fill=ganttextra}]{Report and defence (55 h)}{2026-10-01}{2026-12-17}
+\ganttbar[bar/.append style={fill=ganttextra!35}]{}{2026-12-18}{2027-01-29} \\
+\ganttmilestone{Test claims set apart}{2026-10-19} \\
+\ganttmilestone{AVeriTeC becomes the benchmark}{2026-11-05} \\
+\ganttmilestone{Follow-up report}{2026-12-17} \\
+\ganttmilestone{Defence}{2027-01-26}
+\end{ganttchart}
+\end{adjustbox}
+\caption[The project in time.]{The project in time: building (green), evaluation and
+testing (blue), report and defence (orange). The lighter part of a bar, after
+17~December, is work still to do.}
+\label{fig:gantt}
+\end{figure}
+
+\section{Resources and Cost}
+\label{sec:budget}
+
+The cost of the project is its 900~hours of work. All the software and models
+are open and free of licence, the computers were already owned, and the hosted
+models were used within a provider's free plan. The virtual machine designed
+for production would cost about 115~USD a month. It was never started.
+
+\section{Risks}
+\label{sec:risks}
+
+Table~\ref{tab:risks} lists the risks that did occur.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Risks that occurred, and the answer to each.}
+\label{tab:risks}
+\begin{tabularx}{\linewidth}{@{}p{4.6cm}X@{}}
+\toprule
+\textbf{Risk} & \textbf{Answer} \\
+\midrule
+Search engines refuse the machine & Engines measured one by one; a failed
+search reported as such; models compared on stored evidence \\
+\addlinespace
+The model is too slow without a graphics card & One call at a time with longer
+limits; a hosted model first in the application \\
+\addlinespace
+Labelling takes too long & A model proposed labels and the author reviewed
+them; the main result moved to AVeriTeC \\
+\addlinespace
+No false claims among good news & Thirty made by changing one detail,
+reported apart \\
+\addlinespace
+The scope grows faster than the results & New features limited from 14~October;
+what is only shown is listed apart (Table~\ref{tab:scope}) \\
+\bottomrule
+\end{tabularx}
+\end{table}

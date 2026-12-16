@@ -1,0 +1,44 @@
+% ============================================================
+% Chapter 8: State of the Work and Plan
+%   Section: Known Limits and Work beyond the Thesis
+% Included from chapters/08-state-and-plan/state-and-plan.tex
+% ============================================================
+
+\section{Known Limits and Work beyond the Thesis}
+\label{sec:limitations}
+\label{sec:future-work}
+
+Besides the threats of Section~\ref{sec:threats}, the system has limits that the
+remaining weeks will not change.
+
+\begin{itemize}
+    \item \textbf{The worst claim decides.} One \textsc{unverified} claim
+    outweighs any number of true ones in the article's verdict.
+    \item \textbf{Free search is fragile.} Engines can refuse the machine at
+    any time. Failures are reported, not prevented.
+    \item \textbf{Right subject, wrong claim.} The gate cuts a page about
+    something else, but not a page about the same subject that says something
+    different.
+    \item \textbf{Values set by reasoning.} Most thresholds and weights were
+    set by hand and only some were checked against labels.
+    \item \textbf{Not tested with users.} Apart from the author, no journalist
+    has worked with the system and no reader was observed using it.
+\end{itemize}
+
+Four lines of work are left for after the thesis.
+
+\begin{enumerate}
+    \item \textbf{Verify the whole, not only its parts.} Replace one stage at a
+    time with its correct output and see which replacement removes the error. Then
+    follow the newspaper's own posts for some weeks, labelled blind by two people.
+    \item \textbf{A better verifier.} A local 9B model already catches most of
+    the altered claims. Further on, a deterministic verifier trained on
+    checked claims, in the manner of joint-embedding models
+    \cite{lecun2022path,assran2023ijepa}, would be faster.
+    \item \textbf{Better searches.} Ask questions about a claim before
+    searching, as the best AVeriTeC systems do
+    \cite{schlichtkrull2024sharedtask}, and add a search engine with a key as
+    a fallback, measuring what it recovers and what it costs.
+    \item \textbf{Operation.} Respect \texttt{robots.txt}, and make the first
+    real deployment.
+\end{enumerate}

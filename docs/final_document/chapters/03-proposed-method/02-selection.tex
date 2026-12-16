@@ -1,0 +1,39 @@
+\section{Finding and Choosing the News}
+\label{sec:design-selection}
+
+Analysing an article costs about three minutes on a processor without a
+graphics card, so the system does not analyse everything it finds. A
+\emph{round} reads the sources of up to three of the five topic groups
+(society, science, environment, culture and health, 23 topics in all),
+ranks what it finds and waits for a choice of at most twenty articles.
+
+\paragraph{The mission screen.} Topic keywords say nothing about tone, so
+a Culture round listed election polls beside a free music school. The
+screen leaves out a candidate that is not an article (a podcast, a quiz, a
+promotion), whose headline reports a death, or whose title and summary
+lie nearer, in the embedding space, to one of nine descriptions of what
+the newspaper never covers (politics, crime, war, celebrity and so on)
+than to any of its topics. The margin, 0.04, was set by reading 527 live
+candidates.
+
+\paragraph{The ranking.} Each candidate is scored in $[0,1]$ from its
+title and summary, without fetching its page or calling a language model:
+\[
+  s = 0.6\,(1-e)\cdot\textit{impact} + 0.6\,e\cdot\textit{topic}
+      + 0.25\cdot\textit{record} + 0.15\cdot\textit{reliability}.
+\]
+Here \textit{impact} is how much nearer the candidate lies to a
+description of positive impact than to the nearest off-mission one;
+\textit{topic} is its fit to the groups asked for; \textit{record} is the
+share of its source's recent items that pass the screen;
+\textit{reliability} is the source's rating; and $e$, 0.6 by default, is
+the editor's own balance between topic and impact. The weights were set by
+reasoning and then checked on labelled candidates, not fitted to them. A
+story that several outlets carry is offered once.
+
+\paragraph{The choice.} The editor ticks at most twenty of the candidates
+shown. On request, a language model scores each one from 0 to 10 against a
+written definition of positive impact, and its picks arrive ticked, with a
+reason, for the editor to change. A round can also be chosen \emph{blind}:
+the editor chooses first and the model afterwards, so that their
+agreement can be measured without one influencing the other.

@@ -1,0 +1,28 @@
+\section{Writing and Publishing}
+\label{sec:design-writing}
+
+From an article that checked out, a person can ask for a new one. The flow
+has four steps, and the text can go back from any of them.
+
+\begin{enumerate}
+    \item \textbf{Draft.} The model receives the checked claims and the
+    sources as a numbered list. It must state nothing else and cite a
+    source after every fact. An invented source, a missing citation or a
+    figure that no source contains is marked by rules, not by a model.
+    \item \textbf{Check.} MiniCheck \cite{tang2024minicheck} scores every
+    cited sentence against the source it cites. Unsupported and uncited
+    sentences are listed for the editor.
+    \item \textbf{Review.} A second model scores the draft on nine
+    metrics, from grammar to fairness, each with a quoted passage, and
+    proposes corrections. A correction that adds a figure or drops a
+    citation is refused.
+    \item \textbf{Approval.} Only a person can approve a draft, and only
+    after its check has run. The published page states that the text was
+    written with AI, which model wrote it and which sources it cites.
+\end{enumerate}
+
+Each article is therefore checked twice: the source article against the
+open web, and the new one against its own sources. Once published, the
+story is enriched like any article and joined in the graph to the article
+it came from. It never enters the store that is searched for evidence,
+where it would end up confirming itself.

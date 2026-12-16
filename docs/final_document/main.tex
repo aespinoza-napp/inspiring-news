@@ -9,23 +9,22 @@
 %     B and D), mandatory abstract, mandatory sustainability and
 %     ethics analysis, recommended chapter list.
 %   - Art. 61: every document of an MDS thesis is in English.
-%   - Art. 62: 30 ECTS x 30 h = 900 h, the budget of docs/roadmap.md.
+%   - Art. 62: 30 ECTS x 30 h = 900 h, distributed in Appendix A.
 %   - Art. 65: the sustainability and ethics report is carried out
 %     through the gender competence (inclusive language; ethics,
 %     equity and bias in data management and analysis).
 %
-% Planning, methodology and the Gantt chart follow docs/roadmap.md.
-% Every \pending{} block says what goes there and which document of
-% the repository it is written from; set \showpendingfalse to hide
-% them all when compiling a clean draft.
+% Condensed on 16 December 2026: the body keeps the architecture, its
+% evaluation and the results; how the project was run (methodology,
+% planning, risks, resources) is Appendix A, and secondary results are
+% Appendix D. The long version, 200 pages, is in the repository's
+% history at commit d196cbd.
 %
 % Layout: this file holds the preamble and the order of the parts.
 %   frontmatter/   cover, abstract, acknowledgements, acronyms
 %   chapters/NN-topic/topic.tex          one folder per chapter
-%   chapters/NN-topic/NN-section.tex     a section with no subsections
-%   chapters/NN-topic/NN-section/        a section with subsections:
-%       section.tex                      its heading and \input list
-%       NN-subsection.tex                one file per subsection
+%   chapters/NN-topic/NN-section.tex     one file per section, its
+%                                        subsections inside it
 %   appendices/    one file per appendix
 %   references.bib
 % Every \input path is relative to this directory.
@@ -113,7 +112,12 @@
 % ============================================================
 \newcommand{\thesistitle}{Automating the Newsroom: An End-to-End Pipeline for Finding, Fact-Checking and Writing Constructive News}                         % (a)
 \newcommand{\thesisauthor}{Adria Espinoza}                         % (b)
-\newcommand{\defencedate}{17 December 2026}                        % (c)
+% This version is the follow-up report (FIB's progress review milestone).
+% For the final report: remove the \reportkind line from the cover and
+% give the defence its exact date.
+\newcommand{\reportkind}{Follow-up report}
+\newcommand{\reportdate}{17 December 2026}
+\newcommand{\defencedate}{26--29 January 2027 (planned)}           % (c)
 \newcommand{\thesisdirector}{Pere Barlet-Ros}                      % (d)
 \newcommand{\directoraffiliation}{Department of Computer Architecture (DAC), UPC}
 % (d) One line per co-director, same format; a ponent (modalities B
@@ -137,7 +141,8 @@
 
 \pagenumbering{roman}
 \input{frontmatter/abstract}
-\input{frontmatter/acknowledgements}
+% Optional: write it in the file, then uncomment.
+% \input{frontmatter/acknowledgements}
 
 \tableofcontents
 \listoffigures
@@ -149,18 +154,19 @@
 \pagenumbering{arabic}
 
 % ---------- Chapters ----------
-% One folder per chapter (chapters/NN-topic/topic.tex). In it, a
-% section is one file, or - when it has subsections - a folder
-% holding the section file and one file per subsection.
+% One folder per chapter (chapters/NN-topic/topic.tex), one file per
+% section.
 \input{chapters/01-introduction/introduction}
 \input{chapters/02-state-of-the-art/state-of-the-art}
-\input{chapters/03-project-management/project-management}
-\input{chapters/04-proposed-method/proposed-method}
-\input{chapters/05-development/development}
-\input{chapters/06-experimental-design/experimental-design}
-\input{chapters/07-results/results}
-\input{chapters/08-sustainability-ethics/sustainability-ethics}
-\input{chapters/09-conclusions/conclusions}
+\input{chapters/03-proposed-method/proposed-method}
+\input{chapters/04-development/development}
+\input{chapters/05-experimental-design/experimental-design}
+\input{chapters/06-results/results}
+\input{chapters/07-sustainability-ethics/sustainability-ethics}
+% The follow-up report ends with the state of the work and the plan.
+% For the final report, swap it for chapters/08-conclusions/conclusions
+% (drafted on 16 December; bring its figures up to date first).
+\input{chapters/08-state-and-plan/state-and-plan}
 
 % ---------- References ----------
 \cleardoublepage
@@ -172,9 +178,10 @@
 % ---------- Appendices ----------
 \appendix
 
-\input{appendices/A-detailed-planning}
+\input{appendices/A-project-management}
 \input{appendices/B-news-source-catalogue}
 \input{appendices/C-annotation-guide}
-\input{appendices/D-reproducibility}
+\input{appendices/D-supplementary-results}
+\input{appendices/E-reproducibility}
 
 \end{document}

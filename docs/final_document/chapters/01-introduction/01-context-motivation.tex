@@ -1,0 +1,36 @@
+\section{Context and Motivation}
+\label{sec:context}
+\label{sec:motivation}
+
+False news travels faster and further than true news
+\cite{vosoughi2018spread}, while fact-checking is still mostly manual
+\cite{graves2016rise}. Readers attend more to negative news than to
+positive news \cite{soroka2015negativity}, and a supply shaped by that
+reaction can leave them informed but discouraged. \emph{Constructive
+journalism} answers by reporting problems together with the responses to
+them \cite{mcintyre2017constructive}. At the same time, language models
+have widened what a newsroom can automate, from filling templates to tasks
+that need reading: monitoring sources, summarising, drafting and checking
+\cite{diakopoulos2019automating,simon2024ainews}.
+
+This thesis starts from a real newsroom. Inspiring News is a small site
+of constructive news that publishes about one story every weekday (205 of
+its 206 posts since February 2025), and every story is found, checked and
+written by hand. The thesis is a \emph{proof of concept} of automating
+that repetitive work, from the sources to a checked draft, while a person
+keeps the decisions. Three ideas shape it.
+
+\begin{itemize}
+    \item \textbf{Check before publishing.} A fact-check usually arrives
+    after a story has circulated. Here verification is a step of the flow
+    that prepares the news, so every article carries a verdict per claim
+    with its evidence.
+    \item \textbf{Fail towards caution.} A verifier that is sometimes
+    confidently wrong is worse than none. The system prefers ``not
+    verified'' to a verdict it cannot ground, and reports a failed search
+    as a failure, not as a verdict.
+    \item \textbf{Low cost.} The evidence for this week's story is on the
+    open web or nowhere, so the system searches it through a self-hosted
+    engine and runs open-weight models, on a laptop or one small server. A
+    small newsroom can run it and reproduce the results.
+\end{itemize}

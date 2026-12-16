@@ -1,72 +1,47 @@
 % ============================================================
-% Abstract
+% Abstract (mandatory, Art. 12)
 % Included from main.tex
-% Rewritten on 7 December 2026 for the proof-of-concept framing: the
-% method and the cohesion of the pipeline first, then the figures of
-% Chapter 7 (AVeriTeC on 140 claims, the writing evaluation).
 % ============================================================
 
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
-% Mandatory (Art. 12). MDS requires it in English only (Art. 61);
-% the trilingual abstract of Arts. 22, 28, 34 and 39 is for other
-% degrees.
 
-A newsroom of constructive news has to find, among many sources, the
-few stories worth offering on the topics it covers, check their claims,
-and write them up. Working with a small constructive newspaper,
-Inspiring News, which publishes on weekdays, mostly one story a day from
-Monday to Friday, and does those three jobs by hand for every story,
-this thesis builds a proof of concept of an automated
-newsroom that does the three as one pipeline, in English and Spanish,
-with open-weight models run locally or on a free hosted plan and no paid
-service. Discovery reads up to three topic groups from a catalogue of 65
-sources, screens out what the publication never covers and ranks the
-candidates; an editor or a language model chooses at most twenty. Each
-chosen article is extracted, enriched and admitted or rejected; two to
-four checkable claims are searched on the open web through a
-self-hosted metasearch engine, the evidence is ranked behind a gate
-that cuts off-target sources, and a language model gives a verdict that
-must cite and quote them. An article that checks out can be written up
-as a new draft from its sources, and the draft is checked again,
-sentence by sentence, against the sources it cites. Once a person has
-reviewed, approved and published a story, the published text is itself
-enriched --- its topics and the names it mentions --- and inserted into
-a Neo4j graph, from which the readers' three-dimensional news universe
-is drawn. Every record is kept in a data lake of raw, processed and
-exploitation zones, with its lineage.
+\emph{This is the follow-up report of the thesis, with the state of the work on
+17~December 2026.}
 
-The contribution is the method of evaluating such a pipeline at the
-sizes one researcher can label, and the evidence that its stages hold
-together. Four research questions follow a newsroom's sequence ---
-finding and choosing, verifying, the verdict itself compared with
-people's, and the joined pipeline --- and each measurement's question,
-metric, sample and rule were written before it was run; conditions are
-compared on the same items, readers on the same fixed evidence, and
-every figure carries a bootstrap interval, a baseline and its
-provenance. AVeriTeC, with people's labels and a gate against evidence
-from the claim's day on, is the main benchmark; a custom set of 139
-claims from constructive news, with labels reviewed by the author, is
-the domain's development set.
+A newsroom of constructive news has to find, among many sources, the few
+stories worth offering, check their claims and write them up. Inspiring
+News, a small newspaper that publishes about one story every weekday,
+does those three jobs by hand. This thesis builds a proof of concept that
+automates them as one pipeline, in English and Spanish, with open-weight
+models and no paid service. The pipeline reads up to three topic groups
+from 65 sources and ranks what it finds; an editor or a language model
+chooses what to analyse; two to four claims per article are searched on
+the open web and judged by a model that must cite and quote its sources;
+and an article that checks out can be written up as a draft, which is
+checked again against those sources before a person publishes it.
 
-The joined pipeline holds: a check of every record in the lake found no
-error, and every article sent from a discovery round was followed
-through every stage, each one that stopped accounted for; the one joint
-found broken, a draft whose citations no later stage could read, was
-found by the writing evaluation and fixed. The local 3-billion-parameter
-verifier cannot be told apart from always answering \emph{Refuted} on
-AVeriTeC (30.7\% [22.9, 38.6] against 25.0\% on 140 balanced claims);
-larger hosted models reading the same sources do better, the best by
-8.6 points [0.7, 16.4], at the price of sending every claim off the
-machine. The first 40 of those claims had shown a different leader and a
-lead more than twice as large, which is why the method, not any one figure, is
-what the thesis offers. On constructive news the search found evidence
-as useful to the verifier as an annotator's own, so the reader, not the
-evidence, is the first limit. An editor and the model chose the same
-stories only a little more often than chance ($\kappa = 0.19$ [0.04,
-0.34]). \pending{one sentence on the writing evaluation: the share of a draft's facts its own sources support (FActScore) and its citation recall and precision (ALCE) on the 20 drafts, with their intervals; from \texttt{backend/data/evaluation/experiments/writing/result.json}.} The time a journalist would save was not
-measured.
+The contribution is a method for evaluating such a pipeline at the sizes
+one researcher can label, and the evidence that its stages hold together.
+Every comparison is made on the same items, with its rule written before
+the run, a trivial baseline and a bootstrap interval.
+
+The pipeline is built and runs from end to end. In the results to date, no error
+was found in the lineage of 1{,}564 records, and all 59 articles sent to analysis
+were accounted for at every stage. The ranking separates stories worth offering
+with an AUC of 0.78 [0.67, 0.87], but a model chooses only slightly more like the
+editor than chance would ($\kappa = 0.19$ [0.04, 0.34]). On 140 balanced claims of
+AVeriTeC the local 3-billion-parameter verifier cannot be told apart from always
+answering \emph{Refuted} (30.7\% [22.9, 38.6] against 25.0\%); the best hosted
+model, reading the same sources, gains 8.6 points [0.7, 16.4]. On constructive news
+the pipeline's own search served the verifier as well as an annotator's sources
+did, so the model that reads, not the search, is the first limit.
+
+Of the 900 hours of the thesis, 60 remain. They go to the evaluation of the written
+drafts, of which only three of twenty are scored (17 of 35 facts supported by their
+sources), to smaller checks of the other results, and to the final report and its
+defence, planned for late January 2027.
 
 \textbf{Keywords:} automated newsroom, automated fact-checking,
 open-domain retrieval, large language models, constructive journalism,
-evaluation methodology, pipeline cohesion.
+evaluation methodology.

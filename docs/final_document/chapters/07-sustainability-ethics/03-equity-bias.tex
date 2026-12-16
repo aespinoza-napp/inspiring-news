@@ -1,0 +1,52 @@
+\section{Equity and Bias}
+\label{sec:bias}
+
+Table~\ref{tab:bias} lists the biases found in the data and the processes,
+and what was done about each.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Biases found, and the action taken.}
+\label{tab:bias}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+\textbf{Where} & \textbf{Bias} & \textbf{Action} \\
+\midrule
+Sources & Mostly European and North American outlets; local media are
+missing & Unrated sites are shown as unrated, not as bad \\
+\addlinespace
+Languages & Fewer Spanish sources (23 of 65), and a claim selector less
+precise in Spanish (52\% against 70\%) & Separate word lists and results for
+each language. The same story had scored 0.88 for constructiveness in
+English and 0 in Spanish \\
+\addlinespace
+Labels & One annotator, and proposals by a model & Rules written before
+labelling; every proposal marked and reviewed; the main result on other
+people's labels \\
+\addlinespace
+Screen and ranking & They apply one view of what is constructive, which leaves
+out protests and labour disputes & The candidates left out are listed with
+the reason \\
+\addlinespace
+Models & The verifier leaned to \textsc{false}; the sentiment model reads a
+problem being solved as negative & One source asked at a time; sentiment kept
+out of the screen \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Critical analysis.} Three biases can still change what a reader
+sees. The screen and the ranking decide what an editor is offered, so one
+view of ``constructive'' is applied at scale before a person looks. The
+evidence favours well-known Western outlets, so a project reported only by
+local media is more likely to come back \textsc{unverified}, which reads as
+less trustworthy although it describes the evidence and not the claim. And
+Spanish-language news is served less well than English.
+
+\paragraph{Inclusive language.}
+\label{subsec:inclusive-language}
+People are named by their role, and neutral forms are used when a person's
+gender is not known or not relevant. Examples come from the system's data and
+illustrate a mechanism, not a group of people. Figures do not rely on colour
+alone.

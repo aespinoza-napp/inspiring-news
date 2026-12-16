@@ -1,0 +1,97 @@
+\section{Architecture}
+\label{sec:architecture}
+
+The system is a set of services run together by Docker Compose
+(Figure~\ref{fig:architecture}). The \textbf{backend} holds all the
+business logic. The \textbf{inference service} serves three transformer
+models and knows nothing about news; keeping it apart lets the backend run
+in about 230~MiB while the models take 3.6~GiB. \textbf{SearXNG} is a
+self-hosted metasearch engine, and the \textbf{language model} sits behind
+an OpenAI-compatible interface, so a local model and a hosted one are
+exchanged by configuration alone.
+
+\begin{figure}[ht]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+    node distance=9mm and 12mm,
+    svc/.style={draw, rounded corners=2pt, align=center, font=\footnotesize,
+                minimum height=9mm, text width=3.5cm, fill=ganttplan!15},
+    ext/.style={svc, fill=black!6},
+    db/.style={svc, fill=ganttdone!25},
+    arr/.style={-{Stealth[length=2mm]}, thick},
+    lbl/.style={font=\scriptsize\itshape, fill=white, inner sep=1pt},
+]
+\node[svc] (fe) {Frontend\\Next.js};
+\node[svc, right=of fe, text width=4.2cm, minimum height=16mm] (be)
+    {Backend (FastAPI)\\selection, extraction, fact-checking,
+     writing, storage};
+\node[svc, right=of be] (inf) {Inference service\\GLiNER, XLM-R, BGE-M3};
+\node[ext, below=of be, xshift=-2.5cm] (sx) {SearXNG\\web and academic engines};
+\node[ext, below=of be, xshift=1.8cm, text width=2.8cm] (llm) {Language model\\local or hosted};
+\node[db, below=of inf, xshift=4mm, text width=2.6cm] (neo) {Neo4j\\graph};
+\node[db, above=of be, xshift=-2.2cm] (lake) {Data lake\\three layers};
+\node[db, above=of be, xshift=2.2cm] (qd) {Qdrant\\vectors};
+\node[ext, left=of sx] (web) {Open web and\\configured sources};
+
+\draw[arr] (fe) -- node[lbl, above]{HTTP} (be);
+\draw[arr] (be) -- node[lbl, above]{HTTP} (inf);
+\draw[arr] (be) -- (sx);
+\draw[arr] (be) -- (llm);
+\draw[arr] (be) -- (neo);
+\draw[arr] (be) -- (lake);
+\draw[arr] (be) -- (qd);
+\draw[arr] (sx) -- (web);
+\draw[arr] ([yshift=-7mm]be.west) -| node[lbl, pos=0.25, below]{reads} (web.north);
+\end{tikzpicture}
+\end{adjustbox}
+\caption[The services of the system.]{The services. Every arrow from the backend to an external service
+passes through that service's concurrency limit.}
+\label{fig:architecture}
+\end{figure}
+
+\paragraph{Three stores.}
+\label{sec:data-architecture}
+The \textbf{data lake} is the record. Following the zone architecture of
+data lakes \cite{ravat2019datalakes,giebler2020zone}, its \emph{raw} layer
+keeps the article as extracted, its \emph{processed} layer the enriched
+article with its full fact-check, rejected evidence included, and its
+\emph{exploitation} layer one record ready to serve. Every record carries
+its lineage: the run, its parent record, a hash of the text, and the
+versions of the code and the models. The \textbf{vector store} holds one
+embedding per analysed article, to detect duplicates and to search the
+system's own corpus. The \textbf{graph} joins articles, sources, entities,
+topics, claims, verdicts and evidence (Figure~\ref{fig:graph-schema}). It
+is a view that can be rebuilt from the lake at any time.
+
+\begin{figure}[ht]
+\centering
+\begin{adjustbox}{max width=0.86\linewidth}
+\begin{tikzpicture}[
+    n/.style={draw, rounded corners=6pt, font=\footnotesize, fill=ganttplan!15,
+              minimum width=20mm, minimum height=7mm},
+    arr/.style={-{Stealth[length=2mm]}, thick},
+    lbl/.style={font=\scriptsize\ttfamily, fill=white, inner sep=1.5pt},
+]
+\node[n] (top) at (0, 1.9)  {Topic};
+\node[n] (art) at (0, 0)    {Article};
+\node[n] (src) at (6, 0)    {Source};
+\node[n] (ent) at (-6, 0)   {Entity};
+\node[n] (cl)  at (0, -2.1) {Claim};
+\node[n] (ver) at (-3.5, -3.9) {Verdict};
+\node[n] (ev)  at (3.5, -3.9)  {Evidence};
+\draw[arr] (art) -- node[lbl]{ABOUT} (top);
+\draw[arr] (art) -- node[lbl]{PUBLISHED\_BY} (src);
+\draw[arr] (art) -- node[lbl]{MENTIONS} (ent);
+\draw[arr] (art) -- node[lbl]{CONTAINS\_CLAIM} (cl);
+\draw[arr] (cl) -- node[lbl]{HAS\_VERDICT} (ver);
+\draw[arr] (cl) -- node[lbl]{CHECKED\_AGAINST} (ev);
+\draw[arr] (cl) -| node[lbl, pos=0.25]{MENTIONS} (ent);
+\draw[arr] (ev) -| node[lbl, pos=0.75]{PUBLISHED\_BY} (src);
+\draw[arr] ([xshift=-5mm]art.north) to[out=115, in=160, looseness=5] node[lbl, above left, pos=0.45]{WRITTEN\_FROM} ([yshift=2mm]art.west);
+\end{tikzpicture}
+\end{adjustbox}
+\caption[The graph schema.]{The graph schema. A published story is an article joined by
+\texttt{WRITTEN\_FROM} to the analysed article it came from.}
+\label{fig:graph-schema}
+\end{figure}

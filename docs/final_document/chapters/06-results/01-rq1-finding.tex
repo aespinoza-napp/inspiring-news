@@ -1,0 +1,66 @@
+\section{RQ1: Finding and Choosing}
+\label{sec:results-rq1}
+
+\paragraph{Asking for topics saves reading.} Discovery was measured on
+three days (20~October, 1 and 2~December) against reading every source for
+every topic. One topic group needed 12 to 34\% of the links, and a pair of
+groups 37 to 68\%.
+
+\paragraph{The ranking finds what is worth offering.} On 117 candidates
+labelled before any score existed, 86 of which pass the screen, the score
+separates stories worth offering from the rest with an AUC of 0.778
+(Table~\ref{tab:ranking-auc}). In one round over two groups, the first
+twenty places held 8 stories not worth offering in the sources' own order,
+and 1 once ranked. Two intuitions failed. The newest stories are the worst,
+because breaking news is mostly politics, and a source's reliability says
+nothing about whether its story is constructive.
+
+\begin{table}[ht]
+\centering
+\small
+\caption[How well each signal separates stories worth offering.]{How well each signal separates stories worth offering (AUC, 0.5
+is chance; 86 candidates).}
+\label{tab:ranking-auc}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Signal} & \textbf{AUC [95\% CI]} \\
+\midrule
+The ranking's score & 0.778 [0.673, 0.868] \\
+\quad the story alone & 0.753 [0.647, 0.850] \\
+\quad the source's record in the round & 0.684 [0.556, 0.797] \\
+\quad the source's reliability & 0.486 [0.356, 0.605] \\
+Newest first & 0.301 [0.195, 0.416] \\
+Asking \texttt{llama3.2:3b} for a score & 0.650 [0.533, 0.759] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The model does not choose like the editor.} In 18 blind rounds
+the editor chose first, and \texttt{gpt-oss-120b} then chose from the same
+candidates (Table~\ref{tab:selection-blind}). They agree more than chance
+would, but not by much. With a single editor, there is no way to know how
+far two editors would agree, which is the ceiling a model should be read
+against.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The model's choice against the editor's, 18 blind rounds.}
+\label{tab:selection-blind}
+\begin{tabular}{@{}lc@{}}
+\toprule
+& \textbf{Mean [95\% CI]} \\
+\midrule
+The model's picks the editor also chose (precision) & 0.29 [0.17, 0.41] \\
+The editor's picks the model also chose (recall) & 0.42 [0.24, 0.60] \\
+Agreement beyond chance (Cohen's $\kappa$) & 0.19 [0.04, 0.34] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Answer so far.} The retriever simplifies the search: the editor reads a
+fraction of the links, and the first places hold few stories that are not
+worth offering. The final choice remains the editor's. The editor has already
+decided four more blind rounds, on which the model has not been run yet. They will
+take the comparison from 18 rounds to 22, and will show whether the model chooses
+better once it has seen the editor's earlier choices.

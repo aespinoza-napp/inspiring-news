@@ -1,0 +1,54 @@
+\section{Questions and Metrics}
+\label{sec:rq-metrics}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{What answers each research question.}
+\label{tab:rq-metrics}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+& \textbf{Measure} & \textbf{Data} \\
+\midrule
+RQ1 & Sources and links read against reading everything; AUC of the
+ranking; precision, recall and Cohen's $\kappa$ of the model's choice
+against the editor's & Live rounds labelled worth offering or not; 18 blind
+rounds \\
+\addlinespace
+RQ2 & Accuracy, macro-$F_1$ and $\kappa$ of the verdicts; the share of
+claims decided; the stage each error comes from & AVeriTeC; the custom
+set \\
+\addlinespace
+RQ3 & Each model paired with the pipeline's own on the same claims and the
+same sources; one model with no evidence, its own search and the
+annotator's pages & AVeriTeC, 140 balanced claims; the custom set's test
+half \\
+\addlinespace
+RQ4 & Lineage errors; every article followed through every stage; supported
+facts and citations of the drafts; what still needs a person & The data
+lake; 59 articles; the drafts \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Four rules} hold for every result.
+
+\begin{enumerate}
+    \item \textbf{Criteria before data.} The question, metric, sample and
+    decision rule are written down before the first run. A change is
+    adopted only when its rule says so.
+    \item \textbf{Held-out data.} Settings are chosen on one half of the
+    custom set and reported on the other, with one exception stated in
+    Section~\ref{sec:threats}. AVeriTeC is never tuned on.
+    \item \textbf{A trivial baseline.} Every accuracy is shown beside the
+    same constant answer to every claim.
+    \item \textbf{Uncertainty.} Figures carry a 95\% bootstrap interval
+    \cite{efron1993bootstrap} in brackets (10{,}000 resamples for the
+    verdicts). Two systems are compared claim by claim on the same claims,
+    and a difference counts only if its whole interval lies on one side of
+    zero.
+\end{enumerate}
+
+Cohen's $\kappa$ \cite{cohen1960coefficient} measures agreement beyond
+chance: 0 is what chance gives and 1 is full agreement. The fourth rule sets the limits of this work: with 140 claims, an accuracy
+is known to within about eight points.

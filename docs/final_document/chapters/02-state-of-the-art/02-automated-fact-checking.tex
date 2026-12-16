@@ -1,0 +1,76 @@
+\section{Automated Fact-Checking}
+\label{sec:afc}
+
+The field describes fact-checking as a pipeline: claim detection, evidence
+retrieval, verdict prediction and justification \cite{guo2022survey}. The
+method of this thesis follows the same four steps.
+
+\paragraph{Where the evidence comes from.} In the \emph{closed} setting it
+is a fixed corpus. FEVER, the most influential dataset, altered sentences
+of Wikipedia and takes its evidence from the same Wikipedia
+\cite{thorne2018fever}. In the \emph{open} setting it is sought on the web.
+MultiFC and X-Fact store search snippets
+\cite{augenstein2019multifc,gupta2021xfact}, and AVeriTeC restricts the
+evidence to documents that existed before the claim
+\cite{schlichtkrull2023averitec}. Constructive news needs the open
+setting, because no corpus holds its evidence.
+
+\paragraph{Two problems of open retrieval.} Glockner and colleagues showed
+that much of the evidence in such datasets is \emph{leaked}: it was
+published after the claim, often by the fact-checkers themselves. They
+also showed that the evidence which would contradict a claim often does
+not exist. Of 75 false claims they traced, professionals refuted only 20
+with a source that states something incompatible
+\cite{glockner2022missing}. Two rules of this work follow. Later evidence
+is refused or flagged in the evaluation, and a claim that nothing supports
+is \textsc{unverified}, not \textsc{false}.
+
+\paragraph{Language models as verifiers.} Retrieval-augmented generation
+conditions a model on retrieved documents \cite{lewis2020rag}, but models
+hallucinate \cite{ji2023hallucination} and report poorly calibrated
+confidence \cite{guo2017calibration}. Citation makes their grounding
+checkable \cite{gao2023alce}, and FActScore checks a text fact by fact
+\cite{min2023factscore}. MiniCheck, a model of 770 million parameters
+trained only to decide whether a document supports a sentence, comes close
+to GPT-4 on that task at a fraction of its cost, but it has no class for a
+contradiction \cite{tang2024minicheck}. Complete fact-checking agents such
+as DEFAME plan their own searches and rest on large hosted models
+\cite{braun2025defame,quelle2024perils}.
+
+\paragraph{Deciding what to search.} A claim's sentence is rarely a good
+query. The systems that led AVeriTeC's shared task first ask questions
+about the claim \cite{schlichtkrull2024sharedtask,rothermel2024infact,
+yoon2024hero}. Others split it into parts \cite{pan2023programfc}, which
+helps a weak verifier only up to a point \cite{hu2025decomposition}, or
+rewrite it so that it stands alone
+\cite{choi2021decontextualization,gunjal2024molecular}. The pipeline
+builds its queries from the sentence's own words and measures the
+alternatives (Section~\ref{sec:results-rq2}).
+
+\paragraph{Benchmarks.} Table~\ref{tab:sota-benchmarks} lists those
+closest to this work. Every benchmark with real claims takes them from
+fact-checking organisations, so most are political, and none is drawn from
+constructive news.
+\label{sec:sota-benchmarks}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Benchmarks for fact verification relevant to this work.}
+\label{tab:sota-benchmarks}
+\begin{tabularx}{\linewidth}{@{}lrXXr@{}}
+\toprule
+\textbf{Benchmark} & \textbf{Claims} & \textbf{Claims from} &
+\textbf{Evidence} & \textbf{Labels} \\
+\midrule
+FEVER \cite{thorne2018fever} & 185,445 & Altered Wikipedia sentences &
+Wikipedia (closed) & 3 \\
+SciFact \cite{wadden2020scifact} & 1.4k & Citation sentences &
+Scientific abstracts (closed) & 3 \\
+X-Fact \cite{gupta2021xfact} & 31,189 & Fact-checkers, 25 languages &
+Search snippets & 7 \\
+AVeriTeC \cite{schlichtkrull2023averitec} & 4,568 & Fact-checkers, English
+& Web pages from before the claim & 4 \\
+\bottomrule
+\end{tabularx}
+\end{table}

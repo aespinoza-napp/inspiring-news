@@ -1,0 +1,78 @@
+\section{RQ2: Verifying the Claims}
+\label{sec:results-rq2}
+\label{sec:results-averitec}
+
+\paragraph{On people's labels, the local verifier matches a constant
+answer.} On the first 100 AVeriTeC claims, \texttt{llama3.2:3b} is right on
+54.0\% (Table~\ref{tab:averitec-100}), where always answering
+\emph{Refuted} gives 58.0\%. The evidence does change what the model says:
+without it, it calls 87 of the 100 claims refuted, and with it its verdicts
+agree with people beyond chance. It is informative, but not enough to be
+right more often than the constant answer.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{The local verifier on the first 100 AVeriTeC claims.}
+\label{tab:averitec-100}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \textbf{Accuracy [95\% CI]} & \textbf{Macro-$F_1$} & \textbf{$\kappa$ [95\% CI]} \\
+\midrule
+Always \emph{Refuted} & 58.0\% & 0.184 & 0 \\
+No evidence & 58.0\% [48.0, 68.0] & 0.256 & 0.093 [$-0.036$, 0.235] \\
+With evidence & 54.0\% [44.0, 64.0] & 0.339 & 0.224 [0.081, 0.369] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{How the model is asked matters.} On constructive news the first
+verifier, shown every source at once, called 17 of 46 true claims
+\textsc{false}, mostly because a source did not mention a detail. Asking
+about one source at a time, on exactly the same evidence, reduced this to 2
+(Table~\ref{tab:per-source}). The price is that it no longer notices a
+changed detail: it caught 2 of the 15 altered claims instead of 9. The new
+form met a rule written before the runs: no less accurate, and fewer
+confident errors, on both halves of the set. For a newspaper whose stories
+are mostly true, calling a true story false is the costlier error.
+
+\begin{table}[ht]
+\centering
+\small
+\caption[Two ways of asking the same model.]{Two ways of asking the same model about the same evidence (custom
+set, test half, 70 claims).}
+\label{tab:per-source}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& \textbf{All sources} & \textbf{One at} & \textbf{Difference} \\
+& \textbf{at once} & \textbf{a time} & \textbf{[95\% CI]} \\
+\midrule
+Accuracy & 51.4\% & 55.7\% & $+4.3$ [$-8.6$, $+17.1$] \\
+Coverage & 98.6\% & 84.3\% & $-14.3$ [$-24.3$, $-5.7$] \\
+Accuracy when it decides & 52.2\% & 66.1\% & $+13.9$ [$+0.3$, $+27.3$] \\
+Confidently wrong & 33 & 20 & \\
+True claims called \textsc{false} & 17 of 46 & 2 of 46 & \\
+Altered claims caught & 9 of 15 & 2 of 15 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the search contributes.} Sending only the names and figures
+of a claim finds the annotator's website for 14.5\% of the claims, against
+33.3\% with all three queries ($-18.8$ points [$-29.0$, $-10.1$]). Adding
+the query on what the claim asserts recovers almost all of it, and the
+refutation query shows no measurable gain. Of four search plans tried on 40
+AVeriTeC claims, the one that searches for the claim's most checkable point
+did best ($+10.0$ points [0.0, 22.5]), which is not enough to adopt it.
+
+\paragraph{Where the errors come from.} The 34 wrong verdicts of the first
+verifier on the test half were traced to a stage by two rules. By the
+system's own trace, 32 are errors of reasoning: the model had evidence and
+misread it. Against the annotator's sources, 26 of the 33 that can be judged
+are errors of retrieval: the annotator's page was not found. Both hold at
+once, so the next question is which of the two matters more.
+
+\paragraph{Answer so far.} The claims of constructive news can be checked
+automatically on the open web, with every verdict quoted and traceable to
+its stage, but the local model's verdicts are proposals for an editor and
+not decisions.

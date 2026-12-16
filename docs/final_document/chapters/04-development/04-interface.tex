@@ -1,0 +1,29 @@
+\section{What Editors and Readers See}
+\label{sec:dev-frontend}
+\label{sec:design-interface}
+
+\paragraph{The newsroom.} Five pages follow the editor's work:
+\emph{Discover} a round and choose from it, \emph{Analyze} an article and
+watch its claims being checked, follow any run \emph{Live}, \emph{Write}
+and review a draft, and see it as a \emph{Reader}. Every score shows its
+parts, and every article can be traced through all its stages.
+
+\paragraph{The reader view.} A published article shows each claim's
+verdict, the reasoning, and the sources with the passage quoted and the
+site's rating, or ``unrated''. A claim whose search or model failed reads
+``not checked''. Only an opening and a link are shown, never another
+outlet's text.
+
+\paragraph{The universe.}
+\label{sec:dev-news-map}
+The \emph{Inspiring News Universe} is a three-dimensional map of the
+stories the newspaper has published, shown on its own site, with each story
+linked to its post. They are
+laid out by the site's own sections, in Spanish or English, and joined by
+the names they share: a name adds $1/\log_2$ of the number of stories that
+mention it, so a rare name counts more than a common one. One command
+brings the site's new posts into the lake, the graph and the map. A
+suggestion of what to read next, a personalised PageRank
+\cite{haveliwala2002topic}, was built and measured with reader accounts
+(Appendix~\ref{app:supplementary}), and later left out of the published
+map.

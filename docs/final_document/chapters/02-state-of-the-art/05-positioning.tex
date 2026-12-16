@@ -1,0 +1,34 @@
+\section{Positioning of This Work}
+\label{sec:positioning}
+
+No existing tool joins the steps this work joins: finding constructive
+news, choosing what to analyse, verifying its claims with visible evidence
+and writing from what checked out (Table~\ref{tab:positioning}).
+
+\begin{table}[ht]
+\centering
+\small
+\caption[The work against the closest benchmarks and tools.]{The work against the closest benchmarks and tools. ``n/a'': a
+dataset, not a system.}
+\label{tab:positioning}
+\begin{tabularx}{\linewidth}{@{}Xcccccc@{}}
+\toprule
+& \rotatebox{70}{Open-web evidence} & \rotatebox{70}{English and Spanish}
+& \rotatebox{70}{Constructive news} & \rotatebox{70}{No paid service}
+& \rotatebox{70}{Finds the news} & \rotatebox{70}{Writes the article} \\
+\midrule
+FEVER, SciFact & -- & -- & -- & n/a & -- & -- \\
+X-Fact & snippets & yes & -- & n/a & -- & -- \\
+AVeriTeC & yes & -- & -- & n/a & -- & -- \\
+Template-based journalism & -- & some & -- & yes & -- & yes \\
+Fact-checking agents (DEFAME) & yes & partly & -- & -- & -- & -- \\
+Assistants with web search & yes & yes & -- & -- & -- & partly \\
+\textbf{This work} & yes & yes & yes & yes & yes & yes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The contribution is therefore neither a new model nor a benchmark record.
+It is an end-to-end proof of concept, a \emph{method} to measure each of
+its stages with few labels, and its \emph{cohesion}, verified and not
+assumed.

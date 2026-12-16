@@ -1,0 +1,117 @@
+\section{RQ4: The Joined Pipeline}
+\label{sec:results-rq4}
+
+\paragraph{The records hold together.} On 7~December a check opened every
+record of the data lake: 1{,}564 records of 522 analyses. It found no error:
+no record without its parent, no altered text, and no published verdict that
+disagrees with its report. It also gave 418 warnings of one kind, records
+that do not say which version of the code wrote them.
+
+\paragraph{Every article is accounted for.} The 59 articles sent to analysis
+between 20~October and 7~December were followed through every later stage
+(Table~\ref{tab:cohesion-funnel}). Each one that stopped did so for a
+recorded reason: two pages could not be read; three runs of the second
+edition stored nothing on its first day (two failed writes, since fixed, and
+one answer from the cache); and ten articles were rejected at admission. The
+reader page shows exactly the publishable articles.
+
+\begin{table}[ht]
+\centering
+\small
+\caption[Every article sent to analysis, stage by stage.]{Every article sent to analysis, stage by stage. The second edition
+is not fact-checked (Section~\ref{subsec:ethics-devastating}).}
+\label{tab:cohesion-funnel}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Stage} & \textbf{Constructive} & \textbf{Second edition} \\
+\midrule
+Sent from a round & 55 & 4 \\
+Analysis finished & 53 & 4 \\
+Stored in the last layer of the lake & 53 & 1 \\
+Admitted & 43 & 1 \\
+\quad \textsc{true} / \textsc{unverified} / \textsc{false} & 7 / 20 / 16 & not checked \\
+Publishable, and shown to the reader & 27 & 1 \\
+Drafted, at a person's request & 4 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Cohesion is not correctness.} Sixteen articles from reputable outlets
+came back \textsc{false}. An article takes the verdict of its worst claim,
+and none of the sixteen has been read by hand yet. They more likely show the
+verifier being too strict than sixteen false stories, which that reading will
+confirm or not. The pipeline treated
+them as its rules say and published none. A weak verifier costs the newsroom
+stories; it does not make it publish false ones.
+
+\paragraph{The written article (preliminary).} Eleven of the twenty planned
+drafts were written before the provider's daily limit stopped the run, and
+three have been scored, two in English and one in Spanish
+(Table~\ref{tab:writing}). About half of their facts are supported by the
+sources they were written from, and one sentence in five has no citation.
+The measures are lower bounds, three drafts are few, and the judge has not
+been checked against a person, so this shows where an editor must look, not
+how good the writer is. The evaluation also found the only broken joint of
+the pipeline: one draft cited its sources in a form of bracket that the next
+stage could not read, so its check passed without checking anything. It was
+fixed the same day.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Faithfulness of the first three drafts (lower bounds).}
+\label{tab:writing}
+\begin{tabular}{@{}lc@{}}
+\toprule
+& \textbf{Mean over drafts [95\% CI]} \\
+\midrule
+Supported facts (17 of 35 in all) & 0.42 [0.14, 0.67] \\
+Citation recall, all 73 sentences & 0.54 [0.41, 0.61] \\
+Citation recall, cited sentences only & 0.69 [0.50, 0.83] \\
+Citation precision & 0.53 [0.36, 0.70] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Where a person is still needed.} Table~\ref{tab:person} puts the
+measurements together. The time a journalist would save was not measured
+and is not claimed.
+
+\begin{table}[!ht]
+\centering
+\small
+\caption{What the system does alone, and what is left to a person.}
+\label{tab:person}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+\textbf{Step} & \textbf{The system alone} & \textbf{Left to a person} \\
+\midrule
+Find & Reads 12 to 34\% of the links for a group and orders them & Choosing:
+the model's picks overlap little with the editor's \\
+\addlinespace
+Select claims & 64\% of its 214 proposals were worth checking (English 70\%,
+Spanish 52\%) & Discarding opinions and fragments \\
+\addlinespace
+Verify & 44\% of its verdicts could be used as they are & 29\% are
+confidently wrong, so the quoted source has to be read \\
+\addlinespace
+Write & A cited draft, with its unsupported sentences marked & Checking those
+sentences, and deciding to publish \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Time and cost.}
+\label{sec:results-response-time}
+On a computer without a graphics card a claim takes 44~seconds at the
+median, about half of it the model, and a round about a minute. Faster
+settings take 14 to 18~seconds but lose some 17 points of accuracy. Running
+locally costs only electricity. At list prices the hosted models would cost
+between \$0.03 and \$0.24 per hundred claims.
+
+\paragraph{Answer so far.} The stages hold together from the source to the
+published page, and every article can be followed through them. The first drafts
+are not faithful enough to publish without an editor, and two decisions stay with
+a person by design: what to analyse and what to publish. The seventeen drafts that
+are missing from the score decide how much of this can be said of the writer in
+general.

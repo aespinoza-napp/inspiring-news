@@ -1,0 +1,116 @@
+\section{The Fact-Checking Pipeline}
+\label{sec:design-fact-checking}
+
+Fact-checking is a chain of seven stages
+(Figure~\ref{fig:fact-checking}). Any stage can stop or downgrade the
+result, and no later stage can undo a rejection. The language model takes
+part in one of them, where it answers a closed question and must cite its
+sources; rules that do not depend on the model then check its answer.
+
+\begin{figure}[ht]
+\centering
+\begin{adjustbox}{max width=\linewidth}
+\begin{tikzpicture}[
+    node distance=4mm,
+    st/.style={draw, rounded corners=2pt, font=\footnotesize, align=left,
+               text width=9.6cm, minimum height=7mm, fill=ganttplan!15,
+               inner sep=3pt},
+    outcome/.style={st, fill=black!6, text width=4.6cm, dashed},
+    arr/.style={-{Stealth[length=2mm]}, thick},
+    lbl/.style={font=\scriptsize\itshape, fill=white, inner sep=1pt,
+                align=right, text width=2.2cm},
+]
+\node[st] (a) {\textbf{1. Admission}: not a duplicate of a stored article};
+\node[st, below=of a] (b) {\textbf{2. Claim selection}: two to four claims that carry the article};
+\node[st, below=of b] (c) {\textbf{3. Retrieval}: three queries per claim, fused; own corpus};
+\node[st, below=of c] (d) {\textbf{4. Ranking and pertinence gate}: off-target sources cut};
+\node[st, below=of d] (e) {\textbf{5. Verification}: one source at a time, cited and quoted};
+\node[st, below=of e] (f) {\textbf{6. Recalibration}: ungrounded verdicts downgraded};
+\node[st, below=of f] (g) {\textbf{7. Aggregation}: the article takes its worst claim's verdict};
+\node[outcome, right=8mm of a] (x) {Rejected, with the reason stored};
+\node[outcome, right=8mm of c] (y) {Search unavailable, reported apart};
+\node[outcome, right=8mm of e] (z) {Model unreachable, reported apart};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+\draw[arr] (d) -- (e); \draw[arr] (e) -- (f); \draw[arr] (f) -- (g);
+\draw[arr] (a) -- (x); \draw[arr] (c) -- (y); \draw[arr] (e) -- (z);
+\draw[arr] (d.west) -- ++(-5mm,0) |- node[lbl, pos=0.25, left]{no evidence: model not asked} (f.west);
+\end{tikzpicture}
+\end{adjustbox}
+\caption{The seven stages. Stages 2 to 6 run for each claim.}
+\label{fig:fact-checking}
+\end{figure}
+
+\paragraph{1. Admission.}
+\label{subsec:admission}
+An article whose embedding is more than 0.90 similar to a stored one is a
+duplicate and is not checked again. Until 10~December admission also
+required a topic and a minimum of positive impact. Those two gates were
+removed because the candidates are by then ranked and chosen by a person,
+and the gates had turned away 3 of 13 of the editor's own picks. The
+results of Chapter~\ref{ch:results} were obtained with the three gates.
+
+\paragraph{2. Claim selection.}
+\label{subsec:claim-selection}
+Near-identical candidates are merged and opinions dropped. The rest are
+ranked by how central they are to the headline, how much they share its
+subjects and how specific they are, and the best two to four are checked.
+
+\paragraph{3. Retrieval.}
+\label{subsec:evidence-retrieval}
+Each claim is searched with three queries: an \emph{anchor} query of its
+names, figures and dates; a \emph{proposition} query of what it asserts;
+and a \emph{refutation} query, because queries built from a claim could
+otherwise only confirm it. The design answers a real failure. An early
+version searched a claim about the Coyote's purchases from ACME, the
+cartoon brand, by its names alone, found pages on the Greek word
+\emph{acme}, and called the claim \textsc{false} with 83\% confidence. The
+lists of the three queries are merged by reciprocal rank
+fusion \cite{cormack2009rrf}, together with the system's own corpus. The
+article itself is excluded, and the best eight pages are read in full. If
+every search fails, the claim says so, so a failure never looks like a
+judgement.
+
+\paragraph{4. Ranking and the pertinence gate.}
+\label{subsec:ranking}
+The pages are ranked by
+\[
+  0.45\cdot\textit{semantic} + 0.20\cdot\textit{lexical}
+  + 0.20\cdot\textit{recency} + 0.15\cdot\textit{reliability},
+\]
+and the best five are kept, one per domain. A second score, half semantic
+and half lexical, then cuts any source below 0.25 \emph{before the model
+sees it}. A recent and reliable page about something else is still about
+something else.
+
+\paragraph{5. Verification.}
+\label{subsec:llm-verification}
+The model is asked about each source separately: does it support the
+claim, contradict it, say nothing on the point, or treat another matter?
+It must quote the passage, and a quote not found word for word in the
+source is discarded. The verdict then follows a written rule. Outlets are
+counted, not pages; the side with more outlets wins; a tie, or no side at
+all, is \textsc{unverified}. A page that only repeats the claim's own
+sentence is not evidence, because a copied press release confirms nothing.
+
+\paragraph{6. Recalibration.}
+\label{subsec:recalibration}
+The final confidence is 0.7 times the model's, plus 0.3 times a score of
+the evidence computed without it. A verdict that cites nothing becomes
+\textsc{unverified}, and a \textsc{true} resting on a single outlet keeps
+its verdict with its confidence capped at 0.6. These rules guard against
+any model, present or future.
+
+\paragraph{7. Aggregation.}
+\label{subsec:aggregation}
+The article takes its worst claim's verdict, in the order \textsc{true},
+\textsc{partially true}, \textsc{unverified}, \textsc{misleading},
+\textsc{false}. It is publishable if no claim is \textsc{misleading} or
+\textsc{false}. \textsc{unverified} does not block publication, but the
+reader sees it beside the claim.
+
+\paragraph{An optional second look.}
+\label{subsec:second-look}
+For a claim left in doubt, the model can write up to three follow-up
+queries and the claim is judged again on the old and the new evidence, in
+the manner of FIRE \cite{xie2025fire}. It did not improve the tuning half
+of the custom set by more than chance, so it is off.

@@ -1,0 +1,37 @@
+\section{Reading the News}
+\label{sec:dev-scraping}
+
+\paragraph{The catalogue.}
+\label{subsec:scraping-sources}
+Each source is a configuration file with its language, the topic groups it
+covers and a reliability rating. There are 65 (42 in English, 23 in
+Spanish), 57 of them read; Appendix~\ref{app:sources} lists them. Two
+fact-checkers are rated but never read as news, because a fact-check
+quotes the claim it debunks. EFE and Reuters refused every request for two
+weeks and are treated the same way.
+
+\paragraph{Discovery.}
+\label{subsec:scraping-groups}
+For the groups asked for, each source is read by the first method that
+returns recent articles: its RSS feed, a JSON listing or news sitemap, its
+section pages, and finally feed discovery. Links are then filtered by
+shape, topic, age and whether the article is already stored.
+
+\paragraph{Extraction.}
+\label{subsec:scraping-cascade}
+An article is read with trafilatura \cite{barbaresi2021trafilatura}, then
+with a second parser on the same page, and only then with a headless
+browser. A step escalates only when the next one could plausibly help: a
+missing page stops at once, while a refusal goes straight to the browser.
+
+\paragraph{Guarding every request.}
+\label{subsec:scraping-fetcher}
+Addresses come from users and from search results, so the server could be
+asked to fetch its own internal services. Every address, and every
+redirect, is resolved first and refused if it points to a private network.
+
+\paragraph{Watching the sources.} Each request is counted with its
+outcome, so a source that stops working is seen as such and not as a day
+without news. In two checks of every source's health, 20~October and
+1~December, 30 of 33 and 51 of 57 sources answered. In the second, 272 of
+280 sampled articles could be read (97.1\%).
