@@ -232,6 +232,13 @@ metrics in §6.1; they replace the proposal this section first carried):
   measurable: claim-selector precision, 0.64 over 214 proposals;
   coverage and selective accuracy; time per article)*
 
+**Since Dec 16** (the author; the questions had been reworded on Dec 7): the
+pipeline as a whole is in no objective and in no question. RQ4 asks how faithful
+the written draft is to its sources and at which steps a person is still needed;
+O8 is gone. The 5 hours set aside for reading the sixteen FALSE articles go to
+trying the verifier with paid resources (Claude as the reader, Google's search).
+The records check and the 59 articles followed are in the thesis's Appendix D.
+
 Writing news from sources (P1.3 below) answers none of the four: it
 moves to P2, and the conclusions name it as future work if it is not
 built.

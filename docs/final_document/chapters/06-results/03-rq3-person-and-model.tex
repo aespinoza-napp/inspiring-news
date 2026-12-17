@@ -93,8 +93,51 @@ more than half of their sources. Over days, two full searches of the same claims
 differ by six to nine points. This is why models are compared on stored
 evidence.
 
+\paragraph{A much stronger reader (first test).} On 16~December Claude Sonnet
+read the sources the pipeline had found for 26 claims of the half used to choose
+settings: eleven labelled by the author from scratch and the fifteen altered
+ones (Table~\ref{tab:claude-reader}). It was confidently wrong once, where the
+3B was twelve times. It was not right clearly more often, because for 13 of the
+26 claims it found no source that speaks of the claim, and left all of them
+undecided. The other models often do decide those claims, and some are right by
+luck: an altered figure for dengue in 2026 was called \textsc{false} because of a
+page on Zika in 2016. The reverse test changed little: with the pages that
+Claude's own search had found for 20 claims, the 3B was right on 13 instead
+of 12.
+
+\begin{table}[ht]
+\centering
+\small
+\caption[A stronger reader on the same sources.]{A stronger reader on the same
+sources (26 claims). Right: the difference between Claude, with the sources, and
+each row.}
+\label{tab:claude-reader}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \textbf{Right} & \textbf{Natural,} & \textbf{Altered,} & \textbf{Confidently} &
+\textbf{Claude's difference,} \\
+& \textbf{of 26} & \textbf{of 11} & \textbf{of 15} & \textbf{wrong} & \textbf{points} \\
+\midrule
+Always \textsc{false} & 15 & 0 & 15 & 11 & -- \\
+Claude Sonnet, no sources & 10 & 4 & 6 & 0 & $+11.5$ [$-7.7$, $+30.8$] \\
+\texttt{llama3.2:3b} & 10 & 6 & 4 & 12 & $+11.5$ [$-11.5$, $+34.6$] \\
+\texttt{gpt-oss-120b} & 14 & 4 & 10 & 4 & $-3.8$ [$-26.9$, $+19.2$] \\
+\texttt{qwen3.8-27b} & 16 & 4 & 12 & 6 & $-11.5$ [$-30.8$, $+7.7$] \\
+Claude Sonnet, with the sources & 13 & 6 & 7 & 1 & -- \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{Where the sources are lost.} On the 140 balanced claims of AVeriTeC,
+the page the annotators used is in the benchmark's own store for 110. The search
+returns it for 22, and after the date gate and the cut to five sources it reaches
+the models for 7. Another page can state the same fact, so these are not claims
+without evidence, but the search is far from what the annotators read.
+
 \paragraph{Answer so far.} On the same claims and evidence the local model is far
 from people's verdicts, and larger models are somewhat closer, by an amount
-these samples cannot pin down. On constructive news the evidence the
-pipeline finds is as useful to its model as the annotator's own, so most of
-the remaining distance lies in the model that reads.
+these samples cannot pin down. The distance lies in both places. A weak reader
+does not use better sources, and a strong one is seldom wrong but does not get
+enough of them.

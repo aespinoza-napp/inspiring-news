@@ -95,3 +95,47 @@ Nothing is decided before the fifth day.
 personalised PageRank places related stories higher than the earlier method
 (nDCG@10 $+0.136$ [0.019, 0.261]), but it may follow a reader's topics less well
 (precision of the first ten $-0.070$ [$-0.143$, 0.000]).
+
+\section{Following the Records and the Articles}
+\label{sec:results-records}
+
+\paragraph{The records.} On 7~December a check opened every
+record of the data lake: 1{,}564 records of 522 analyses. It found no error:
+no record without its parent, no altered text, and no published verdict that
+disagrees with its report. It also gave 418 warnings of one kind, records
+that do not say which version of the code wrote them.
+
+\paragraph{The articles.} The 59 articles sent to analysis
+between 20~October and 7~December were followed through every later stage
+(Table~\ref{tab:cohesion-funnel}). Each one that stopped did so for a
+recorded reason: two pages could not be read; three runs of the second
+edition stored nothing on its first day (two failed writes, since fixed, and
+one answer from the cache); and ten articles were rejected at admission. The
+reader page shows exactly the publishable articles.
+
+\begin{table}[ht]
+\centering
+\small
+\caption[Every article sent to analysis, stage by stage.]{Every article sent to analysis, stage by stage. The second edition
+is not fact-checked (Section~\ref{subsec:ethics-devastating}).}
+\label{tab:cohesion-funnel}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Stage} & \textbf{Constructive} & \textbf{Second edition} \\
+\midrule
+Sent from a round & 55 & 4 \\
+Analysis finished & 53 & 4 \\
+Stored in the last layer of the lake & 53 & 1 \\
+Admitted & 43 & 1 \\
+\quad \textsc{true} / \textsc{unverified} / \textsc{false} & 7 / 20 / 16 & not checked \\
+Publishable, and shown to the reader & 27 & 1 \\
+Drafted, at a person's request & 4 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This says that nothing is lost between stages, not that the result is right.
+Sixteen articles from reputable outlets came back \textsc{false}. An article
+takes the verdict of its worst claim, and none of the sixteen was read by hand.
+They more likely show the verifier being too strict than sixteen false stories,
+but that was not measured. The pipeline published none of them.

@@ -41,9 +41,9 @@ Everything else (done, dropped, later) is in `docs/roadmap.md`.
 | 18 - 22 Dec | Days 4 and 5 of discovery; last source check | 3 |
 | 18 Dec - 8 Jan | The AI on the rounds already decided; the taught selection | 5 |
 | 18 Dec - 8 Jan | Nine more drafts, seventeen scored, 20 sentences judged by you | 8 |
-| 28 Dec - 8 Jan | The sixteen FALSE articles, read by hand | 5 |
+| 28 Dec - 8 Jan | The verifier with paid resources: Claude as the reader, and Google's search | 5 |
 | 7 - 9 Jan | Fourteen claims labelled again, blind | 4 |
-| 10 - 12 Jan | Version closed: every check, cohesion repeated | 5 |
+| 10 - 12 Jan | Version closed: every check run once more | 5 |
 | 4 - 18 Jan | Final report, with the director's comments | 18 |
 | 18 - 28 Jan | Slides and rehearsal | 12 |
 

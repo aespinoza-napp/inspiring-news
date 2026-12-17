@@ -9,9 +9,9 @@ has more than 3{,}300 tests. Four kinds matter for this thesis.
     \item \textbf{Rules as tests.} The rules most costly to break, such as
     ``no threshold is frozen when the program starts'', fail the suite
     when broken.
-    \item \textbf{The whole pipeline.} An integration test runs the real
-    stages from an article's address to the lake, with only the web and
-    the model simulated.
+    \item \textbf{Integration.} A test runs the real stages from an article's
+    address to the lake, with only the web and the model simulated. The stored
+    records were also checked (Appendix~\ref{sec:results-records}).
     \item \textbf{A model that bluffs.} A simulated model tries 83 ways of
     cheating the rules: invented citations, stitched quotes, impossible
     confidences. Six got through and were fixed. Three remain, recorded as

@@ -13,7 +13,7 @@
 had to be built is built, and the pipeline runs from the sources to a published
 draft. What remains is evaluation, the final report and the defence.
 
-\paragraph{Objectives.} Four of the eight objectives are met, three are met with
+\paragraph{Objectives.} Three of the seven objectives are met, three are met with
 a measurement still open, and one is in progress
 (Table~\ref{tab:objectives-state}).
 
@@ -31,12 +31,11 @@ discovery; the model's choice on four more blind rounds \\
 O2 Extraction, enrichment & Met & -- \\
 O3 Open-web fact-checking & Met & -- \\
 O4 Validation set, harness & Met, measuring & The second, blind labelling \\
-O5 Model benchmarks & Met & -- \\
+O5 Model benchmarks & Met, measuring & A stronger reader and a paid search, on
+a sample of claims \\
 O6 Reader view & Met & -- \\
 O7 Writing, its evaluation & In progress & The writer works; 11 of 20 drafts are
 written and 3 scored, and the judge is not yet checked against a person \\
-O8 The pipeline as a whole & Met, measuring & The sixteen articles judged
-\textsc{false}, read by hand; the check repeated on the final version \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -51,15 +50,16 @@ O8 The pipeline as a whole & Met, measuring & The sixteen articles judged
     \item \textbf{RQ2, verifying.} \emph{The claims can be verified automatically
     and every error traced to a stage, but the local model's verdicts cannot be
     used without a person.} On people's labels its accuracy cannot be told apart
-    from a constant answer's (54\% against 58\%). No more runs are planned; the
-    blind labelling will say how far the custom set can be trusted.
-    \item \textbf{RQ3, person and model.} \emph{The limit is the model that reads,
-    more than the evidence.} The best hosted model comes 8.6 points [0.7, 16.4]
-    closer to people's verdicts on the same sources. On constructive news the
-    annotator's own pages add nothing to the local model's accuracy ($-1.4$ points
-    [$-14.3$, 11.4]). No more runs are planned.
-    \item \textbf{RQ4, the pipeline.} \emph{The stages hold together, and a person
-    is needed at every step that judges.} All 59 articles were accounted for, with
-    no error in 1{,}564 records. How faithful the drafts are is the least settled
-    result of the thesis: three of them are not enough to answer it.
+    from a constant answer's (54\% against 58\%). The blind labelling will say how
+    far the custom set can be trusted.
+    \item \textbf{RQ3, person and model.} \emph{Both the model that reads and the
+    sources it gets are limits.} The best hosted model comes 8.6 points [0.7, 16.4]
+    closer to people's verdicts on the same sources, and the annotator's own pages
+    add nothing to the local model's accuracy ($-1.4$ points [$-14.3$, 11.4]). In a
+    first test a much stronger reader was confidently wrong on one claim of 26, but
+    found no source that speaks of 13. That test will be extended.
+    \item \textbf{RQ4, writing.} \emph{The drafts need a careful editor, and a person
+    is needed at every step that judges.} In the first three drafts 17 of 35 facts are
+    supported by their sources. This is the least settled result of the thesis: three
+    drafts are not enough to answer it.
 \end{itemize}

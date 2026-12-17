@@ -21,21 +21,20 @@ the open web and judged by a model that must cite and quote its sources;
 and an article that checks out can be written up as a draft, which is
 checked again against those sources before a person publishes it.
 
-The contribution is a method for evaluating such a pipeline at the sizes
-one researcher can label, and the evidence that its stages hold together.
-Every comparison is made on the same items, with its rule written before
+The contribution is a method for evaluating each stage of such a pipeline at
+the sizes one researcher can label. Every comparison is made on the same items, with its rule written before
 the run, a trivial baseline and a bootstrap interval.
 
-The pipeline is built and runs from end to end. In the results to date, no error
-was found in the lineage of 1{,}564 records, and all 59 articles sent to analysis
-were accounted for at every stage. The ranking separates stories worth offering
+The pipeline is built and runs from the sources to a published draft. In the
+results to date, the ranking separates stories worth offering
 with an AUC of 0.78 [0.67, 0.87], but a model chooses only slightly more like the
 editor than chance would ($\kappa = 0.19$ [0.04, 0.34]). On 140 balanced claims of
 AVeriTeC the local 3-billion-parameter verifier cannot be told apart from always
 answering \emph{Refuted} (30.7\% [22.9, 38.6] against 25.0\%); the best hosted
 model, reading the same sources, gains 8.6 points [0.7, 16.4]. On constructive news
-the pipeline's own search served the verifier as well as an annotator's sources
-did, so the model that reads, not the search, is the first limit.
+the local model gains nothing from an annotator's sources, while a much stronger one,
+in a first test on 26 claims, was confidently wrong only once but found no source that
+speaks of half of them. Both the reader and the search are limits.
 
 Of the 900 hours of the thesis, 60 remain. They go to the evaluation of the written
 drafts, of which only three of twenty are scored (17 of 35 facts supported by their
